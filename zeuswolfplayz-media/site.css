@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --background: #090b10;
+  --panel: #1c232e;
+  --muted: #abb6c5;
+  --accent: #4d9dff;
+  --text: #f3f6fa;
+  --line: #303b4b;
+  font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); line-height: 1.55; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.16; }
+h1 { max-width: 23ch; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.125rem); letter-spacing: -.025em; }
+h3 { font-size: 1.0625rem; }
+p { color: var(--muted); }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: var(--text); }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+img, video { display: block; max-width: 100%; }
+.shell { width: min(100% - clamp(2rem, 7vw, 6.5rem), 85rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: 1rem; z-index: 1; padding: .625rem 1rem; background: var(--panel); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 4.875rem; display: flex; align-items: center; gap: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .875rem; color: var(--text); font-size: 1.25rem; text-decoration: none; }
+.brand img { border-radius: .375rem; }
+.header-inner nav { margin-inline-start: auto; display: flex; gap: 1.5rem; }
+.header-inner nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.header-inner nav a:hover { color: var(--text); }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: .625rem; min-height: 44px; padding: .625rem 1.125rem; border: 1px solid transparent; border-radius: .5rem; font-weight: 700; text-decoration: none; text-align: center; }
+.button-primary { background: var(--accent); color: var(--background); }
+.button-primary:hover { background: #80baff; color: var(--background); }
+.button-secondary { background: var(--panel); color: var(--text); border-color: var(--line); }
+.button-secondary:hover { background: #293445; }
+.play-icon { width: 0; height: 0; border-block: .42rem solid transparent; border-left: .68rem solid currentColor; }
+.hero-art { background: #05070b; }
+.hero-art img { width: min(100%, 100rem); height: auto; margin-inline: auto; }
+.intro, .schedule { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem 2rem; }
+.intro { padding-block: clamp(1.75rem, 5vw, 4rem); }
+.intro p, .schedule p, .about p { margin-top: .625rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.intro .button { min-height: 3.25rem; }
+.clips { padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; margin-bottom: 1.125rem; }
+.clip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.clip-card { overflow: hidden; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+.clip-card video { width: 100%; aspect-ratio: 9 / 16; max-height: 29rem; object-fit: contain; background: #000; }
+.clip-card video:focus-visible { outline-offset: -4px; }
+.clip-card h3 { padding: .9rem 1rem 1rem; }
+.schedule { padding: clamp(1.25rem, 4vw, 2.25rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+.about { display: flex; align-items: center; gap: 1.5rem; padding-block: 2.75rem; }
+.about img { border-radius: .625rem; }
+.about p { max-width: 60ch; margin-bottom: .5rem; }
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.5rem; color: var(--muted); }
+
+@media (max-width: 42rem) {
+  .header-inner { flex-wrap: wrap; gap: 0 .75rem; padding-top: .65rem; }
+  .brand { gap: .5rem; font-size: 1.125rem; }
+  .brand img { width: 44px; height: 44px; }
+  .subscribe { margin-inline-start: auto; padding-inline: .625rem; }
+  .header-inner nav { order: 1; margin-inline-start: 0; width: 100%; gap: 1.5rem; }
+  .clip-grid { grid-template-columns: 1fr; }
+  .about { align-items: flex-start; }
+  .about img { width: 64px; height: 64px; }
+}
