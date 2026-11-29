@@ -209,6 +209,32 @@ html body.polished-home .home-section .home-section-heading { max-width: 72ch; }
 html body.polished-home .home-section .home-title,
 html body.polished-home .home-section .home-section-heading h2 { color: var(--design-ink) !important; }
 
+/* Featured Work uses a light surface in both themes. */
+html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button-secondary {
+  color: #24201a !important;
+  border-color: #77664d !important;
+  background: transparent !important;
+}
+
+html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button-secondary:hover {
+  background: #f3e7cc !important;
+}
+
+html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button {
+  color: #17130c !important;
+  background: #e6bf70 !important;
+  border-color: #8c6423 !important;
+}
+
+html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button:hover {
+  background: #f5d47f !important;
+  filter: none;
+}
+
+html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > a:focus-visible {
+  outline-color: #765300 !important;
+}
+
 html body.polished-home .final-cta {
   border-block: 1px solid var(--design-line);
   background: radial-gradient(ellipse at 50% 110%, var(--design-glow), transparent 70%), var(--design-panel) !important;
