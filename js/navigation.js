@@ -475,6 +475,16 @@
       if (booking) quote.append(booking);
     }
 
+    // Add Studio to Our Work before cloning the drawer groups into desktop navigation.
+    const workGroup = nav.querySelector('[aria-labelledby="mobile-group-work"]');
+    if (workGroup && !nav.querySelector('a[data-page="studio"], a[href="/studio"]')) {
+      const studio = document.createElement('a');
+      studio.href = '/studio';
+      studio.dataset.page = 'studio';
+      studio.innerHTML = `${iconMarkup('templates')}<span>${document.documentElement.lang.toLowerCase().startsWith('es') ? 'Estudio' : 'Studio'}</span>`;
+      workGroup.append(studio);
+    }
+
     const pricingLinks = nav.querySelectorAll('a[data-page="prices"], a[data-page="subscriptions"], a[data-page="checkout"]');
     if (pricingLinks.length) {
       const group = document.createElement('div');
