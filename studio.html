@@ -7,8 +7,8 @@
   <title>BAM’s Studio | BAM’s Website Builder</title>
   <link rel="canonical" href="https://www.bamswebsitebuilder.com/studio">
   <link rel="icon" href="/images/icon-dark.jpg">
-  <link rel="stylesheet" href="/css/studio.css">
-  <script src="/js/studio.js" type="module"></script>
+  <link rel="stylesheet" href="/css/studio.css?v=20261130-demo">
+  <script src="/js/studio.js?v=20261130-demo" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -80,17 +80,30 @@
         </div>
         <noscript><p>Enable JavaScript to use the Studio editor. You can still explore our <a href="/portfolio">portfolio</a>.</p></noscript>
         <div id="studio-workspace" class="workspace" hidden>
+          <section class="studio-start" aria-labelledby="studio-start-title">
+            <div><p class="eyebrow">CHOOSE YOUR STARTING POINT</p><h3 id="studio-start-title">Make it yours.</h3><p>Open an editable starter inspired by our existing templates. Each starter creates a new draft without replacing your saved work.</p></div>
+            <div class="studio-start-actions">
+              <label for="template-select">Start with a template</label>
+              <select id="template-select"><option value="gulf">Gulf Coast Pro Wash · Services</option><option value="velocity">Velocity Drive Rentals · Automotive</option><option value="titan">Titan Athletics · Sports</option><option value="ember">Ember Sage · Restaurant</option></select>
+              <button class="button button-gold" type="button" id="use-template">Use template</button>
+              <button class="button button-outline" type="button" id="try-demo">Try live demo</button>
+              <a class="button button-subtle" href="/templates">Browse all templates</a>
+            </div>
+          </section>
           <div class="project-bar">
             <div class="project-picker">
               <label for="project-select">Project</label>
               <select id="project-select"></select>
-              <button class="button button-subtle" type="button" id="new-project">New project</button>
+              <button class="button button-subtle" type="button" id="new-project">Start from scratch</button>
+              <button class="button button-outline" type="button" id="reset-demo" hidden>Reset to template</button>
             </div>
             <div class="project-actions">
               <p id="project-state" role="status"></p>
               <button class="button button-outline" type="button" id="review-project">Mark ready for review</button>
               <button class="button button-outline" type="button" id="copy-review" hidden>Copy review notes</button>
               <button class="button button-gold" type="button" id="download-project">Download HTML</button>
+              <a class="button button-outline" id="quote-project" href="/contact">Request a quote</a>
+              <a class="button button-subtle preview-jump" href="#preview-title">Jump to preview</a>
             </div>
           </div>
           <p id="review-help" class="review-help" hidden>Paste your review notes into a support request in the <a href="/client-portal#support">Client Portal</a>. <span id="review-feedback" role="status"></span></p>
@@ -107,7 +120,7 @@
                 <label for="hero-heading">Hero heading</label><input id="hero-heading" data-field="heading" maxlength="105">
                 <label for="hero-description">Hero description</label><textarea id="hero-description" data-field="description" rows="3" maxlength="240"></textarea>
                 <label for="action-label">Button label</label><input id="action-label" data-field="action" maxlength="45">
-                <label for="action-url">Button link</label><input id="action-url" data-field="link" maxlength="500" type="url" placeholder="https://example.com">
+                <label for="action-url">Button link</label><input id="action-url" data-field="link" maxlength="500" placeholder="https://example.com or #services">
                 <label for="image-url">Image URL</label><input id="image-url" data-field="image" maxlength="500" type="url" placeholder="https://example.com/photo.jpg">
                 <label for="image-alt">Image description</label><input id="image-alt" data-field="alt" maxlength="140">
                 <details class="search-fields">
@@ -120,7 +133,7 @@
                 <label for="layout">Hero layout</label>
                 <select id="layout" data-field="layout"><option value="split">Side by side</option><option value="stacked">Centered</option></select>
                 <label for="palette">Color palette</label>
-                <select id="palette" data-field="palette"><option value="ivory">Ivory and gold</option><option value="midnight">Charcoal and gold</option><option value="sage">Sage and cream</option></select>
+                <select id="palette" data-field="palette"><option value="ivory">Ivory and gold</option><option value="midnight">Charcoal and gold</option><option value="sage">Sage and cream</option><option value="coastal">Navy and blue</option></select>
               </section>
               <section class="editor-panel" role="tabpanel" id="panel-collection" aria-labelledby="tab-collection" hidden>
                 <p>Add and edit services shown on the draft website.</p>

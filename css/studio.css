@@ -253,3 +253,14 @@ button { cursor: pointer; }
   .reveal-steps { padding-bottom: 8px; }
   .reveal-section[data-animated="true"] .reveal-steps li { min-height: clamp(176px, 30vh, 265px); }
 }
+
+/* Studio starter controls */
+.studio-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:22px;background:#f8f1e3;border-bottom:1px solid var(--line)}
+.studio-start h3{font-size:clamp(1.35rem,3vw,1.9rem);margin:4px 0 6px;line-height:1.2}
+.studio-start p:not(.eyebrow){color:var(--muted);max-width:48ch}
+.studio-start-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.studio-start-actions label{width:100%;font-weight:700;font-size:.875rem}
+.studio-start-actions select{width:100%;min-height:44px;border:1px solid #a99c86;border-radius:7px;padding:8px;color:var(--ink);background:#fff}
+.preview-jump{display:none}
+#preview-title{scroll-margin-top:16px}
+@media(max-width:840px){.studio-start{grid-template-columns:1fr;padding:16px}.preview-jump{display:inline-flex}}
