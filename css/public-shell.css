@@ -31,3 +31,16 @@ html{scroll-padding-top:90px}
 /* Keep navigation pinned in iOS Safari and avoid accidental scroll transforms. */
 html body .site-header,html body .site-header.scrolled,html body .site-header.header-scrolled{position:fixed!important;inset:0 0 auto 0!important;transform:none!important;will-change:auto!important}
 @media(max-width:1100px){html body .header-container>.menu-toggle{display:flex!important;position:relative!important;flex-shrink:0!important;touch-action:manipulation;z-index:2!important}}
+
+/* Keep the booking action visually secondary to the quote button. */
+html body .desktop-navigation > a.nav-secondary-action {
+  margin-left: 0;
+  padding: 8px 10px;
+  min-height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}

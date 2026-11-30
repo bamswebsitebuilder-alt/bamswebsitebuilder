@@ -382,21 +382,6 @@
       const footer = document.querySelector('footer');
       footer?.insertAdjacentElement('beforebegin', band);
     }
-
-    document.querySelectorAll('.nav-more').forEach((details) => {
-      const summary = details.querySelector('summary');
-      details.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && details.open) {
-          details.open = false;
-          summary?.focus();
-        }
-      });
-      document.addEventListener('click', (event) => {
-        if (!details.contains(event.target)) details.open = false;
-      });
-    });
-
-
   });
 
   // Standardize public quote links and expose the blog in navigation.
@@ -477,7 +462,7 @@
   }
   window.addEventListener('hashchange', syncMenuCurrentPage);
 
-  // Enhance the existing links after the shared navigation has populated them.
+  // Use the drawer's link groups and order for both versions of the shared header.
   ready(() => {
     const menu = document.getElementById('mobile-menu');
     const nav = menu?.querySelector('.mobile-navigation');
@@ -521,6 +506,14 @@
       'mobile-group-work': 'portfolio',
       'mobile-group-resources': 'blog'
     };
+    const desktopNav = document.querySelector('.desktop-navigation:has([data-menu-group="services"])');
+    const desktopGroups = new Map();
+    const desktopLink = (link) => {
+      const copy = link.cloneNode(false);
+      copy.textContent = link.textContent.trim();
+      return copy;
+    };
+
     nav.querySelectorAll('.mobile-nav-group').forEach(group => {
       const heading = group.querySelector('.mobile-nav-group-title');
       if (!heading) return;
@@ -533,12 +526,57 @@
       const icon = groupIcons[heading.id];
       if (icon) summary.insertAdjacentHTML('afterbegin', iconMarkup(icon));
       summary.append(label);
+      if (desktopNav) {
+        const desktopGroup = document.createElement('details');
+        const key = heading.id.replace('mobile-group-', '');
+        desktopGroup.className = 'nav-more';
+        desktopGroup.dataset.menuGroup = key;
+        const desktopSummary = document.createElement('summary');
+        desktopSummary.textContent = label.textContent;
+        const desktopLinks = document.createElement('div');
+        desktopLinks.className = 'nav-more-links';
+        desktopLinks.append(...Array.from(group.querySelectorAll(':scope > a'), desktopLink));
+        desktopGroup.append(desktopSummary, desktopLinks);
+        desktopGroups.set(group, desktopGroup);
+      }
       heading.replaceWith(section);
       group.removeAttribute('aria-labelledby');
       section.append(summary);
       group.querySelectorAll(':scope > a').forEach(link => section.append(link));
     });
+
+    if (desktopNav && desktopGroups.size) {
+      const desktopItems = Array.from(nav.children, item => desktopGroups.get(item) ||
+        (item.matches('a') ? desktopLink(item) : null)).filter(Boolean);
+      const quoteLink = quote?.querySelector('a:not([data-page="booking"])');
+      if (quoteLink) {
+        const primaryAction = desktopLink(quoteLink);
+        primaryAction.classList.add('nav-book-call');
+        desktopItems.push(primaryAction);
+      }
+      if (booking) {
+        const secondaryAction = desktopLink(booking);
+        secondaryAction.className = 'nav-secondary-action';
+        desktopItems.push(secondaryAction);
+      }
+      desktopNav.replaceChildren(...desktopItems);
+    }
     menu.classList.add('bam-mobile-drawer');
+  });
+
+  ready(() => {
+    document.querySelectorAll('.nav-more').forEach((details) => {
+      const summary = details.querySelector('summary');
+      details.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && details.open) {
+          details.open = false;
+          summary?.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (!details.contains(event.target)) details.open = false;
+      });
+    });
   });
 
   // Consolidate legacy pricing links across existing site headers, footers, and page content.
