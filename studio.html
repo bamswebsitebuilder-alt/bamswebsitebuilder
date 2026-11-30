@@ -7,8 +7,8 @@
   <title>BAM’s Studio | BAM’s Website Builder</title>
   <link rel="canonical" href="https://www.bamswebsitebuilder.com/studio">
   <link rel="icon" href="/images/icon-dark.jpg">
-  <link rel="stylesheet" href="/css/studio.css?v=20261130-demo">
-  <script src="/js/studio.js?v=20261130-demo" type="module"></script>
+  <link rel="stylesheet" href="/css/studio.css?v=20261130-studio-pro">
+  <script src="/js/studio.js?v=20261130-studio-pro" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -17,6 +17,7 @@
       <a class="studio-brand" href="/" aria-label="BAM’s Website Builder home"><b>BAM’S</b><span>STUDIO</span></a>
       <nav aria-label="Studio navigation">
         <a href="#work">Our work</a>
+        <a href="#studio-templates">Templates</a>
         <a href="#workspace">Workspace</a>
         <a href="/client-portal#support">Client Portal</a>
       </nav>
@@ -27,11 +28,11 @@
     <section id="work" class="shell studio-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">BAM’S WEBSITE BUILDER</p>
-        <h1 id="hero-title">See your website <em>take shape.</em></h1>
+        <h1 id="hero-title">Your vision. <em>Our code.</em></h1>
         <p>Explore sites we’ve built, then try a layout of your own. Edit your content, preview it on any screen, and save a draft to share.</p>
         <div class="hero-actions">
-          <a class="button button-gold" href="#workspace">Open the Studio</a>
-          <a class="button button-quiet" href="/portfolio">View portfolio</a>
+          <a class="button button-gold" href="#workspace">Launch Studio</a>
+          <a class="button button-quiet" href="#studio-templates">Explore templates</a>
         </div>
       </div>
       <div class="project-showcase" aria-label="Project showcase">
@@ -72,6 +73,14 @@
         </ol>
       </div>
     </section>
+    <section id="studio-templates" class="shell studio-gallery" aria-labelledby="gallery-title">
+      <div class="gallery-heading"><div><p class="eyebrow">THE TEMPLATE LIBRARY</p><h2 id="gallery-title">Start with a head start.</h2><p>Choose an editable starter, make it your own, and see your changes live.</p></div><a class="button button-outline" href="/templates">Explore full collection</a></div>
+      <div class="studio-gallery-grid">
+        <article class="studio-template-card"><img src="/images/gulf-coast-pro-wash-preview.webp" loading="lazy" decoding="async" alt="Gulf Coast Pro Wash website preview"><div class="template-card-body"><p class="eyebrow">Home services</p><h3>Gulf Coast Pro Wash</h3><div class="template-card-actions"><button type="button" class="button button-gold" data-open-template="gulf">Customize</button><a class="button button-outline" href="/gulf-coast-pro-wash/">View demo</a></div></div></article>
+        <article class="studio-template-card"><img src="/images/velocity-drive-site-preview.webp" loading="lazy" decoding="async" alt="Velocity Drive Rentals website preview"><div class="template-card-body"><p class="eyebrow">Automotive</p><h3>Velocity Drive Rentals</h3><div class="template-card-actions"><button type="button" class="button button-gold" data-open-template="velocity">Customize</button><a class="button button-outline" href="/velocity-drive-rentals/">View demo</a></div></div></article>
+        <article class="studio-template-card"><img src="/images/titan-athletics-site-preview.webp" loading="lazy" decoding="async" alt="Titan Athletics website preview"><div class="template-card-body"><p class="eyebrow">Sports</p><h3>Titan Athletics</h3><div class="template-card-actions"><button type="button" class="button button-gold" data-open-template="titan">Customize</button><a class="button button-outline" href="/titan-athletics/">View demo</a></div></div></article>
+        <article class="studio-template-card"><img src="/images/ember-sage-kitchen-preview.webp" loading="lazy" decoding="async" alt="Ember Sage website preview"><div class="template-card-body"><p class="eyebrow">Restaurant</p><h3>Ember Sage</h3><div class="template-card-actions"><button type="button" class="button button-gold" data-open-template="ember">Customize</button><a class="button button-outline" href="/ember-sage/">View demo</a></div></div></article></div>
+    </section>
     <section id="workspace" class="workspace-section">
       <div class="shell">
         <div class="workspace-heading">
@@ -107,12 +116,13 @@
             </div>
           </div>
           <p id="review-help" class="review-help" hidden>Paste your review notes into a support request in the <a href="/client-portal#support">Client Portal</a>. <span id="review-feedback" role="status"></span></p>
-          <div class="workspace-grid">
+          <div class="workspace-grid" id="editor-canvas">
             <div class="controls">
+              <div class="editor-sidebar-heading"><strong>Site editor</strong><span>Customize your draft</span></div>
               <div class="editor-tabs" role="tablist" aria-label="Editor tools">
                 <button role="tab" type="button" id="tab-content" aria-controls="panel-content" aria-selected="true">Content</button>
                 <button role="tab" type="button" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1">Design</button>
-                <button role="tab" type="button" id="tab-collection" aria-controls="panel-collection" aria-selected="false" tabindex="-1">Collection</button>
+                <button role="tab" type="button" id="tab-collection" aria-controls="panel-collection" aria-selected="false" tabindex="-1">Sections</button>
               </div>
               <section class="editor-panel" role="tabpanel" id="panel-content" aria-labelledby="tab-content">
                 <label for="project-name">Project name</label><input id="project-name" data-field="name" maxlength="70">
@@ -136,14 +146,15 @@
                 <select id="palette" data-field="palette"><option value="ivory">Ivory and gold</option><option value="midnight">Charcoal and gold</option><option value="sage">Sage and cream</option><option value="coastal">Navy and blue</option></select>
               </section>
               <section class="editor-panel" role="tabpanel" id="panel-collection" aria-labelledby="tab-collection" hidden>
-                <p>Add and edit services shown on the draft website.</p>
+                <p>Add, edit and reorder the services shown on your draft website.</p>
                 <div id="collection-list"></div>
                 <button type="button" class="button button-outline" id="add-item">Add a service</button>
               </section>
             </div>
             <section class="preview-pane" aria-labelledby="preview-title">
               <div class="preview-bar">
-                <strong id="preview-title">Live preview</strong>
+                <strong id="preview-title"><span class="live-dot" aria-hidden="true"></span> Live preview</strong>
+                <button class="button button-outline" id="expand-editor" type="button" aria-pressed="false">Expand workspace</button>
                 <div class="device-options" id="device-options" aria-label="Preview width">
                   <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
                   <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
