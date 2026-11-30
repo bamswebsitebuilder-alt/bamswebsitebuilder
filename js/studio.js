@@ -43,7 +43,7 @@ motion.addEventListener('change', scheduleReveal);
 scheduleReveal();
 
 const storageKey = 'bam-studio-drafts-v1';
-const defaultImage = new URL('/images/luxury-real-estate-hero.webp', location.origin).href;
+const assetUrl = path => new URL(path, 'https://www.bamswebsitebuilder.com').href;
 
 const showcases = {
   kade: ['Kade Mercer', 'Client website', '/images/kade-mercer-desktop.webp', 'Kade Mercer author website', '/kade-mercer/'],
@@ -68,6 +68,7 @@ const palettes = {
   ivory: ['#fbf7ed', '#1f1c16', '#584e3f', '#765416', '#fffaf0', '#ece2ce'],
   midnight: ['#191817', '#f7eedf', '#dfd5c4', '#efd187', '#241f18', '#544735'],
   sage: ['#f3f4ec', '#19251d', '#42544a', '#33624a', '#fcfef8', '#c8d4c8'],
+  coastal: ['#f6fbff', '#10233c', '#46566a', '#1756bb', '#ffffff', '#cddbea'],
 };
 
 function newProject(id) {
@@ -90,27 +91,41 @@ function newProject(id) {
   };
 }
 
-function starterProject() {
+const templatePresets = {
+  gulf: { business: 'Gulf Coast Pro Wash', heading: 'Restore Your Property’s Curb Appeal', description: 'Residential and commercial pressure washing, soft washing, roof cleaning, concrete cleaning, and exterior maintenance delivered with professional care.', action: 'Get a Free Estimate', link: 'https://www.bamswebsitebuilder.com/gulf-coast-pro-wash/contact.html', image: '/images/gulf-coast-pro-wash-preview.webp', alt: 'Gulf Coast Pro Wash website design preview', palette: 'coastal', services: [['House washing','Low-pressure soft washing for exterior surfaces.'],['Roof cleaning','Remove algae, mildew and dark streaks.'],['Driveways & sidewalks','Surface cleaning for concrete and pavers.']] },
+  velocity: { business: 'Velocity Drive Rentals', heading: 'Find your next ride.', description: 'Explore a curated fleet and choose a rental for your next journey.', action: 'Explore vehicles', link: '#services', image: '/images/velocity-drive-site-preview.webp', alt: 'Velocity Drive Rentals website design preview', palette: 'midnight', services: [['Vehicle rentals','Explore available vehicle styles.'],['Flexible bookings','Find a rental that suits your plans.']] },
+  titan: { business: 'Titan Athletics', heading: 'Built for the next game.', description: 'Stay connected to school athletics, upcoming games and the teams you support.', action: 'Explore athletics', link: '#services', image: '/images/titan-athletics-site-preview.webp', alt: 'Titan Athletics website design preview', palette: 'coastal', services: [['Teams','Discover athletic programs.'],['Schedules','Find upcoming games and events.']] },
+  ember: { business: 'Ember Sage', heading: 'Gather around something memorable.', description: 'Discover a welcoming restaurant concept with thoughtful food and warm hospitality.', action: 'Explore our offerings', link: '#services', image: '/images/ember-sage-kitchen-preview.webp', alt: 'Ember Sage restaurant website design preview', palette: 'ivory', services: [['Dining','Discover the restaurant experience.'],['Reservations','Plan your next visit.']] },
+};
+
+function templateProject(key, id) {
+  const preset = templatePresets[key];
   return {
-    ...newProject('sample'),
-    name: 'Sample • Oakline Interiors',
-    business: 'Oakline Interiors',
-    heading: 'Room for the way you live.',
-    description: 'Thoughtful materials, warm textures, and spaces that feel at home from the first day.',
-    action: 'See our services',
-    image: defaultImage,
-    alt: 'Interior design inspiration in warm, neutral colors',
-    services: [
-      { title: 'Design consultation', description: 'Get a clear direction for your space, budget, and next steps.' },
-      { title: 'Room refresh', description: 'Make the most of your layout with carefully chosen fabrics, lighting, and finishes.' },
-    ],
+    ...newProject(id),
+    ...preset,
+    templateKey: key,
+    name: preset.business + ' — Demo',
+    image: assetUrl(preset.image),
+    seoTitle: preset.business,
+    services: preset.services.map(([title, description]) => ({ title, description })),
   };
+}
+
+function starterProject() {
+  return templateProject('gulf', 'sample');
 }
 
 function readWorkspace() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved?.projects?.length && saved.projects.some(project => project.id === saved.active)) return saved;
+    if (saved?.projects?.length && saved.projects.some(project => project.id === saved.active)) {
+      // Preserve every existing draft; add a fresh demo once for returning visitors.
+      if (!saved.projects.some(project => project.templateKey === 'gulf')) {
+        saved.projects.push(templateProject('gulf', crypto.randomUUID()));
+        saved.active = saved.projects.at(-1).id;
+      }
+      return saved;
+    }
   } catch {
     // Start with the sample if browser storage is unavailable.
   }
@@ -158,7 +173,7 @@ function websiteHtml(draft, preview = false) {
   const description = text('description');
   const image = escapeHtml(safeUrl(draft.image, ['https:']));
   const items = draft.services.filter(item => item.title.trim() || item.description.trim());
-  const target = escapeHtml(safeUrl(draft.link, ['https:', 'mailto:', 'tel:'])) || (items.length ? '#services' : '');
+  const target = escapeHtml(draft.link === '#services' && items.length ? '#services' : safeUrl(draft.link, ['https:', 'mailto:', 'tel:'])) || (items.length ? '#services' : '');
   const button = draft.action.trim() && target
     ? (preview && !target.startsWith('#') ? `<span class="action">${text('action')}</span>` : `<a class="action" href="${target}">${text('action')}</a>`)
     : '';
@@ -271,6 +286,8 @@ function selectProject(id) {
   select.replaceChildren(...workspace.projects.map(item => new Option(item.name || 'Untitled project', item.id)));
   select.value = id;
   fields.forEach(field => { field.value = project[field.dataset.field]; });
+  $('reset-demo').hidden = !Object.hasOwn(templatePresets, project.templateKey);
+  $('quote-project').href = project.templateKey && Object.hasOwn(templatePresets, project.templateKey) ? '/contact?template=' + encodeURIComponent(templatePresets[project.templateKey].business) : '/contact';
   showCollection();
   showPreview();
   save();
@@ -306,6 +323,24 @@ fields.forEach(field => field.addEventListener('input', () => {
 }));
 
 $('project-select').addEventListener('change', event => selectProject(event.target.value));
+
+function openTemplate(key) {
+  if (!Object.hasOwn(templatePresets, key)) return;
+  const draft = templateProject(key, crypto.randomUUID());
+  workspace.projects.push(draft);
+  selectProject(draft.id);
+  selectTab($('tab-content'));
+  $('project-name').focus({ preventScroll: true });
+}
+$('use-template').addEventListener('click', () => openTemplate($('template-select').value));
+$('try-demo').addEventListener('click', () => openTemplate('gulf'));
+$('reset-demo').addEventListener('click', () => {
+  if (!Object.hasOwn(templatePresets, project.templateKey)) return;
+  if (!confirm('Reset this draft to its original template? Your changes to this draft will be replaced.')) return;
+  const index = workspace.projects.findIndex(item => item.id === project.id);
+  workspace.projects[index] = templateProject(project.templateKey, project.id);
+  selectProject(project.id);
+});
 
 $('new-project').addEventListener('click', () => {
   const draft = newProject(crypto.randomUUID());
