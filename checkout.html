@@ -68,6 +68,23 @@ html[data-theme="light"] .checkout-main {
 .ck-panel + .ck-panel { margin-top: 16px; }
 .ck-panel h2,
 .ck-summary h2 { margin: 0 0 18px; font-size: clamp(1.22rem, 2vw, 1.5rem); }
+.ck-addons h2 { margin-bottom: 8px; }
+.ck-addon-group { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+.ck-addon-group legend { margin-bottom: 6px; font-weight: 750; }
+.ck-addon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.ck-addon:has(input:checked) { background: var(--selected); }
+.ck-addon:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ck-addon input { width: 17px; height: 17px; margin: 0; accent-color: var(--gold); }
+.ck-addon strong { white-space: nowrap; }
 .ck-options,
 .ck-methods { display: grid; gap: 10px; }
 .ck-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -313,6 +330,27 @@ html[data-theme="light"] .checkout-main {
     <label class="ck-method"><input name="ck-method" type="radio" value="monthly"><span><strong>12 monthly payments</strong><small>No separate deposit.</small></span><span class="ck-method-price" data-method-price="monthly">$41.67/mo</span></label>
   </div>
 </section>
+<section class="ck-panel ck-addons" id="ck-addons" aria-labelledby="ck-addons-title">
+  <h2 id="ck-addons-title">Optional add-ons</h2>
+  <p class="ck-note">Select any extras you want included in your quote. These starting prices are separate from the website package estimate.</p>
+  <fieldset class="ck-addon-group"><legend>Monthly care</legend>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting"><span>Managed hosting</span><strong>$39/mo</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Maintenance"><span>Website maintenance</span><strong>$50/mo</strong></label>
+  </fieldset>
+  <fieldset class="ck-addon-group"><legend>One-time services</legend>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Content updates"><span>Content updates</span><strong>$25</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Business email"><span>Business email setup</span><strong>$40</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Domain setup"><span>Connect your domain</span><strong>$50</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Extra pages"><span>Extra page</span><strong>$75</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Google Business Profile"><span>Google Business Profile setup</span><strong>$75</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Booking system"><span>Booking system</span><strong>$100</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="SEO"><span>Search engine optimization</span><strong>$150</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Sports team features"><span>Sports team features</span><strong>$150</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Website redesign"><span>Website redesign</span><strong>$200</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Online store"><span>Online store setup</span><strong>$300</strong></label>
+  </fieldset>
+  <p class="ck-note">Domain purchase is separate. Live sports-data features are quoted separately.</p>
+</section>
 </div>
 <aside class="ck-summary" aria-labelledby="ck-summary-title">
   <h2 id="ck-summary-title">Order summary</h2>
@@ -504,13 +542,18 @@ function update(){
  document.querySelector('[data-method-price="full"]').textContent=money(a.price);
  document.querySelector('[data-method-price="deposit"]').textContent=money(a.deposit)+' first';
  document.querySelector('[data-method-price="monthly"]').textContent=money(a.monthly)+'/mo';
- $('checkout-quote-link').href='/contact?package='+key+'&payment='+method+(method==='monthly'?'&plan='+key+'-monthly':'');
+ const quoteParams = new URLSearchParams({package: key, payment: method});
+ if (method === 'monthly') quoteParams.set('plan', key + '-monthly');
+ document.querySelectorAll('input[name="ck-addon"]:checked').forEach(input => quoteParams.append('addons[]', input.value));
+ $('checkout-quote-link').href = '/contact?' + quoteParams;
  const approved=window.bamAcceptedQuote;
  const matching=!!approved&&approved.package===key&&approved.method===method;
  const ready=matching&&$('terms-acknowledged').checked;
  $('ck-due-label').textContent=matching?'First payment':'Estimated first payment';
  $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your approved quote':'Already have a quote?';
- $('checkout-quote-link').hidden=window.bamQuoteBase?.package===key||matching;
+ const alreadyQuoted = window.bamQuoteBase?.package === key || matching;
+ $('checkout-quote-link').hidden = alreadyQuoted;
+ $('ck-addons').hidden = alreadyQuoted;
  $('ck-payment-terms').hidden=!matching;
  if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser);
  $('ck-paypal-actions').hidden=!ready;
@@ -522,7 +565,7 @@ function update(){
  if(ready&&method==='deposit')renderDeposit(key);
  if(ready&&method==='monthly')renderMonthly(key);
 }
-document.querySelectorAll('input[name="ck-package"],input[name="ck-method"]').forEach(el=>el.addEventListener('change',update));
+document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],input[name="ck-addon"]').forEach(el=>el.addEventListener('change',update));
 ['terms-acknowledged'].forEach(id=>$(id).addEventListener('input',update));
 window.addEventListener('bam-quote-verified',update);
 // URL selections are public preferences. A verified quote can override them.

@@ -316,6 +316,9 @@
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Booking system"><span>Booking system</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Online store"><span>Online store</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="SEO"><span>SEO</span></label>
+<label class="bc-choice"><input type="checkbox" name="addons[]" value="Content updates"><span>Content updates</span></label>
+<label class="bc-choice"><input type="checkbox" name="addons[]" value="Sports team features"><span>Sports team features</span></label>
+<label class="bc-choice"><input type="checkbox" name="addons[]" value="Website redesign"><span>Website redesign</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Logo design"><span>Logo design</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Other"><span>Other</span></label></div></fieldset>
      <div class="bc-field" data-addons-other><label for="bc-addons_other">Other add-on</label><input id="bc-addons_other" type="text" name="addons_other" maxlength="150"></div>
@@ -383,7 +386,10 @@
   const names = ['project_type', 'package', 'template', 'addons[]', 'addons_other', 'budget', 'timing', 'current_site', 'name', 'email', 'phone', 'business', 'details'];
   const required = {project_type: 'Choose a project type.', name: 'Enter your full name.', email: 'Please enter your email so I can send your quote.', details: 'Tell us a little about your project.'};
   const params = new URLSearchParams(location.search);
-  const scopeKey = ['template','demo','package','plan','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600);
+  const incomingAddons = new Set(params.getAll('addons[]'));
+  const requestedAddons = fields('addons[]').map(control => control.value).filter(value => incomingAddons.has(value));
+  const scopeKey = ['template','demo','package','plan','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600)
+    + (requestedAddons.length ? '\u001f' + JSON.stringify(requestedAddons) : '');
   const key = 'bam-contact-draft-v2';
   const draftAge = 30 * 60 * 1000;
   let step = 1, pending = false, completed = false;
@@ -453,6 +459,7 @@
     setValues('project_type', ['template']);
   }
   if (requestedPackage) setValues('package', [requestedPackage]);
+  if (requestedAddons.length) setValues('addons[]', requestedAddons);
   const readDraft = () => {
     try {
       const data = JSON.parse(sessionStorage.getItem(key) || 'null');
