@@ -7,7 +7,7 @@
   --muted: #c4beb2;
   --pane: #151410;
   --surface: #1c1a15;
-  --border: #59503b;
+  --border: #796c53;
   --selected: #302718;
   box-sizing: border-box;
   width: min(1180px, 100%);
@@ -22,7 +22,7 @@ html[data-theme="light"] .checkout-main {
   --muted: #625746;
   --pane: #fffdfa;
   --surface: #f7f1e6;
-  --border: #ad9b7e;
+  --border: #8e7b5e;
   --selected: #fff1cf;
 }
 .checkout-main [hidden] { display: none !important; }
@@ -116,19 +116,7 @@ html[data-theme="light"] .checkout-main {
 .ck-method small { display: block; margin-top: 4px; }
 .ck-method-price { font-weight: 750; white-space: nowrap; }
 .ck-summary {
-  --gold: #72500a;
-  --button-bg: #e4bd69;
-  --on-gold: #181209;
-  --text: #241e15;
-  --muted: #5c5142;
-  --pane: #fefcf8;
-  --surface: #f3ede3;
-  --border: #cdbfa9;
-  position: sticky;
-  top: calc(var(--header-height, 78px) + 16px);
-  scroll-margin-bottom: 24px;
   color: var(--text);
-  color-scheme: light;
   box-shadow: 0 12px 36px #0002;
 }
 .ck-summary h2,
@@ -190,7 +178,7 @@ html[data-theme="light"] .checkout-main {
   padding: 10px 14px;
   border: 1px solid var(--gold);
   border-radius: 10px;
-  background: var(--button-bg, var(--gold));
+  background: var(--gold);
   color: var(--on-gold) !important;
   font: inherit;
   font-weight: 750;
@@ -198,7 +186,7 @@ html[data-theme="light"] .checkout-main {
   text-decoration: none !important;
   cursor: pointer;
 }
-.ck-button:hover { filter: brightness(1.12); }
+.ck-button:hover { box-shadow: 0 0 0 2px var(--gold); }
 .ck-button:disabled { opacity: .55; cursor: default; }
 .ck-payment-verified { margin: 12px 0; font-weight: 750; }
 .ck-paypal-target { min-height: 48px; margin-block: 12px; }
@@ -220,9 +208,14 @@ html[data-theme="light"] .checkout-main {
 #ck-copy-feedback { display: block; font-size: .875rem; }
 .ck-help { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 24px; }
 .ck-help a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 881px) and (min-height: 900px) {
+  .ck-summary {
+    position: sticky;
+    top: calc(var(--header-height, 78px) + 16px);
+  }
+}
 @media (max-width: 880px) {
   .ck-layout { grid-template-columns: minmax(0, 1fr); }
-  .ck-summary { position: static; }
 }
 @media (max-width: 540px) {
   .ck-options { grid-template-columns: minmax(0, 1fr); }
