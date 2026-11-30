@@ -273,7 +273,25 @@ function showCollection() {
       ($(`service-${Math.min(index, project.services.length - 1)}-title`) || $('add-item')).focus();
       changed();
     });
-    group.append(title, ...serviceField('Name', 'title', index, item.title), ...serviceField('Description', 'description', index, item.description), remove);
+    const move = (label, offset) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'button button-subtle';
+      button.textContent = label;
+      button.disabled = index + offset < 0 || index + offset >= project.services.length;
+      button.addEventListener('click', () => {
+        const next = index + offset;
+        [project.services[index], project.services[next]] = [project.services[next], project.services[index]];
+        showCollection();
+        changed();
+        $(`service-${next}-title`).focus();
+      });
+      return button;
+    };
+    const actions = document.createElement('div');
+    actions.className = 'section-actions';
+    actions.append(move('Move up', -1), move('Move down', 1), remove);
+    group.append(title, ...serviceField('Name', 'title', index, item.title), ...serviceField('Description', 'description', index, item.description), actions);
     list.append(group);
   });
 }
@@ -333,6 +351,25 @@ function openTemplate(key) {
   $('project-name').focus({ preventScroll: true });
 }
 $('use-template').addEventListener('click', () => openTemplate($('template-select').value));
+document.querySelectorAll('[data-open-template]').forEach(button => button.addEventListener('click', () => {
+  openTemplate(button.dataset.openTemplate);
+  $('editor-canvas').scrollIntoView({ block: 'start' });
+}));
+const expandButton = $('expand-editor');
+function setExpanded(expanded) {
+  $('studio-workspace').classList.toggle('editor-expanded', expanded);
+  document.body.classList.toggle('studio-editor-open', expanded);
+  expandButton.setAttribute('aria-pressed', String(expanded));
+  expandButton.textContent = expanded ? 'Exit expanded view' : 'Expand workspace';
+  if (expanded) $('studio-workspace').scrollTop = 0;
+}
+expandButton.addEventListener('click', () => setExpanded(!document.body.classList.contains('studio-editor-open')));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.body.classList.contains('studio-editor-open')) {
+    setExpanded(false);
+    expandButton.focus();
+  }
+});
 $('try-demo').addEventListener('click', () => openTemplate('gulf'));
 $('reset-demo').addEventListener('click', () => {
   if (!Object.hasOwn(templatePresets, project.templateKey)) return;
