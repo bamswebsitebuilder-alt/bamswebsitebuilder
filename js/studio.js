@@ -18,8 +18,16 @@ function updateReveal() {
   const last = revealSteps.at(-1).getBoundingClientRect();
   let marker = innerHeight * .56;
   if (narrowScreen.matches) {
-    const visualBottom = revealVisual.getBoundingClientRect().height + 12;
-    marker = Math.min(innerHeight * .82, visualBottom + (innerHeight - visualBottom) * .38);
+    // Mobile preview stays in document flow; finish the reveal while it is visible.
+    const visual = revealVisual.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (innerHeight * .85 - visual.top) / Math.max(1, innerHeight * .55)));
+    reveal.style.setProperty('--reveal-progress', progress.toFixed(3));
+    reveal.style.setProperty('--wireframe-opacity', Math.max(0, 1 - progress * 1.9).toFixed(3));
+    reveal.style.setProperty('--preview-saturation', Math.min(1, Math.max(0, (progress - .28) / .56)).toFixed(3));
+    reveal.style.setProperty('--preview-scale', (1.075 - progress * .075).toFixed(3));
+    const stage = progress < .25 ? 0 : progress < .76 ? 1 : 2;
+    revealSteps.forEach((step, index) => step.classList.toggle('is-current', index === stage));
+    return;
   }
   const start = first.top + first.height * .42;
   const end = last.top + last.height * .42;
