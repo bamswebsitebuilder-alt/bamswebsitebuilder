@@ -2,28 +2,28 @@
 /* Opt-in presentation for BAM pages. The template marketplace uses its own design. */
 :root {
   --design-canvas: #101010;
-  --design-panel: #181817;
-  --design-raised: #20201f;
-  --design-ink: #faf9f6;
-  --design-muted: #c7c4bd;
-  --design-gold: var(--bam-brand-gold);
-  --design-on-gold: #17130c;
-  --design-line: #49433a;
-  --design-glow: #e6bf701c;
+  --design-panel: #1A1A1A;
+  --design-raised: #242424;
+  --design-ink: #F7F7F7;
+  --design-muted: #C5C5C5;
+  --design-gold: var(--bam-brand-action);
+  --design-on-gold: #141414;
+  --design-line: #626262;
+  --design-glow: #FFFFFF14;
   --design-display: var(--bam-heading-font);
   --design-gutter: clamp(16px, 5vw, 68px);
 }
 
 :root[data-theme="light"] {
   --design-canvas: #fff;
-  --design-panel: #f7f6f3;
+  --design-panel: #F7F7F7;
   --design-raised: #fff;
-  --design-ink: #171613;
-  --design-muted: #514b43;
-  --design-gold: var(--bam-brand-gold-deep);
+  --design-ink: #141414;
+  --design-muted: #4B4B4B;
+  --design-gold: var(--bam-brand-dark);
   --design-on-gold: #fff;
-  --design-line: #d1c6b6;
-  --design-glow: #b5893430;
+  --design-line: #737373;
+  --design-glow: #0000000A;
 }
 
 html body {
@@ -222,7 +222,7 @@ html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-
 }
 
 html[lang="en"] body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button {
-  color: #17130c !important;
+  color: #141414 !important;
   background: #e6bf70 !important;
   border-color: #8c6423 !important;
 }
@@ -256,9 +256,9 @@ html body :is(.portal-topbar h1, .admin-page-heading h1, .bam-ucm-overview h1) {
 html body.login-page .bam-login-refresh {
   background: radial-gradient(ellipse at 50% 40%, #e6bf7014, transparent 60%), #101010 !important;
   --auth-gold: #e6bf70;
-  --auth-card: #181817;
+  --auth-card: #1A1A1A;
 }
-html body.login-page .bam-auth-panel { border-color: #49433a !important; border-radius: 8px !important; }
+html body.login-page .bam-auth-panel { border-color: #626262 !important; border-radius: 8px !important; }
 html body.login-page :is(.bam-auth-create, .bam-auth-access) { border-radius: 4px !important; }
 html body.login-page .bam-auth-description { font-size: .95rem !important; }
 

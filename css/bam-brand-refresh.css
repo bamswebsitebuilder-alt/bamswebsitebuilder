@@ -1,21 +1,24 @@
-/* BAM brand system. Only BAM's own pages opt in; client and demo sites do not. */
+/* BAM monochrome brand system. Only BAM's own pages opt in; client and demo sites do not. */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap");
 
 :root {
   --bam-heading-font: "Plus Jakarta Sans", system-ui, sans-serif;
   --bam-body-font: "Inter", system-ui, sans-serif;
-  --bam-brand-gold: #D4AF37;
-  --bam-brand-gold-deep: #8A6D12;
-  --bam-brand-on-gold: #181A20;
-  --bam-brand-gold-text: var(--bam-brand-gold);
-  --bam-brand-gold-hover: #E6C554;
-  --bam-brand-featured: #282A24;
-  --bam-brand-portrait: #221A14;
+  --bam-brand-action: #FFFFFF;
+  --bam-brand-dark: #141414;
+  --bam-brand-on-action: #141414;
+  --bam-brand-accent: var(--bam-brand-action);
+  --bam-brand-action-hover: #E5E5E5;
+  --bam-brand-featured: #222222;
+  --bam-brand-portrait: #151515;
 }
 
 html[data-theme="light"] {
-  --bam-brand-gold-text: var(--bam-brand-gold-deep);
-  --bam-brand-featured: #fff9e8;
+  --bam-brand-action: #141414;
+  --bam-brand-on-action: #FFFFFF;
+  --bam-brand-action-hover: #333333;
+  --bam-brand-accent: var(--bam-brand-dark);
+  --bam-brand-featured: #F1F1F1;
 }
 
 html body {
@@ -52,53 +55,53 @@ html body main:is(#main-content,#main,main) .bam-contact .bc-local h2 {
 }
 
 html body main:is(#main-content,#main,main) :is(.home-eyebrow, .portfolio-eyebrow, .guide-kicker, .hosting-eyebrow, .auth-kicker,
-  .bam-prices .bam-label, .pricing-section .section-label, .case-study-kicker, .about-kicker,
+  .bam-prices .bam-label, .pricing-section .section-label, .bam-templates .bt-label, .case-study-kicker, .about-kicker,
   .process-step .step-number, .process-card .step-number, .process-number,
   .about-value > span, .about-process-step > span, .service-step > span) {
-  color: var(--bam-brand-gold-text) !important;
+  color: var(--bam-brand-accent) !important;
 }
 
 /* These smaller sections retain their dark surfaces even in light mode. */
 html body main:is(#main-content,#main,main) :is(.about-portrait, .founder-preview, .bc-aside, .bc-intro, .bc-local) {
-  --bam-brand-gold-text: var(--bam-brand-gold);
+  --bam-brand-accent: var(--bam-brand-action);
 }
 
 html body main:is(#main-content,#main,main) .bam-contact :is(.bc-kicker, .bc-timeline li > span) {
-  color: var(--bam-brand-gold-text) !important;
+  color: var(--bam-brand-accent) !important;
 }
 
 html body main:is(#main-content,#main,main) .bam-contact .bc-progress li:is(.is-complete, [aria-current="step"]) {
-  color: var(--bam-brand-gold-text) !important;
+  color: var(--bam-brand-accent) !important;
 }
 
 html body main:is(#main-content,#main,main) .bam-contact .bc-progress li:is(.is-complete, [aria-current="step"])::before {
-  background: var(--bam-brand-gold);
+  background: var(--bam-brand-action);
 }
 
 /* Aliases keep current quote, package and form controls working without markup rewrites. */
 html body main:is(#main-content,#main,main) :is(.btn--gold, .home-button, .primary-button, .hero-buttons .btn:not(.secondary-button),
   .bam-btn.bam-solid, .price-button, .bc-button:not(.bc-outline), button.bc-gold,
-  .portfolio-button, .bam-portfolio .button.primary, .bam-growth-button, .button-gold, .headless .button:not(.secondary), .headless main button),
+  .portfolio-button, .bam-portfolio .button.primary, .bam-growth-button, .button-gold, .bam-templates .bt-solid, .templates-page .template-select, #checkout-quote-link, .headless .button:not(.secondary), .headless main button),
 html body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button,
 html[data-theme] body .site-header .desktop-navigation :is(.nav-book-call, a[data-page="contact"].nav-cta),
 html[data-theme] body .mobile-menu .mobile-menu-cta a {
-  background: var(--bam-brand-gold) !important;
-  border-color: var(--bam-brand-gold) !important;
-  color: var(--bam-brand-on-gold) !important;
+  background: var(--bam-brand-action) !important;
+  border-color: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
 }
 
 html body main:is(#main-content,#main,main) :is(.btn--gold, .home-button, .primary-button, .hero-buttons .btn:not(.secondary-button),
   .bam-btn.bam-solid, .price-button, .bc-button:not(.bc-outline), button.bc-gold,
-  .portfolio-button, .bam-portfolio .button.primary, .bam-growth-button, .button-gold, .headless .button:not(.secondary), .headless main button):hover,
+  .portfolio-button, .bam-portfolio .button.primary, .bam-growth-button, .button-gold, .bam-templates .bt-solid, .templates-page .template-select, #checkout-quote-link, .headless .button:not(.secondary), .headless main button):hover,
 html body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button:hover,
 html[data-theme] body .site-header .desktop-navigation :is(.nav-book-call, a[data-page="contact"].nav-cta):hover,
 html[data-theme] body .mobile-menu .mobile-menu-cta a:hover {
-  background: var(--bam-brand-gold-hover) !important;
+  background: var(--bam-brand-action-hover) !important;
   filter: none;
 }
 
 html body main:is(#main-content,#main,main) :is(.card--featured, .bam-prices .bam-featured, .pricing-section .featured-card) {
-  border: 2px solid var(--bam-brand-gold-text) !important;
+  border: 2px solid var(--bam-brand-accent) !important;
   background: var(--bam-brand-featured) !important;
 }
 
@@ -109,8 +112,8 @@ html body main:is(#main-content,#main,main) :is(.brand-popular-badge, .bam-price
   align-items: center;
   padding: .35em .8em;
   border-radius: 999px;
-  background: var(--bam-brand-gold) !important;
-  color: var(--bam-brand-on-gold) !important;
+  background: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
   font: 800 .72rem/1.35 var(--bam-body-font) !important;
   letter-spacing: .055em;
   text-transform: uppercase;
@@ -119,12 +122,12 @@ html body main:is(#main-content,#main,main) :is(.brand-popular-badge, .bam-price
 .brand-popular-badge { margin-block-end: .6rem; }
 
 html body main:is(#main-content,#main,main) :is(.founder, .founder-preview, .about-portrait) {
-  background: radial-gradient(ellipse at 25% 30%, #3B291C, var(--bam-brand-portrait) 72%) !important;
+  background: radial-gradient(ellipse at 25% 30%, #292929, var(--bam-brand-portrait) 72%) !important;
 }
 
 html body main:is(#main-content,#main,main) .founder-preview-inner > img,
 html body main:is(#main-content,#main,main) .about-portrait {
-  border: 1px solid var(--bam-brand-gold) !important;
+  border: 1px solid #F7F7F7 !important;
   border-radius: 12px !important;
 }
 
@@ -133,7 +136,7 @@ html body main:is(#main-content,#main,main) .founder-preview-inner > img {
 }
 
 html body main:is(#main-content,#main,main) .founder-preview .founder-preview-copy {
-  color: #f7f2e7 !important;
+  color: #F7F7F7 !important;
 }
 
 html body main:is(#main-content,#main,main) .founder-preview .founder-preview-copy :is(h2,p) {
@@ -141,13 +144,13 @@ html body main:is(#main-content,#main,main) .founder-preview .founder-preview-co
 }
 
 html body main:is(#main-content,#main,main) .founder-preview .founder-preview-kicker {
-  color: var(--bam-brand-gold) !important;
+  color: #F7F7F7 !important;
 }
 
 /* Keep text readable when editorial overlays sit on the founder's warm-dark panel. */
 html body main:is(#main-content,#main,main) .founder-preview .home-button-secondary {
-  color: #f7f2e7 !important;
-  border-color: var(--bam-brand-gold) !important;
+  color: #F7F7F7 !important;
+  border-color: #BDBDBD !important;
 }
 
 html body main:is(#main-content,#main,main) .process-number {
@@ -159,5 +162,187 @@ html body .studio-header .studio-brand b {
   font-family: var(--bam-heading-font);
 }
 html body main:is(#main-content,#main,main) :is(.studio-hero .eyebrow, .headless .eyebrow) {
-  color: var(--bam-brand-gold);
+  color: #F7F7F7;
+}
+
+/* Neutral theme surfaces for BAM's shell and main page families. */
+:root {
+  --bam-brand-canvas: #101010;
+  --bam-brand-panel: #1A1A1A;
+  --bam-brand-raised: #242424;
+  --bam-brand-ink: #F7F7F7;
+  --bam-brand-muted: #C5C5C5;
+  --bam-brand-rule: #626262;
+}
+html[data-theme="light"] {
+  --bam-brand-canvas: #FFFFFF;
+  --bam-brand-panel: #F7F7F7;
+  --bam-brand-raised: #EFEFEF;
+  --bam-brand-ink: #141414;
+  --bam-brand-muted: #4B4B4B;
+  --bam-brand-rule: #737373;
+}
+
+html[data-theme] body:has(.site-header) {
+  --bam-bg: var(--bam-brand-canvas);
+  --bam-panel: var(--bam-brand-panel);
+  --bam-panel-2: var(--bam-brand-raised);
+  --bam-text: var(--bam-brand-ink);
+  --bam-muted: var(--bam-brand-muted);
+  --bam-gold: var(--bam-brand-accent);
+  --bam-gold-light: var(--bam-brand-accent);
+  --bam-black: var(--bam-brand-on-action);
+  --bam-border: var(--bam-brand-rule);
+  --bam-line: var(--bam-brand-rule);
+  color: var(--bam-brand-ink);
+  background: var(--bam-brand-canvas);
+}
+
+html[data-theme] body :is(.site-header, .mobile-menu, .home-footer) {
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
+  color: var(--bam-brand-ink) !important;
+}
+
+html[data-theme] body .site-header .header-container .brand-text :is(strong,small),
+html[data-theme] body .site-header .desktop-navigation > :is(a:not(.nav-cta), details > summary),
+html[data-theme] body .mobile-menu .mobile-navigation a,
+html[data-theme] body .home-footer :is(h2,a) {
+  color: var(--bam-brand-ink);
+}
+
+html[data-theme] body .site-header .desktop-navigation > a:not(.nav-cta):not(.nav-book-call):is(.active,[aria-current]) {
+  border-color: currentColor;
+}
+
+html[data-theme] body .site-header .theme-toggle {
+  background: var(--bam-brand-raised) !important;
+  border-color: var(--bam-brand-rule) !important;
+  color: var(--bam-brand-ink) !important;
+}
+
+html[data-theme] body main:is(#main-content,#main,main) :is(.bam-templates,.templates-page,.bam-prices,.pricing-section,.bam-portfolio,.portfolio-page) {
+  --accent: var(--bam-brand-accent);
+  --accent-bright: var(--bam-brand-accent);
+  --on-accent: var(--bam-brand-on-action);
+  --bg: var(--bam-brand-canvas);
+  --text: var(--bam-brand-ink);
+  --muted: var(--bam-brand-muted);
+  --card: var(--bam-brand-panel);
+  --border: var(--bam-brand-rule);
+  background: var(--bam-brand-canvas) !important;
+  color: var(--bam-brand-ink) !important;
+}
+
+html[data-theme] body main .bam-templates :is(.bt-hero, .bt-card),
+html[data-theme] body main .templates-page :is(.templates-hero,.template-card) {
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
+}
+
+html[data-theme] body main .bam-templates :is(.bt-chip[aria-pressed="true"],.bt-client),
+html[data-theme] body main .bam-prices .bam-toggle button[aria-pressed="true"] {
+  background: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
+  border-color: var(--bam-brand-action) !important;
+}
+
+html[data-theme] body main .checkout-main,
+html[data-theme] body main.checkout-main {
+  --gold: var(--bam-brand-action);
+  --on-gold: var(--bam-brand-on-action);
+  --text: var(--bam-brand-ink);
+  --muted: var(--bam-brand-muted);
+  --pane: var(--bam-brand-panel);
+  --surface: var(--bam-brand-canvas);
+  --border: var(--bam-brand-rule);
+  --selected: var(--bam-brand-raised);
+}
+
+/* The Contact sidebar is always dark, independent of the form theme. */
+html[data-theme] body main:is(#main-content,#main,main) .bam-contact {
+  --paper: var(--bam-brand-canvas);
+  --white: var(--bam-brand-panel);
+  --gold-ink: var(--bam-brand-accent);
+  --accent: var(--bam-brand-accent);
+  --selected: var(--bam-brand-raised);
+}
+html body main:is(#main-content,#main,main) .bam-contact :is(.bc-aside,.bc-intro,.bc-local) {
+  background: #1A1A1A !important;
+  --bam-brand-accent: #F7F7F7;
+  --bam-brand-action: #FFFFFF;
+  --bam-brand-on-action: #141414;
+  --bam-brand-action-hover: #E5E5E5;
+}
+html body main .bam-contact :is(.bc-outline,.bc-founder,.bc-timeline span) { border-color: #777; }
+html body main .bam-contact .bc-local .bc-email { color: #F7F7F7 !important; }
+
+/* Retain the founder section and project photographs without tinting image content. */
+html body main:is(#main-content,#main,main) .founder-preview .home-button-secondary {
+  color: #F7F7F7 !important;
+  border-color: #BDBDBD !important;
+}
+
+html[data-theme] body main:is(#main-content,#main,main) {
+  background-color: var(--bam-brand-canvas) !important;
+  color: var(--bam-brand-ink);
+}
+html[data-theme] body main:is(#main-content,#main,main) :is(.hero, .pricing-heading, .portfolio-header, .services-section, .reviews-header,
+  .about-hero, .booking-hero, .hosting-hero, .domain-hero, .guide-hero, .updates-hero, .ck-top) {
+  background: var(--bam-brand-canvas) !important;
+  border-color: var(--bam-brand-rule);
+}
+html[data-theme] body main:is(#main-content,#main,main) .home-section:not(.founder-preview) {
+  background: var(--bam-brand-canvas) !important;
+  border-color: var(--bam-brand-rule) !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) .home-section-alt:not(.founder-preview),
+html[data-theme] body main:is(#main-content,#main,main) :is(.home-card,.service-card,.service-category-group,.portfolio-home-card,.bam-cta,.final-cta) {
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) .home-card.card--featured,
+html[data-theme] body main:is(#main-content,#main,main) .plan-preview-card.card--featured {
+  border-color: var(--bam-brand-accent) !important;
+  background: var(--bam-brand-featured) !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) :is(.site-intro,.home-intro,.hero-content > p:not(.home-eyebrow),.hero-trust span) {
+  color: var(--bam-brand-muted) !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) :is(.hero-buttons .secondary-button,.home-button-secondary:not(.founder-preview *)) {
+  background: transparent !important;
+  color: var(--bam-brand-ink) !important;
+  border-color: var(--bam-brand-rule) !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) :is(a,button,input,select,textarea,summary):focus-visible,
+html[data-theme] body :is(.site-header,.mobile-menu) :is(a,button,summary):focus-visible {
+  outline: 2px solid var(--bam-brand-accent) !important;
+  outline-offset: 3px;
+}
+
+html[data-theme] body .site-header .header-container .brand-text :is(strong,small),
+html[data-theme] body .site-header .desktop-language a,
+html[data-theme] body .site-header .desktop-navigation :is(.active,[aria-current],summary):not(.nav-cta,.nav-book-call) {
+  color: var(--bam-brand-ink) !important;
+}
+html[data-theme] body .site-header .desktop-navigation :is(a,summary)::after {
+  background-color: var(--bam-brand-ink);
+}
+html[data-theme] body .site-header .theme-toggle { filter: grayscale(1); }
+html body #bam-cookie-consent :focus-visible {
+  outline-color: #E5E5E5 !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) :is(
+  .hero-trust span, .bam-templates .bt-outline, .bam-contact .bc-outline, .personal-preview-intro) {
+  border-color: var(--bam-brand-rule) !important;
+}
+html[data-theme] body main:is(#main-content,#main,main) :is(.hero-trust span,.personal-preview-intro) {
+  background: var(--bam-brand-panel) !important;
+}
+
+html body main:is(#main-content,#main,main) .studio-hero {
+  background: radial-gradient(ellipse at 80% 15%, #2A2A2A, transparent 60%), #111 !important;
+}
+html body main:is(#main-content,#main,main) :is(.studio-hero h1 em, .headless .gold, .headless .eyebrow) {
+  color: #F7F7F7 !important;
 }
