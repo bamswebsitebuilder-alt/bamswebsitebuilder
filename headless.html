@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <script src="/js/theme-init.js?v=20261028-1"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAM’S Headless | Your code. Your rules.</title><meta name="description" content="Explore custom development and prototype your next project with BAM’s Headless."><link rel="canonical" href="https://www.bamswebsitebuilder.com/headless"><link rel="icon" href="/images/icon-dark.jpg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAM’S Headless | Try the Content Dashboard Demo</title><meta name="description" content="Try a sample content dashboard and see how edits flow to a custom website with BAM’s Headless."><link rel="canonical" href="https://www.bamswebsitebuilder.com/headless"><link rel="icon" href="/images/icon-dark.jpg">
 <link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4">
 <link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1">
 <link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/css/bam-design.css">
-<link rel="stylesheet" href="/css/headless-page.css?v=1">
+<link rel="stylesheet" href="/css/headless-page.css?v=2">
 </head>
 <body class="headless">
 <a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
@@ -67,21 +67,86 @@
 </div>
 </aside>
 <main class="headless-main" id="main-content" tabindex="-1">
-<div class="headless-content"><section class="headless-hero"><div><span class="headless-kicker">BAM’S HEADLESS · EARLY PREVIEW</span><h1>Build without limits.<br>Your code. Your rules.</h1><p>Bring your own frontend and plan the infrastructure behind your next digital experience.</p><div class="headless-actions"><a class="headless-action btn--gold" href="#workspace">Start a project</a><a class="headless-action" href="#solutions">Explore solutions</a></div></div><div class="headless-panel"><span class="headless-kicker">PROJECT CONFIGURATION · EXAMPLE</span><pre><code>const project = {
-  name: "my-next-website",
-  frontend: "custom",
-  hosting: "planned",
-  payments: "planned"
-};</code></pre><p>Build the experience. Connect the services. Launch when ready.</p></div></section>
-<section id="solutions"><span class="headless-kicker">BUILD YOUR WAY</span><h2>One vision. Flexible infrastructure.</h2><div class="headless-grid"><article class="headless-panel"><h3>Custom development</h3><p>Plan a frontend with your preferred framework.</p></article>
-<article class="headless-panel"><h3>Cloud hosting</h3><p>Managed deployment integration is planned.</p></article>
-<article class="headless-panel"><h3>Business payments</h3><p>Project-specific PayPal integration is planned.</p></article>
-<article class="headless-panel"><h3>Content and data</h3><p>Firebase-backed project services are planned.</p></article>
-<article class="headless-panel"><h3>Developer APIs</h3><p>API access and documentation are on the roadmap.</p></article>
-<article class="headless-panel"><h3>AI workflows</h3><p>AI-assisted development and MCP are future capabilities.</p></article>
-</div></section>
-<section id="workspace"><span class="headless-kicker">LOCAL DEVELOPER WORKSPACE</span><h2>Start with a project brief.</h2><p>Create a project configuration and download it. This preview does not provision hosting, accounts or billing.</p><form id="project" class="headless-panel"><label for="name">Project name</label><input id="name" required maxlength="80"><label for="framework">Frontend</label><select id="framework"><option>HTML / CSS / JavaScript</option><option>React</option><option>Next.js</option><option>Other</option></select><label for="notes">Project requirements</label><textarea id="notes" maxlength="4000"></textarea><div class="headless-actions"><button class="headless-action btn--gold" type="submit">Download project JSON</button><a class="headless-action" href="/contact">Discuss your project</a></div><output id="status" aria-live="polite"></output></form>
-</section>
+<div class="headless-content">
+  <section class="headless-hero">
+    <div>
+      <span class="headless-kicker">BAM’S HEADLESS / INTERACTIVE PREVIEW</span>
+      <h1>Your design.<br>Content you control.</h1>
+      <p>Build the site your way. See how a separate dashboard can change what visitors see without touching the layout or editing code.</p>
+      <div class="headless-actions">
+        <a class="headless-action btn--gold" href="#headless-demo">Try the dashboard demo</a>
+        <a class="headless-action" href="#workspace">Plan a project</a>
+      </div>
+      <p class="headless-small">No account, payment, or download needed to try the demo.</p>
+    </div>
+    <div class="headless-diagram" aria-label="Content dashboard feeds a separate website">
+      <div><span>01 / MANAGE</span><strong>Content dashboard</strong><small>Edit services, prices and hours.</small></div>
+      <div><span>02 / CONNECT</span><strong>Published content</strong><small>Keep draft edits separate from what visitors see.</small></div>
+      <div><span>03 / DISPLAY</span><strong>Custom website</strong><small>The layout stays yours.</small></div>
+    </div>
+  </section>
+
+  <section id="headless-demo" aria-labelledby="headless-demo-title">
+    <span class="headless-kicker">TRY THE WORKFLOW</span>
+    <h2 id="headless-demo-title">Edit once. See the site update.</h2>
+    <p>Try changing the haircut price, then choose <strong>Publish to preview</strong>. The visitor view updates without changing its design.</p>
+    <noscript><p>Enable JavaScript to edit this sample or download a project brief.</p></noscript>
+    <div class="headless-playground">
+      <form class="headless-panel" id="headless-editor" hidden>
+        <span class="headless-kicker">CONTENT DASHBOARD</span>
+        <h3>Edit your salon details</h3>
+        <label for="demo-name">Salon name</label>
+        <input id="demo-name" name="name" maxlength="60" required autocomplete="off">
+        <label for="demo-service">Featured service</label>
+        <input id="demo-service" name="service" maxlength="60" required autocomplete="off">
+        <label for="demo-price">Starting price (USD)</label>
+        <input id="demo-price" name="price" type="number" min="0" max="9999" step="0.01" inputmode="decimal" required>
+        <label for="demo-hours">Hours</label>
+        <input id="demo-hours" name="hours" maxlength="100" required autocomplete="off">
+        <div class="headless-actions">
+          <button class="headless-action btn--gold" type="submit">Publish to preview</button>
+          <button class="headless-action" type="button" id="headless-reset">Reset sample</button>
+        </div>
+        <p class="headless-small">Sample data only. Changes stay on this page and disappear on refresh. Nothing goes live.</p>
+        <output id="headless-demo-status" aria-live="polite" role="status"></output>
+        <a class="headless-preview-jump" id="headless-preview-jump" href="#headless-visitor" hidden>See the updated visitor view</a>
+      </form>
+      <article id="headless-visitor" class="headless-visitor" aria-labelledby="headless-visitor-heading">
+        <span class="headless-kicker" id="headless-visitor-heading">VISITOR VIEW / SAMPLE SITE</span>
+        <h3 id="demo-view-name">Largo Hair Studio</h3>
+        <p>Personal style. A little time for yourself.</p>
+        <dl>
+          <div><dt id="demo-view-service">Signature haircut</dt><dd id="demo-view-price">From $45</dd></div>
+          <div><dt>Studio hours</dt><dd id="demo-view-hours">Tue–Sat, 10 AM–6 PM</dd></div>
+        </dl>
+        <p class="headless-small">Fictional salon. Booking and checkout aren’t connected to this demo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="solutions" aria-labelledby="headless-solutions-title">
+    <span class="headless-kicker">BUILT AROUND YOUR BUSINESS</span>
+    <h2 id="headless-solutions-title">What would you connect?</h2>
+    <div class="headless-grid">
+      <article class="headless-panel"><h3>Content</h3><p>Update services, business hours and prices from one place. Try it in the demo above.</p></article>
+      <article class="headless-panel"><h3>Booking</h3><p>For a real site, connect a booking tool you already use. The demo doesn’t reserve appointments.</p></article>
+      <article class="headless-panel"><h3>Your frontend</h3><p>Keep the look of your existing site, or build a new one in the framework you prefer.</p></article>
+    </div>
+  </section>
+
+  <section id="workspace" aria-labelledby="headless-workspace-title">
+    <span class="headless-kicker">PROJECT PLANNING</span>
+    <h2 id="headless-workspace-title">Take the next step.</h2>
+    <p>Download a brief to keep or share, or talk with BAM’s about connecting your site. The brief doesn’t create an account or publish a site.</p>
+    <form id="project" class="headless-panel" hidden>
+      <label for="name">Project name</label><input id="name" required maxlength="80">
+      <label for="framework">Frontend</label><select id="framework"><option>HTML / CSS / JavaScript</option><option>React</option><option>Next.js</option><option>Other</option></select>
+      <label for="notes">Project requirements</label><textarea id="notes" maxlength="4000"></textarea>
+      <div class="headless-actions"><button class="headless-action btn--gold" type="submit">Download project JSON</button><a class="headless-action" href="/contact">Discuss your project</a></div>
+      <output id="status" aria-live="polite" role="status"></output>
+    </form>
+    <noscript><a class="headless-action" href="/contact">Discuss your project</a></noscript>
+  </section>
 </div>
 </main>
 <footer class="home-footer">
@@ -146,6 +211,6 @@
 </footer>
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script>
-<script>document.getElementById('project').addEventListener('submit',function(e){e.preventDefault();const data={name:document.getElementById('name').value.trim(),frontend:document.getElementById('framework').value,notes:document.getElementById('notes').value,stage:'planning'};if(!data.name)return;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='bam-project.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='Project configuration prepared for download.';});</script>
+<script src="/js/headless-preview.js?v=1" defer></script>
 </body>
 </html>

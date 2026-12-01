@@ -133,3 +133,86 @@
 html[data-theme] body.headless main#main-content .headless-action:not(.btn--gold) {
   color: var(--bam-brand-ink) !important;
 }
+
+/* Public demo: content editor and a separate, fictional visitor view. */
+.headless-main #headless-demo {
+  margin-top: clamp(40px, 7vw, 88px);
+  padding-top: clamp(28px, 5vw, 56px);
+  border-top: 1px solid var(--bam-brand-rule);
+  scroll-margin-top: calc(var(--header-height, 72px) + 12px);
+}
+.headless-main .headless-small { margin-top: 16px; font-size: .875rem; }
+.headless-main .headless-diagram {
+  display: grid;
+  gap: 10px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 1px solid var(--bam-brand-rule);
+  border-radius: 22px;
+  background: var(--bam-brand-panel);
+}
+.headless-main .headless-diagram > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--bam-brand-rule);
+  border-radius: 10px;
+  background: var(--bam-brand-canvas);
+}
+.headless-main .headless-diagram span {
+  color: var(--bam-brand-muted);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+.headless-main .headless-diagram small { color: var(--bam-brand-muted); }
+.headless-main .headless-playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: clamp(14px, 3vw, 28px);
+  margin-top: 24px;
+}
+.headless-main .headless-playground h3 { margin-top: 8px; }
+.headless-main .headless-visitor {
+  min-width: 0;
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid var(--bam-brand-rule);
+  border-radius: 16px;
+  background: var(--bam-brand-panel);
+  color: var(--bam-brand-ink);
+  overflow-wrap: anywhere;
+}
+.headless-main .headless-visitor h3 {
+  font: 600 clamp(2rem, 5vw, 3.6rem)/1.08 Georgia, serif;
+}
+.headless-main .headless-visitor dl {
+  margin: 22px 0;
+  border-top: 1px solid var(--bam-brand-rule);
+}
+.headless-main .headless-visitor dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--bam-brand-rule);
+}
+.headless-main .headless-visitor dd { margin: 0; font-weight: 700; }
+.headless-main [hidden] { display: none !important; }
+.headless-main :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--bam-brand-ink);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .headless-main .headless-playground { grid-template-columns: minmax(0, 1fr); }
+}
+.headless-main .headless-visitor { scroll-margin-top: calc(var(--header-height, 72px) + 12px); }
+.headless-main .headless-preview-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bam-brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
