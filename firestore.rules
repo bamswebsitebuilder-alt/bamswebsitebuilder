@@ -393,6 +393,27 @@ service cloud.firestore {
         allow delete: if isAdmin();
       }
     }
+    // Headless drafts are isolated from client and CRM collections.
+    match /headlessDevelopers/{uid}/projects/{projectId} {
+      function owner() {
+        return signedIn() && request.auth.uid == uid
+          && request.auth.token.email_verified == true;
+      }
+      function validDraft(d) {
+        return d.keys().hasAll(['name','frontend','notes','createdAt','updatedAt'])
+          && d.keys().hasOnly(['name','frontend','notes','createdAt','updatedAt'])
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+          && d.frontend in ['HTML / CSS / JavaScript','React','Next.js','Other']
+          && d.notes is string && d.notes.size() <= 4000
+          && d.createdAt is timestamp && d.updatedAt == request.time;
+      }
+      allow read, delete: if owner();
+      allow create: if owner() && validDraft(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if owner() && validDraft(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
     // Climb the Coaching Ladder: separate staff roles and public league content.
     // Staff records must be provisioned by a trusted Firebase administrator.
     function isLeagueStaff() {
