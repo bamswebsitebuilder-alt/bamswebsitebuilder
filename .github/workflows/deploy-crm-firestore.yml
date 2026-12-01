@@ -5,6 +5,10 @@ permissions:
   contents: read
 jobs:
   deploy-rules:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     environment: firebase-production
     steps:
@@ -22,14 +26,11 @@ jobs:
         run: npm install --prefix tests/crm --no-audit --no-fund
       - name: Verify rules against emulator
         run: npx --yes firebase-tools@14.19.1 emulators:exec --only firestore --project crm-rules-ci 'cd tests/crm && npm test'
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: bam-client-portal
+          workload_identity_provider: projects/185476076163/locations/global/workloadIdentityPools/bam-github/providers/github
+          service_account: bam-firestore-deployer@bam-client-portal.iam.gserviceaccount.com
       - name: Deploy only Firestore rules
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-deployer.json
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: |
-          set -euo pipefail
-          test -n "$FIREBASE_SERVICE_ACCOUNT_JSON" || { echo "Missing FIREBASE_SERVICE_ACCOUNT_JSON secret"; exit 1; }
-          umask 077
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
-          npx --yes firebase-tools@14.19.1 deploy --only firestore:rules --project bam-client-portal --non-interactive
+        run: npx --yes firebase-tools@14.19.1 deploy --only firestore:rules --project bam-client-portal --non-interactive
