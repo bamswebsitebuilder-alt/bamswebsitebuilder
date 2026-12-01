@@ -183,13 +183,13 @@
       reopenButton.type = 'button';
       reopenButton.textContent = spanish ? 'Privacidad' : 'Privacy Choices';
       reopenButton.setAttribute('aria-label', spanish ? 'Abrir preferencias de privacidad' : 'Open privacy preferences');
-      const footer = document.querySelector('footer.home-footer, footer.site-footer, footer');
+      const footer = document.querySelector('footer.home-footer, footer.site-footer') || document.querySelector('footer:not(blockquote footer)');
       const footerLinks = footer?.querySelector('.client-resource-links, .footer-account-links, .footer-utility, .footer-links');
       (footerLinks || footer || document.body).appendChild(reopenButton);
     }
 
     // Reuse an existing settings button, but never leave it covering mobile page content.
-    const footer = document.querySelector('footer.home-footer, footer.site-footer, footer');
+    const footer = document.querySelector('footer.home-footer, footer.site-footer') || document.querySelector('footer:not(blockquote footer)');
     const footerLinks = footer?.querySelector('.client-resource-links, .footer-account-links, .footer-utility, .footer-links');
     if (inlineButton) {
       inlineButton.hidden = false;

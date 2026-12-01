@@ -357,3 +357,35 @@ html[data-theme] body main .hero :is([data-motion-toggle],.bam-hero-motion-toggl
 html[data-theme] body main .hero .bam-showcase-tag :is(strong,small,span) {
   color: #F7F7F7 !important;
 }
+
+/* Keep legacy component surfaces and their text on the same side of the contrast pair. */
+html[data-theme] body main#main-content .founder-preview .founder-preview-inner {
+  background: #1A1A1A !important;
+  border-color: #626262 !important;
+}
+html[data-theme] body main#main-content .founder-preview .founder-preview-copy {
+  background: #1A1A1A !important;
+}
+html[data-theme="dark"] body.polished-home main#main-content :is(
+  [aria-labelledby="featured-work-title"], [aria-labelledby="home-delivery-title"], [aria-labelledby="home-faq-title"]
+) .home-title,
+html[data-theme="dark"] body.polished-home main#main-content [aria-labelledby="home-delivery-title"] a,
+html[data-theme="dark"] body.polished-home main#main-content [aria-labelledby="home-faq-title"] :is(summary,details p) {
+  color: var(--bam-brand-ink) !important;
+}
+html[data-theme="dark"] body.polished-home main#main-content [aria-labelledby="home-faq-title"] details {
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
+}
+html[data-theme="dark"] body.polished-home main#main-content [aria-labelledby="home-faq-title"] summary::after {
+  color: var(--bam-brand-ink) !important;
+}
+html[data-theme] body main#main-content .bam-portfolio .bam-next-primary {
+  color: var(--bam-brand-on-action) !important;
+  background: var(--bam-brand-action) !important;
+  border-color: var(--bam-brand-action) !important;
+}
+html[data-theme] body main#main-content .bam-portfolio blockquote footer {
+  background: transparent !important;
+  color: var(--bam-brand-muted) !important;
+}
