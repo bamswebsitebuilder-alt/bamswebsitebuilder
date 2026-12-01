@@ -1,16 +1,16 @@
 /* Opt-in midnight palette for the public pricing, portfolio and quote pages.
    The light palette, demo sites, portal and payment logic are unchanged. */
 html:not([data-theme="light"]) body:has(main > :is(.bam-portfolio, .portfolio-page, .bam-prices, .pricing-section, .bam-contact)) {
-  --design-canvas: #111827;
-  --design-panel: #1f2937;
-  --design-raised: #293548;
-  --design-ink: #f3f4f6;
-  --design-muted: #c3cddd;
-  --design-gold: #d9ae55;
-  --design-on-gold: #111827;
-  --design-line: #46546a;
-  --design-glow: #798fbb1f;
-  --midnight-control: #7889a2;
+  --design-canvas: #101010;
+  --design-panel: #1A1A1A;
+  --design-raised: #242424;
+  --design-ink: #F7F7F7;
+  --design-muted: #C5C5C5;
+  --design-gold: var(--bam-brand-action, #FFFFFF);
+  --design-on-gold: var(--bam-brand-on-action, #141414);
+  --design-line: #626262;
+  --design-glow: #FFFFFF12;
+  --midnight-control: #828282;
   --bam-bg: var(--design-canvas);
   --bam-panel: var(--design-panel);
   --bam-panel-2: var(--design-raised);
@@ -57,7 +57,7 @@ html:not([data-theme="light"]) main > .bam-portfolio .button.primary {
 }
 
 html:not([data-theme="light"]) main > .bam-portfolio .button.primary:hover {
-  background: #edc77b;
+  background: #E5E5E5;
 }
 
 html:not([data-theme="light"]) main > :is(.portfolio-page, .pricing-section) {
@@ -166,7 +166,7 @@ html:not([data-theme="light"]) main > .bam-contact .bc-gold {
 }
 
 html:not([data-theme="light"]) main > .bam-contact .bc-gold:hover {
-  background: #edc77b !important;
+  background: #E5E5E5 !important;
 }
 
 html:not([data-theme="light"]) main > .bam-contact #bam-design-preview {

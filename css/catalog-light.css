@@ -1,3 +1,4 @@
+@import url("/css/bam-brand-refresh.css?v=1");
 /* The template and portfolio content sections must follow the public theme switch.
    These overrides do not affect dark mode or the demo websites. */
 html[data-theme="light"] main :is(.bam-templates,.bam-portfolio) {
