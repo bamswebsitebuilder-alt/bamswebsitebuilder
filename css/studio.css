@@ -244,14 +244,15 @@ button { cursor: pointer; }
   .reveal-story { display: block; }
   .reveal-visual { margin-bottom: 14px; }
   .reveal-section[data-animated="true"] .reveal-visual {
-    z-index: 1;
-    top: 0;
-    padding-block: 8px;
-    background: var(--paper);
+    position: static;
+    z-index: auto;
+    top: auto;
+    padding-block: 0;
+    background: transparent;
   }
   .reveal-canvas { max-height: 38dvh; }
   .reveal-steps { padding-bottom: 8px; }
-  .reveal-section[data-animated="true"] .reveal-steps li { min-height: clamp(176px, 30vh, 265px); }
+  .reveal-section[data-animated="true"] .reveal-steps li { min-height: 0; display: block; padding-block: 16px; }
 }
 
 /* Studio starter controls */
