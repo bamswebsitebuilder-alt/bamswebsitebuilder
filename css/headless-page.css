@@ -1,0 +1,135 @@
+/* Public Headless preview; shared BAM theme and navigation supply the shell. */
+.headless main.headless-main {
+  color: var(--bam-brand-ink);
+  background: var(--bam-brand-canvas);
+}
+.headless-main .headless-content {
+  width: min(100% - clamp(32px, 10vw, 128px), 1200px);
+  margin-inline: auto;
+  padding-block: clamp(28px, 6vw, 88px) clamp(46px, 8vw, 112px);
+}
+.headless-main :is(.headless-hero, #solutions, #workspace) {
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-height, 72px) + 12px);
+}
+.headless-main .headless-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+}
+.headless-main #solutions,
+.headless-main #workspace {
+  margin-top: clamp(42px, 7vw, 96px);
+  padding-top: clamp(32px, 5vw, 64px);
+  border-top: 1px solid var(--bam-brand-rule);
+}
+.headless-main h1,
+.headless-main h2,
+.headless-main h3 {
+  color: var(--bam-brand-ink);
+  text-wrap: balance;
+}
+.headless-main h1 {
+  margin: 12px 0 16px;
+}
+.headless-main h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+.headless-main h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+.headless-main p {
+  margin: 0 0 16px;
+  color: var(--bam-brand-muted);
+  line-height: 1.65;
+}
+.headless-main .headless-kicker {
+  display: inline-block;
+  color: var(--bam-brand-accent);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.headless-main .headless-panel {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--bam-brand-rule);
+  border-radius: 12px;
+  background: var(--bam-brand-panel);
+}
+.headless-main .headless-panel > :last-child { margin-bottom: 0; }
+.headless-main pre {
+  margin: 14px 0 16px;
+  color: var(--bam-brand-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: clamp(.83rem, 1.5vw, 1rem);
+}
+.headless-main .headless-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.headless-main .headless-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.headless-main .headless-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--bam-brand-accent);
+  border-radius: 6px;
+  font: 700 .95rem/1.35 var(--bam-body-font);
+  text-align: center;
+  text-decoration: none;
+  color: var(--bam-brand-ink);
+  background: transparent;
+  cursor: pointer;
+}
+.headless-main form.headless-panel { max-width: 760px; }
+.headless-main label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 650;
+}
+.headless-main label:first-child { margin-top: 0; }
+.headless-main :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--bam-brand-rule);
+  border-radius: 6px;
+  color: var(--bam-brand-ink);
+  background: var(--bam-brand-canvas);
+  font: 400 1rem/1.5 var(--bam-body-font);
+}
+.headless-main textarea { min-height: 130px; resize: vertical; }
+.headless-main output:not(:empty) {
+  display: block;
+  margin-top: 16px;
+  color: var(--bam-brand-ink);
+}
+@media (max-width: 760px) {
+  .headless-main .headless-hero { grid-template-columns: minmax(0, 1fr); }
+  .headless-main .headless-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .headless-main .headless-grid { grid-template-columns: minmax(0, 1fr); }
+  .headless-main .headless-actions > * { flex: 1 1 150px; }
+}
+html[data-theme] body.headless main#main-content .headless-action:not(.btn--gold) {
+  color: var(--bam-brand-ink) !important;
+}
