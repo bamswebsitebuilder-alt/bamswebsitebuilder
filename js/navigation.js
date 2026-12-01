@@ -484,6 +484,13 @@
       studio.innerHTML = `${iconMarkup('templates')}<span>${document.documentElement.lang.toLowerCase().startsWith('es') ? 'Estudio' : 'Studio'}</span>`;
       workGroup.append(studio);
     }
+    if (workGroup && !nav.querySelector('a[data-page="headless"], a[href="/headless"]')) {
+      const headless = document.createElement('a');
+      headless.href = '/headless';
+      headless.dataset.page = 'headless';
+      headless.innerHTML = `${iconMarkup('templates')}<span>Headless</span>`;
+      workGroup.append(headless);
+    }
 
     const pricingLinks = nav.querySelectorAll('a[data-page="prices"], a[data-page="subscriptions"], a[data-page="checkout"]');
     if (pricingLinks.length) {
