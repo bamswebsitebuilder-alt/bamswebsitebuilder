@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/css/bam-design.css">
-<link rel="stylesheet" href="/css/headless-page.css?v=2">
+<link rel="stylesheet" href="/css/headless-page.css?v=3">
 </head>
 <body class="headless">
 <a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
@@ -69,20 +69,29 @@
 <main class="headless-main" id="main-content" tabindex="-1">
 <div class="headless-content">
   <section class="headless-hero">
-    <div>
-      <span class="headless-kicker">BAM’S HEADLESS / INTERACTIVE PREVIEW</span>
-      <h1>Your design.<br>Content you control.</h1>
-      <p>Build the site your way. See how a separate dashboard can change what visitors see without touching the layout or editing code.</p>
-      <div class="headless-actions">
-        <a class="headless-action btn--gold" href="#headless-demo">Try the dashboard demo</a>
-        <a class="headless-action" href="#workspace">Plan a project</a>
-      </div>
-      <p class="headless-small">No account, payment, or download needed to try the demo.</p>
+    <span class="headless-kicker">BAM’S HEADLESS / INTERACTIVE PREVIEW</span>
+    <h1>Build the site your way.<br>Keep content in one place.</h1>
+    <p>Keep the design your own. See how a separate dashboard can update what visitors see without rebuilding the site.</p>
+    <div class="headless-actions">
+      <a class="headless-action btn--gold" href="#headless-demo">Try the dashboard demo</a>
+      <button class="headless-action" type="button" id="headless-copy-prompt" hidden>Copy starter prompt</button>
     </div>
-    <div class="headless-diagram" aria-label="Content dashboard feeds a separate website">
-      <div><span>01 / MANAGE</span><strong>Content dashboard</strong><small>Edit services, prices and hours.</small></div>
-      <div><span>02 / CONNECT</span><strong>Published content</strong><small>Keep draft edits separate from what visitors see.</small></div>
-      <div><span>03 / DISPLAY</span><strong>Custom website</strong><small>The layout stays yours.</small></div>
+    <details class="headless-prompt" id="headless-prompt">
+      <summary>See the starter prompt</summary>
+      <p><code id="headless-prompt-text">Plan a custom site for a small business. Keep the frontend separate from its content. Define editable services, prices and hours, and show how the site would read published content. Treat booking, payment and hosting as separate integrations that need to be verified.</code></p>
+    </details>
+    <output id="headless-prompt-status" aria-live="polite" role="status"></output>
+    <p class="headless-existing">Already have a website? <a href="#workspace">Plan how to connect it</a>.</p>
+  </section>
+
+  <section class="headless-showcase" aria-labelledby="headless-showcase-title">
+    <h2 class="headless-kicker" id="headless-showcase-title">Frontend inspiration</h2>
+    <p>Examples from BAM’s portfolio and templates. They aren’t connected to the dashboard demo.</p>
+    <div class="headless-showcase-track">
+      <a class="headless-showcase-card" href="/templates"><img src="/images/ember-sage-kitchen-preview.webp" width="400" height="280" alt="" decoding="async"><span>Restaurant template</span><strong>Ember Sage Kitchen</strong></a>
+      <a class="headless-showcase-card" href="/portfolio"><img src="/images/kade-mercer-desktop.webp" width="400" height="280" alt="" decoding="async"><span>Author website</span><strong>Kade Mercer</strong></a>
+      <a class="headless-showcase-card" href="/templates"><img src="/images/gulf-coast-pro-wash-preview.webp" width="400" height="280" alt="" decoding="async"><span>Home services template</span><strong>Gulf Coast Pro Wash</strong></a>
+      <a class="headless-showcase-card" href="/portfolio"><img src="/images/scottie-bonding-home.webp" width="400" height="280" alt="" decoding="async"><span>Local business website</span><strong>Scottie Bonding Agency</strong></a>
     </div>
   </section>
 
@@ -136,7 +145,7 @@
 
   <section id="workspace" aria-labelledby="headless-workspace-title">
     <span class="headless-kicker">PROJECT PLANNING</span>
-    <h2 id="headless-workspace-title">Take the next step.</h2>
+    <h2 id="headless-workspace-title">Bring a project you already have.</h2>
     <p>Download a brief to keep or share, or talk with BAM’s about connecting your site. The brief doesn’t create an account or publish a site.</p>
     <form id="project" class="headless-panel" hidden>
       <label for="name">Project name</label><input id="name" required maxlength="80">
@@ -211,6 +220,6 @@
 </footer>
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script>
-<script src="/js/headless-preview.js?v=1" defer></script>
+<script src="/js/headless-preview.js?v=2" defer></script>
 </body>
 </html>

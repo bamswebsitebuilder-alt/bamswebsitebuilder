@@ -84,3 +84,20 @@
   });
   form.hidden = false;
 })();
+
+(() => {
+  const button = document.getElementById('headless-copy-prompt');
+  const details = document.getElementById('headless-prompt');
+  const prompt = document.getElementById('headless-prompt-text');
+  const status = document.getElementById('headless-prompt-status');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.textContent.trim());
+      status.textContent = 'Starter prompt copied.';
+    } catch {
+      details.open = true;
+      status.textContent = 'Copy isn’t available here. Select the starter prompt to copy it.';
+    }
+  });
+  button.hidden = false;
+})();
