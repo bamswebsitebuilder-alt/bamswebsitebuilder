@@ -1,0 +1,163 @@
+/* BAM brand system. Only BAM's own pages opt in; client and demo sites do not. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap");
+
+:root {
+  --bam-heading-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --bam-body-font: "Inter", system-ui, sans-serif;
+  --bam-brand-gold: #D4AF37;
+  --bam-brand-gold-deep: #8A6D12;
+  --bam-brand-on-gold: #181A20;
+  --bam-brand-gold-text: var(--bam-brand-gold);
+  --bam-brand-gold-hover: #E6C554;
+  --bam-brand-featured: #282A24;
+  --bam-brand-portrait: #221A14;
+}
+
+html[data-theme="light"] {
+  --bam-brand-gold-text: var(--bam-brand-gold-deep);
+  --bam-brand-featured: #fff9e8;
+}
+
+html body {
+  font-family: var(--bam-body-font);
+}
+
+html body main:is(#main-content,#main,main) :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--bam-heading-font) !important;
+  font-weight: 700;
+}
+
+html body:not(.admin-dashboard-page, .client-portal-page) main:is(#main-content,#main,main) h1,
+html body.polished-home main:is(#main-content,#main,main) .hero.hero-conversion h1,
+html body main:is(#main-content,#main,main) .bam-contact :is(h1,h2),
+html body main:is(#main-content,#main,main) :is(.home-title, .section-heading h2, .about-values h2, .bam-info-wrap h2,
+  .guide-hero h2, .content-section > h2, .reviews-header h2, .final-cta h2, .bam-prices .bam-section > h2) {
+  font-family: var(--bam-heading-font) !important;
+  font-weight: 700 !important;
+}
+
+html body main:is(#main-content,#main,main) :is(p, label, legend, input, select, textarea, button, summary),
+html body :is(.site-header, .mobile-menu, .home-footer) :is(a, button, summary) {
+  font-family: var(--bam-body-font);
+}
+
+html body main:is(#main-content,#main,main) :is(.bam-contact, .bam-prices, .bam-portfolio, .bam-templates),
+html body main:is(#main-content,#main,main) .bam-contact :is(.bc-button, button, .bc-local h2),
+html body main:is(#main-content,#main,main) .bam-prices :is(.bam-toggle button, .bam-btn, .bam-question) {
+  font-family: var(--bam-body-font) !important;
+}
+
+html body main:is(#main-content,#main,main) .bam-contact .bc-local h2 {
+  font-family: var(--bam-heading-font) !important;
+}
+
+html body main:is(#main-content,#main,main) :is(.home-eyebrow, .portfolio-eyebrow, .guide-kicker, .hosting-eyebrow, .auth-kicker,
+  .bam-prices .bam-label, .pricing-section .section-label, .case-study-kicker, .about-kicker,
+  .process-step .step-number, .process-card .step-number, .process-number,
+  .about-value > span, .about-process-step > span, .service-step > span) {
+  color: var(--bam-brand-gold-text) !important;
+}
+
+/* These smaller sections retain their dark surfaces even in light mode. */
+html body main:is(#main-content,#main,main) :is(.about-portrait, .founder-preview, .bc-aside, .bc-intro, .bc-local) {
+  --bam-brand-gold-text: var(--bam-brand-gold);
+}
+
+html body main:is(#main-content,#main,main) .bam-contact :is(.bc-kicker, .bc-timeline li > span) {
+  color: var(--bam-brand-gold-text) !important;
+}
+
+html body main:is(#main-content,#main,main) .bam-contact .bc-progress li:is(.is-complete, [aria-current="step"]) {
+  color: var(--bam-brand-gold-text) !important;
+}
+
+html body main:is(#main-content,#main,main) .bam-contact .bc-progress li:is(.is-complete, [aria-current="step"])::before {
+  background: var(--bam-brand-gold);
+}
+
+/* Aliases keep current quote, package and form controls working without markup rewrites. */
+html body main:is(#main-content,#main,main) :is(.btn--gold, .home-button, .primary-button, .hero-buttons .btn:not(.secondary-button),
+  .bam-btn.bam-solid, .price-button, .bc-button:not(.bc-outline), button.bc-gold,
+  .portfolio-button, .bam-portfolio .button.primary, .bam-growth-button, .button-gold, .headless .button:not(.secondary), .headless main button),
+html body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button,
+html[data-theme] body .site-header .desktop-navigation :is(.nav-book-call, a[data-page="contact"].nav-cta),
+html[data-theme] body .mobile-menu .mobile-menu-cta a {
+  background: var(--bam-brand-gold) !important;
+  border-color: var(--bam-brand-gold) !important;
+  color: var(--bam-brand-on-gold) !important;
+}
+
+html body main:is(#main-content,#main,main) :is(.btn--gold, .home-button, .primary-button, .hero-buttons .btn:not(.secondary-button),
+  .bam-btn.bam-solid, .price-button, .bc-button:not(.bc-outline), button.bc-gold,
+  .portfolio-button, .bam-portfolio .button.primary, .bam-growth-button, .button-gold, .headless .button:not(.secondary), .headless main button):hover,
+html body.polished-home .home-section[aria-labelledby="featured-work-title"] .home-actions > .home-button:hover,
+html[data-theme] body .site-header .desktop-navigation :is(.nav-book-call, a[data-page="contact"].nav-cta):hover,
+html[data-theme] body .mobile-menu .mobile-menu-cta a:hover {
+  background: var(--bam-brand-gold-hover) !important;
+  filter: none;
+}
+
+html body main:is(#main-content,#main,main) :is(.card--featured, .bam-prices .bam-featured, .pricing-section .featured-card) {
+  border: 2px solid var(--bam-brand-gold-text) !important;
+  background: var(--bam-brand-featured) !important;
+}
+
+html body main:is(#main-content,#main,main) :is(.brand-popular-badge, .bam-prices .bam-badge, .pricing-section .popular-badge) {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  padding: .35em .8em;
+  border-radius: 999px;
+  background: var(--bam-brand-gold) !important;
+  color: var(--bam-brand-on-gold) !important;
+  font: 800 .72rem/1.35 var(--bam-body-font) !important;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.brand-popular-badge { margin-block-end: .6rem; }
+
+html body main:is(#main-content,#main,main) :is(.founder, .founder-preview, .about-portrait) {
+  background: radial-gradient(ellipse at 25% 30%, #3B291C, var(--bam-brand-portrait) 72%) !important;
+}
+
+html body main:is(#main-content,#main,main) .founder-preview-inner > img,
+html body main:is(#main-content,#main,main) .about-portrait {
+  border: 1px solid var(--bam-brand-gold) !important;
+  border-radius: 12px !important;
+}
+
+html body main:is(#main-content,#main,main) .founder-preview-inner > img {
+  box-sizing: border-box;
+}
+
+html body main:is(#main-content,#main,main) .founder-preview .founder-preview-copy {
+  color: #f7f2e7 !important;
+}
+
+html body main:is(#main-content,#main,main) .founder-preview .founder-preview-copy :is(h2,p) {
+  color: inherit !important;
+}
+
+html body main:is(#main-content,#main,main) .founder-preview .founder-preview-kicker {
+  color: var(--bam-brand-gold) !important;
+}
+
+/* Keep text readable when editorial overlays sit on the founder's warm-dark panel. */
+html body main:is(#main-content,#main,main) .founder-preview .home-button-secondary {
+  color: #f7f2e7 !important;
+  border-color: var(--bam-brand-gold) !important;
+}
+
+html body main:is(#main-content,#main,main) .process-number {
+  background: transparent !important;
+}
+
+/* Standalone owned experiences share the palette, but keep their own layout. */
+html body .studio-header .studio-brand b {
+  font-family: var(--bam-heading-font);
+}
+html body main:is(#main-content,#main,main) :is(.studio-hero .eyebrow, .headless .eyebrow) {
+  color: var(--bam-brand-gold);
+}

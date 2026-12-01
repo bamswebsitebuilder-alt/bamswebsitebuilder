@@ -6,8 +6,8 @@ html:not([data-theme="light"]) body:has(main > :is(.bam-portfolio, .portfolio-pa
   --design-raised: #293548;
   --design-ink: #f3f4f6;
   --design-muted: #c3cddd;
-  --design-gold: #d9ae55;
-  --design-on-gold: #111827;
+  --design-gold: var(--bam-brand-gold, #D4AF37);
+  --design-on-gold: var(--bam-brand-on-gold, #181A20);
   --design-line: #46546a;
   --design-glow: #798fbb1f;
   --midnight-control: #7889a2;

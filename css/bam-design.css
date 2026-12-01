@@ -1,3 +1,4 @@
+@import url("/css/bam-brand-refresh.css?v=1");
 /* Opt-in presentation for BAM pages. The template marketplace uses its own design. */
 :root {
   --design-canvas: #101010;
@@ -5,11 +6,11 @@
   --design-raised: #20201f;
   --design-ink: #faf9f6;
   --design-muted: #c7c4bd;
-  --design-gold: #e6bf70;
+  --design-gold: var(--bam-brand-gold);
   --design-on-gold: #17130c;
   --design-line: #49433a;
   --design-glow: #e6bf701c;
-  --design-display: Georgia, 'Times New Roman', serif;
+  --design-display: var(--bam-heading-font);
   --design-gutter: clamp(16px, 5vw, 68px);
 }
 
@@ -19,7 +20,7 @@
   --design-raised: #fff;
   --design-ink: #171613;
   --design-muted: #514b43;
-  --design-gold: #775418;
+  --design-gold: var(--bam-brand-gold-deep);
   --design-on-gold: #fff;
   --design-line: #d1c6b6;
   --design-glow: #b5893430;
