@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import {before,after,beforeEach,test} from 'node:test';
+import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
+import {doc,setDoc,getDoc,deleteDoc,updateDoc,serverTimestamp,Timestamp} from 'firebase/firestore';
+let env;
+before(async()=>{env=await initializeTestEnvironment({projectId:'demo-bam-headless',firestore:{rules:readFileSync(new URL('../firestore.rules',import.meta.url),'utf8')}});});
+beforeEach(async()=>env.clearFirestore());
+after(async()=>env?.cleanup());
+const db=(uid,verified=true)=>env.authenticatedContext(uid,{email_verified:verified}).firestore();
+const project=(d,uid)=>doc(d,'headlessDevelopers',uid,'projects','draft');
+const payload=()=>({name:'Demo',frontend:'React',notes:'Planning',createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+test('verified owner can create read update and delete',async()=>{const ref=project(db('alice'),'alice');await assertSucceeds(setDoc(ref,payload()));await assertSucceeds(getDoc(ref));await assertSucceeds(updateDoc(ref,{notes:'Updated',updatedAt:serverTimestamp()}));await assertSucceeds(deleteDoc(ref));});
+test('other users cannot read or mutate owner projects',async()=>{await assertSucceeds(setDoc(project(db('alice'),'alice'),payload()));const ref=project(db('bob'),'alice');await assertFails(getDoc(ref));await assertFails(setDoc(ref,payload()));await assertFails(updateDoc(ref,{notes:'Intrusion',updatedAt:serverTimestamp()}));await assertFails(deleteDoc(ref));});
+test('anonymous and unverified accounts are denied',async()=>{await assertSucceeds(setDoc(project(db('alice'),'alice'),payload()));for(const d of [env.unauthenticatedContext().firestore(),db('alice',false)]){const ref=project(d,'alice');await assertFails(getDoc(ref));await assertFails(setDoc(ref,payload()));await assertFails(deleteDoc(ref));}});
+test('reject extra fields invalid framework and forged timestamps',async()=>{const ref=project(db('alice'),'alice');await assertFails(setDoc(ref,{...payload(),role:'admin'}));await assertFails(setDoc(ref,{...payload(),frontend:'invalid'}));await assertFails(setDoc(ref,{...payload(),createdAt:Timestamp.fromMillis(1)}));await assertSucceeds(setDoc(ref,payload()));await assertFails(updateDoc(ref,{createdAt:Timestamp.fromMillis(1),updatedAt:serverTimestamp()}));});
+test('developer cannot read another client or CRM data or grant admin role',async()=>{const d=db('alice');await assertFails(getDoc(doc(d,'users','bob')));await assertFails(getDoc(doc(d,'crmLeads','lead')));await assertFails(setDoc(doc(d,'users','alice'),{role:'admin'}));});
