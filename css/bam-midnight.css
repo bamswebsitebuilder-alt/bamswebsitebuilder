@@ -27,8 +27,8 @@ html:not([data-theme="light"]) body:has(main > :is(.bam-portfolio, .portfolio-pa
 }
 
 html:not([data-theme="light"]) main:has(> :is(.bam-portfolio, .portfolio-page, .bam-prices, .pricing-section, .bam-contact)) {
-  background: var(--design-canvas);
-  color: var(--design-ink);
+  background: var(--design-canvas) !important;
+  color: var(--design-ink) !important;
 }
 
 html:not([data-theme="light"]) body main > .bam-portfolio {
@@ -60,15 +60,15 @@ html:not([data-theme="light"]) main > .bam-portfolio .button.primary:hover {
   background: #edc77b;
 }
 
-html:not([data-theme="light"]) main > .portfolio-page {
-  background: var(--design-canvas);
-  color: var(--design-ink);
+html:not([data-theme="light"]) main > :is(.portfolio-page, .pricing-section) {
+  background: var(--design-canvas) !important;
+  color: var(--design-ink) !important;
 }
 
 html:not([data-theme="light"]) main > .portfolio-page :is(.client-case-study, .portfolio-quote-band) {
   background: var(--design-panel) !important;
-  color: var(--design-ink);
-  border-color: var(--design-line);
+  color: var(--design-ink) !important;
+  border-color: var(--design-line) !important;
 }
 
 html:not([data-theme="light"]) main > .portfolio-page :is(.case-story-link, .case-study-kicker) {
@@ -91,13 +91,21 @@ html:not([data-theme="light"]) main > .bam-prices .bam-trust > div p {
 
 html:not([data-theme="light"]) main > .pricing-section :is(.price-card, .additional-services, .client-comparison, .client-guide-card, .payment-plan-note, .cancellation-policy-note) {
   background: var(--design-panel) !important;
-  color: var(--design-ink);
-  border-color: var(--design-line);
+  color: var(--design-ink) !important;
+  border-color: var(--design-line) !important;
 }
 
 html:not([data-theme="light"]) main > .pricing-section :is(.card-top, .service-row, .client-table-scroll th) {
   background: var(--design-raised) !important;
-  color: var(--design-ink);
+  color: var(--design-ink) !important;
+}
+
+html:not([data-theme="light"]) main > :is(.portfolio-page, .pricing-section) :is(.portfolio-header, .pricing-heading) {
+  background: var(--design-canvas) !important;
+}
+
+html:not([data-theme="light"]) main > :is(.portfolio-page, .pricing-section) h1 {
+  color: var(--design-ink) !important;
 }
 
 html:not([data-theme="light"]) main > .pricing-section :is(.price-note, .pricing-disclaimer, .client-guide-muted) {
@@ -109,7 +117,7 @@ html:not([data-theme="light"]) main > .pricing-section :is(.section-label, .doll
 }
 
 html:not([data-theme="light"]) main > .pricing-section :is(.price-button, .additional-services-button, .popular-badge),
-html:not([data-theme="light"]) main > .portfolio-page .portfolio-button {
+html:not([data-theme="light"]) body main > .portfolio-page .client-case-study .portfolio-button {
   background: var(--design-gold) !important;
   border-color: var(--design-gold) !important;
   color: var(--design-on-gold) !important;
@@ -169,5 +177,5 @@ html:not([data-theme="light"]) main > .bam-contact #bam-design-preview {
 
 /* Keep the English portfolio intro readable in the existing light palette. */
 html[data-theme="light"] main#main-content > .bam-portfolio {
-  background: var(--bam-bg, #faf7ef);
+  background: var(--bam-bg, #faf7ef) !important;
 }
