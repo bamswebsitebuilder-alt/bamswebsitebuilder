@@ -475,23 +475,34 @@
       if (booking) quote.append(booking);
     }
 
-    // Add Studio to Our Work before cloning the drawer groups into desktop navigation.
-    const workGroup = nav.querySelector('[aria-labelledby="mobile-group-work"]');
-    if (workGroup && !nav.querySelector('a[data-page="studio"], a[href="/studio"]')) {
-      const studio = document.createElement('a');
-      studio.href = '/studio';
-      studio.dataset.page = 'studio';
-      studio.innerHTML = `${iconMarkup('templates')}<span>${document.documentElement.lang.toLowerCase().startsWith('es') ? 'Estudio' : 'Studio'}</span>`;
-      workGroup.append(studio);
+    // Consolidate Resources while retaining the original content URLs.
+    const es = document.documentElement.lang.toLowerCase().startsWith('es');
+    const resources = nav.querySelector('[aria-labelledby="mobile-group-resources"]');
+    const addLink = (group, page, href, label, icon) => {
+      const a = document.createElement('a');
+      a.dataset.page = page; a.href = href;
+      a.innerHTML = iconMarkup(icon);
+      const span = document.createElement('span'); span.textContent = label; a.append(span);
+      group.append(a);
+    };
+    if (resources) {
+      resources.querySelectorAll('a[data-page="website-tips"],a[data-page="blog"],a[data-page="updates"],a[data-page="email-updates"],a[data-page="faq"],a[data-page="website-review"]').forEach(a=>a.remove());
+      addLink(resources,'insights',es?'/es/insights':'/insights',es?'Consejos y blog':'Insights & Blog','blog');
+      addLink(resources,'whats-new',es?'/es/whats-new':'/whats-new',es?'Novedades':"What's New",'services');
+      addLink(resources,'help-center',es?'/es/help-center':'/help-center',es?'Centro de ayuda':'Help Center','about');
     }
-    if (workGroup && !nav.querySelector('a[data-page="headless"], a[href="/headless"]')) {
-      const headless = document.createElement('a');
-      headless.href = '/headless';
-      headless.dataset.page = 'headless';
-      headless.innerHTML = `${iconMarkup('templates')}<span>Headless</span>`;
-      workGroup.append(headless);
-    }
-
+    nav.querySelectorAll('a[data-page="studio"],a[data-page="headless"],a[href="/studio"],a[href="/headless"]').forEach(a=>a.remove());
+    const developer = document.createElement('div');
+    developer.className = 'mobile-nav-group';
+    developer.setAttribute('aria-labelledby','mobile-group-developer');
+    const devHeading = document.createElement('p');
+    devHeading.className = 'mobile-nav-group-title';
+    devHeading.id = 'mobile-group-developer';
+    devHeading.textContent = es?'Herramientas para desarrolladores':'Developer Tools';
+    developer.append(devHeading);
+    addLink(developer,'studio','/studio','BAM’S Studio','templates');
+    addLink(developer,'headless','/headless','BAM’S Headless','templates');
+    nav.append(developer);
     const pricingLinks = nav.querySelectorAll('a[data-page="prices"], a[data-page="subscriptions"], a[data-page="checkout"]');
     if (pricingLinks.length) {
       const group = document.createElement('div');
@@ -511,6 +522,7 @@
       '[aria-labelledby="mobile-group-pricing"]',
       '[aria-labelledby="mobile-group-work"]',
       '[aria-labelledby="mobile-group-resources"]',
+      '[aria-labelledby="mobile-group-developer"]',
       'a[data-page="contact"]',
       'a[data-page="login"]'
     ];
@@ -521,7 +533,8 @@
       'mobile-group-pricing': 'prices',
       'mobile-group-services': 'services',
       'mobile-group-work': 'portfolio',
-      'mobile-group-resources': 'blog'
+      'mobile-group-resources': 'blog',
+      'mobile-group-developer': 'templates'
     };
     const desktopNav = document.querySelector('.desktop-navigation:has([data-menu-group="services"])');
     const desktopGroups = new Map();
@@ -579,6 +592,7 @@
       desktopNav.replaceChildren(...desktopItems);
     }
     menu.classList.add('bam-mobile-drawer');
+    syncMenuCurrentPage();
   });
 
   ready(() => {
