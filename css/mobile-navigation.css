@@ -1,28 +1,28 @@
 @media (max-width: 1100px) {
   html {
-    --drawer-paper: #151311;
-    --drawer-ink: #faf5ed;
-    --drawer-muted: #cfc3b2;
-    --drawer-rule: #514639;
-    --drawer-control-border: #8d7b65;
-    --drawer-gold: #f2c760;
-    --drawer-selected: #332819;
-    --drawer-panel: #221d17;
-    --drawer-cta-bg: #f2c760;
-    --drawer-cta-ink: #21180c;
+    --drawer-paper: #1A1A1A;
+    --drawer-ink: #F7F7F7;
+    --drawer-muted: #C5C5C5;
+    --drawer-rule: #626262;
+    --drawer-control-border: #828282;
+    --drawer-accent: #FFFFFF;
+    --drawer-selected: #303030;
+    --drawer-panel: #242424;
+    --drawer-cta-bg: #FFFFFF;
+    --drawer-cta-ink: #141414;
   }
 
   html[data-theme="light"] {
-    --drawer-paper: #fffcf6;
-    --drawer-ink: #211b14;
-    --drawer-muted: #554c41;
-    --drawer-rule: #ded4c4;
-    --drawer-control-border: #8b7a63;
-    --drawer-gold: #78531e;
-    --drawer-selected: #f1e6d4;
-    --drawer-panel: #f5ecdc;
-    --drawer-cta-bg: #241b11;
-    --drawer-cta-ink: #fffaf0;
+    --drawer-paper: #FFFFFF;
+    --drawer-ink: #141414;
+    --drawer-muted: #4B4B4B;
+    --drawer-rule: #D7D7D7;
+    --drawer-control-border: #737373;
+    --drawer-accent: #141414;
+    --drawer-selected: #E7E7E7;
+    --drawer-panel: #F4F4F4;
+    --drawer-cta-bg: #141414;
+    --drawer-cta-ink: #FFFFFF;
   }
 
   body.menu-open :is(#chat-widget-container, #chat-widget, iframe[title*="LiveChat" i], iframe[src*="livechatinc.com" i], iframe[src*="livechat.com" i]) {
@@ -34,7 +34,8 @@
     height: 46px !important;
     flex: 0 0 46px;
     gap: 5px;
-    color: var(--drawer-gold);
+    color: var(--drawer-ink) !important;
+    background: var(--drawer-panel) !important;
     border: 1px solid var(--drawer-control-border) !important;
     border-radius: 8px !important;
   }
@@ -42,7 +43,7 @@
   html body .menu-toggle > span {
     width: 21px;
     height: 2px;
-    background: currentColor;
+    background: var(--drawer-ink) !important;
   }
 
   html body #mobile-menu.bam-mobile-drawer {
@@ -72,7 +73,7 @@
     box-shadow: none !important;
   }
 
-  #mobile-menu.bam-mobile-drawer .mobile-menu-brand strong { color: var(--drawer-gold) !important; }
+  #mobile-menu.bam-mobile-drawer .mobile-menu-brand strong { color: var(--drawer-accent) !important; }
   #mobile-menu.bam-mobile-drawer .mobile-menu-brand small { color: var(--drawer-ink) !important; }
 
   #mobile-menu.bam-mobile-drawer .mobile-menu-close {
@@ -175,7 +176,7 @@
   #mobile-menu.bam-mobile-drawer .mobile-navigation a[aria-current],
   #mobile-menu.bam-mobile-drawer .mobile-menu-cta a[data-page="booking"][aria-current],
   #mobile-menu.bam-mobile-drawer .mobile-navigation details:has(a[aria-current]) > summary {
-    color: var(--drawer-gold) !important;
+    color: var(--drawer-accent) !important;
     background: var(--drawer-selected) !important;
   }
 
@@ -213,7 +214,7 @@
   }
   #mobile-menu.bam-mobile-drawer .mobile-language-links :is(.language-active, .active-language) {
     background: var(--drawer-selected) !important;
-    color: var(--drawer-gold) !important;
+    color: var(--drawer-accent) !important;
   }
 
   #mobile-menu.bam-mobile-drawer .mobile-theme-section {
@@ -228,6 +229,13 @@
   #mobile-menu.bam-mobile-drawer .mobile-theme-toggle {
     align-items: center;
     height: 44px !important;
+    background: var(--drawer-selected) !important;
+    border: 1px solid var(--drawer-control-border) !important;
+  }
+
+  html body #mobile-menu.bam-mobile-drawer .theme-switch-thumb {
+    color: var(--drawer-ink) !important;
+    background: var(--drawer-ink) !important;
   }
 
   #mobile-menu.bam-mobile-drawer .theme-switch-track { height: 24px; }
@@ -242,7 +250,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    color: var(--drawer-gold) !important;
+    color: var(--drawer-accent) !important;
     text-decoration: underline;
     text-underline-offset: .2em;
   }
@@ -252,7 +260,7 @@
   }
 
   #mobile-menu.bam-mobile-drawer :is(a, button, summary):focus-visible {
-    outline: 2px solid var(--drawer-gold) !important;
+    outline: 2px solid var(--drawer-accent) !important;
     outline-offset: -2px !important;
   }
 }
