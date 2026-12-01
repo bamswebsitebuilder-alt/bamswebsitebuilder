@@ -1,4 +1,8 @@
-const CACHE_NAME = 'bams-app-v13';
+const CACHE_NAME = 'bams-app-v14';
+const FRESH_THEME_ASSETS = new Set([
+  '/css/mobile-navigation.css', '/css/bam-brand-refresh.css', '/css/bam-design.css',
+  '/css/catalog-light.css', '/js/navigation.js'
+]);
 const APP_SHELL = [
   '/',
   '/offline.html',
@@ -41,7 +45,7 @@ self.addEventListener('fetch', (event) => {
 
   if (['style', 'script'].includes(event.request.destination)) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, FRESH_THEME_ASSETS.has(requestUrl.pathname) ? { cache: 'no-cache' } : undefined)
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();

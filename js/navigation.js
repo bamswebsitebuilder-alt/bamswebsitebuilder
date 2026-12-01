@@ -103,7 +103,7 @@
 
     const menuStyles = document.createElement('link');
     menuStyles.rel = 'stylesheet';
-    menuStyles.href = '/css/mobile-navigation.css?v=3';
+    menuStyles.href = '/css/mobile-navigation.css?v=4';
     document.head.append(menuStyles);
 
     menu.inert = true;
