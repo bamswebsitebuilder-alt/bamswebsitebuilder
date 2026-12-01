@@ -349,8 +349,11 @@ html[data-theme] body .site-header .desktop-navigation > a:not(.nav-cta,.nav-boo
   background-color: var(--bam-brand-ink);
 }
 html body #bam-loader { filter: grayscale(1); }
-html[data-theme] body main .hero :is([data-motion-toggle],.bam-hero-motion-toggle) {
+html[data-theme] body main .hero :is([data-motion-toggle],.bam-hero-motion-toggle,.hero-motion-toggle) {
   color: var(--bam-brand-ink) !important;
   background: var(--bam-brand-panel) !important;
   border-color: var(--bam-brand-rule) !important;
+}
+html[data-theme] body main .hero .bam-showcase-tag :is(strong,small,span) {
+  color: #F7F7F7 !important;
 }
