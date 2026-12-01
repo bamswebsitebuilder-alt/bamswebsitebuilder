@@ -325,9 +325,6 @@ html[data-theme] body .site-header .desktop-language a,
 html[data-theme] body .site-header .desktop-navigation :is(.active,[aria-current],summary):not(.nav-cta,.nav-book-call) {
   color: var(--bam-brand-ink) !important;
 }
-html[data-theme] body .site-header .desktop-navigation :is(a,summary)::after {
-  background-color: var(--bam-brand-ink);
-}
 html[data-theme] body .site-header .theme-toggle { filter: grayscale(1); }
 html body #bam-cookie-consent :focus-visible {
   outline-color: #E5E5E5 !important;
@@ -345,4 +342,15 @@ html body main:is(#main-content,#main,main) .studio-hero {
 }
 html body main:is(#main-content,#main,main) :is(.studio-hero h1 em, .headless .gold, .headless .eyebrow) {
   color: #F7F7F7 !important;
+}
+
+
+html[data-theme] body .site-header .desktop-navigation > a:not(.nav-cta,.nav-book-call)::after {
+  background-color: var(--bam-brand-ink);
+}
+html body #bam-loader { filter: grayscale(1); }
+html[data-theme] body main .hero :is([data-motion-toggle],.bam-hero-motion-toggle) {
+  color: var(--bam-brand-ink) !important;
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
 }
