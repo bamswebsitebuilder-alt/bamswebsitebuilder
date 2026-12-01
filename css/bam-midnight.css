@@ -1,0 +1,173 @@
+/* Opt-in midnight palette for the public pricing, portfolio and quote pages.
+   The light palette, demo sites, portal and payment logic are unchanged. */
+html:not([data-theme="light"]) body:has(main > :is(.bam-portfolio, .portfolio-page, .bam-prices, .pricing-section, .bam-contact)) {
+  --design-canvas: #111827;
+  --design-panel: #1f2937;
+  --design-raised: #293548;
+  --design-ink: #f3f4f6;
+  --design-muted: #c3cddd;
+  --design-gold: #d9ae55;
+  --design-on-gold: #111827;
+  --design-line: #46546a;
+  --design-glow: #798fbb1f;
+  --midnight-control: #7889a2;
+  --bam-bg: var(--design-canvas);
+  --bam-panel: var(--design-panel);
+  --bam-panel-2: var(--design-raised);
+  --bam-charcoal: var(--design-raised);
+  --bam-text: var(--design-ink);
+  --bam-muted: var(--design-muted);
+  --bam-gold: var(--design-gold);
+  --bam-gold-light: var(--design-gold);
+  --bam-black: var(--design-on-gold);
+  --bam-border: var(--design-line);
+  background: var(--design-canvas);
+  color: var(--design-ink);
+  color-scheme: dark;
+}
+
+html:not([data-theme="light"]) main:has(> :is(.bam-portfolio, .portfolio-page, .bam-prices, .pricing-section, .bam-contact)) {
+  background: var(--design-canvas);
+  color: var(--design-ink);
+}
+
+html:not([data-theme="light"]) body main > .bam-portfolio {
+  --bg: var(--design-canvas);
+  --card: var(--design-panel);
+  --text: var(--design-ink);
+  --muted: var(--design-muted);
+  --accent: var(--design-gold);
+  --border: var(--design-line);
+  background: var(--bg);
+}
+
+html:not([data-theme="light"]) main > .bam-portfolio :is(.browser-bar, .stat) {
+  background: var(--design-raised);
+}
+
+html:not([data-theme="light"]) main > .bam-portfolio .cta {
+  background: var(--design-panel);
+  border-color: var(--design-line);
+}
+
+html:not([data-theme="light"]) main > .bam-portfolio .button.primary {
+  background: var(--design-gold);
+  border-color: var(--design-gold);
+  color: var(--design-on-gold);
+}
+
+html:not([data-theme="light"]) main > .bam-portfolio .button.primary:hover {
+  background: #edc77b;
+}
+
+html:not([data-theme="light"]) main > .portfolio-page {
+  background: var(--design-canvas);
+  color: var(--design-ink);
+}
+
+html:not([data-theme="light"]) main > .portfolio-page :is(.client-case-study, .portfolio-quote-band) {
+  background: var(--design-panel) !important;
+  color: var(--design-ink);
+  border-color: var(--design-line);
+}
+
+html:not([data-theme="light"]) main > .portfolio-page :is(.case-story-link, .case-study-kicker) {
+  color: var(--design-gold) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-prices .bam-trust > div {
+  background: var(--design-panel) !important;
+  border-color: var(--design-line) !important;
+  color: var(--design-ink) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-prices .bam-trust > div strong {
+  color: var(--design-ink) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-prices .bam-trust > div p {
+  color: var(--design-muted) !important;
+}
+
+html:not([data-theme="light"]) main > .pricing-section :is(.price-card, .additional-services, .client-comparison, .client-guide-card, .payment-plan-note, .cancellation-policy-note) {
+  background: var(--design-panel) !important;
+  color: var(--design-ink);
+  border-color: var(--design-line);
+}
+
+html:not([data-theme="light"]) main > .pricing-section :is(.card-top, .service-row, .client-table-scroll th) {
+  background: var(--design-raised) !important;
+  color: var(--design-ink);
+}
+
+html:not([data-theme="light"]) main > .pricing-section :is(.price-note, .pricing-disclaimer, .client-guide-muted) {
+  color: var(--design-muted) !important;
+}
+
+html:not([data-theme="light"]) main > .pricing-section :is(.section-label, .dollar-sign, .price) {
+  color: var(--design-gold) !important;
+}
+
+html:not([data-theme="light"]) main > .pricing-section :is(.price-button, .additional-services-button, .popular-badge),
+html:not([data-theme="light"]) main > .portfolio-page .portfolio-button {
+  background: var(--design-gold) !important;
+  border-color: var(--design-gold) !important;
+  color: var(--design-on-gold) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact {
+  --ink: var(--design-ink);
+  --muted: var(--design-muted);
+  --paper: var(--design-canvas);
+  --white: var(--design-panel);
+  --line: var(--design-line);
+  --control: var(--midnight-control);
+  --accent: var(--design-gold);
+  --gold-ink: var(--design-gold);
+  --selected: var(--design-raised);
+  --error: #fda4a4;
+  color-scheme: dark;
+}
+
+html:not([data-theme="light"]) main > .bam-contact :is(.bc-aside, .bc-intro, .bc-local) {
+  background: var(--design-panel) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact :is(.bc-choice, .bc-field :is(input, select, textarea)) {
+  background: var(--design-canvas) !important;
+  border-color: var(--midnight-control) !important;
+  color: var(--design-ink) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact :is(.bc-choice:has(input:checked), .bc-field :is(input, select, textarea):focus) {
+  border-color: var(--design-gold) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact .bc-choice:has(input:checked) {
+  background: var(--design-raised) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact .bc-field [aria-invalid="true"] {
+  border-color: var(--error) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact .bc-gold {
+  background: var(--design-gold) !important;
+  border-color: var(--design-gold) !important;
+  color: var(--design-on-gold) !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact .bc-gold:hover {
+  background: #edc77b !important;
+}
+
+html:not([data-theme="light"]) main > .bam-contact #bam-design-preview {
+  background: var(--design-canvas);
+  border-color: var(--design-line);
+  color: var(--design-ink);
+}
+
+/* Keep the English portfolio intro readable in the existing light palette. */
+html[data-theme="light"] main#main-content > .bam-portfolio {
+  background: var(--bam-bg, #faf7ef);
+}
