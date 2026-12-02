@@ -101,3 +101,39 @@
   });
   button.hidden = false;
 })();
+
+(() => {
+  const fileInput = document.getElementById('headless-file');
+  const status = document.getElementById('headless-import-status');
+  const form = document.getElementById('project');
+  if (!fileInput || !status || !form) return;
+  fileInput.disabled = false;
+  const allowed = ['HTML / CSS / JavaScript', 'React', 'Next.js', 'Other'];
+  let selection = 0;
+  fileInput.addEventListener('change', async () => {
+    const current = ++selection;
+    const file = fileInput.files[0];
+    if (!file) return;
+    try {
+      if (!/\.json$/i.test(file.name) || file.size > 65536) throw new Error('Choose a JSON file no larger than 64 KB.');
+      let data;
+      try { data = JSON.parse(await file.text()); } catch { throw new Error('The file must contain valid JSON.'); }
+      if (current !== selection) return;
+      if (!data || typeof data !== 'object' || Array.isArray(data) ||
+          typeof data.name !== 'string' || !data.name.trim() || data.name.trim().length > 80 ||
+          !allowed.includes(data.frontend) || typeof data.notes !== 'string' || data.notes.length > 4000 ||
+          (data.stage !== undefined && data.stage !== 'planning')) {
+        throw new Error('Use a planning brief with a name (80 characters max), supported frontend and notes (4000 characters max).');
+      }
+      document.getElementById('name').value = data.name.trim();
+      document.getElementById('name').setCustomValidity('');
+      document.getElementById('framework').value = data.frontend;
+      document.getElementById('notes').value = data.notes;
+      status.textContent = 'Brief imported locally. Review the planning form below before downloading or sharing it.';
+    } catch (error) {
+      if (current === selection) status.textContent = error.message;
+    } finally {
+      if (current === selection) fileInput.value = '';
+    }
+  });
+})();
