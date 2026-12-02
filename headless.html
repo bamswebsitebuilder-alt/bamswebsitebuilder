@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <script src="/js/theme-init.js?v=20261028-1"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAM’S Headless | Try the Content Dashboard Demo</title><meta name="description" content="Try a sample content dashboard and see how edits flow to a custom website with BAM’s Headless."><link rel="canonical" href="https://www.bamswebsitebuilder.com/headless"><link rel="icon" href="/images/icon-dark.jpg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAM’S Headless | Build anywhere. Grow with BAM’S.</title><meta name="description" content="Start a custom website with your favorite AI tools, prepare a project brief, and explore BAM’s Headless content dashboard demo."><link rel="canonical" href="https://www.bamswebsitebuilder.com/headless"><link rel="icon" href="/images/icon-dark.jpg">
 <link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4">
 <link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1">
 <link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/css/bam-design.css">
-<link rel="stylesheet" href="/css/headless-page.css?v=3">
+<link rel="stylesheet" href="/css/headless-page.css?v=4">
 </head>
 <body class="headless">
 <a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
@@ -68,19 +68,28 @@
 </aside>
 <main class="headless-main" id="main-content" tabindex="-1">
 <div class="headless-content">
-  <section class="headless-hero">
-    <span class="headless-kicker">BAM’S HEADLESS / INTERACTIVE PREVIEW</span>
-    <h1>Build the site your way.<br>Keep content in one place.</h1>
-    <p>Keep the design your own. See how a separate dashboard can update what visitors see without rebuilding the site.</p>
-    <div class="headless-actions">
-      <a class="headless-action btn--gold" href="#headless-demo">Try the dashboard demo</a>
+  <section class="headless-hero headless-ai-hero">
+    <span class="headless-kicker">BAM’S HEADLESS / EARLY PREVIEW</span>
+    <h1>Build anywhere.<br>Grow with BAM’S.</h1>
+    <p>Start your next website in your favorite AI chat. Bring your own code, plan your business integrations, and explore a separate content dashboard.</p>
+    <div class="headless-ai-links" aria-label="Choose an AI tool">
+      <a class="headless-ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="headless-ai-mark" aria-hidden="true">AI</span><span>Build with ChatGPT</span><span aria-hidden="true">↗</span><span class="headless-sr"> (opens in a new tab)</span></a>
+      <a class="headless-ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer"><span class="headless-ai-mark headless-claude-mark" aria-hidden="true">✳</span><span>Build with Claude</span><span aria-hidden="true">↗</span><span class="headless-sr"> (opens in a new tab)</span></a>
+    </div>
+    <p class="headless-ai-note">Copy the starter prompt below and paste it into your AI chat. These are external tools, not connected BAM’S integrations.</p>
+    <div class="headless-actions headless-ai-utilities">
       <button class="headless-action" type="button" id="headless-copy-prompt" hidden>Copy starter prompt</button>
+      <a class="headless-action" href="#headless-import">Import project brief</a>
     </div>
     <details class="headless-prompt" id="headless-prompt">
       <summary>See the starter prompt</summary>
-      <p><code id="headless-prompt-text">Plan a custom site for a small business. Keep the frontend separate from its content. Define editable services, prices and hours, and show how the site would read published content. Treat booking, payment and hosting as separate integrations that need to be verified.</code></p>
+      <p><code id="headless-prompt-text">Act as my website development assistant. Ask me about my business, goals, audience, brand, pages and preferred frontend framework. Propose an accessible, responsive website with a separate content model for services, prices and hours. Create a project brief with name, frontend (HTML / CSS / JavaScript, React, Next.js, or Other), notes, and stage set to planning. Return the brief as JSON. Describe potential booking, payment, CMS and hosting integrations separately; do not claim any BAM’S API, MCP server, automatic deployment or payment integration is available. Do not include secrets, credentials or private customer data. I will review the brief before importing it into BAM’S Headless.</code></p>
     </details>
     <output id="headless-prompt-status" aria-live="polite" role="status"></output>
+    <div class="headless-actions headless-ai-primary">
+      <a class="headless-action btn--gold" href="/headless-dashboard">Launch developer dashboard</a>
+      <a class="headless-action" href="#headless-demo">Try the content demo</a>
+    </div>
     <p class="headless-existing">Already have a website? <a href="#workspace">Plan how to connect it</a>.</p>
   </section>
 
@@ -139,7 +148,7 @@
     <div class="headless-grid">
       <article class="headless-panel"><h3>Content</h3><p>Update services, business hours and prices from one place. Try it in the demo above.</p></article>
       <article class="headless-panel"><h3>Booking</h3><p>For a real site, connect a booking tool you already use. The demo doesn’t reserve appointments.</p></article>
-      <article class="headless-panel"><h3>Your frontend</h3><p>Keep the look of your existing site, or build a new one in the framework you prefer.</p></article>
+      <article class="headless-panel"><h3>Your frontend</h3><p>Keep the look of your existing site, or build a new one in the framework you prefer.</p></article><article class="headless-panel"><h3>Payments</h3><p>Plan a project-specific payment integration. Automated payment provisioning is not available in this preview.</p></article><article class="headless-panel"><h3>Cloud hosting</h3><p>Plan where your frontend will run. Automatic deployment is not available yet.</p></article><article class="headless-panel"><h3>Developer workspace</h3><p>Save project plans in your account. <a href="/headless-dashboard">Open the developer dashboard.</a></p></article>
     </div>
   </section>
 
@@ -147,6 +156,12 @@
     <span class="headless-kicker">PROJECT PLANNING</span>
     <h2 id="headless-workspace-title">Bring a project you already have.</h2>
     <p>Download a brief to keep or share, or talk with BAM’s about connecting your site. The brief doesn’t create an account or publish a site.</p>
+    <div class="headless-panel headless-import" id="headless-import">
+      <h3>Import a project brief</h3><p>Select a JSON brief created by your AI tool or downloaded from this page. It fills the planning form below. Files are read locally and are not uploaded or executed.</p>
+      <label for="headless-file">Project brief (.json, up to 64 KB)</label><input id="headless-file" type="file" accept=".json,application/json" disabled>
+      <output id="headless-import-status" role="status" aria-live="polite"></output>
+      <noscript><p>Enable JavaScript to import a project brief.</p></noscript>
+    </div>
     <form id="project" class="headless-panel" hidden>
       <label for="name">Project name</label><input id="name" required maxlength="80">
       <label for="framework">Frontend</label><select id="framework"><option>HTML / CSS / JavaScript</option><option>React</option><option>Next.js</option><option>Other</option></select>
@@ -220,6 +235,6 @@
 </footer>
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script>
-<script src="/js/headless-preview.js?v=2" defer></script>
+<script src="/js/headless-preview.js?v=3" defer></script>
 </body>
 </html>
