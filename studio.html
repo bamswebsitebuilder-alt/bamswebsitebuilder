@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="/js/theme-init.js?v=20261028-1"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore work by BAM’s Website Builder and build a responsive website draft in BAM’s Studio.">
   <title>BAM’s Studio | BAM’s Website Builder</title>
   <link rel="canonical" href="https://www.bamswebsitebuilder.com/studio">
   <link rel="icon" href="/images/icon-dark.jpg">
-  <link rel="stylesheet" href="/css/studio.css?v=20261130-studio-pro">
+  <link rel="stylesheet" href="/css/studio.css?v=20261201-parity">
   <script src="/js/studio.js?v=20261130-studio-pro" type="module"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
         <a href="#workspace">Workspace</a>
         <a href="/client-portal#support">Client Portal</a>
       </nav>
-      <a class="button button-outline header-quote" href="/contact">Get a Quote</a>
+      <button type="button" class="studio-theme-control" id="studio-theme" aria-label="Switch appearance">Appearance</button><a class="button button-outline header-quote" href="/contact">Get a Quote</a>
     </div>
   </header>
   <main id="main">
@@ -171,5 +171,5 @@
   <footer class="studio-footer">
     <div class="shell"><a href="/">BAM’s Website Builder</a><a href="/client-portal">Client Portal</a><a href="/privacy-policy">Privacy Policy</a></div>
   </footer>
-</body>
+<script>(()=>{const b=document.getElementById('studio-theme');if(!b)return;const apply=t=>{document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;b.textContent=t==='light'?'Dark mode':'Light mode';try{localStorage.setItem('bam-theme',t)}catch{}};apply(document.documentElement.dataset.theme==='light'?'light':'dark');b.addEventListener('click',()=>apply(document.documentElement.dataset.theme==='light'?'dark':'light'));})();</script></body>
 </html>
