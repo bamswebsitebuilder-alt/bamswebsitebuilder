@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="/blend-lab/css/style.css?v=20260725-2" rel="stylesheet"/>
   <link href="/blend-lab/images/glenn-blend-lab-new-logo.svg" rel="icon" type="image/svg+xml"/>
-  <script defer="" src="/blend-lab/js/script.js?v=20261202">
+  <script defer="" src="/blend-lab/js/script.js?v=20261203-template-return">
   </script>
   <meta content="#050505" name="theme-color"/>
  <link rel="stylesheet" href="/css/responsive-fixes.css">
@@ -63,7 +63,13 @@
 #about .about-content .about-barber h3{color:#fff!important;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 8px!important}
 #about .about-content .about-barber span{color:#e8c58d!important;display:block;font-weight:700;margin-bottom:10px}
 #about .about-content .about-barber p{color:#e8e5df!important;line-height:1.65;margin:0!important;opacity:1!important}
-</style></head>
+</style><style>
+.blend-template-return{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.25rem .875rem;margin:0 0 1.125rem;border:1px solid #fff;border-radius:8px;background:#181818;color:#fff;font-weight:700;text-decoration:none}
+.blend-template-return[hidden]{display:none}
+.blend-template-return:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.blend-template-return:hover{text-decoration:underline}
+</style>
+</head>
  <body>
   <a class="skip-link" href="#main-content">
    Saltar al contenido
@@ -193,6 +199,7 @@
     <div class="hero-overlay">
     </div>
     <div class="hero-content">
+     <a class="blend-template-return" data-template-return href="/es/templates" hidden><span aria-hidden="true">←</span> Volver a Plantillas</a>
      <p class="eyebrow">
       Cortes premium. Una experiencia de primera.
      </p>
