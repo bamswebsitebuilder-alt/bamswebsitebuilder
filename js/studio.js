@@ -438,3 +438,21 @@ $('download-project').addEventListener('click', () => {
 
 selectProject(workspace.active);
 $('studio-workspace').hidden = false;
+
+$('studio-prompt-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const business = $('prompt-business').value.trim();
+  const brief = $('studio-prompt').value.trim();
+  if (!business || !brief) { $('prompt-status').textContent = 'Enter a business name and description.'; return; }
+  const words = brief.toLowerCase();
+  const category = /barber|haircut|salon|beard/.test(words) ? 'beauty' : /restaurant|cafe|food|dining/.test(words) ? 'ember' : /rental|vehicle|automotive/.test(words) ? 'velocity' : /fitness|sport|gym|athletic/.test(words) ? 'titan' : /wash|cleaning|landscap|home service/.test(words) ? 'gulf' : 'general';
+  const draft = newProject(crypto.randomUUID());
+  const services = {beauty:['Haircuts','Beard grooming'],ember:['Menu','Reservations'],velocity:['Rental options','Booking enquiries'],titan:['Programs','Schedules'],gulf:['Services','Estimates'],general:['Our services','Contact us']};
+  Object.assign(draft, {name: business + ' — Website draft', business, heading: 'Welcome to ' + business, description: brief, action: 'Explore our services', link: '#services', seoTitle: business, seoDescription: brief.slice(0,160), palette: /dark|black|charcoal/.test(words) ? 'midnight' : /blue|navy/.test(words) ? 'coastal' : /sage|green/.test(words) ? 'sage' : 'ivory', layout: 'stacked', services: services[category].map(title => ({title, description:''}))});
+  workspace.projects.push(draft);
+  selectProject(draft.id);
+  selectTab($('tab-content'));
+  $('prompt-status').textContent = 'Draft created. Customize the content and verify the suggested services before publishing.';
+  $('editor-canvas').scrollIntoView({block:'start'});
+  $('project-name').focus({preventScroll:true});
+});

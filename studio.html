@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://www.bamswebsitebuilder.com/studio">
   <link rel="icon" href="/images/icon-dark.jpg">
   <link rel="stylesheet" href="/css/studio.css?v=20261201-parity">
-  <script src="/js/studio.js?v=20261130-studio-pro" type="module"></script>
+  <script src="/js/studio.js?v=20261202-prompt" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -16,7 +16,7 @@
     <div class="shell header-inner">
       <a class="studio-brand" href="/" aria-label="BAM’s Website Builder home"><b>BAM’S</b><span>STUDIO</span></a>
       <nav aria-label="Studio navigation">
-        <a href="#work">Our work</a>
+        <a href="#studio-ai">Prompt builder</a><a href="#work">Our work</a>
         <a href="#studio-templates">Templates</a>
         <a href="#workspace">Workspace</a>
         <a href="/client-portal#support">Client Portal</a>
@@ -31,7 +31,7 @@
         <h1 id="hero-title">Your vision. <em>Our code.</em></h1>
         <p>Explore sites we’ve built, then try a layout of your own. Edit your content, preview it on any screen, and save a draft to share.</p>
         <div class="hero-actions">
-          <a class="button button-gold" href="#workspace">Launch Studio</a>
+          <a class="button button-gold" href="#studio-ai">Build with a prompt</a>
           <a class="button button-quiet" href="#studio-templates">Explore templates</a>
         </div>
       </div>
@@ -47,6 +47,15 @@
           <button type="button" data-showcase="titan" aria-pressed="false">Titan Athletics</button>
         </div>
       </div>
+    </section>
+    <section id="studio-ai" class="shell studio-hero" aria-labelledby="studio-ai-title" style="grid-template-columns:minmax(0,1fr);scroll-margin-top:90px">
+      <div><p class="eyebrow">BAM’S STUDIO · PROMPT BUILDER</p><h2 id="studio-ai-title">Your idea starts here.</h2><p>Describe your business and create an editable website draft. This early version uses local template matching, not a connected AI model.</p></div>
+      <form id="studio-prompt-form" class="editor-panel" style="max-height:none;background:var(--bam-brand-raised);border:1px solid var(--line);border-radius:16px">
+        <label for="prompt-business">Business name</label><input id="prompt-business" required maxlength="70" placeholder="Your business name">
+        <label for="studio-prompt">Describe your website</label><textarea id="studio-prompt" required maxlength="240" rows="4" placeholder="A modern barbershop with haircuts, beard trims and online booking."></textarea>
+        <div class="hero-actions"><button class="button button-gold" type="submit">Generate website draft</button><a class="button button-outline" href="/prices">Explore website packages</a></div>
+        <p id="prompt-status" role="status"></p>
+      </form>
     </section>
     <section id="scroll-reveal" class="shell reveal-section" aria-labelledby="reveal-title">
       <h2 id="reveal-title">From layout to launch.</h2>
