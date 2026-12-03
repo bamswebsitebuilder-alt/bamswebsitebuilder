@@ -59,11 +59,11 @@ test('clients see domain information and the exact PayPal payment path only when
   for(const es of [false,true]){
     const dom=new JSDOM('<div id="hosting"></div>');globalThis.document=dom.window.document;const host=document.getElementById('hosting');
     const record={plan:'Managed hosting',provider:'Provider',status:'setup',billingMode:'paypal',billingStatus:'awaiting-approval',paypalPlanId:'P-61X62492NG9864027NLRJU6A',agreementId:'quote',feeCents:3900,cadence:'monthly',domainName:'client.example',domainRegistrar:'Registrar <script>',domainManageUrl:'https://registrar.example/account',domainOwner:'client',domainRenewal:'2099-10-28'};
-    renderHosting(host,record,{es});assert.equal(host.querySelector('a[href^="https://www.paypal.com"]'),null);assert.match(host.querySelector('.hosting-payment').textContent,es?/Acuerdos/:/Agreements/);
+    renderHosting(host,record,{es});assert.equal(host.querySelector('a[href^="https://www.paypal.com"]'),null);assert.match(host.querySelector('.hosting-payment').textContent,es?/Facturación/:/Billing/);
     renderHosting(host,record,{es,accepted:true});const pay=host.querySelector('a[href^="https://www.paypal.com"]');assert.equal(pay.href,'https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-61X62492NG9864027NLRJU6A');assert.ok(pay.textContent.includes('$39.00'));assert.ok(host.textContent.includes('client.example'));assert.ok(host.textContent.includes('Registrar <script>'));assert.equal(host.querySelector('script'),null);assert.equal(host.querySelector('a[href="https://registrar.example/account"]').rel,'noopener noreferrer');assert.ok(host.querySelector('a[href="'+(es?'/es':'')+'/domains"]'));
     renderHosting(host,{...record,billingStatus:'active'},{es,accepted:true});assert.equal(host.querySelector('a[href^="https://www.paypal.com"]'),null);assert.match(host.querySelector('.hosting-payment').textContent,es?/existente/:/existing subscription/);
     renderHosting(host,{...record,domainManageUrl:'javascript:alert(1)',billingMode:'invoice',billingStatus:'active'},{es});assert.equal(host.querySelector('a[href^="javascript:"]'),null);assert.match(host.querySelector('.hosting-payment').textContent,es?/Facturas/:/Invoices/);
-    renderHosting(host,null,{es});assert.match(host.textContent,es?/Acuerdos/:/Agreements/);assert.ok(host.querySelector('a[href="'+(es?'/es':'')+'/domains"]'));
+    renderHosting(host,null,{es});assert.match(host.textContent,es?/Facturación/:/Billing/);assert.ok(host.querySelector('a[href="'+(es?'/es':'')+'/domains"]'));
     delete globalThis.document;dom.window.close();
   }
 });
