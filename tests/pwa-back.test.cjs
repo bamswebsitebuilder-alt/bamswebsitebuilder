@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../js/theme-init.js', require('node:url').p
 
 function openPage({ installed = true, ios = true, pathname = '/prices', lang = 'en',
   referrer = 'https://www.example.com/', previous, modern = false, homeHistory = 2,
-  framed = false, loading = false, theme = null } = {}) {
+  framed = false, loading = false, theme = null, skipClass = '' } = {}) {
   const listeners = {};
   const events = {};
   const rows = [];
@@ -20,6 +20,12 @@ function openPage({ installed = true, ios = true, pathname = '/prices', lang = '
     setAttribute() {}, matches() { return false; }
   });
   const body = make();
+  body.children = rows;
+  if (skipClass) rows.push({
+    id: 'skip',
+    matches: (selector) => selector.split(',').map((part) => part.trim()).includes('a.' + skipClass),
+    after: (row) => rows.splice(1, 0, row)
+  });
   body.prepend = (row) => { rows.unshift(row); };
   const document = {
     referrer, body, readyState: loading ? 'loading' : 'complete',
@@ -92,5 +98,12 @@ test('the current Navigation API is preferred over the referrer', () => {
 test('a fresh home launch has no redundant Home control', () => {
   for (const pathname of ['/', '/es/', '/index.html', '/es/index.html']) {
     assert.equal(openPage({ pathname, homeHistory: 1 }).rows[0].hidden, true);
+  }
+});
+
+test('the shared skip link stays before the standalone Back control', () => {
+  for (const skipClass of ['site-skip-link', 'skip-link', 'skip-to-content']) {
+    const app = openPage({ skipClass });
+    assert.deepEqual(app.rows.map(({ id }) => id), ['skip', 'bam-app-back-bar']);
   }
 });

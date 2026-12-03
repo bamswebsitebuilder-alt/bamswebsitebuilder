@@ -96,7 +96,7 @@
     });
     row.append(link);
     const skip = Array.from(document.body.children).find((child) =>
-      child.matches('a.skip-link, a.skip-to-content'));
+      child.matches('a.site-skip-link, a.skip-link, a.skip-to-content'));
     if (skip) skip.after(row);
     else document.body.prepend(row);
     window.addEventListener('pageshow', update);
