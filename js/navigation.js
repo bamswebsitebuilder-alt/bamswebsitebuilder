@@ -4,14 +4,14 @@
   const THEME_KEY = 'bam-theme';
   const iconMarkup = (name) => `<span aria-hidden="true" class="mobile-link-icon"><svg viewBox="0 0 24 24"><use href="/images/bam-icons.svg#${name}"></use></svg></span>`;
   const themeEnhancementStyles = `
-    .mobile-theme-section{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:18px 0 26px;padding:18px 20px;border:1px solid rgba(212,166,55,.28);border-radius:16px;background:rgba(212,166,55,.07)}
-    .mobile-theme-text{display:grid;gap:4px;min-width:0}.mobile-theme-text strong{font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}.mobile-theme-status{color:#bcb6aa;font-size:.82rem;font-weight:650}
+    .mobile-theme-section{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:18px 0 26px;padding:18px 20px;border:1px solid #626262;border-radius:16px;background:#242424}
+    .mobile-theme-text{display:grid;gap:4px;min-width:0}.mobile-theme-text strong{font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}.mobile-theme-status{color:#c5c5c5;font-size:.82rem;font-weight:650}
     .mobile-theme-toggle{display:inline-flex!important;flex:0 0 58px!important;width:58px!important;height:32px!important;margin:0!important;padding:3px!important;border-radius:999px!important;background:#262626!important;box-shadow:none!important}
-    .theme-switch-track{position:relative;display:block;width:100%;height:100%}.theme-switch-thumb{position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#f1c75b;box-shadow:0 2px 8px rgba(0,0,0,.32);transition:transform .22s ease,background .22s ease}
-    html[data-theme="light"] .mobile-theme-section{background:#f5e7c6;border-color:rgba(138,98,0,.25)}html[data-theme="light"] .mobile-theme-status{color:#66563d}html[data-theme="light"] .mobile-theme-toggle{background:#d9be7a!important}html[data-theme="light"] .theme-switch-thumb{transform:translateX(26px);background:#765300}
-    html[data-theme="light"] .final-cta{background:radial-gradient(circle at center,rgba(212,166,55,.16),transparent 60%),#f3ead8!important;color:#20201d!important;border-top:1px solid rgba(138,98,0,.24)!important}
-    html[data-theme="light"] .final-cta .home-eyebrow{color:#765300!important}html[data-theme="light"] .final-cta .home-title{color:#20201d!important;text-shadow:none!important}html[data-theme="light"] .final-cta p{color:#514d44!important}
-    html[data-theme="light"] .final-cta .home-button{background:#8a6200!important;border-color:#8a6200!important;color:#fff!important}html[data-theme="light"] .final-cta .home-button-secondary{background:#fffdf8!important;border-color:#8a6200!important;color:#654700!important}
+    .theme-switch-track{position:relative;display:block;width:100%;height:100%}.theme-switch-thumb{position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#f7f7f7;box-shadow:0 2px 8px rgba(0,0,0,.32);transition:transform .22s ease,background .22s ease}
+    html[data-theme="light"] .mobile-theme-section{background:#f4f4f4;border-color:#737373}html[data-theme="light"] .mobile-theme-status{color:#4b4b4b}html[data-theme="light"] .mobile-theme-toggle{background:#dedede!important}html[data-theme="light"] .theme-switch-thumb{transform:translateX(26px);background:#141414}
+    html[data-theme="light"] .final-cta{background:#f7f7f7!important;color:#141414!important;border-top:1px solid #737373!important}
+    html[data-theme="light"] .final-cta .home-eyebrow{color:#141414!important}html[data-theme="light"] .final-cta .home-title{color:#20201d!important;text-shadow:none!important}html[data-theme="light"] .final-cta p{color:#4b4b4b!important}
+    html[data-theme="light"] .final-cta .home-button{background:#141414!important;border-color:#141414!important;color:#fff!important}html[data-theme="light"] .final-cta .home-button-secondary{background:#fff!important;border-color:#8a6200!important;color:#141414!important}
     @media(max-width:1100px){.desktop-theme-toggle{display:none!important}}
   `;
   if (!document.getElementById('bam-theme-enhancements')) {
@@ -75,7 +75,7 @@
     }
   };
 
-  if ('serviceWorker' in navigator) {
+  if (window.top === window && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     }, { once: true });
@@ -119,8 +119,8 @@
         body .header-container>.menu-toggle{pointer-events:auto!important;cursor:pointer!important}
       }
       @media (hover:none) and (pointer:coarse){
-        body .mobile-navigation a:hover:not(.active):not([aria-current]){color:#fff!important;background:transparent!important;border-bottom-color:rgba(255,255,255,.09)!important}
-        body .mobile-navigation a:hover:not(.active):not([aria-current]) .mobile-link-icon{background:transparent!important;border-color:rgba(212,166,55,.55)!important}
+        body .mobile-navigation a:hover:not(.active):not([aria-current]){color:var(--drawer-ink,#fff)!important;background:transparent!important;border-bottom-color:var(--drawer-rule,#626262)!important}
+        body .mobile-navigation a:hover:not(.active):not([aria-current]) .mobile-link-icon{background:transparent!important;border-color:var(--drawer-control-border,#828282)!important}
       }`;
       document.head.append(style);
     }
@@ -157,10 +157,10 @@
     const openMenu = () => setOpen(true);
     const closeMenu = () => setOpen(false);
 
-    // Keep the drawer state consistent when navigating within the same
-    // document, including fragment links and browser back/forward.
-    window.addEventListener('pageshow', () => {
-      if (isOpen()) closeMenu();
+    // Close a drawer restored from the back/forward cache. On the first
+    // load, visitors can open the drawer before slower page assets finish.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted && isOpen()) closeMenu();
     });
 
     // A single capture-phase handler keeps other page scripts from

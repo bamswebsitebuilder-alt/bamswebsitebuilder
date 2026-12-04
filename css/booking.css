@@ -143,20 +143,20 @@
 .header-book{position:fixed!important;left:max(18px,env(safe-area-inset-left))!important;bottom:max(18px,env(safe-area-inset-bottom))!important;top:auto!important;right:auto!important;z-index:9970!important;min-width:150px!important;min-height:50px!important;justify-content:center!important;box-shadow:0 12px 32px rgba(0,0,0,.42),0 0 22px rgba(216,169,40,.18)!important}
 @media(max-width:700px){.header-book{display:none!important}}
 
-/* Keep booking cards readable independently of the surrounding page theme. */
+/* Match booking text and surfaces to the shared theme. */
 html body .booking-section .booking-handoff .panel,
 html body .booking-section .booking-promises {
-  background: #fff;
-  color: #20201d;
+  background: var(--design-panel, #fff);
+  color: var(--design-ink, #141414);
 }
 html body .booking-section .booking-handoff h2,
 html body .booking-section .booking-promises b {
-  color: #20201d !important;
+  color: var(--design-ink, #141414) !important;
 }
 html body .booking-section .booking-handoff p,
 html body .booking-section .booking-promises p,
 html body .booking-section .booking-promises small {
-  color: #454545 !important;
+  color: var(--design-muted, #4b4b4b) !important;
 }
 html body .booking-section .booking-handoff p {
   font-size: 1rem;
@@ -166,23 +166,23 @@ html body .booking-section .booking-handoff .secure-note {
   font-size: .875rem;
 }
 html body .booking-section .booking-handoff a:not(.confirm-button) {
-  color: #6f4d00;
+  color: var(--design-ink, #141414);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 html body .booking-section .booking-handoff a:not(.confirm-button):hover {
-  color: #20201d;
+  color: var(--design-ink, #141414);
 }
 html body .booking-section .booking-handoff .confirm-button {
-  background: #111;
-  color: #fff !important;
+  background: var(--design-gold, #141414);
+  color: var(--design-on-gold, #fff) !important;
   line-height: 1.5;
 }
 html body .booking-section .booking-handoff .confirm-button:hover {
-  background: #303030;
+  background: var(--bam-brand-action-hover, #333);
 }
 html body .booking-section .booking-promises > div > span {
-  color: #6f4d00;
+  color: var(--design-ink, #141414);
 }
 html body .booking-section .booking-promises b,
 html body .booking-section .booking-promises small {
@@ -206,4 +206,11 @@ html[data-theme="light"] .booking-hero .benefit-icon {
 /* The device illustrations are deliberately dark in both themes. */
 html[data-theme="light"] .booking-hero .screen b {
   color: #f8f8f8;
+}
+
+/* The artwork stays dark in both themes. Match its labels to its own surface. */
+.booking-hero {
+  --gold: #9b9b9b;
+  --gold-light: #f7f7f7;
+  background: radial-gradient(circle at 90% 40%, #272727 0, transparent 32%), #111;
 }

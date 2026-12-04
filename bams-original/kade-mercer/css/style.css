@@ -119,7 +119,7 @@
                     rgba(0, 0, 0, 0.88) 45%,
                     rgba(0, 0, 0, 0.55) 100%
                 ),
-                url("images/hero-background.jpg") center/cover no-repeat;
+                url("/kade-mercer/images/american-terrorist-cover.png") right center / cover no-repeat;
         }
 
         .hero::after {

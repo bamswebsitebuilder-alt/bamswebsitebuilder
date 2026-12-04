@@ -321,7 +321,7 @@ html[data-theme] body :is(.site-header,.mobile-menu) :is(a,button,summary):focus
 }
 
 html[data-theme] body .site-header .header-container .brand-text :is(strong,small),
-html[data-theme] body .site-header .desktop-language a,
+html[data-theme] body .site-header .desktop-language :is(a, span),
 html[data-theme] body .site-header .desktop-navigation :is(.active,[aria-current],summary):not(.nav-cta,.nav-book-call) {
   color: var(--bam-brand-ink) !important;
 }
