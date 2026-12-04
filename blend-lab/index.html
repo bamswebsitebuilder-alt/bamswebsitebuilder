@@ -68,12 +68,14 @@
 .blend-template-return[hidden]{display:none}
 .blend-template-return:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .blend-template-return:hover{text-decoration:underline}
+.footer-bottom .blend-site-credit{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer-bottom .blend-site-credit:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
 <style>
 .site-header .blend-template-back{display:none}
 @media(max-width:820px){.site-header .blend-template-back{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;order:-1;color:#f8f4ed!important;background:#242424;border:1px solid #8d7049;border-radius:10px;text-decoration:none;position:relative;z-index:1300;box-sizing:border-box}.site-header .blend-template-back:focus-visible{outline:2px solid #e8c58d;outline-offset:2px}.site-header{gap:8px!important}.site-header>.logo{margin-right:auto;min-width:0!important}.site-header .menu-button{flex-shrink:0}.site-header .language-switcher{display:none!important}}
 </style></head>
- <body>
+ <body data-bam-client-site>
   <a class="skip-link" href="#main-content">
    Skip to content
   </a>
@@ -808,10 +810,10 @@
      The Blend Lab. All rights reserved.
     </p>
     <p>
-     Website powered by BAM's Website Builder
+     <a class="blend-site-credit" href="https://www.bamswebsitebuilder.com/">Website created by BAM's Website Builder</a> · <a class="blend-site-credit" data-blend-design-quote href="https://www.bamswebsitebuilder.com/contact?template=G3%20Blend%20Lab&amp;package=business">Request a website like this</a>
     </p>
    </div>
   </footer>
-  <script src="/js/demo-attribution.js?v=20261203-template"></script>
+  <script src="/js/demo-attribution.js?v=20261204-client-credit"></script>
  <script defer src="/blend-lab/js/booksy-service.js?v=20261122-2"></script></body>
 </html>

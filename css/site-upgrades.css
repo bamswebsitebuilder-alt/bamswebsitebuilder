@@ -97,7 +97,7 @@ body{background:var(--bam-black);color:var(--bam-ivory)}
 .mobile-header-logo{display:block;width:180px;max-width:68vw;height:58px;object-fit:contain;object-position:left center}
 .desktop-navigation{gap:clamp(10px,1vw,20px)}
 .desktop-navigation a{font-size:clamp(.62rem,.67vw,.74rem);letter-spacing:.055em}
-.desktop-language{margin-left:10px;padding-left:12px;border-left:1px solid rgba(216,169,40,.28)}
+.desktop-language{margin-left:10px;padding-left:12px;border-left:1px solid var(--bam-brand-rule,#626262)}
 .menu-toggle,.mobile-menu-close{color:var(--bam-gold-light)}
 .mobile-menu{background:linear-gradient(180deg,#10100e,#090909)}
 .mobile-navigation a{min-height:70px;border-bottom:1px solid rgba(247,244,236,.1)}
@@ -155,13 +155,13 @@ html body .desktop-navigation a:hover::after,html body .desktop-navigation a.act
 @media(max-width:1100px){.desktop-navigation,.desktop-language{display:none!important}.menu-toggle{display:flex!important;margin-left:auto}.site-header-logo{width:164px!important;max-width:50vw!important;height:54px!important;object-position:left center!important}.floating-booking-button{display:none!important}}
 @media(max-width:650px){
   :root{--header-height:74px}
-  .header-container{position:relative;justify-content:center;padding-inline:64px!important}
-  .site-brand{position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 132px)}
-  .site-brand .brand-text{justify-content:center;text-align:center}
+  .header-container{justify-content:space-between;padding-inline:clamp(16px,5vw,24px)!important}
+  .site-brand{max-width:calc(100% - 60px)}
+  .site-brand .brand-text{justify-content:flex-start;text-align:left}
   .site-brand .brand-text strong{font-size:1.04rem}
   .site-brand .brand-text small{font-size:.46rem;letter-spacing:.12em}
   .site-header-logo{width:156px!important;max-width:100%!important;height:50px!important;object-position:center!important}
-  .menu-toggle{position:absolute;right:18px;margin:0!important}
+  .menu-toggle{margin-inline-start:auto!important}
   .payment-plan-note{grid-template-columns:1fr!important;text-align:center!important;padding:22px 18px!important}
   .payment-plan-note .price-button{grid-column:1!important;grid-row:auto!important;min-width:0;width:100%!important;margin-top:18px!important}
   .founder-preview-inner{grid-template-columns:1fr;text-align:center}.founder-preview img{margin:auto;width:150px;height:150px}.founder-preview p{margin-inline:auto}
@@ -910,9 +910,14 @@ html .pricing-section .paypal-button-wrap {
 
 /* 2026-09-26: site-wide clear next-step conversion band */
 .bam-next-step{
-  border-top:1px solid rgba(212,166,55,.22);
-  border-bottom:1px solid rgba(212,166,55,.22);
-  background:linear-gradient(135deg,rgba(212,166,55,.08),rgba(255,255,255,.015));
+  --next-panel: var(--bam-brand-panel, #1a1a1a);
+  --next-rule: var(--bam-brand-rule, #626262);
+  --next-ink: var(--bam-brand-ink, #f7f7f7);
+  --next-on-button: var(--bam-brand-on-action, #141414);
+  color:var(--next-ink);
+  border-top:1px solid var(--next-rule);
+  border-bottom:1px solid var(--next-rule);
+  background:var(--next-panel);
   padding:34px clamp(20px,5vw,72px);
 }
 .bam-next-step-inner{
@@ -926,7 +931,7 @@ html .pricing-section .paypal-button-wrap {
 .bam-next-step span{
   display:block;
   margin-bottom:7px;
-  color:#c8a94d;
+  color:var(--next-ink);
   font-size:.62rem;
   font-weight:800;
   letter-spacing:.18em;
@@ -950,7 +955,7 @@ html .pricing-section .paypal-button-wrap {
   justify-content:center;
   min-height:46px;
   padding:0 18px;
-  border:1px solid rgba(255,255,255,.28);
+  border:1px solid var(--next-rule);
   text-decoration:none;
   color:inherit;
   font-size:.7rem;
@@ -959,22 +964,15 @@ html .pricing-section .paypal-button-wrap {
   text-transform:uppercase;
 }
 .bam-next-step-actions .bam-next-primary{
-  background:#e9c867;
-  border-color:#e9c867;
-  color:#090909;
+  background:var(--next-ink);
+  border-color:var(--next-ink);
+  color:var(--next-on-button);
 }
 html[data-theme="light"] .bam-next-step{
-  background:#f4ead4;
-  border-color:rgba(118,83,0,.22);
-}
-html[data-theme="light"] .bam-next-step-actions a{
-  border-color:rgba(66,52,20,.28);
-  color:#2d281f;
-}
-html[data-theme="light"] .bam-next-step-actions .bam-next-primary{
-  background:#8a6200;
-  border-color:#8a6200;
-  color:white;
+  --next-panel: var(--bam-brand-panel, #f7f7f7);
+  --next-rule: var(--bam-brand-rule, #737373);
+  --next-ink: var(--bam-brand-ink, #141414);
+  --next-on-button: var(--bam-brand-on-action, #fff);
 }
 @media(max-width:820px){
   .bam-next-step-inner{grid-template-columns:1fr}

@@ -14,7 +14,7 @@ onAuthStateChanged(auth,user=>{
   const receiptStops=[];
   const unwatch=onSnapshot(collection(db,'users',user.uid,'agreements'),snapshot=>{
     receiptStops.splice(0).forEach(fn=>fn());host.replaceChildren();
-    if(snapshot.empty){host.textContent=es?'Tu cotización aparecerá aquí cuando BAM la emita. Acepta el acuerdo antes de pagar.':'Your quote will appear here when BAM issues it. Accept the agreement before paying.';return;}
+    if(snapshot.empty){host.textContent=es?'Tu cotización aparecerá aquí cuando BAM la emita. Aprueba la cotización antes de pagar.':'Your quote will appear here when BAM issues it. Approve the quote before paying.';return;}
     snapshot.docs.sort((a,b)=>(b.data().issuedAt?.seconds||0)-(a.data().issuedAt?.seconds||0)).forEach(item=>{
       const quote={id:item.id,...item.data()};const section=document.createElement('article');section.className='agreement-card';host.append(section);
       const reference=doc(db,'users',user.uid,'agreements',item.id);
@@ -38,6 +38,6 @@ onAuthStateChanged(auth,user=>{
         }
       },()=>{section.textContent=es?'No se pudo cargar la aceptación. Recarga la página o contacta a BAM.':'Acceptance could not be loaded. Refresh or contact BAM.';}));
     });
-  },()=>{host.textContent=es?'No se pudieron cargar los acuerdos. Recarga la página o contacta a BAM.':'Agreements could not be loaded. Refresh or contact BAM.';});
+  },()=>{host.textContent=es?'No se pudieron cargar las cotizaciones. Recarga la página o contacta a BAM.':'Quotes could not be loaded. Refresh or contact BAM.';});
   stop=()=>{unwatch();receiptStops.splice(0).forEach(fn=>fn());};
 });

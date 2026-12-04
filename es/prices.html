@@ -117,6 +117,18 @@
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <style id="pricing-light-contrast">
 html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--bam-gold)}
+.pricing-section .package-payment-options{margin:24px auto 40px;padding:clamp(18px,4vw,36px);max-width:1120px;border:1px solid var(--bam-border);border-radius:20px;background:var(--bam-panel);color:var(--bam-text);text-align:center}
+.pricing-section .package-payment-options h2{margin:0 0 8px;font-size:clamp(1.35rem,3vw,1.8rem)}
+.pricing-section .package-payment-options p{max-width:58ch;margin:0 auto;color:var(--bam-muted)}
+.pricing-section .package-payment-toggle:not([hidden]),.pricing-section .package-payment-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto 0}
+.pricing-section .package-payment-toggle button,.pricing-section .package-payment-links a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:8px 14px;font:inherit;line-height:1.25;overflow-wrap:anywhere}
+.pricing-section .package-payment-toggle button{border:1px solid var(--bam-border);border-radius:12px;background:var(--bam-bg);color:var(--bam-text);cursor:pointer}
+.pricing-section .package-payment-toggle button[aria-pressed="true"]{background:var(--bam-text);color:var(--bam-bg);border-color:var(--bam-text);font-weight:700}
+.pricing-section .package-payment-toggle button:focus-visible,.pricing-section .package-payment-links a:focus-visible{outline:2px solid var(--bam-text);outline-offset:3px}
+.pricing-section .package-payment-links a{color:var(--bam-text);text-decoration:underline;text-underline-offset:.2em}
+.pricing-section .package-payment-options .package-payment-status:not([hidden]){margin-top:12px}
+@media(max-width:650px){.pricing-section .package-payment-toggle button,.pricing-section .package-payment-links a{flex:1 1 100%}}
+
 </style>
 <link rel="stylesheet" href="/css/bam-design.css">
 <link rel="stylesheet" href="/css/bam-midnight.css?v=1">
@@ -210,11 +222,10 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
       </span>
      </h1>
      <p class="pricing-intro">
-      Paquetes web accesibles dise&ntilde;ados para peque&ntilde;os negocios, emprendedores, autores, restaurantes y marcas en crecimiento.
+      Compara lo que incluye cada paquete. Confirmamos el precio en una cotización por escrito antes de que pagues.
      </p>
     </div>
     <!-- PRICING CARDS -->
-    <div class="client-pricing-links"><p></p><a href="#package-comparison">Comparar paquetes y costos totales</a></div>
 <div class="pricing-grid">
      <!-- STARTER PACKAGE -->
      <article class="price-card starter-card">
@@ -223,7 +234,7 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
         Inicial
        </h2>
        <p>
-        Ideal para una presencia sencilla en l&iacute;nea
+        Para negocios nuevos que necesitan un primer sitio web sencillo.
        </p>
       </div>
       <div class="price-area">
@@ -255,7 +266,7 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
        </li>
       </ul>
       <a class="price-button" href="/es/contact?package=starter">
-       Comenzar
+       Solicitar cotización
       </a>
      </article>
      <!-- BUSINESS PACKAGE -->
@@ -268,7 +279,7 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
         Negocio
        </h2>
        <p>
-        Ideal para negocios en crecimiento
+        Para negocios en crecimiento que quieren recibir más llamadas y solicitudes de cotización.
        </p>
       </div>
       <div class="price-area">
@@ -303,7 +314,7 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
        </li>
       </ul>
       <a class="price-button featured-button" href="/es/contact?package=business">
-       Elegir Negocio
+       Solicitar cotización
       </a>
      </article>
      <!-- PREMIUM PACKAGE -->
@@ -313,7 +324,7 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
         Premium
        </h2>
        <p>
-        Creado para una presencia completa en l&iacute;nea
+        Para negocios establecidos que necesitan un sitio más completo y totalmente personalizado.
        </p>
       </div>
       <div class="price-area">
@@ -351,7 +362,7 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
        </li>
       </ul>
       <a class="price-button" href="/es/contact?package=premium">
-       Elegir Premium
+       Solicitar cotización
       </a>
      </article>
     </div>
@@ -359,6 +370,26 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
     <p class="pricing-disclaimer">
      El precio final puede variar seg&uacute;n el tama&ntilde;o, las funciones, el contenido y los requisitos de tu sitio.
     </p>
+    <section class="package-payment-options" aria-labelledby="package-payment-title">
+     <h2 id="package-payment-title">Elige cómo pagar</h2>
+     <p>Compara las formas de pago sin cambiar lo que incluye cada paquete. Solicitar una cotización no inicia ningún pago.</p>
+     <div class="package-payment-toggle" role="group" aria-label="Forma de pago" hidden>
+      <button type="button" data-package-payment="full" aria-pressed="true">Pago único</button>
+      <button type="button" data-package-payment="half" aria-pressed="false">50 % para comenzar</button>
+      <button type="button" data-package-payment="monthly" aria-pressed="false">12 pagos mensuales</button>
+     </div>
+     <p class="package-payment-status" role="status" aria-atomic="true" hidden></p>
+     <div class="package-payment-links">
+      <a href="#package-comparison">Comparar paquetes y costos totales</a>
+      <a href="/es/subscriptions">Ver planes web mensuales</a>
+     </div>
+    </section>
+    <section class="package-payment-options" aria-labelledby="bam-existing-sites">
+     <h2 id="bam-existing-sites">¿Ya tienes un sitio web?</h2>
+     <p><strong>Reconstrucción de sitio web:</strong> Un rediseño completo es un sitio nuevo. Elige Inicial, Negocio o Premium según las páginas y funciones que necesites. No hay un cargo adicional por el rediseño.</p>
+     <p><strong>Renovación de sitio web (desde $200):</strong> Solo para sitios creados por BAM. Puedes actualizar el aspecto o renovar algunas páginas sin empezar de cero. Tu cotización confirma el alcance y el precio.</p>
+     <div class="package-payment-links"><a href="/es/contact?project=rebuild">Cotizar una reconstrucción</a><a href="/es/contact?project=refresh">Cotizar una renovación</a></div>
+    </section>
     <!-- ADDITIONAL SERVICES -->
     <section class="additional-services">
      <div class="additional-services-heading">
@@ -455,19 +486,6 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
       <div class="service-row">
        <div class="service-info">
         <h3>
-         Redise&ntilde;o de sitios web
-        </h3>
-        <p>
-         Renueva un sitio existente con un dise&ntilde;o m&aacute;s limpio y profesional.
-        </p>
-       </div>
-       <strong>
-        Desde $200
-       </strong>
-      </div>
-      <div class="service-row">
-       <div class="service-info">
-        <h3>
          Integraci&oacute;n de sistema de reservas
         </h3>
         <p>
@@ -523,15 +541,38 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
        Solicitar un servicio adicional
       </a>
      </div>
-     <div class="payment-plan-note">
-      <strong>&iquest;Prefieres pagos mensuales m&aacute;s peque&ntilde;os?</strong>
-      <p>Cada paquete tambi&eacute;n est&aacute; disponible como un plan de pago de 12 meses.</p>
-      <a class="price-button" href="/es/subscriptions">Ver planes web mensuales</a>
-     </div>
     </section>
    </section>
-  <p class="cancellation-policy-note" style="max-width:75ch;margin:20px auto;padding:0 20px;line-height:1.6">Antes de pagar, revisa los <a href="/es/service-terms" style="text-decoration:underline">Términos del Servicio</a>, tu acuerdo del proyecto y nuestra <a href="/es/cancellation-policy" style="text-decoration:underline">Política de Cancelación y Reembolso</a>.</p>
+  <p class="cancellation-policy-note" style="max-width:75ch;margin:20px auto;padding:0 20px;line-height:1.6">Antes de pagar, revisa los <a href="/es/service-terms" style="text-decoration:underline">Términos del Servicio</a>, tu cotización por escrito y nuestra <a href="/es/cancellation-policy" style="text-decoration:underline">Política de Cancelación y Reembolso</a>.</p>
 <section class="client-comparison" aria-labelledby="package-comparison"><h2 id="package-comparison">Compara los paquetes</h2><p>Compara el alcance y el costo total antes de elegir.</p><div class="client-table-scroll" role="region" aria-label="Comparación de paquetes" tabindex="0"><table><caption>Precios en dólares estadounidenses. Los requisitos personalizados pueden cambiar la cotización.</caption><thead><tr><th scope="col">Detalle</th><th scope="col">Inicial</th><th scope="col">Negocio</th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row">Páginas incluidas</th><td>Hasta 3</td><td>Hasta 6</td><td>Hasta 10</td></tr><tr><th scope="row">Precio inicial de pago único</th><td>$250</td><td>$500</td><td>$850</td></tr><tr><th scope="row">Pago mensual × 12</th><td>$20.83</td><td>$41.67</td><td>$70.83</td></tr><tr><th scope="row">Total de los 12 pagos mostrados</th><td>$249.96</td><td>$500.04</td><td>$849.96</td></tr><tr><th scope="row">Diseño adaptable a móviles</th><td>Incluido</td><td>Incluido</td><td>Incluido</td></tr><tr><th scope="row">Configuración de contacto</th><td>Información de contacto</td><td>Formulario de contacto</td><td>Formularios avanzados</td></tr><tr><th scope="row">Buscadores</th><td>Configuración básica del sitio</td><td>Configuración básica para buscadores</td><td>Configuración SEO</td></tr><tr><th scope="row">Galería, portafolio y tienda básica</th><td>Confirmar o cotizar aparte</td><td>Confirmar o cotizar aparte</td><td>Según el alcance acordado</td></tr><tr><th scope="row">Plazo estimado</th><td>2–3 semanas</td><td>3–4 semanas</td><td>4–6 semanas</td></tr><tr><th scope="row">Rondas de revisión</th><td>2</td><td>2</td><td>3</td></tr></tbody></table></div><p class="client-guide-muted">Los plazos comienzan tras la aceptación, el primer pago y los materiales necesarios. <a href="/es/service-terms">Consulta los términos estándar</a> antes de aceptar la cotización.</p><p class="client-guide-muted">Los totales mensuales reflejan exactamente las tarifas mostradas por 12 pagos. Confirma extras e impuestos aplicables antes de pagar.</p><div class="client-guide-card"><h3>Confirma estos puntos en tu cotización</h3><p>Alojamiento, compra y renovación de dominio, correo empresarial, redacción, licencias, integraciones de terceros y revisiones incluidas. La conexión de dominio es un servicio separado; no equivale a comprar el dominio.</p><p>El mantenimiento se ofrece por separado desde $50 al mes. Los planes de 12 pagos no incluyen por sí solos mantenimiento continuo.</p></div><nav class="client-resource-links" aria-label="Recursos para clientes"><a href="/es/service-terms">Términos del Servicio</a><a href="/es/cancellation-policy">Cancelaciones y Reembolsos</a><a href="/es/faq">Preguntas Frecuentes</a><a href="/es/project-checklist">Preparar tu Proyecto</a></nav></section>
+
+<script>
+(() => {
+ const section = document.querySelector('.pricing-section');
+ const toggle = section?.querySelector('.package-payment-toggle');
+ const cards = [...(section?.querySelectorAll('.pricing-grid .price-card') || [])];
+ if (!toggle || cards.length !== 3) return;
+ const status = section.querySelector('.package-payment-status');
+ const choices = {
+  full: [['250','precio inicial'],['500','precio inicial'],['850','precio inicial']],
+  half: [['125','para comenzar · $125 antes del lanzamiento'],['250','para comenzar · $250 antes del lanzamiento'],['425','para comenzar · $425 antes del lanzamiento']],
+  monthly: [['20.83','al mes · 12 pagos, total $249.96'],['41.67','al mes · 12 pagos, total $500.04'],['70.83','al mes · 12 pagos, total $849.96']]
+ };
+ const buttons = [...toggle.querySelectorAll('[data-package-payment]')];
+ buttons.forEach(button => button.addEventListener('click', () => {
+  const amounts = choices[button.dataset.packagePayment];
+  buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  cards.forEach((card, i) => {
+   card.querySelector('.price').textContent = amounts[i][0];
+   card.querySelector('.price-note').textContent = amounts[i][1];
+  });
+  status.hidden = false;
+  status.textContent = ['Inicial','Negocio','Premium'].map((name,i) =>
+   name + ': $' + amounts[i][0] + ' (' + amounts[i][1] + ')').join(' · ');
+ }));
+ toggle.hidden = false;
+})();
+</script>
 </main>
   <!-- FOOTER -->
   <footer class="home-footer">

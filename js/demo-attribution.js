@@ -1,7 +1,9 @@
 (() => {
   'use strict';
+  // Real client sites provide their own footer and working contact/booking links.
+  if (document.body?.hasAttribute('data-bam-client-site')) return;
   const spanish = document.documentElement.lang.toLowerCase().startsWith('es') || location.pathname.includes('/es/');
-  const demoDesigns = {"/gather-co": "Gather & Co.", "/afterhours": "AFTERHOURS", "/bams-original": "BAM Classic", "/titan-athletics": "Titan Athletics", "/ember-sage-kitchen": "Ember Sage", "/blend-lab": "The Blend Lab", "/blush-bloom": "Blush Bloom", "/rainforest-glow": "Rainforest Glow", "/connectsphere": "ConnectSphere", "/velocity-drive-rentals": "Velocity Drive Rentals", "/fleetflow": "FleetFlow", "/gulf-coast-pro-wash": "Gulf Coast Pro Wash", "/evergreen-lawn-care": "EverGreen Lawn Care", "/roofing-starter": "Summit Roofing Co.", "/roofing-premium": "IronPeak Roofing", "/hvac-starter": "Coastal Air Comfort", "/hvac-premium": "Precision Climate", "/medical-office-starter": "Harbor Health Clinic", "/medical-office-premium": "Everwell Medical", "/dentist-office-starter": "BrightBay Dental", "/dentist-office-premium": "Pearl & Pine Dentistry", "/construction-starter": "StoneLine Construction", "/construction-premium": "Forge & Frame Builders", "/fitness-starter": "CoreRise Fitness", "/fitness-premium": "Forge Athletics Club", "/coffee-shop-starter": "Ember Cup Coffee", "/coffee-shop-premium": "Juniper & Roast", "/auto-repair-starter": "Bayline Auto Care", "/auto-repair-premium": "TorqueWorks Garage", "/afterhours-premium": "AFTERHOURS Premium"};
+  const demoDesigns = {"/gather-co": "Gather & Co.", "/afterhours": "AFTERHOURS", "/bams-original": "BAM Classic", "/titan-athletics": "Titan Athletics", "/ember-sage-kitchen": "Ember Sage", "/blend-lab": "G3 Blend Lab", "/blush-bloom": "Blush Bloom", "/rainforest-glow": "Rainforest Glow", "/connectsphere": "ConnectSphere", "/velocity-drive-rentals": "Velocity Drive Rentals", "/fleetflow": "FleetFlow", "/gulf-coast-pro-wash": "Gulf Coast Pro Wash", "/evergreen-lawn-care": "EverGreen Lawn Care", "/roofing-starter": "Summit Roofing Co.", "/roofing-premium": "IronPeak Roofing", "/hvac-starter": "Coastal Air Comfort", "/hvac-premium": "Precision Climate", "/medical-office-starter": "Harbor Health Clinic", "/medical-office-premium": "Everwell Medical", "/dentist-office-starter": "BrightBay Dental", "/dentist-office-premium": "Pearl & Pine Dentistry", "/construction-starter": "StoneLine Construction", "/construction-premium": "Forge & Frame Builders", "/fitness-starter": "CoreRise Fitness", "/fitness-premium": "Forge Athletics Club", "/coffee-shop-starter": "Ember Cup Coffee", "/coffee-shop-premium": "Juniper & Roast", "/auto-repair-starter": "Bayline Auto Care", "/auto-repair-premium": "TorqueWorks Garage", "/afterhours-premium": "AFTERHOURS Premium"};
   const demoPath = '/' + location.pathname.replace(/^\/es(?=\/)/, '').split('/').filter(Boolean)[0];
   const design = demoDesigns[demoPath];
   const contactUrl = (spanish ? 'https://www.bamswebsitebuilder.com/es/contact' : 'https://www.bamswebsitebuilder.com/contact') + (design ? '?template=' + encodeURIComponent(design) : '');
@@ -69,4 +71,13 @@
   const style = document.createElement('style');
   style.textContent = '.bam-credit-link,.bam-demo-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:800}.bam-credit-link:hover,.bam-demo-credit a:hover{color:#f0c75e!important}.bam-demo-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:16px 20px;background:#0b0b0a;color:#f7f4ec;border-top:1px solid rgba(216,169,40,.35);font:600 13px/1.4 Arial,sans-serif;text-align:center}.bam-demo-credit a{color:#f0c75e!important;text-decoration:none!important}.bam-demo-credit a:hover{text-decoration:underline!important}@media(max-width:600px){.bam-demo-credit{align-items:stretch;flex-direction:column;padding:18px 16px}.bam-demo-credit a{display:block;padding:10px 12px;border:1px solid rgba(240,199,94,.35);border-radius:8px}}';
   document.head.append(style);
+})();
+
+// Share the footer updater without depending on the host site's layout or analytics.
+(() => {
+  if (document.getElementById('bam-copyright-year-script')) return;
+  const script = document.createElement('script');
+  script.id = 'bam-copyright-year-script';
+  script.src = '/js/copyright-year.js';
+  document.head.append(script);
 })();

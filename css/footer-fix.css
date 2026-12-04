@@ -287,7 +287,7 @@ body > .admin-shell {
   border-radius: 0 !important;
   box-shadow: none !important;
   outline: 0;
-  color: #b7b7b7 !important;
+  color: var(--footer-text, #b7b7b7) !important;
   font-size: inherit;
   font-weight: 600;
   text-decoration: none !important;
@@ -298,12 +298,12 @@ body > .admin-shell {
 }
 .home-footer .footer-links a.footer-cta:hover,
 .home-footer .footer-links a.footer-cta:focus-visible {
-  color: #f0c45a !important;
+  color: var(--footer-heading, #fff) !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 .home-footer .footer-links a.footer-cta:focus-visible {
-  outline: 2px solid #f0c45a;
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
