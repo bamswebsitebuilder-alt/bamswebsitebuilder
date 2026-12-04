@@ -100,3 +100,23 @@ document.addEventListener('click',event=>{const more=document.querySelector('.mo
   preference.addEventListener('change', schedule);
   schedule();
 })();
+
+// Shared by both the BAM portfolio copy and the standalone Scottie website.
+(() => {
+  const refreshYear = () => {
+    const year = new Date().getFullYear();
+    document.querySelectorAll('footer .footer-bottom span').forEach(span => {
+      const text = span.firstChild;
+      if (text?.nodeType === Node.TEXT_NODE) {
+        text.data = text.data.replace(/^(\s*\u00a9\s*)((?:19|20)\d{2})(?!\d)/, (line, prefix, previous) =>
+          Number(previous) < year ? prefix + year : line);
+      }
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', refreshYear, { once: true });
+  } else {
+    refreshYear();
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshYear(); });
+})();
