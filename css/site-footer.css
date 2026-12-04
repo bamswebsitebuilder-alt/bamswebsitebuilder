@@ -28,7 +28,7 @@ html body .home-footer .footer-grid {
   border: 0;
 }
 html body .home-footer .footer-grid > div { min-width: 0; grid-column: auto; }
-html body .home-footer h2 {
+html body .home-footer :is(h2, h3, h4) {
   margin: 0 0 17px;
   padding: 0;
   color: var(--footer-heading) !important;

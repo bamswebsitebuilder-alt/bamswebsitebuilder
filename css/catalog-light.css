@@ -135,6 +135,6 @@ html[data-theme="light"] .templates-page :is(.template-filter-summary, .process-
   color: var(--bam-brand-muted);
 }
 
-html[data-theme="light"] .templates-page :is(.template-category, .template-price strong) {
+html[data-theme="light"] .templates-page :is(.templates-eyebrow, .template-category, .template-price strong) {
   color: var(--bam-brand-ink);
 }
