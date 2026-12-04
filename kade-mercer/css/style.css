@@ -395,7 +395,7 @@ select:focus-visible {
 
 .book-series {
     margin-bottom: 8px;
-    color: var(--red);
+    color: #f16b73;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;

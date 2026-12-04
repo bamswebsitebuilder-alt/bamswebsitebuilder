@@ -1,16 +1,16 @@
 /* Shared public footer. Keep page-specific styles outside this component. */
 html body .home-footer {
-  --footer-text: #bab6ad;
-  --footer-heading: #f8f5ef;
-  --footer-accent: #efc66a;
-  --footer-rule: #ffffff18;
+  --footer-text: #c5c5c5;
+  --footer-heading: #f7f7f7;
+  --footer-accent: #ffffff;
+  --footer-rule: #626262;
   box-sizing: border-box;
   display: block;
   width: 100%;
   margin: 0;
   padding: 0 !important;
-  background: #0c0d0f !important;
-  border-top: 1px solid #efc66a40 !important;
+  background: #1a1a1a !important;
+  border-top: 1px solid var(--footer-rule) !important;
   color: var(--footer-text) !important;
   font: 400 14px/1.65 Arial, Helvetica, sans-serif !important;
   text-align: left;
@@ -72,7 +72,7 @@ html body .home-footer .footer-utility { display: flex; justify-content: space-b
 html body .home-footer .client-resource-links, html body .home-footer .footer-account-links { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 4px 24px; width: auto; max-width: 100%; margin: 0; padding: 0; border: 0; }
 html body .home-footer .footer-utility a { font-size: 12px; }
 html body .home-footer .footer-bottom { width: 100%; margin: 0; padding: 0 40px 24px; border: 0; color: var(--footer-text) !important; font: 400 11px/1.65 Arial, Helvetica, sans-serif !important; text-align: center; letter-spacing: .02em; }
-html[data-theme=light] body .home-footer { --footer-text: #59564f; --footer-heading: #25221c; --footer-accent: #765300; --footer-rule: #76530026; background: #f5f1e9 !important; border-color: #76530040 !important; }
+html[data-theme=light] body .home-footer { --footer-text: #4b4b4b; --footer-heading: #141414; --footer-accent: #141414; --footer-rule: #737373; background: #f7f7f7 !important; }
 @media(max-width:1100px) {
   html body .home-footer .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 40px 48px !important; }
 }
