@@ -26,3 +26,12 @@ for (const [route, attribute, expected] of cases) {
       expected + ' must resolve to the intended demo');
   });
 }
+
+test('both template catalogs use the bundled Nightshift Motor Club photo', () => {
+  const asset = '/images/nightshift-motor-club-preview.webp';
+  assert.match(readFileSync(new URL('../templates.html', import.meta.url), 'utf8'),
+    new RegExp(`"Nightshift Motor Club":"${asset}"`));
+  const spanish = readFileSync(new URL('../es/templates.html', import.meta.url), 'utf8');
+  assert.ok(spanish.includes(`src="${asset}" alt="Nightshift Motor Club`));
+  assert.equal(readFileSync(new URL('..' + asset, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
+});
