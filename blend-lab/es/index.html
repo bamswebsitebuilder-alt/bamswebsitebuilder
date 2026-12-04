@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="/blend-lab/css/style.css?v=20260725-2" rel="stylesheet"/>
   <link href="/blend-lab/images/glenn-blend-lab-new-logo.svg" rel="icon" type="image/svg+xml"/>
-  <script defer="" src="/blend-lab/js/script.js?v=20261202">
+  <script defer="" src="/blend-lab/js/script.js?v=20261203-template-return">
   </script>
   <meta content="#050505" name="theme-color"/>
  <link rel="stylesheet" href="/css/responsive-fixes.css">
@@ -63,8 +63,16 @@
 #about .about-content .about-barber h3{color:#fff!important;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 8px!important}
 #about .about-content .about-barber span{color:#e8c58d!important;display:block;font-weight:700;margin-bottom:10px}
 #about .about-content .about-barber p{color:#e8e5df!important;line-height:1.65;margin:0!important;opacity:1!important}
-</style></head>
- <body>
+</style><style>
+.blend-template-return{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.25rem .875rem;margin:0 0 1.125rem;border:1px solid #fff;border-radius:8px;background:#181818;color:#fff;font-weight:700;text-decoration:none}
+.blend-template-return[hidden]{display:none}
+.blend-template-return:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.blend-template-return:hover{text-decoration:underline}
+.footer-bottom .blend-site-credit{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer-bottom .blend-site-credit:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+</head>
+ <body data-bam-client-site>
   <a class="skip-link" href="#main-content">
    Saltar al contenido
   </a>
@@ -193,6 +201,7 @@
     <div class="hero-overlay">
     </div>
     <div class="hero-content">
+     <a class="blend-template-return" data-template-return href="/es/templates" hidden><span aria-hidden="true">←</span> Volver a Plantillas</a>
      <p class="eyebrow">
       Cortes premium. Una experiencia de primera.
      </p>
@@ -774,9 +783,9 @@
      The Blend Lab. Todos los derechos reservados.
     </p>
     <p>
-     Sitio web desarrollado por BAM's Website Builder
+     <a class="blend-site-credit" href="https://www.bamswebsitebuilder.com/">Sitio web creado por BAM's Website Builder</a> · <a class="blend-site-credit" data-blend-design-quote href="https://www.bamswebsitebuilder.com/es/contact?template=G3%20Blend%20Lab&amp;package=business">Solicita un sitio como este</a>
     </p>
    </div>
   </footer>
- <script src="/js/demo-attribution.js?v=20261013-growth-1"></script><script defer src="/blend-lab/js/booksy-service.js?v=20261122-2"></script></body>
+ <script src="/js/demo-attribution.js?v=20261204-client-credit"></script><script defer src="/blend-lab/js/booksy-service.js?v=20261122-2"></script></body>
 </html>

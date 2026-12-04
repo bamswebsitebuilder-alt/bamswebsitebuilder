@@ -8,6 +8,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = [...document.querySelectorAll(".main-nav .nav-links a[href^='#']")];
     const isSpanish = document.documentElement.lang.toLowerCase().startsWith("es");
 
+    const returnLink = document.querySelector("[data-template-return]");
+    const fromTemplates = new URLSearchParams(location.search).get("from") === "templates";
+    if (returnLink && window.top === window && fromTemplates) {
+        returnLink.hidden = false;
+        // Preserve the return affordance if the visitor switches the demo language.
+        document.querySelectorAll('a[href="/blend-lab"], a[href="/blend-lab/es"]').forEach((link) => {
+            const destination = new URL(link.href);
+            destination.searchParams.set("from", "templates");
+            link.href = destination.pathname + destination.search;
+        });
+    }
+
     const mobile = window.matchMedia("(max-width: 820px)");
     const setMenu = (open, restoreFocus = false) => {
         open = open && mobile.matches;
