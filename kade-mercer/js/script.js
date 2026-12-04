@@ -61,3 +61,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (window.innerWidth > 780) closeMenu();
     });
 });
+
+// Share the footer updater without depending on the host site's layout or analytics.
+(() => {
+  if (document.getElementById('bam-copyright-year-script')) return;
+  const script = document.createElement('script');
+  script.id = 'bam-copyright-year-script';
+  script.src = '/js/copyright-year.js';
+  document.head.append(script);
+})();

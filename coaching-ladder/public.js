@@ -27,3 +27,12 @@ onSnapshot(doc(db,"coachingLadder","public","site","content"),snapshot=>{
   const data=snapshot.data();
   keys.forEach(k=>render(k,data[k]));
 },()=>{ /* Site stays usable without a Firestore connection. */ });
+
+// Share the footer updater without depending on the host site's layout or analytics.
+(() => {
+  if (document.getElementById('bam-copyright-year-script')) return;
+  const script = document.createElement('script');
+  script.id = 'bam-copyright-year-script';
+  script.src = '/js/copyright-year.js';
+  document.head.append(script);
+})();
