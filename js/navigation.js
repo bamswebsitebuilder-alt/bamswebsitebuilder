@@ -157,10 +157,10 @@
     const openMenu = () => setOpen(true);
     const closeMenu = () => setOpen(false);
 
-    // Keep the drawer state consistent when navigating within the same
-    // document, including fragment links and browser back/forward.
-    window.addEventListener('pageshow', () => {
-      if (isOpen()) closeMenu();
+    // Close a drawer restored from the back/forward cache. On the first
+    // load, visitors can open the drawer before slower page assets finish.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted && isOpen()) closeMenu();
     });
 
     // A single capture-phase handler keeps other page scripts from
