@@ -65,7 +65,17 @@ html[data-theme="light"] main .bam-portfolio {
 }
 
 html[data-theme="light"] .bam-portfolio .browser-bar {
-  background: var(--bam-panel-2, #f6efe2);
+  background: var(--bam-brand-raised);
+}
+
+html[data-theme="light"] main .bam-portfolio .cta {
+  background: var(--bam-brand-panel);
+  border-color: var(--bam-brand-rule);
+}
+
+html[data-theme="light"] body main .bam-portfolio .cta .button:not(.primary) {
+  color: var(--bam-brand-ink) !important;
+  border-color: var(--bam-brand-rule);
 }
 
 html[data-theme="light"] .bam-portfolio .address {

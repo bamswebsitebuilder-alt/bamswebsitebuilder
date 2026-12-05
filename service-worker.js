@@ -1,8 +1,9 @@
-const CACHE_NAME = 'bams-app-v15';
+const CACHE_NAME = 'bams-app-v16';
 const FRESH_THEME_ASSETS = new Set([
   '/css/mobile-navigation.css', '/css/bam-brand-refresh.css', '/css/bam-design.css',
-  '/css/catalog-light.css', '/css/site-footer.css', '/css/footer-fix.css', '/js/navigation.js', '/js/theme-init.js', '/js/site-upgrades.js',
-  '/js/demo-attribution.js', '/js/copyright-year.js'
+  '/css/catalog-light.css', '/css/site-footer.css', '/css/footer-fix.css', '/css/light-theme.css', '/css/light-standalone.css',
+  '/css/portal-light.css', '/css/hosting.css', '/css/home-cinematic.css', '/css/site-upgrades.css', '/js/navigation.js', '/js/theme-init.js',
+  '/js/demo-attribution.js', '/js/copyright-year.js', '/js/cookie-consent.js'
 ]);
 const APP_SHELL = [
   '/',

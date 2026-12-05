@@ -1,12 +1,25 @@
-/* Apply the saved appearance before page styles render. */
+/* Apply the saved appearance before page styles render. Default to light. */
 (() => {
+  let theme = 'light';
   try {
-    const theme = localStorage.getItem('bam-theme') === 'light' ? 'light' : 'dark';
+    if (localStorage.getItem('bam-theme') === 'dark') theme = 'dark';
+  } catch {
+    // Use the default when browser storage is unavailable.
+  }
+
+  const applyTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-  } catch {
-    // Existing page controls still work when browser storage is unavailable.
-  }
+    let browserColor = document.querySelector('meta[name="theme-color"]');
+    if (!browserColor) {
+      browserColor = document.createElement('meta');
+      browserColor.name = 'theme-color';
+      document.head.append(browserColor);
+    }
+    browserColor.content = theme === 'light' ? '#ffffff' : '#090909';
+  };
+  window.bamApplyTheme = applyTheme;
+  applyTheme(theme);
 })();
 
 /* Metricool website analytics: load once without blocking page rendering. */

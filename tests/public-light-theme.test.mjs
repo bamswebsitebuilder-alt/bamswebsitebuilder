@@ -15,15 +15,15 @@ const contrast=(one,two)=>{
   const [bright,dark]=[luminance(one),luminance(two)].sort((a,b)=>b-a);
   return (bright+.05)/(dark+.05);
 };
-test('light drawer text and icons have readable contrast across cream states',()=>{
-  for(const back of ['#fff8e8','#f3e7cc',color('panel')]) {
+test('light drawer text and icons have readable contrast on all light surfaces',()=>{
+  for(const back of [color('bg'),color('panel-2'),color('panel')]) {
     assert.ok(contrast(color('text'),back)>=4.5);
     assert.ok(contrast(color('gold'),back)>=4.5);
   }
   assert.match(css,/html\[data-theme="light"\] body \.mobile-navigation a:hover:not\(\.active\):not\(\[aria-current\]\) \{\s*color: var\(--bam-text\) !important/);
   assert.match(css,/html\[data-theme="light"\] body \.mobile-menu \.mobile-navigation a \.mobile-link-icon \{\s*color: var\(--bam-gold\) !important/);
 });
-test('homepage comparison table uses an accessible light gold accent',()=>{
+test('homepage comparison table uses an accessible light accent',()=>{
   assert.ok(contrast(color('gold'),color('bg'))>=4.5);
   assert.match(css,/html\[data-theme="light"\] body \.bam-growth-table th \{ color: var\(--bam-gold\) !important/);
 });

@@ -90,6 +90,25 @@
 .bam-cinematic .bam-code-accent { color: #f4c775; }
 .bam-cinematic .bam-code-selector { color: #b9db9b; }
 
+html[data-theme="light"] .bam-cinematic :is(.bam-cinematic-stage,.bam-cinematic-browser,.bam-cinematic-editor) {
+  background: var(--bam-brand-panel);
+  color: var(--bam-brand-ink);
+  border-color: var(--bam-brand-rule);
+}
+
+html[data-theme="light"] .bam-cinematic .bam-cinematic-editor pre {
+  color: var(--bam-brand-ink);
+}
+
+html[data-theme="light"] .bam-cinematic .bam-cinematic-browser::before {
+  background: var(--bam-brand-rule);
+  box-shadow: 8px 0 var(--bam-brand-rule), 16px 0 var(--bam-brand-rule);
+}
+
+html[data-theme="light"] .bam-cinematic .bam-code-tag { color: #194890; }
+html[data-theme="light"] .bam-cinematic .bam-code-accent { color: #803d15; }
+html[data-theme="light"] .bam-cinematic .bam-code-selector { color: #24602d; }
+
 .bam-cinematic .bam-cinematic-replay {
   display: block;
   margin-block-start: 10px;

@@ -1,5 +1,5 @@
 .hosting-page,.hosting-workspace{--hosting-bg:#101214;--hosting-card:#191c20;--hosting-text:#f5f2eb;--hosting-muted:#b8bdc5;--hosting-border:#ffffff26;--hosting-accent:#edc76b;--hosting-button:#eac260;--hosting-button-text:#17130b;color:var(--hosting-text)}
-html[data-theme="light"] :is(.hosting-page,.hosting-workspace){--hosting-bg:#faf9f6;--hosting-card:#fff;--hosting-text:#192536;--hosting-muted:#526070;--hosting-border:#19253629;--hosting-accent:#845c08;--hosting-button:#845c08;--hosting-button-text:#fff}
+html[data-theme="light"] :is(.hosting-page,.hosting-workspace){--hosting-bg:var(--bam-bg,#fff);--hosting-card:var(--bam-panel,#f7f7f7);--hosting-text:var(--bam-text,#141414);--hosting-muted:var(--bam-muted,#4b4b4b);--hosting-border:var(--bam-border,#737373);--hosting-accent:var(--bam-gold,#141414);--hosting-button:var(--bam-gold,#141414);--hosting-button-text:#fff}
 .hosting-page{background:var(--hosting-bg);max-width:1200px;margin:auto;padding:64px 28px 90px;line-height:1.75}
 .hosting-page h1{font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:1.07;letter-spacing:-.045em;margin:15px 0 24px;max-width:760px;color:var(--hosting-text)}
 .hosting-page :is(h2,h3,h4),.hosting-workspace :is(h2,h3,h4){color:var(--hosting-text)}
