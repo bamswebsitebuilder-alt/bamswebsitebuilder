@@ -6,6 +6,7 @@ document.addEventListener('click',event=>{const more=document.querySelector('.mo
 
 // Show the agency introduction once per tab session, including direct page visits.
 (() => {
+  if (document.body.hasAttribute('data-skip-call-popup')) return;
   const key = 'scottie-call-popup-v1';
   const logoUrl = new URL('scottie-bonding-agency.webp', document.currentScript.src).href;
   try { if (sessionStorage.getItem(key)) return; } catch (_) {}
