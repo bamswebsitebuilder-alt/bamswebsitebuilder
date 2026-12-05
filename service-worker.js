@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bams-app-v16';
+const CACHE_NAME = 'bams-app-v17';
 const FRESH_THEME_ASSETS = new Set([
   '/css/mobile-navigation.css', '/css/bam-brand-refresh.css', '/css/bam-design.css',
   '/css/catalog-light.css', '/css/site-footer.css', '/css/footer-fix.css', '/css/light-theme.css', '/css/light-standalone.css',

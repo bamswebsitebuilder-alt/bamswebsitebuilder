@@ -13,7 +13,7 @@ function contrast(a,b) {
   const pair = [luminance(a),luminance(b)].sort((x,y) => y-x);
   return (pair[0]+.05)/(pair[1]+.05);
 }
-test('standalone pages use the shared light default and honor a saved dark theme', () => {
+test('standalone pages use the shared dark default and honor a saved light theme', () => {
   for (const path of ['package-quiz.html','websites-for-barbers-clearwater.html','websites-for-contractors-tampa.html']) {
     const html = read(path);
     assert.match(html, /<script src="\/js\/theme-init\.js\?[^"]+"><\/script>/, path);
@@ -30,12 +30,12 @@ test('standalone pages use the shared light default and honor a saved dark theme
       return savedTheme;
     }};
     runInNewContext(setup, {document, localStorage, window});
-    const expected = savedTheme === 'dark' ? 'dark' : 'light';
+    const expected = savedTheme === 'light' ? 'light' : 'dark';
     assert.equal(root.dataset.theme, expected);
     assert.equal(root.style.colorScheme, expected);
     assert.equal(meta.content, expected === 'light' ? '#ffffff' : '#090909');
-    window.bamApplyTheme('dark');
-    assert.equal(meta.content, '#090909');
+    window.bamApplyTheme('light');
+    assert.equal(meta.content, '#ffffff');
   }
 });
 test('light palette text and domain badge labels meet 4.5:1', () => {

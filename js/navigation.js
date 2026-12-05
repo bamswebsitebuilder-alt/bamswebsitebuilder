@@ -21,12 +21,11 @@
     document.head.append(style);
   }
   const getSavedTheme = () => {
-    const defaultTheme = window.bamApplyTheme ? 'light' : 'dark';
     try {
       const savedTheme = localStorage.getItem(THEME_KEY);
-      return savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : defaultTheme;
+      return savedTheme === 'light' ? 'light' : 'dark';
     } catch {
-      return document.documentElement.dataset.theme || defaultTheme;
+      return document.documentElement.dataset.theme || 'dark';
     }
   };
   const applyTheme = (theme) => {
