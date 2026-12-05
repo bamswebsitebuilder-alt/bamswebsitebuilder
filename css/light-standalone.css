@@ -3,14 +3,14 @@ html[data-theme="light"]:has(body:is(.bam-standalone-quiz,.bam-standalone-indust
   color-scheme: light;
 }
 html[data-theme="light"] body:is(.bam-standalone-quiz,.bam-standalone-industry) {
-  --bam-bg: #fbf7ef;
-  --bam-panel: #fffdf8;
-  --bam-panel-2: #f6efe2;
-  --bam-text: #20201d;
-  --bam-muted: #514d44;
-  --bam-gold: #765300;
-  --bam-gold-light: #765300;
-  --bam-border: #8b806a;
+  --bam-bg: #ffffff;
+  --bam-panel: #f7f7f7;
+  --bam-panel-2: #efefef;
+  --bam-text: #141414;
+  --bam-muted: #4b4b4b;
+  --bam-gold: #141414;
+  --bam-gold-light: #141414;
+  --bam-border: #737373;
   background: var(--bam-bg);
   color: var(--bam-text);
 }

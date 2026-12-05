@@ -8,7 +8,7 @@ test('pages with the shared header load one shared navigation script and link to
     for(const file of fs.readdirSync(new URL(folder,root)).filter(f=>f.endsWith('.html'))) {
       const label=folder+file;
       const html=fs.readFileSync(new URL(label,root),'utf8');
-      if(!html.includes('class="site-header"'))continue;
+      if(!/<header\b[^>]*\bid="site-header"/.test(html))continue;
       count++;
       assert.equal([...html.matchAll(/<script[^>]*src="\/js\/navigation\.js(?:\?[^"]*)?"/g)].length,1,label+' navigation');
       assert.ok(!html.includes('/js/booking-menu.js'),label+' obsolete parallel menu');

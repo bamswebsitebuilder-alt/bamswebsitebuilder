@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=20260918-1">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=20260918-1">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=20260918-1">
-<link rel="manifest" href="/site.webmanifest?v=20260918-1">
+<link rel="manifest" href="/site.webmanifest?v=20261205-dark">
 <meta content="Contacta a BAM's Website Builder para solicitar una cotizaci&oacute;n gratuita de dise&ntilde;o web profesional." name="description"/>
   <title>
    Contacto | BAM's Website Builder
@@ -353,17 +353,19 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     <section data-step="1" aria-labelledby="bc-step-1">
      <h2 id="bc-step-1" data-step-heading tabindex="-1">¿En qué puedo ayudarte?</h2>
      <fieldset class="bc-group"><legend>Tipo de proyecto <span class="bc-required">(obligatorio)</span></legend><div class="bc-grid"><label class="bc-choice "><input type="radio" name="project_type" value="new" required aria-describedby="bc-error-project_type"><span>Sitio web nuevo</span><small>Aún no tengo un sitio web</small></label>
-<label class="bc-choice "><input type="radio" name="project_type" value="redesign" required aria-describedby="bc-error-project_type"><span>Rediseño</span><small>Mi sitio necesita una renovación</small></label>
+<label class="bc-choice "><input type="radio" name="project_type" value="redesign" required aria-describedby="bc-error-project_type"><span>Reconstrucción de sitio web</span><small>Necesito rehacer mi sitio completo. Elige un paquete o pídenos una recomendación.</small></label>
+<label class="bc-choice"><input type="radio" name="project_type" value="website_refresh" required aria-describedby="bc-error-project_type"><span>Renovación de sitio web</span><small>BAM creó mi sitio y quiero actualizar el aspecto o algunas páginas.</small></label>
 <label class="bc-choice "><input type="radio" name="project_type" value="template" required aria-describedby="bc-error-project_type"><span>Usar una plantilla</span><small>Encontré un diseño que me gusta</small></label>
 <label class="bc-choice "><input type="radio" name="project_type" value="unsure" required aria-describedby="bc-error-project_type"><span>Aún no lo sé</span><small>Ayúdame a decidir</small></label></div><p id="bc-error-project_type" class="bc-error" data-error-for="project_type" role="alert" hidden></p></fieldset>
      <div class="bc-field" data-current-site><label for="bc-current_site">Sitio web actual</label><input id="bc-current_site" type="text" name="current_site" aria-describedby="bc-help-current_site bc-error-current_site" inputmode="url" autocomplete="url" maxlength="2048" placeholder="tunegocio.com"><p id="bc-help-current_site" class="bc-help">Puedes omitir https://.</p><p id="bc-error-current_site" class="bc-error" data-error-for="current_site" role="alert" hidden></p></div>
     </section>
     <section data-step="2" aria-labelledby="bc-step-2">
      <h2 id="bc-step-2" data-step-heading tabindex="-1">Elige un punto de partida</h2>
-     <fieldset class="bc-group"><legend>Paquete de sitio web <span class="bc-required">(opcional)</span></legend><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Inicial</span><small>$250 · Hasta 3 páginas</small></label>
+     <p class="bc-help" data-refresh-note hidden>Para tu renovación, no hace falta elegir un paquete nuevo. Cuéntanos qué quieres cambiar.</p>
+     <fieldset class="bc-group" data-package-options aria-describedby="bc-package-help"><legend>Paquete de sitio web</legend><p class="bc-help" id="bc-package-help">Para una reconstrucción, elige un paquete o selecciona «No estoy seguro». La renovación no requiere un paquete nuevo.</p><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Inicial</span><small>$250 · Hasta 3 páginas</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Business Website"><span>Negocio</span><small>$500 · Hasta 6 páginas</small><small class="bc-tag">Más popular</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Premium Website"><span>Premium</span><small>$850 · Hasta 10 páginas</small></label>
-<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>No estoy seguro</span><small>Recomiéndame un paquete</small></label></div><a class="bc-compare" href="/es/prices#package-comparison" target="_blank" rel="noopener">Comparar paquetes <span class="bc-required">&nbsp;(nueva pestaña)</span></a></fieldset>
+<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>No estoy seguro</span><small>Recomiéndame un paquete</small></label></div><a class="bc-compare" href="/es/prices#package-comparison" target="_blank" rel="noopener">Comparar paquetes <span class="bc-required">&nbsp;(nueva pestaña)</span></a><p id="bc-error-package" class="bc-error" data-error-for="package" role="alert" hidden></p></fieldset>
      <div class="bc-field" data-js-only hidden><label for="bc-template-search">Buscar plantillas</label><input id="bc-template-search" type="search" data-template-search autocomplete="off" placeholder="Prueba restaurante, dental o Ember Sage" aria-controls="bc-template"><p class="bc-help" data-template-match-status aria-live="polite"></p></div>
      <div class="bc-field"><label for="bc-template">Plantilla <span class="bc-required">(opcional)</span></label><select id="bc-template" name="template"><option value="">Sin plantilla: crear un diseño nuevo</option><optgroup label="Servicios para el hogar">
   <option value="Summit Roofing Co.">Summit Roofing Co.</option>
@@ -496,7 +498,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   const names = ['project_type', 'package', 'template', 'addons[]', 'addons_other', 'budget', 'timing', 'current_site', 'name', 'email', 'phone', 'business', 'details'];
   const required = {project_type: 'Elige un tipo de proyecto.', name: 'Escribe tu nombre completo.', email: 'Escribe tu correo electrónico para que pueda enviarte la cotización.', details: 'Cuéntame un poco sobre tu proyecto.'};
   const params = new URLSearchParams(location.search);
-  const scopeKey = ['template','demo','package','plan','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600);
+  const scopeKey = ['template','demo','package','plan','project','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600);
   const key = 'bam-contact-draft-es-v2';
   const draftAge = 30 * 60 * 1000;
   let step = 1, pending = false, completed = false;
@@ -566,6 +568,9 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   if (chosenOption) {
     setValues('template', [chosenOption.value]);
     setValues('project_type', ['template']);
+  } else {
+    const project = new URLSearchParams(location.search).get('project');
+    if (project === 'rebuild' || project === 'refresh') setValues('project_type', [project === 'rebuild' ? 'redesign' : 'website_refresh']);
   }
   if (requestedPackage) setValues('package', [requestedPackage]);
   const readDraft = () => {
@@ -592,8 +597,13 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   });
 
   function refreshConditional() {
+    const project = value('project_type'), isRefresh = project === 'website_refresh';
+    const packageOptions = find('[data-package-options]'), refreshNote = find('[data-refresh-note]');
+    if (packageOptions) packageOptions.hidden = packageOptions.disabled = isRefresh;
+    if (refreshNote) refreshNote.hidden = !isRefresh;
+    if (project !== 'redesign' || value('package')) showError('package', '');
     const pairs = [
-      ['[data-current-site]', 'current_site', value('project_type') === 'redesign'],
+      ['[data-current-site]', 'current_site', ['redesign', 'website_refresh'].includes(project)],
       ['[data-addons-other]', 'addons_other', checked('addons[]').includes('Other')]
     ];
     for (const [selector, name, show] of pairs) {
@@ -651,6 +661,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     const control = field(name);
     if (!control || control.disabled) return '';
     const raw = value(name);
+    if (name === 'package' && value('project_type') === 'redesign' && !raw) return 'Elige un paquete para la reconstrucción o selecciona «No estoy seguro».';
     if (!raw && required[name]) return required[name];
     if (name === 'email' && (control.validity?.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))) return 'Escribe un correo electrónico válido.';
     if (name === 'current_site' && raw && !normalizeSite(raw)) return 'Escribe la dirección de un sitio web, por ejemplo ejemplo.com.';
@@ -667,7 +678,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
       const row = document.createElement('div');
       const term = document.createElement('dt'), detail = document.createElement('dd');
       const parts = keys.map(name => {
-        const selected = fields(name).filter(control => !control.disabled && control.value.trim() && (!matchesRadio(control) || control.checked));
+        const selected = fields(name).filter(control => !control.matches(':disabled') && control.value.trim() && (!matchesRadio(control) || control.checked));
         return selected.length ? selected.map(labelText).join(', ') : '';
       }).filter(Boolean);
       if (stepNumber === 1 && context.length) parts.push(...context);
@@ -711,7 +722,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   }
   function valid(onlyStep) {
     let invalid;
-    for (const name of ['project_type', 'current_site', 'name', 'email', 'details']) {
+    for (const name of ['project_type', 'current_site', 'package', 'name', 'email', 'details']) {
       if (onlyStep && sectionFor(name) !== onlyStep) continue;
       const error = errorFor(name);
       showError(name, error);

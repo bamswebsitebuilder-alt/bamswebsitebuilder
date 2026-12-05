@@ -8,16 +8,6 @@ body.login-page:has(.bam-account) > :is(.site-header, .menu-overlay, .mobile-men
 }
 
 body.login-page .bam-account {
-  --account-canvas: #161513;
-  --account-card: #22201e;
-  --account-field: #171614;
-  --account-text: #faf6ed;
-  --account-muted: #c4bcb1;
-  --account-line: #84796a;
-  --account-link: #f4cf79;
-  --account-primary: #f1c66d;
-  --account-focus: #f1c66d;
-  --account-glow: #30271b;
   display: grid;
   grid-template-rows: auto 1fr;
   align-items: center;
@@ -26,21 +16,9 @@ body.login-page .bam-account {
   min-height: 100svh;
   margin: 0;
   padding: 16px clamp(16px, 5vw, 72px) clamp(24px, 7vh, 72px) !important;
-  background: radial-gradient(ellipse at 50% 28%, var(--account-glow), transparent 70%), var(--account-canvas) !important;
-  color: var(--account-text);
+  background: radial-gradient(ellipse at 50% 28%, var(--design-glow), transparent 70%), var(--design-canvas) !important;
+  color: var(--design-ink);
   font-family: system-ui, sans-serif;
-}
-
-html[data-theme="light"] body.login-page .bam-account {
-  --account-canvas: #f7f4ee;
-  --account-card: #fffdf8;
-  --account-field: #fff;
-  --account-text: #252019;
-  --account-muted: #5f564b;
-  --account-line: #8b8072;
-  --account-link: #714800;
-  --account-focus: #885800;
-  --account-glow: #efe3cc;
 }
 
 .bam-account-nav {
@@ -52,12 +30,12 @@ html[data-theme="light"] body.login-page .bam-account {
 }
 
 body.login-page .bam-account :is(a, .bam-account-link) {
-  color: var(--account-link) !important;
+  color: var(--bam-brand-accent) !important;
   text-underline-offset: 3px;
 }
 
 body.login-page .bam-account :is(a, button, input):focus-visible {
-  outline: 2px solid var(--account-focus) !important;
+  outline: 2px solid var(--bam-brand-accent) !important;
   outline-offset: 3px !important;
 }
 
@@ -76,9 +54,9 @@ body.login-page .bam-account :is(a, button, input):focus-visible {
   min-width: 0;
   justify-self: center;
   padding: clamp(20px, 5vw, 40px);
-  border: 1px solid color-mix(in srgb, var(--account-line) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--design-line) 55%, transparent);
   border-radius: 20px;
-  background: var(--account-card);
+  background: var(--design-panel);
   box-shadow: 0 18px 56px #0002;
 }
 
@@ -86,7 +64,7 @@ body.login-page .bam-account :is(a, button, input):focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--account-text);
+  color: var(--design-ink);
   font-size: 1.15rem;
   font-weight: 800;
   line-height: 1;
@@ -117,7 +95,7 @@ body.login-page .bam-account :is(a, button, input):focus-visible {
 
 body.login-page .bam-account h1 {
   margin: 24px 0 8px;
-  color: var(--account-text) !important;
+  color: var(--design-ink) !important;
   font-size: clamp(1.9rem, 5vw, 2.55rem);
   line-height: 1.12;
   letter-spacing: -.035em;
@@ -125,7 +103,7 @@ body.login-page .bam-account h1 {
 
 body.login-page .bam-account :is(.bam-account-description, .bam-account-help) {
   margin: 0;
-  color: var(--account-muted) !important;
+  color: var(--design-muted) !important;
   font-size: .95rem;
   line-height: 1.55;
 }
@@ -147,10 +125,10 @@ body.login-page .bam-account :is(.bam-account-primary, .bam-account-secondary) {
   align-items: center;
   min-height: 50px;
   padding: 10px 16px;
-  border: 1px solid var(--account-primary);
+  border: 1px solid var(--bam-brand-action);
   border-radius: 10px;
-  background: var(--account-primary);
-  color: #211606 !important;
+  background: var(--bam-brand-action);
+  color: var(--bam-brand-on-action) !important;
   font: 750 1rem/1.3 system-ui, sans-serif;
   text-align: center;
   text-decoration: none;
@@ -158,9 +136,9 @@ body.login-page .bam-account :is(.bam-account-primary, .bam-account-secondary) {
 }
 
 body.login-page .bam-account .bam-account-secondary {
-  border-color: var(--account-line);
+  border-color: var(--design-line);
   background: transparent;
-  color: var(--account-text) !important;
+  color: var(--design-ink) !important;
 }
 
 body.login-page .bam-account :is(.bam-account-primary, .bam-account-secondary):hover {
@@ -182,7 +160,7 @@ body.login-page .bam-account :is(.bam-account-primary, .bam-account-secondary):h
 
 body.login-page .bam-account-form-heading h2 {
   margin: 0;
-  color: var(--account-text) !important;
+  color: var(--design-ink) !important;
   font-size: 1.25rem;
   line-height: 1.3;
 }
@@ -198,17 +176,17 @@ body.login-page .bam-account-form-heading h2 {
 }
 
 body.login-page .bam-account .auth-form label {
-  color: var(--account-text) !important;
+  color: var(--design-ink) !important;
   font-size: .9rem;
 }
 
 body.login-page .bam-account .auth-form input:not([type="checkbox"]) {
   min-height: 50px;
   padding: 10px 12px;
-  border: 1px solid var(--account-line) !important;
+  border: 1px solid var(--design-line) !important;
   border-radius: 8px !important;
-  background: var(--account-field) !important;
-  color: var(--account-text) !important;
+  background: var(--design-raised) !important;
+  color: var(--design-ink) !important;
   font-size: 1rem;
 }
 
@@ -220,7 +198,7 @@ body.login-page .bam-account .password-toggle {
   min-height: 44px;
   min-width: 68px;
   right: 4px;
-  color: var(--account-link) !important;
+  color: var(--bam-brand-accent) !important;
   font-size: .83rem;
 }
 
@@ -238,7 +216,7 @@ body.login-page .bam-account .password-toggle {
   width: 19px;
   height: 19px;
   flex: 0 0 19px;
-  accent-color: var(--account-focus);
+  accent-color: var(--bam-brand-accent);
 }
 
 .bam-account .form-alert {
@@ -249,7 +227,7 @@ body.login-page .bam-account .password-toggle {
 body.login-page .bam-account .bam-account-help {
   margin-top: 14px;
   padding-top: 8px;
-  border-top: 1px solid color-mix(in srgb, var(--account-line) 45%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--design-line) 45%, transparent);
   text-align: center;
 }
 

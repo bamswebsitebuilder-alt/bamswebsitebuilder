@@ -96,6 +96,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   place-items: center;
   font-size: 10px;
   font-weight: 900;
+  color: #141414;
   background: var(--danger);
   border: 2px solid var(--bg);
   border-radius: 999px;

@@ -65,7 +65,17 @@ html[data-theme="light"] main .bam-portfolio {
 }
 
 html[data-theme="light"] .bam-portfolio .browser-bar {
-  background: var(--bam-panel-2, #f6efe2);
+  background: var(--bam-brand-raised);
+}
+
+html[data-theme="light"] main .bam-portfolio .cta {
+  background: var(--bam-brand-panel);
+  border-color: var(--bam-brand-rule);
+}
+
+html[data-theme="light"] body main .bam-portfolio .cta .button:not(.primary) {
+  color: var(--bam-brand-ink) !important;
+  border-color: var(--bam-brand-rule);
 }
 
 html[data-theme="light"] .bam-portfolio .address {
@@ -119,4 +129,22 @@ html[data-theme="light"] body .personal-preview-dialog .preview-view-switch butt
 html[data-theme="light"] body .personal-preview-dialog .preview-view-switch button[aria-pressed="true"] {
   background: var(--bam-gold, #765300) !important;
   color: #fff !important;
+}
+
+html[data-theme="light"] main.templates-page {
+  background: var(--bam-brand-canvas);
+  color: var(--bam-brand-ink);
+}
+
+html[data-theme="light"] .templates-page :is(.template-process, .process-step) {
+  background: var(--bam-brand-panel);
+  border-color: var(--bam-brand-rule);
+}
+
+html[data-theme="light"] .templates-page :is(.template-filter-summary, .process-step p, .template-price span, .template-price small) {
+  color: var(--bam-brand-muted);
+}
+
+html[data-theme="light"] .templates-page :is(.templates-eyebrow, .template-category, .template-price strong) {
+  color: var(--bam-brand-ink);
 }

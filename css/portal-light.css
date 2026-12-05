@@ -1,26 +1,26 @@
 /* Readable auth and workspace states in the public site's light theme. */
 html[data-theme="light"] .auth-page :is(.auth-form label, .check-label) {
-  color: var(--bam-text, #20201d) !important;
+  color: var(--bam-text, #141414) !important;
 }
 
 html[data-theme="light"] .auth-page .auth-form :is(input:not([type="checkbox"]), textarea, select),
 html[data-theme="light"] body:is(.client-portal-page, .admin-dashboard-page)
   main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
-  background: var(--bam-panel, #fffdf8) !important;
-  color: var(--bam-text, #20201d) !important;
-  border-color: #8b806a !important;
+  background: var(--bam-panel, #f7f7f7) !important;
+  color: var(--bam-text, #141414) !important;
+  border-color: #737373 !important;
 }
 
 html[data-theme="light"] .auth-page :is(input, textarea)::placeholder,
 html[data-theme="light"] body:is(.client-portal-page, .admin-dashboard-page)
   main :is(input, textarea)::placeholder {
-  color: var(--bam-muted, #514d44) !important;
+  color: var(--bam-muted, #4b4b4b) !important;
   opacity: 1;
 }
 
 html[data-theme="light"] :is(.auth-page, .client-portal-page, .admin-dashboard-page)
   :is(.form-alert, .portal-file-status, .admin-photo-status, .portal-message-status[data-type], .admin-status[data-type]) {
-  color: var(--bam-muted, #514d44) !important;
+  color: var(--bam-muted, #4b4b4b) !important;
 }
 
 html[data-theme="light"] :is(.auth-page, .client-portal-page, .admin-dashboard-page)
@@ -40,29 +40,29 @@ html[data-theme="light"] :is(.auth-page, .client-portal-page, .admin-dashboard-p
 
 html[data-theme="light"] .client-portal-page :is(.portal-file-item, .file-row, .invoice-row, .message-row,
   .support-row, .portal-empty, .message-thread, .profile-photo-editor) {
-  background: var(--bam-panel-2, #f6efe2);
-  color: var(--bam-text, #20201d);
-  border-color: var(--bam-border, #b7a57c);
+  background: var(--bam-panel-2, #efefef);
+  color: var(--bam-text, #141414);
+  border-color: var(--bam-border, #737373);
 }
 
 html[data-theme="light"] .client-portal-page :is(.portal-file-item:hover, .portal-file-picker:hover, .portal-file-picker:focus-within) {
-  background: #f3e7cc;
-  color: var(--bam-text, #20201d);
-  border-color: var(--bam-gold, #765300);
+  background: #efefef;
+  color: var(--bam-text, #141414);
+  border-color: var(--bam-gold, #141414);
 }
 
 html[data-theme="light"] .client-portal-page
   :is(.portal-file-name, .portal-file-item strong, .stat-card strong, .section-subtitle),
 html[data-theme="light"] .admin-dashboard-page .admin-stat-card:not(.bam-metric) strong,
 html[data-theme="light"] .admin-dashboard-page .admin-header-actions .admin-photo-button {
-  color: var(--bam-text, #20201d) !important;
+  color: var(--bam-text, #141414) !important;
 }
 
 html[data-theme="light"] .client-portal-page #upload-file-button:disabled {
   opacity: 1;
-  background: #eee7da !important;
-  color: #514d44 !important;
-  border-color: #9e937d !important;
+  background: #efefef !important;
+  color: #4b4b4b !important;
+  border-color: #737373 !important;
 }
 
 html[data-theme="light"] .client-portal-page .portal-toast,
@@ -71,13 +71,13 @@ html[data-theme="light"] .client-portal-page .portal-logout:hover {
 }
 
 html[data-theme="light"] body:is(.client-portal-page, .admin-dashboard-page) .hosting-workspace {
-  --hosting-text: var(--bam-text, #20201d);
-  --hosting-muted: var(--bam-muted, #514d44);
-  --hosting-accent: var(--bam-gold, #765300);
+  --hosting-text: var(--bam-text, #141414);
+  --hosting-muted: var(--bam-muted, #4b4b4b);
+  --hosting-accent: var(--bam-gold, #141414);
 }
 
 html[data-theme="light"] .admin-dashboard-page .admin-menu-toggle span {
-  background: var(--bam-text, #20201d);
+  background: var(--bam-text, #141414);
 }
 
 html[data-theme="light"] .admin-dashboard-page .bam-ucm-stats .bam-metric {
@@ -120,12 +120,12 @@ html[data-theme="light"] .admin-dashboard-page .bam-metric > small {
 
 html[data-theme="light"] .admin-dashboard-page
   :is(.bam-ucm-submetrics > div, .bam-ucm-alert-empty, .bam-ucm-empty, .bam-crm-filter-count) {
-  color: var(--bam-muted, #514d44);
+  color: var(--bam-muted, #4b4b4b);
 }
 
 html[data-theme="light"] .admin-dashboard-page
   :is(.bam-ucm-submetrics strong, .bam-ucm-text-action, .bam-ucm-alert-mark, .bam-ucm-quick-grid button span) {
-  color: var(--bam-gold, #765300);
+  color: var(--bam-gold, #141414);
 }
 
 html[data-theme="light"] .admin-dashboard-page .bam-ucm-stage {

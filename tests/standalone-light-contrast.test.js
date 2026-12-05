@@ -13,17 +13,29 @@ function contrast(a,b) {
   const pair = [luminance(a),luminance(b)].sort((x,y) => y-x);
   return (pair[0]+.05)/(pair[1]+.05);
 }
-test('standalone pages honor light preference without overriding dark or default appearance', () => {
+test('standalone pages use the shared dark default and honor a saved light theme', () => {
   for (const path of ['package-quiz.html','websites-for-barbers-clearwater.html','websites-for-contractors-tampa.html']) {
     const html = read(path);
-    const setup = html.match(/<script>([^<]+bam-theme[^<]+)<\/script>/);
-    assert.ok(setup,path);
+    assert.match(html, /<script src="\/js\/theme-init\.js\?[^"]+"><\/script>/, path);
     assert.match(html,/href="\/css\/light-standalone\.css\?/);
-    for (const theme of [null,'dark','light']) {
-      const dataset = {};
-      runInNewContext(setup[1],{document:{documentElement:{dataset}},localStorage:{getItem:()=>theme}});
-      assert.equal(dataset.theme,theme === 'light' ? 'light' : undefined);
-    }
+  }
+  const setup = read('js/theme-init.js').split('/* Metricool')[0];
+  for (const savedTheme of [null, 'dark', 'light', 'unknown', undefined]) {
+    const root = {dataset: {}, style: {}};
+    const meta = {};
+    const window = {};
+    const document = {documentElement: root, querySelector: () => meta};
+    const localStorage = {getItem() {
+      if (savedTheme === undefined) throw new Error('Storage unavailable');
+      return savedTheme;
+    }};
+    runInNewContext(setup, {document, localStorage, window});
+    const expected = savedTheme === 'light' ? 'light' : 'dark';
+    assert.equal(root.dataset.theme, expected);
+    assert.equal(root.style.colorScheme, expected);
+    assert.equal(meta.content, expected === 'light' ? '#ffffff' : '#090909');
+    window.bamApplyTheme('light');
+    assert.equal(meta.content, '#ffffff');
   }
 });
 test('light palette text and domain badge labels meet 4.5:1', () => {

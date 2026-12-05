@@ -40,14 +40,14 @@ test('admin return links preserve language and panel only for administrator acco
   }
 });
 
-test('initial agreement links and later hash changes select the matching panel', () => {
+test('retired agreements bookmarks open Billing; ordinary hash navigation still works', () => {
   const handlers = {};
   const element = (id, panel) => ({id, dataset:{panel:id}, active:false,
     classList:{contains:name => panel && name === 'portal-panel', toggle(name,value){ if(name === 'active') this.active=value; }},
     setAttribute(){}, addEventListener(){}
   });
-  const panels = ['dashboard','agreements'].map(id=>element(id,true));
-  const buttons = ['dashboard','agreements'].map(id=>element(id,false));
+  const panels = ['dashboard','billing'].map(id=>element(id,true));
+  const buttons = ['dashboard','billing'].map(id=>element(id,false));
   const location = {hash:'#agreements'};
   const context = {location, history:{replaceState(_a,_b,hash){location.hash=hash;}},
     window:{addEventListener(type,fn){handlers[type]=fn;}},
@@ -59,6 +59,7 @@ test('initial agreement links and later hash changes select the matching panel',
   vm.runInNewContext(readFileSync(new URL('../js/portal.js',import.meta.url),'utf8'),context);
   handlers.ready();
   assert.equal(panels[1].classList.active,true);
+  assert.equal(location.hash,"#billing");
   location.hash='#dashboard'; handlers.hashchange();
   assert.equal(panels[0].classList.active,true);
   assert.equal(panels[1].classList.active,false);

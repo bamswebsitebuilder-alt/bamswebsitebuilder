@@ -8,7 +8,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const navLinks = [...document.querySelectorAll(".main-nav .nav-links a[href^='#']")];
     const isSpanish = document.documentElement.lang.toLowerCase().startsWith("es");
 
-    const setMenu = (open) => {
+    const returnLink = document.querySelector("[data-template-return]");
+    const fromTemplates = new URLSearchParams(location.search).get("from") === "templates";
+    if (returnLink && window.top === window && fromTemplates) {
+        returnLink.hidden = false;
+        // Preserve the return affordance if the visitor switches the demo language.
+        document.querySelectorAll('a[href="/blend-lab"], a[href="/blend-lab/es"]').forEach((link) => {
+            const destination = new URL(link.href);
+            destination.searchParams.set("from", "templates");
+            link.href = destination.pathname + destination.search;
+        });
+    }
+
+    const mobile = window.matchMedia("(max-width: 820px)");
+    const setMenu = (open, restoreFocus = false) => {
+        open = open && mobile.matches;
         if (!menuButton || !navigation) return;
 
         navigation.classList.toggle("open", open);
@@ -25,8 +39,11 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         overlay?.setAttribute("aria-hidden", String(!open));
 
+        navigation.inert = mobile.matches && !open;
         if (open) {
-            window.setTimeout(() => closeButton?.focus(), 50);
+            closeButton?.focus();
+        } else if (restoreFocus && mobile.matches) {
+            menuButton.focus();
         }
     };
 
@@ -34,18 +51,25 @@ document.addEventListener("DOMContentLoaded", () => {
         setMenu(!navigation?.classList.contains("open"));
     });
 
-    closeButton?.addEventListener("click", () => setMenu(false));
-    overlay?.addEventListener("click", () => setMenu(false));
+    closeButton?.addEventListener("click", () => setMenu(false, true));
+    overlay?.addEventListener("click", () => setMenu(false, true));
 
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
-            setMenu(false);
-            closeLightbox();
+            if (navigation?.classList.contains("open")) setMenu(false, true);
+            if (lightbox?.classList.contains("open")) closeLightbox();
         }
     });
 
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 820) setMenu(false);
+    mobile.addEventListener("change", () => setMenu(false));
+    setMenu(false);
+    navigation?.querySelectorAll(".drawer-cta, .nav-drawer-logo").forEach(link => link.addEventListener("click", () => setMenu(false)));
+    navigation?.addEventListener("keydown", event => {
+        if (event.key !== "Tab" || !navigation.classList.contains("open")) return;
+        const items = [...navigation.querySelectorAll("a[href],button:not([disabled])")].filter(el => el.getClientRects().length);
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     });
 
     navLinks.forEach((link) => {
@@ -139,8 +163,10 @@ document.addEventListener("DOMContentLoaded", () => {
         body.classList.remove("menu-open");
     }
 
-    document.querySelectorAll(".gallery-item img, .gallery-grid > img").forEach((image) => {
-        image.addEventListener("click", () => {
+    document.querySelectorAll(".gallery-item, .gallery-grid > img").forEach((item) => {
+        item.addEventListener("click", () => {
+            const image = item.matches("img") ? item : item.querySelector("img");
+            if (!image) return;
             if (!lightboxImage) return;
             lightboxImage.src = image.currentSrc || image.src;
             lightboxImage.alt = image.alt || "";

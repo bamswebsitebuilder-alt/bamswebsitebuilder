@@ -31,6 +31,7 @@ function openPage({ installed = true, ios = true, pathname = '/prices', lang = '
     referrer, body, readyState: loading ? 'loading' : 'complete',
     documentElement: { lang, dataset: {}, style: {} },
     createElement: make,
+    querySelector: (selector) => selector === 'meta[name="theme-color"]' ? (document.themeColor ??= {}) : null,
     getElementById: (id) => rows.find((row) => row.id === id),
     head: { append: (node) => head.push(node), appendChild: (node) => head.push(node) },
     addEventListener(name, callback) { listeners[name] = callback; }
@@ -50,7 +51,7 @@ function openPage({ installed = true, ios = true, pathname = '/prices', lang = '
   window.top = framed ? {} : window;
   runInNewContext(source, { window, document, location, history, navigator, URL,
     localStorage: { getItem: () => theme } });
-  return { rows, document, events, listeners,
+  return { rows, document, events, listeners, head,
     get label() { return rows[0]?.children[0].children[1].textContent; },
     get href() { return rows[0]?.children[0].href; },
     click(options = {}) {
@@ -105,5 +106,23 @@ test('the shared skip link stays before the standalone Back control', () => {
   for (const skipClass of ['site-skip-link', 'skip-link', 'skip-to-content']) {
     const app = openPage({ skipClass });
     assert.deepEqual(app.rows.map(({ id }) => id), ['skip', 'bam-app-back-bar']);
+  }
+});
+
+test('current dark default, saved light, and copyright bootstrap all survive', () => {
+  for (const [saved, expected, color] of [[null, 'dark', '#090909'], ['light', 'light', '#ffffff']]) {
+    const app = openPage({ installed: false, theme: saved });
+    assert.equal(app.document.documentElement.dataset.theme, expected);
+    assert.equal(app.document.documentElement.style.colorScheme, expected);
+    assert.equal(app.document.themeColor.content, color);
+    assert.ok(app.head.some(node => node.src === '/js/copyright-year.js'));
+  }
+});
+
+test('site worker refreshes the current theme, navigation and copyright scripts', () => {
+  const worker = readFileSync(new URL('../service-worker.js', require('node:url').pathToFileURL(__filename)), 'utf8');
+  const assets = worker.match(/const FRESH_THEME_ASSETS = new Set\(\[([\s\S]*?)\]\)/)?.[1] || '';
+  for (const path of ['/js/theme-init.js', '/js/copyright-year.js', '/js/navigation.js', '/css/site-upgrades.css', '/js/cookie-consent.js']) {
+    assert.ok(assets.includes("'" + path + "'"), path);
   }
 });

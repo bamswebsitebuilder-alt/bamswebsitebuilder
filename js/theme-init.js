@@ -1,12 +1,25 @@
-/* Apply the saved appearance before page styles render. */
+/* Apply the saved appearance before page styles render. Default to dark. */
 (() => {
+  let theme = 'dark';
   try {
-    const theme = localStorage.getItem('bam-theme') === 'light' ? 'light' : 'dark';
+    if (localStorage.getItem('bam-theme') === 'light') theme = 'light';
+  } catch {
+    // Use the default when browser storage is unavailable.
+  }
+
+  const applyTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-  } catch {
-    // Existing page controls still work when browser storage is unavailable.
-  }
+    let browserColor = document.querySelector('meta[name="theme-color"]');
+    if (!browserColor) {
+      browserColor = document.createElement('meta');
+      browserColor.name = 'theme-color';
+      document.head.append(browserColor);
+    }
+    browserColor.content = theme === 'light' ? '#ffffff' : '#090909';
+  };
+  window.bamApplyTheme = applyTheme;
+  applyTheme(theme);
 })();
 
 /* Metricool website analytics: load once without blocking page rendering. */
@@ -22,6 +35,15 @@
     }
   };
   document.head.appendChild(tracker);
+})();
+
+// Share the footer updater without depending on the host site's layout or analytics.
+(() => {
+  if (document.getElementById('bam-copyright-year-script')) return;
+  const script = document.createElement('script');
+  script.id = 'bam-copyright-year-script';
+  script.src = '/js/copyright-year.js';
+  document.head.append(script);
 })();
 
 

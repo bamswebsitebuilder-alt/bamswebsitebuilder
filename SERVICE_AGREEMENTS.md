@@ -2,7 +2,9 @@
 
 Implemented against repository `bamswebsitebuilder-alt/bamswebsitebuilder`, starting at `04611b7`, on branch `client-service-agreements`. The agreement workflow and Firebase rules were deployed after the owner's authorization, followed by matching portal icons. The Jotform API update adds administrator-only submission review. No real agreement was submitted or marked signed during development.
 
-## Operating the workflow
+**Retired from both portals.** The live UI no longer loads the assignment or signing module. Existing records and signed PDFs remain in Firestore and Jotform is unchanged. Quotes, receipts, and the existing payment approvals stay under Billing. The documentation below describes the historical workflow, not current portal instructions.
+
+## Historical workflow
 
 1. Sign in as an existing administrator and open **Client Agreements**. The original Projects → Client quotes and agreements workflow remains separate and continues to govern existing quote acceptance/payment dependencies.
 2. Choose a client, review the actual embedded Jotform and select **Assign form**. An optional recipient-specific invitation link overrides the configured form. There are no separate agreement-text, scope or pricing fields in the assignment screen; the client completes those within Jotform. Assignment does not sign anything or collect payment.

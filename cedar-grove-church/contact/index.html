@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A standalone website concept for Cedar Grove Baptist Church, presented by BAM’S Website Builder™.">
+  <meta name="theme-color" content="#091421">
+  <title>Contact | Cedar Grove Baptist Church Demo</title>
+  <link rel="icon" href="/cedar-grove-church/assets/mark.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="/cedar-grove-church/styles.css">
+  <script src="/cedar-grove-church/app.js" defer></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 44 50"><path d="M5 45V23a17 17 0 0 1 34 0v22M10 45V23a12 12 0 0 1 24 0v22M2 45h40M22 13v27m-7-19h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16m-11 5h6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 4.6 12.6a4.7 4.7 0 0 1 6.7-6.7l.7.7.7-.7a4.7 4.7 0 0 1 6.7 6.7Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <div class="utility-schedule">
+        <strong id="sample-schedule"><svg class="icon"><use href="#i-calendar"/></svg> Sample schedule</strong>
+        <ul aria-labelledby="sample-schedule">
+          <li>Sunday 9:00 AM</li>
+          <li>Sunday 11:00 AM</li>
+          <li>Wednesday 7:00 PM</li>
+          <li>Saturday 6:00 PM</li>
+        </ul>
+      </div>
+      <nav class="utility-actions" aria-label="Quick links">
+        <a href="/cedar-grove-church/give-online/"><svg class="icon"><use href="#i-heart"/></svg> Give Online</a>
+        <a href="/cedar-grove-church/watch-live/"><svg class="icon"><use href="#i-play"/></svg> Watch Live</a>
+      </nav>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-shell wrap">
+      <a class="brand" href="/cedar-grove-church/" aria-label="Cedar Grove Baptist Church home">
+        <svg class="mark"><use href="#i-mark"/></svg>
+        <span><strong>Cedar Grove</strong><small>Baptist Church</small></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/cedar-grove-church/">Home</a>
+        <a href="/cedar-grove-church/about/">About</a>
+        <a href="/cedar-grove-church/ministries/">Ministries</a>
+        <a href="/cedar-grove-church/messages/">Messages</a>
+        <a href="/cedar-grove-church/contact/" aria-current="page">Contact</a>
+        <a class="button button-outline nav-visit" href="/cedar-grove-church/plan-a-visit/">Plan a Visit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="wrap page-intro">
+        <p class="eyebrow line-label">Get in Touch</p>
+        <h1>Contact <em>Cedar Grove.</em></h1>
+        <p class="hero-description">Send a sample note to see how the contact form works.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap reading-layout">
+        <div class="reveal"><p class="eyebrow line-label">Contact Information</p><h2>We’d love to <em>hear from you.</em></h2><p>Placeholder · Church email address and phone number are pending confirmation.</p></div>
+        <div class="content-panel reveal">
+          <h3>Demo Contact Form</h3>
+          <p>Use sample details to try this form. Submissions stay on this page and are never sent to the church.</p>
+          <form class="demo-form" data-form="contact">
+            <label>Name<input name="name" required maxlength="100" placeholder="Sample name"></label>
+            <label>Email<input type="email" name="email" required maxlength="254" placeholder="name@example.com"></label>
+            <label>Message<textarea name="message" rows="4" required maxlength="2000" placeholder="Write a sample message"></textarea></label>
+            <button class="button button-dark" type="submit" disabled>Preview Submission</button>
+            <p class="form-status" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <a class="brand" href="/cedar-grove-church/" aria-label="Cedar Grove Baptist Church home"><svg class="mark"><use href="#i-mark"/></svg><span><strong>Cedar Grove</strong><small>Baptist Church</small></span></a>
+      <nav aria-label="Footer navigation"><a href="/cedar-grove-church/about/">About</a><a href="/cedar-grove-church/ministries/">Ministries</a><a href="/cedar-grove-church/plan-a-visit/">Plan a Visit</a><a href="/cedar-grove-church/contact/">Contact</a><a href="/templates?industry=retail#bt-catalog">Back to Templates</a></nav>
+    </div>
+    <div class="wrap footer-bottom"><span>Independent website demo · Illustrative imagery and sample content</span><span>© <span id="copyright-year">2026</span> <strong>BAM’S Website Builder™</strong></span></div>
+  </footer>
+
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <button class="dialog-close icon-button" type="button" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button>
+      <p class="eyebrow" id="dialog-label"></p>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+
+</body>
+</html>

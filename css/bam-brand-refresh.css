@@ -161,7 +161,8 @@ html body main:is(#main-content,#main,main) .process-number {
 html body .studio-header .studio-brand b {
   font-family: var(--bam-heading-font);
 }
-html body main:is(#main-content,#main,main) :is(.studio-hero .eyebrow, .headless .eyebrow) {
+html:not([data-theme="light"]) body main:is(#main-content,#main,main) .studio-hero .eyebrow,
+html body main:is(#main-content,#main,main) .headless .eyebrow {
   color: #F7F7F7;
 }
 
@@ -259,7 +260,6 @@ html[data-theme] body main.checkout-main {
   --selected: var(--bam-brand-raised);
 }
 
-/* The Contact sidebar is always dark, independent of the form theme. */
 html[data-theme] body main:is(#main-content,#main,main) .bam-contact {
   --paper: var(--bam-brand-canvas);
   --white: var(--bam-brand-panel);
@@ -267,7 +267,7 @@ html[data-theme] body main:is(#main-content,#main,main) .bam-contact {
   --accent: var(--bam-brand-accent);
   --selected: var(--bam-brand-raised);
 }
-html body main:is(#main-content,#main,main) .bam-contact :is(.bc-aside,.bc-intro,.bc-local) {
+html:not([data-theme="light"]) body main:is(#main-content,#main,main) .bam-contact :is(.bc-aside,.bc-intro,.bc-local) {
   background: #1A1A1A !important;
   --bam-brand-accent: #F7F7F7;
   --bam-brand-action: #FFFFFF;
@@ -275,7 +275,18 @@ html body main:is(#main-content,#main,main) .bam-contact :is(.bc-aside,.bc-intro
   --bam-brand-action-hover: #E5E5E5;
 }
 html body main .bam-contact :is(.bc-outline,.bc-founder,.bc-timeline span) { border-color: #777; }
-html body main .bam-contact .bc-local .bc-email { color: #F7F7F7 !important; }
+html:not([data-theme="light"]) body main .bam-contact .bc-local .bc-email { color: #F7F7F7 !important; }
+html[data-theme="light"] body main .bam-contact :is(.bc-aside,.bc-intro,.bc-local) {
+  background: var(--bam-brand-panel) !important;
+  color: var(--bam-brand-ink);
+}
+html[data-theme="light"] body main:is(#main-content,#main,main) .bam-contact
+  :is(.bc-intro h1,.bc-local h2,.bc-email,.bc-founder strong,.bc-aside .bc-outline) {
+  color: var(--bam-brand-ink) !important;
+}
+html[data-theme="light"] body main .bam-contact :is(.bc-reply,.bc-local li,.bc-local p,.bc-founder small) {
+  color: var(--bam-brand-muted) !important;
+}
 
 /* Retain the founder section and project photographs without tinting image content. */
 html body main:is(#main-content,#main,main) .founder-preview .home-button-secondary {
@@ -321,7 +332,7 @@ html[data-theme] body :is(.site-header,.mobile-menu) :is(a,button,summary):focus
 }
 
 html[data-theme] body .site-header .header-container .brand-text :is(strong,small),
-html[data-theme] body .site-header .desktop-language a,
+html[data-theme] body .site-header .desktop-language :is(a, span),
 html[data-theme] body .site-header .desktop-navigation :is(.active,[aria-current],summary):not(.nav-cta,.nav-book-call) {
   color: var(--bam-brand-ink) !important;
 }
@@ -337,10 +348,11 @@ html[data-theme] body main:is(#main-content,#main,main) :is(.hero-trust span,.pe
   background: var(--bam-brand-panel) !important;
 }
 
-html body main:is(#main-content,#main,main) .studio-hero {
+html:not([data-theme="light"]) body main:is(#main-content,#main,main) .studio-hero {
   background: radial-gradient(ellipse at 80% 15%, #2A2A2A, transparent 60%), #111 !important;
 }
-html body main:is(#main-content,#main,main) :is(.studio-hero h1 em, .headless .gold, .headless .eyebrow) {
+html:not([data-theme="light"]) body main:is(#main-content,#main,main) .studio-hero h1 em,
+html body main:is(#main-content,#main,main) .headless :is(.gold,.eyebrow) {
   color: #F7F7F7 !important;
 }
 
@@ -365,6 +377,15 @@ html[data-theme] body main#main-content .founder-preview .founder-preview-inner 
 }
 html[data-theme] body main#main-content .founder-preview .founder-preview-copy {
   background: #1A1A1A !important;
+}
+html[data-theme="light"] body main#main-content .founder-preview :is(.founder-preview-inner,.founder-preview-copy) {
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
+  color: var(--bam-brand-ink) !important;
+}
+html[data-theme="light"] body main#main-content .founder-preview .home-button-secondary {
+  color: var(--bam-brand-ink) !important;
+  border-color: var(--bam-brand-rule) !important;
 }
 html[data-theme="dark"] body.polished-home main#main-content :is(
   [aria-labelledby="featured-work-title"], [aria-labelledby="home-delivery-title"], [aria-labelledby="home-faq-title"]

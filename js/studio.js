@@ -222,7 +222,8 @@ ${image ? `<img referrerpolicy="no-referrer" src="${image}" alt="${text('alt')}"
 </section>
 ${services ? `<section id="services"><h2>Services</h2><div class="services">${services}</div></section>` : ''}
 </main>
-<footer><div class="wrap">${name}</div></footer>
+<footer><div class="wrap">&copy; <span data-copyright-year>${new Date().getFullYear()}</span> ${name}</div></footer>
+${preview ? '' : '<script>document.querySelector("[data-copyright-year]").textContent = new Date().getFullYear();</script>'}
 </body>
 </html>`;
 }

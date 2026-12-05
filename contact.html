@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=20260918-1">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=20260918-1">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=20260918-1">
-<link rel="manifest" href="/site.webmanifest?v=20260918-1">
+<link rel="manifest" href="/site.webmanifest?v=20261205-dark">
 <meta content="Contact BAM's Website Builder for a free professional website design quote." name="description"/>
 <title>Contact | BAM's Website Builder</title>
 
@@ -241,17 +241,19 @@
     <section data-step="1" aria-labelledby="bc-step-1">
      <h2 id="bc-step-1" data-step-heading tabindex="-1">What can I help you with?</h2>
      <fieldset class="bc-group"><legend>Project type <span class="bc-required">(required)</span></legend><div class="bc-grid"><label class="bc-choice "><input type="radio" name="project_type" value="new" required aria-describedby="bc-error-project_type"><span>New website</span><small>I don’t have a site yet</small></label>
-<label class="bc-choice "><input type="radio" name="project_type" value="redesign" required aria-describedby="bc-error-project_type"><span>Redesign</span><small>I have a site that needs a refresh</small></label>
+<label class="bc-choice "><input type="radio" name="project_type" value="redesign" required aria-describedby="bc-error-project_type"><span>Website Rebuild</span><small>I need to replace my existing site. Pick a package or ask for a recommendation.</small></label>
+<label class="bc-choice"><input type="radio" name="project_type" value="website_refresh" required aria-describedby="bc-error-project_type"><span>Website Refresh</span><small>BAM built my site. I want to update the look or a few pages.</small></label>
 <label class="bc-choice "><input type="radio" name="project_type" value="template" required aria-describedby="bc-error-project_type"><span>Use a template</span><small>I found a design I like</small></label>
 <label class="bc-choice "><input type="radio" name="project_type" value="unsure" required aria-describedby="bc-error-project_type"><span>Not sure yet</span><small>Help me figure it out</small></label></div><p id="bc-error-project_type" class="bc-error" data-error-for="project_type" role="alert" hidden></p></fieldset>
      <div class="bc-field" data-current-site><label for="bc-current_site">Current website</label><input id="bc-current_site" type="text" name="current_site" aria-describedby="bc-help-current_site bc-error-current_site" inputmode="url" autocomplete="url" maxlength="2048" placeholder="yourbusiness.com"><p id="bc-help-current_site" class="bc-help">You can leave off https://.</p><p id="bc-error-current_site" class="bc-error" data-error-for="current_site" role="alert" hidden></p></div>
     </section>
     <section data-step="2" aria-labelledby="bc-step-2">
      <h2 id="bc-step-2" data-step-heading tabindex="-1">Pick a starting point</h2>
-     <fieldset class="bc-group"><legend>Website package <span class="bc-required">(optional)</span></legend><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Starter</span><small>$250 · up to 3 pages</small></label>
+     <p class="bc-help" data-refresh-note hidden>No new package needed for a refresh. Just tell us what you want changed.</p>
+     <fieldset class="bc-group" data-package-options aria-describedby="bc-package-help"><legend>Website package</legend><p class="bc-help" id="bc-package-help">For a rebuild, choose a package or select “Not sure.” A refresh does not require a new package.</p><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Starter</span><small>$250 · up to 3 pages</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Business Website"><span>Business</span><small>$500 · up to 6 pages</small><small class="bc-tag">Most popular</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Premium Website"><span>Premium</span><small>$850 · up to 10 pages</small></label>
-<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>Not sure</span><small>Recommend one for me</small></label></div><a class="bc-compare" href="/prices#compare" target="_blank" rel="noopener">Compare packages <span class="bc-required">&nbsp;(new tab)</span></a></fieldset>
+<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>Not sure</span><small>Recommend one for me</small></label></div><a class="bc-compare" href="/prices#compare" target="_blank" rel="noopener">Compare packages <span class="bc-required">&nbsp;(new tab)</span></a><p id="bc-error-package" class="bc-error" data-error-for="package" role="alert" hidden></p></fieldset>
      <div class="bc-field" data-js-only hidden><label for="bc-template-search">Search templates</label><input id="bc-template-search" type="search" data-template-search autocomplete="off" placeholder="Try restaurant, dental, or Ember Sage" aria-controls="bc-template"><p class="bc-help" data-template-match-status aria-live="polite"></p></div>
      <div class="bc-field"><label for="bc-template">Template <span class="bc-required">(optional)</span></label><select id="bc-template" name="template"><option value="">No template — design something new</option><optgroup label="Home Services">
   <option value="Summit Roofing Co.">Summit Roofing Co.</option>
@@ -319,7 +321,6 @@
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="SEO"><span>SEO</span></label>
 <label class="bc-choice"><input type="checkbox" name="addons[]" value="Content updates"><span>Content updates</span></label>
 <label class="bc-choice"><input type="checkbox" name="addons[]" value="Sports team features"><span>Sports team features</span></label>
-<label class="bc-choice"><input type="checkbox" name="addons[]" value="Website redesign"><span>Website redesign</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Logo design"><span>Logo design</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Other"><span>Other</span></label></div></fieldset>
      <div class="bc-field" data-addons-other><label for="bc-addons_other">Other add-on</label><input id="bc-addons_other" type="text" name="addons_other" maxlength="150"></div>
@@ -389,7 +390,7 @@
   const params = new URLSearchParams(location.search);
   const incomingAddons = new Set(params.getAll('addons[]'));
   const requestedAddons = fields('addons[]').map(control => control.value).filter(value => incomingAddons.has(value));
-  const scopeKey = ['template','demo','package','plan','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600)
+  const scopeKey = ['template','demo','package','plan','project','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600)
     + (requestedAddons.length ? '\u001f' + JSON.stringify(requestedAddons) : '');
   const key = 'bam-contact-draft-v2';
   const draftAge = 30 * 60 * 1000;
@@ -458,6 +459,9 @@
   if (chosenOption) {
     setValues('template', [chosenOption.value]);
     setValues('project_type', ['template']);
+  } else {
+    const project = new URLSearchParams(location.search).get('project');
+    if (project === 'rebuild' || project === 'refresh') setValues('project_type', [project === 'rebuild' ? 'redesign' : 'website_refresh']);
   }
   if (requestedPackage) setValues('package', [requestedPackage]);
   if (requestedAddons.length) setValues('addons[]', requestedAddons);
@@ -485,8 +489,13 @@
   });
 
   function refreshConditional() {
+    const project = value('project_type'), isRefresh = project === 'website_refresh';
+    const packageOptions = find('[data-package-options]'), refreshNote = find('[data-refresh-note]');
+    if (packageOptions) packageOptions.hidden = packageOptions.disabled = isRefresh;
+    if (refreshNote) refreshNote.hidden = !isRefresh;
+    if (project !== 'redesign' || value('package')) showError('package', '');
     const pairs = [
-      ['[data-current-site]', 'current_site', value('project_type') === 'redesign'],
+      ['[data-current-site]', 'current_site', ['redesign', 'website_refresh'].includes(project)],
       ['[data-addons-other]', 'addons_other', checked('addons[]').includes('Other')]
     ];
     for (const [selector, name, show] of pairs) {
@@ -544,6 +553,7 @@
     const control = field(name);
     if (!control || control.disabled) return '';
     const raw = value(name);
+    if (name === 'package' && value('project_type') === 'redesign' && !raw) return 'Choose a package for your rebuild or select “Not sure.”';
     if (!raw && required[name]) return required[name];
     if (name === 'email' && (control.validity?.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))) return 'Enter a valid email address.';
     if (name === 'current_site' && raw && !normalizeSite(raw)) return 'Enter a website URL, such as example.com.';
@@ -560,7 +570,7 @@
       const row = document.createElement('div');
       const term = document.createElement('dt'), detail = document.createElement('dd');
       const parts = keys.map(name => {
-        const selected = fields(name).filter(control => !control.disabled && control.value.trim() && (!matchesRadio(control) || control.checked));
+        const selected = fields(name).filter(control => !control.matches(':disabled') && control.value.trim() && (!matchesRadio(control) || control.checked));
         return selected.length ? selected.map(labelText).join(', ') : '';
       }).filter(Boolean);
       if (stepNumber === 1 && context.length) parts.push(...context);
@@ -604,7 +614,7 @@
   }
   function valid(onlyStep) {
     let invalid;
-    for (const name of ['project_type', 'current_site', 'name', 'email', 'details']) {
+    for (const name of ['project_type', 'current_site', 'package', 'name', 'email', 'details']) {
       if (onlyStep && sectionFor(name) !== onlyStep) continue;
       const error = errorFor(name);
       showError(name, error);

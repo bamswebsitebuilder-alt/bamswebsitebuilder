@@ -106,7 +106,14 @@
       body.bam-consent-open{overflow:hidden}
       .bam-privacy-reopen{position:static;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0;padding:8px 0;border:0;background:transparent;color:inherit;border-radius:0;font:inherit;font-size:.85rem;font-weight:600;letter-spacing:0;cursor:pointer;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
       .bam-privacy-reopen:hover{background:transparent;color:#efc66a}
-      html[data-theme="light"] .bam-privacy-reopen{background:transparent;color:#59564f}
+      html[data-theme="light"] .bam-privacy-reopen{background:transparent;color:var(--bam-brand-muted,#4b4b4b)}
+      html[data-theme="light"] .bam-consent-panel{background:var(--bam-brand-canvas,#fff);color:var(--bam-brand-ink,#141414);border-color:var(--bam-brand-rule,#737373);box-shadow:0 -18px 60px #0003}
+      html[data-theme="light"] .bam-consent-panel :is(.bam-consent-close,.bam-consent-privacy,.bam-consent-btn,.bam-consent-settings-link){color:inherit;border-color:var(--bam-brand-rule,#737373)}
+      html[data-theme="light"] .bam-consent-panel :is(.bam-consent-message,.bam-consent-option p){color:var(--bam-brand-muted,#4b4b4b)}
+      html[data-theme="light"] .bam-consent-panel .bam-consent-option{border-color:var(--bam-brand-rule,#737373)}
+      html[data-theme="light"] .bam-consent-panel :is(.bam-consent-btn.primary,.bam-consent-toggle[aria-pressed="true"]){background:var(--bam-brand-action,#141414);color:var(--bam-brand-on-action,#fff)}
+      html[data-theme="light"] .bam-consent-panel .bam-consent-toggle[aria-pressed="false"]{background:var(--bam-brand-rule,#737373)}
+      html[data-theme="light"] body #bam-cookie-consent :focus-visible{outline:2px solid var(--bam-brand-ink,#141414)!important;outline-offset:3px}
       @media(min-width:900px){
         .bam-consent-backdrop{background:rgba(0,0,0,.25)}
         .bam-consent-panel{left:auto;right:26px;bottom:26px;transform:translateY(120%);width:min(470px,calc(100% - 52px));border-radius:18px;padding:30px}

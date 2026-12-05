@@ -62,8 +62,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (portalButtons.length && portalPanels.length) {
-    const openRequestedPanel = () => openPanel(location.hash.slice(1));
-    openPanel(location.hash.slice(1) || "dashboard", false);
+    const openRequestedPanel = () => {
+      const requested = location.hash.slice(1);
+      // Older bookmarks for signing now land at the quotes and receipts panel.
+      if (requested === "agreements") openPanel("billing");
+      else openPanel(requested || "dashboard", false);
+    };
+    openRequestedPanel();
     window.addEventListener("hashchange", openRequestedPanel);
   }
 
