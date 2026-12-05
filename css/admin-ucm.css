@@ -56,10 +56,11 @@ body.admin-dashboard-page .bam-ucm-overview { max-width: 1560px; }
 .bam-ucm-stats .bam-metric > span {color:rgba(255,255,255,.95);font-size:.88rem;font-weight:700;margin:0 0 8px;}
 .bam-ucm-stats .bam-metric strong {font-size:clamp(2.1rem,3vw,2.9rem);line-height:1.08;margin-bottom:auto;}
 .bam-ucm-stats .bam-metric small {display:block;margin:16px -20px 0;padding:12px 20px;background:rgba(0,0,0,.13);font-size:.81rem;font-weight:700;color:#fff;}
-.bam-metric-gold {background:linear-gradient(125deg,#c18824,#e7b74a)!important;}
-.bam-metric-blue {background:linear-gradient(125deg,#087aa2,#14aed0)!important;}
-.bam-metric-orange {background:linear-gradient(125deg,#cb7826,#ed9c2d)!important;}
-.bam-metric-green {background:linear-gradient(125deg,#167a56,#20a671)!important;}
+.bam-metric-gold {background:linear-gradient(125deg,#302511,#624816)!important;}
+.bam-metric-blue {background:linear-gradient(125deg,#122832,#1b5064)!important;}
+.bam-metric-orange {background:linear-gradient(125deg,#362011,#6b3c20)!important;}
+.bam-metric-green {background:linear-gradient(125deg,#122c23,#245640)!important;}
+html[data-theme="dark"] .bam-ucm-stats .bam-metric small span {color:inherit;}
 .bam-ucm-submetrics {display:flex;gap:14px;flex-wrap:wrap;margin:-7px 0 22px;}
 .bam-ucm-submetrics > div {display:flex;align-items:center;gap:10px;font-size:.85rem;color:#b8bcc4;}
 .bam-ucm-submetrics strong {color:#eed198;font-size:.95rem;}

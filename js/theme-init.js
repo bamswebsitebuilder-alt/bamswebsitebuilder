@@ -1,8 +1,8 @@
-/* Apply the saved appearance before page styles render. Default to light. */
+/* Apply the saved appearance before page styles render. Default to dark. */
 (() => {
-  let theme = 'light';
+  let theme = 'dark';
   try {
-    if (localStorage.getItem('bam-theme') === 'dark') theme = 'dark';
+    if (localStorage.getItem('bam-theme') === 'light') theme = 'light';
   } catch {
     // Use the default when browser storage is unavailable.
   }

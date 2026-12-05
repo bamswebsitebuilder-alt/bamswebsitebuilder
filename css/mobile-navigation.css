@@ -1,15 +1,15 @@
 @media (max-width: 1100px) {
   html {
-    --drawer-paper: #1A1A1A;
-    --drawer-ink: #F7F7F7;
-    --drawer-muted: #C5C5C5;
-    --drawer-rule: #626262;
+    --drawer-paper: var(--bam-brand-panel, #1a1a1a);
+    --drawer-ink: var(--bam-brand-ink, #f7f7f7);
+    --drawer-muted: var(--bam-brand-muted, #c5c5c5);
+    --drawer-rule: var(--bam-brand-rule, #626262);
     --drawer-control-border: #828282;
-    --drawer-accent: #FFFFFF;
+    --drawer-accent: var(--bam-brand-accent, #fff);
     --drawer-selected: #303030;
-    --drawer-panel: #242424;
-    --drawer-cta-bg: #FFFFFF;
-    --drawer-cta-ink: #141414;
+    --drawer-panel: var(--bam-brand-raised, #242424);
+    --drawer-cta-bg: var(--bam-brand-action, #fff);
+    --drawer-cta-ink: var(--bam-brand-on-action, #141414);
   }
 
   html[data-theme="light"] {
