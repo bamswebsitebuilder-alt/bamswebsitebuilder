@@ -11,7 +11,7 @@
     html[data-theme="light"] .mobile-theme-section{background:#f4f4f4;border-color:#737373}html[data-theme="light"] .mobile-theme-status{color:#4b4b4b}html[data-theme="light"] .mobile-theme-toggle{background:#dedede!important}html[data-theme="light"] .theme-switch-thumb{transform:translateX(26px);background:#141414}
     html[data-theme="light"] .final-cta{background:#f7f7f7!important;color:#141414!important;border-top:1px solid #737373!important}
     html[data-theme="light"] .final-cta .home-eyebrow{color:#141414!important}html[data-theme="light"] .final-cta .home-title{color:#20201d!important;text-shadow:none!important}html[data-theme="light"] .final-cta p{color:#4b4b4b!important}
-    html[data-theme="light"] .final-cta .home-button{background:#141414!important;border-color:#141414!important;color:#fff!important}html[data-theme="light"] .final-cta .home-button-secondary{background:#fff!important;border-color:#8a6200!important;color:#141414!important}
+    html[data-theme="light"] .final-cta .home-button{background:#141414!important;border-color:#141414!important;color:#fff!important}html[data-theme="light"] .final-cta .home-button-secondary{background:#fff!important;border-color:#737373!important;color:#141414!important}
     @media(max-width:1100px){.desktop-theme-toggle{display:none!important}}
   `;
   if (!document.getElementById('bam-theme-enhancements')) {
@@ -21,15 +21,21 @@
     document.head.append(style);
   }
   const getSavedTheme = () => {
+    const defaultTheme = window.bamApplyTheme ? 'light' : 'dark';
     try {
-      return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      return savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : defaultTheme;
     } catch {
-      return 'dark';
+      return document.documentElement.dataset.theme || defaultTheme;
     }
   };
   const applyTheme = (theme) => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
+    if (window.bamApplyTheme) {
+      window.bamApplyTheme(theme);
+    } else {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    }
 
     document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach((link) => {
       link.href = theme === 'light'

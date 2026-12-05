@@ -171,5 +171,5 @@
   <footer class="studio-footer">
     <div class="shell"><a href="/">BAM’s Website Builder</a><a href="/client-portal">Client Portal</a><a href="/privacy-policy">Privacy Policy</a></div>
   </footer>
-<script>(()=>{const b=document.getElementById('studio-theme');if(!b)return;const apply=t=>{document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;b.textContent=t==='light'?'Dark mode':'Light mode';try{localStorage.setItem('bam-theme',t)}catch{}};apply(document.documentElement.dataset.theme==='light'?'light':'dark');b.addEventListener('click',()=>apply(document.documentElement.dataset.theme==='light'?'dark':'light'));})();</script></body>
+<script>(()=>{const b=document.getElementById('studio-theme');if(!b)return;const apply=t=>{window.bamApplyTheme(t);b.textContent=t==='light'?'Dark mode':'Light mode';try{localStorage.setItem('bam-theme',t)}catch{}};b.textContent=document.documentElement.dataset.theme==='light'?'Dark mode':'Light mode';b.addEventListener('click',()=>apply(document.documentElement.dataset.theme==='light'?'dark':'light'));})();</script></body>
 </html>
