@@ -253,6 +253,138 @@ html body :is(.portal-topbar h1, .admin-page-heading h1, .bam-ucm-overview h1) {
   letter-spacing: -.025em;
 }
 
+/* Use the public palette with the client workspace's existing components. */
+html:root body.client-portal-page {
+  --portal-bg: var(--design-canvas);
+  --portal-panel: var(--design-panel);
+  --portal-panel-light: var(--design-raised);
+  --portal-text: var(--design-ink);
+  --portal-muted: var(--design-muted);
+  --portal-border: var(--design-line);
+  --portal-gold: var(--bam-brand-accent);
+  --portal-gold-dark: var(--bam-brand-action-hover);
+  --workspace-bg: var(--portal-bg);
+  --workspace-panel: var(--portal-panel);
+  --workspace-surface: var(--portal-panel);
+  --workspace-soft: var(--bam-brand-featured);
+  --workspace-text: var(--portal-text);
+  --workspace-muted: var(--portal-muted);
+  --workspace-border: var(--portal-border);
+  --workspace-gold: var(--portal-gold);
+  --light-ink: var(--portal-text);
+  --light-heading: var(--portal-text);
+  --light-body: var(--portal-muted);
+  --light-gold: var(--portal-gold);
+  --light-gold-strong: var(--portal-gold);
+  background: var(--portal-bg);
+  color: var(--portal-text);
+}
+
+html:root body.client-portal-page :is(.portal-page, .workspace-header) {
+  background: var(--portal-bg) !important;
+}
+
+html:root body.client-portal-page :is(.portal-brand > span strong, .portal-brand > span small) {
+  color: var(--portal-text) !important;
+}
+
+html:root body.client-portal-page :is(.portal-sidebar, .portal-card, .stat-card, .workspace-shortcut, .portal-user) {
+  background: var(--portal-panel) !important;
+  color: var(--portal-text) !important;
+  border-color: var(--portal-border) !important;
+  box-shadow: none !important;
+}
+
+html:root body.client-portal-page :is(.portal-topbar h1, .progress-labels strong, .checklist li.complete) {
+  color: var(--portal-text) !important;
+}
+
+html:root body.client-portal-page .portal-nav-link {
+  color: var(--portal-muted) !important;
+  background: transparent !important;
+}
+
+html:root body.client-portal-page .portal-nav-link:is(.active, :hover, :focus-visible) {
+  color: var(--portal-text) !important;
+  background: var(--workspace-soft) !important;
+  border-color: var(--portal-border) !important;
+}
+
+html:root body.client-portal-page :is(.portal-project-box, .portal-stage, .checklist li, .progress-track,
+  .portal-upload-box, .portal-file-picker, .profile-photo-editor, .portal-message-thread) {
+  background: var(--portal-panel-light);
+  border-color: var(--portal-border);
+}
+
+.client-portal-page :is(.portal-stage, .checklist li) {
+  color: var(--portal-muted);
+}
+
+html:root body.client-portal-page :is(.portal-stage, .checklist li).current {
+  background: var(--workspace-soft);
+  color: var(--portal-text) !important;
+  border-color: var(--portal-gold);
+}
+
+html:root body.client-portal-page .portal-stage.complete {
+  color: var(--portal-success);
+}
+
+.client-portal-page .checklist li.current::before {
+  box-shadow: 0 0 0 4px var(--design-glow);
+}
+
+.client-portal-page .portal-project-update {
+  background: var(--workspace-soft);
+  border-color: var(--portal-border);
+}
+
+.client-portal-page .progress-track span {
+  background: var(--bam-brand-action);
+}
+
+html:root body.client-portal-page :is(.portal-avatar:not(.has-photo), .profile-photo-preview:not(.has-photo),
+  .portal-primary-button, .small-gold-button, .portal-form button[type="submit"], .portal-message-count,
+  .portal-toast, .portal-logout:hover, .portal-message-row.from-client .portal-message-bubble) {
+  background: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
+  border-color: var(--bam-brand-action) !important;
+}
+
+.client-portal-page .portal-message-row.from-client .portal-message-bubble p {
+  color: var(--bam-brand-on-action) !important;
+}
+
+html:root body.client-portal-page :is(.portal-primary-button, .small-gold-button, .portal-form button[type="submit"]):hover {
+  background: var(--bam-brand-action-hover) !important;
+  border-color: var(--bam-brand-action-hover) !important;
+}
+
+html:root body.client-portal-page main :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+  background: var(--portal-panel-light) !important;
+  color: var(--portal-text) !important;
+  border-color: var(--portal-border) !important;
+}
+
+html:root body.client-portal-page main :is(input, textarea)::placeholder {
+  color: var(--portal-muted);
+}
+
+html:root body.client-portal-page #upload-file-button:disabled {
+  background: var(--portal-panel-light) !important;
+  color: var(--portal-muted) !important;
+  border-color: var(--portal-border) !important;
+}
+
+html:root body.client-portal-page > footer:not(.home-footer) {
+  background: var(--portal-panel);
+  color: var(--portal-muted);
+}
+
+html:root body.client-portal-page > footer:not(.home-footer) :is(p, a) {
+  color: var(--portal-muted);
+}
+
 html body.login-page .bam-login-refresh {
   background: radial-gradient(ellipse at 50% 40%, #e6bf7014, transparent 60%), #101010 !important;
   --auth-gold: #e6bf70;
