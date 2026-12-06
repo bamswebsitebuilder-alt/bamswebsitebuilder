@@ -17,75 +17,14 @@
 
   <link href="https://www.bamswebsitebuilder.com/404" hreflang="en" rel="alternate"/>
   <link href="https://www.bamswebsitebuilder.com/es/404" hreflang="es" rel="alternate"/>
-  <style id="bam-spanish-consistency">
-   /* BAM Spanish consistency fix */
-.site-brand,
-.mobile-menu-brand {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  text-decoration: none;
-  min-width: 0;
-}
-.site-header-logo {
-  display: block;
-  width: 190px;
-  max-width: 21vw;
-  height: 58px;
-  object-fit: contain;
-  object-position: left center;
-}
-.mobile-header-logo {
-  display: block;
-  width: 205px;
-  max-width: 68vw;
-  height: 68px;
-  object-fit: contain;
-  object-position: left center;
-}
-.header-container { min-width: 0; }
-.desktop-navigation { min-width: 0; }
-.desktop-language {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 9px;
-  margin-left: 18px;
-  padding-left: 14px;
-  border-left: 1px solid rgba(244,193,93,.32);
-  white-space: nowrap;
-}
-.desktop-language a,
-.desktop-language span { display:inline-block; white-space:nowrap; }
-@media (min-width:1181px) {
-  html[lang="es"] .header-container { gap:12px; padding-inline:clamp(18px,2.2vw,36px); }
-  html[lang="es"] .site-header-logo { width:160px; max-width:17vw; }
-  html[lang="es"] .desktop-navigation { gap:clamp(7px,.65vw,12px); margin-left:auto; }
-  html[lang="es"] .desktop-navigation a { font-size:clamp(.56rem,.58vw,.65rem); letter-spacing:.035em; }
-  html[lang="es"] .desktop-language { margin-left:7px; padding-left:10px; gap:6px; }
-  html[lang="es"] .desktop-language a { font-size:.65rem; }
-}
-@media (min-width:901px) and (max-width:1180px) {
-  html[lang="es"] .desktop-navigation,
-  html[lang="es"] .desktop-language { display:none !important; }
-  html[lang="es"] .menu-toggle { display:flex !important; }
-  html[lang="es"] .mobile-menu { display:flex; }
-  html[lang="es"] .menu-overlay { display:block; }
-}
-@media (max-width:900px) {
-  .desktop-navigation,.desktop-language { display:none !important; }
-  .menu-toggle { display:flex !important; }
-  .site-header-logo { width:155px; max-width:52vw; height:52px; }
-}
-  </style>
   <meta content="https://www.bamswebsitebuilder.com/images/logo-dark.jpg" property="og:image"/>
 
 
 <link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
-<link rel="stylesheet" href="/css/bam-design.css">
+<link rel="stylesheet" href="/css/bam-design.css?v=20261206-404">
 </head>
- <body>
+ <body class="error-page"><a class="site-skip-link" href="#main-content">Saltar al contenido</a>
   <header class="site-header" id="site-header">
    <div class="header-container">
     <a aria-label="Inicio de BAM's Website Builder" class="site-brand" href="/es/">
@@ -157,20 +96,17 @@
     </a>
    </div>
   </aside>
-  <main id="main-content" style="min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;">
-   <section>
-    <h1>
-     P&aacute;gina no encontrada
-    </h1>
-    <p>
-     No se pudo encontrar la p&aacute;gina solicitada.
-    </p>
-    <p>
-     <a href="/es/">
-      Volver al inicio
-     </a>
-    </p>
-   </section>
+  <main class="error-main" id="main-content" tabindex="-1">
+    <section class="error-card" aria-labelledby="error-title">
+      <p class="error-code">404</p>
+      <h1 id="error-title">Página no encontrada</h1>
+      <p class="error-description">Es posible que la página que buscas haya cambiado de dirección o ya no esté disponible.</p>
+      <div class="error-actions">
+        <a class="home-button" href="/es/">Volver al inicio</a>
+        <a class="home-button-secondary" href="/es/portfolio">Ver nuestro trabajo</a>
+        <a class="home-button-secondary" href="/es/contact">Contáctanos</a>
+      </div>
+    </section>
   </main>
   <script defer="" src="/js/site-upgrades.js?v=1">
   </script>
@@ -235,5 +171,5 @@
  <!-- LiveChat -->
 <script src="/js/livechat.js?v=2"></script>
 <noscript><a href="https://www.livechat.com/chat-with/19864799/" rel="nofollow">Chatea con nosotros</a>, con tecnología de <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
-<script src="/js/navigation.js?v=20261023-sleek-menu-2"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script></body>
+<script src="/js/navigation.js?v=20261129-menu-parity"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script></body>
 </html>

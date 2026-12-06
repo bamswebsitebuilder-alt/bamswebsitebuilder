@@ -418,7 +418,7 @@ html[data-theme="light"] main blockquote,
 html[data-theme="light"] main small{color:var(--light-body)!important;line-height:1.72}
 html[data-theme="light"] main strong,
 html[data-theme="light"] main b{color:var(--light-heading)}
-html[data-theme="light"] main a:not(.btn):not(.primary-button):not(.secondary-button):not(.price-button):not(.home-button):not(.home-button-secondary):not(.portfolio-button):not(.about-button):not(.auth-submit):not(.error-home-link){color:var(--light-gold-strong)}
+html[data-theme="light"] main a:not(.btn):not(.primary-button):not(.secondary-button):not(.price-button):not(.home-button):not(.home-button-secondary):not(.portfolio-button):not(.about-button):not(.auth-submit){color:var(--light-gold-strong)}
 
 html[data-theme="light"] .home-eyebrow,
 html[data-theme="light"] .section-label,
@@ -458,8 +458,7 @@ html[data-theme="light"] .reviews-page,
 html[data-theme="light"] .contact-section,
 html[data-theme="light"] .templates-page,
 html[data-theme="light"] .auth-page,
-html[data-theme="light"] .about-page,
-html[data-theme="light"] .error-main{background:#ffffff!important;color:var(--light-ink)!important}
+html[data-theme="light"] .about-page{background:#ffffff!important;color:var(--light-ink)!important}
 html[data-theme="light"] .home-section-alt,
 html[data-theme="light"] .additional-services,
 html[data-theme="light"] .portfolio-header,
@@ -484,7 +483,6 @@ html[data-theme="light"] .subscription-contact-box,
 html[data-theme="light"] .auth-card,
 html[data-theme="light"] .about-copy,
 html[data-theme="light"] .about-value,
-html[data-theme="light"] .error-card,
 html[data-theme="light"] .faq-list details{
   background:var(--light-surface)!important;
   color:var(--light-ink)!important;
@@ -528,8 +526,7 @@ html[data-theme="light"] .price-button,
 html[data-theme="light"] .home-button,
 html[data-theme="light"] .portfolio-button,
 html[data-theme="light"] .about-button,
-html[data-theme="light"] .auth-submit,
-html[data-theme="light"] .error-home-link{
+html[data-theme="light"] .auth-submit{
   background:#141414!important;
   border-color:#141414!important;
   color:#fff!important;
@@ -551,8 +548,7 @@ html[data-theme="light"] .price-button:hover,
 html[data-theme="light"] .home-button:hover,
 html[data-theme="light"] .portfolio-button:hover,
 html[data-theme="light"] .about-button:hover,
-html[data-theme="light"] .auth-submit:hover,
-html[data-theme="light"] .error-home-link:hover{background:#333333!important;border-color:#333333!important;color:#fff!important}
+html[data-theme="light"] .auth-submit:hover{background:#333333!important;border-color:#333333!important;color:#fff!important}
 
 html[data-theme="light"] .stat-block{background:#ffffff!important;color:var(--light-ink)!important}
 html[data-theme="light"] .stat-block span{color:var(--light-body)!important}
@@ -617,8 +613,7 @@ html[data-theme="dark"] .reviews-page,
 html[data-theme="dark"] .contact-section,
 html[data-theme="dark"] .templates-page,
 html[data-theme="dark"] .auth-page,
-html[data-theme="dark"] .about-page,
-html[data-theme="dark"] .error-main{
+html[data-theme="dark"] .about-page{
   background:#080808!important;
   color:#f8f8f8!important
 }
@@ -649,7 +644,6 @@ html[data-theme="dark"] .portal-card,
 html[data-theme="dark"] .dashboard-card,
 html[data-theme="dark"] .about-value,
 html[data-theme="dark"] .about-copy,
-html[data-theme="dark"] .error-card,
 html[data-theme="dark"] .faq-list details{
   background:linear-gradient(145deg,#151515,#0c0c0c)!important;
   color:#f8f8f8!important;

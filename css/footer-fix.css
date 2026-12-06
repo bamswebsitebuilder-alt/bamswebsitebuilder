@@ -152,69 +152,6 @@ body > .admin-shell {
     flex-wrap: wrap;
 }
 
-/* 404 page */
-.error-page {
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(212, 166, 55, 0.12),
-            transparent 42%
-        ),
-        #0a0a0a;
-}
-
-.error-page .error-main {
-    display: grid;
-    place-items: center;
-    min-height: calc(100dvh - 310px);
-    padding: 80px 20px;
-    text-align: center;
-}
-
-.error-page .error-card {
-    width: min(620px, 100%);
-    padding: clamp(34px, 6vw, 60px);
-    background: linear-gradient(145deg, #171717, #0d0d0d);
-    border: 1px solid rgba(212, 166, 55, 0.28);
-    border-radius: 22px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
-}
-
-.error-page .error-code {
-    display: block;
-    margin-bottom: 10px;
-    color: #f0c45a;
-    font-size: clamp(3rem, 12vw, 6rem);
-    font-weight: 900;
-    line-height: 1;
-}
-
-.error-page .error-card h1 {
-    margin: 0 0 14px;
-    color: #ffffff;
-    font-size: clamp(2rem, 6vw, 3.4rem);
-}
-
-.error-page .error-card p {
-    margin: 0 auto 26px;
-    color: #b8b8b8;
-    line-height: 1.75;
-}
-
-.error-page .error-home-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 50px;
-    padding: 0 25px;
-    color: #111111;
-    background: #d4a637;
-    border: 2px solid #d4a637;
-    border-radius: 9px;
-    font-weight: 900;
-    text-decoration: none;
-}
-
 @media (max-width: 920px) {
     .home-footer .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -394,6 +394,60 @@ html body.login-page .bam-auth-panel { border-color: #626262 !important; border-
 html body.login-page :is(.bam-auth-create, .bam-auth-access) { border-radius: 4px !important; }
 html body.login-page .bam-auth-description { font-size: .95rem !important; }
 
+html body.error-page #main-content.error-main {
+  display: grid;
+  place-items: center;
+  min-height: min(65svh, 640px);
+  padding: clamp(32px, 8vw, 88px) var(--design-gutter);
+  background: var(--design-canvas);
+  color: var(--design-ink);
+}
+
+.error-page .error-card {
+  width: min(100%, 680px);
+  padding: clamp(24px, 5vw, 54px);
+  border: 1px solid var(--design-line);
+  border-radius: 8px;
+  background: var(--design-panel);
+  text-align: center;
+}
+
+html body.error-page .error-card .error-code {
+  margin: 0 0 16px;
+  color: var(--design-muted) !important;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.error-page .error-card h1 { margin: 0 0 16px; }
+
+html body.error-page .error-card .error-description {
+  max-width: 40ch;
+  margin: 0 auto;
+  color: var(--design-muted) !important;
+}
+
+.error-page .error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.error-page .error-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 520px) {
+  .error-page .error-actions a { width: 100%; }
+}
+
 html body.recovery-page .code { color: var(--design-gold); }
 html body.recovery-page main.card { background: var(--design-panel); border-color: var(--design-line); border-radius: 8px; }
 html body.recovery-page main.card p { color: var(--design-muted); }
