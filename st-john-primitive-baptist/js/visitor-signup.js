@@ -4,10 +4,24 @@
   if (!form) return;
   const button = form.querySelector('button[type="submit"]');
   const status = document.querySelector('#visitor-signup-status');
-  button.disabled = false;
+  button.disabled = true;
+  const serviceStatus = document.querySelector('#visitor-service-status');
   const badge = document.querySelector('#visitor-captcha');
   let loading, widgetId, pending = false;
   const siteKey = '6LdMWewtAAAAALhvTMsECRl5Tn3pyITZ2nsrv_JD';
+
+  async function checkService() {
+    try {
+      const response = await fetch('/api/st-john-visitors', {signal: AbortSignal.timeout(12000)});
+      if (!response.ok || (await response.json()).ready !== true) throw new Error('Service unavailable');
+      button.disabled = false;
+      serviceStatus.textContent = '';
+    } catch {
+      button.disabled = true;
+      serviceStatus.textContent = 'Online visitor signup is temporarily unavailable. Please call (727) 443-1861 or email sjPBc@tampabay.rr.com to connect with the church.';
+    }
+  }
+  checkService();
 
   function prepareCaptcha() {
     if (loading) return loading;
