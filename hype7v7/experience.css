@@ -70,3 +70,10 @@ header .nav{min-height:66px;max-width:1280px}
 .muted{color:#c7c9ce!important}
 @media(max-width:900px){header .nav{min-height:52px}header .nav>nav.hype-open{background:#141518;border:1px solid #34363b;border-radius:10px;padding:10px 14px;margin-top:8px}header .nav>nav a{min-height:48px;padding:12px!important}.hype-hero-layout{gap:28px}.hype-hero-photo img{height:460px}.hype-home-hero h1{font-size:clamp(58px,8vw,80px)!important}}
 @media(max-width:700px){.hype-hero-layout{grid-template-columns:1fr}.hype-home-hero{padding:36px 0!important}.hype-home-hero h1{font-size:clamp(54px,12vw,78px)!important}.hype-hero-photo img{height:360px;object-position:50% 57%}.hype-photo-grid{grid-template-columns:1fr}.hype-photo-grid img{height:360px}.hero.hype-tryout-hero{padding:30px 0!important}.hype-tryout-hero h1{font-size:clamp(44px,10vw,64px)!important}.hype-facility-image{height:380px}}
+
+/* Credited program reels stay with the corresponding coach profile. */
+.hype-profile-video{border-top:1px solid #393d43;padding:20px 24px 24px;background:#111317}
+.hype-video-label{display:block;font-family:'Barlow Condensed',sans-serif;color:#ffb77e;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.hype-profile-video .hype-video-title{font-size:17px;line-height:1.45;color:#e7e8ec;margin:10px 0 16px}
+.hype-video-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border:1px solid #ff873b;border-radius:6px;padding:12px 16px;color:#ffbe90;font-weight:700;font-size:16px;transition:background .2s,color .2s}
+.hype-video-link:hover{background:#ff711d;color:#111}.hype-video-link:focus-visible{outline:3px solid #ffb36e;outline-offset:4px}
