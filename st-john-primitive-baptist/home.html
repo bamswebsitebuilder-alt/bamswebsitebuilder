@@ -126,28 +126,12 @@
           </div>
         </div>
 
-        <div class="welcome-film">
-          <button
-            id="open-film"
-            class="film-poster"
-            aria-label="Play illustrative welcome film"
-          >
-            <img
-              src="image/welcome-poster.webp"
-              alt="Illustrative sanctuary scene with people gathered for worship"
-              width="800"
-              height="450"
-            >
-            <span class="play-circle" aria-hidden="true">▶</span>
-          </button>
-
-          <div class="film-caption">
-            <h2>You’re welcome here.</h2>
-            <span>0:12</span>
+        <figure class="hero-facebook-video">
+          <div class="hero-facebook-player">
+            <iframe src="https://www.facebook.com/plugins/video.php?height=314&amp;href=https%3A%2F%2Fwww.facebook.com%2FStJohnPrimitiveBaptistChurch%2Fvideos%2F2301632670402025%2F&amp;show_text=false&amp;width=560&amp;t=0" width="560" height="314" title="Saint John Primitive Baptist Church Facebook video" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
-
-          <p>Illustrative worship film · Layout preview</p>
-        </div>
+          <figcaption><a href="https://www.facebook.com/StJohnPrimitiveBaptistChurch/videos/2301632670402025/" target="_blank" rel="noopener">Watch this video on Facebook</a></figcaption>
+        </figure>
       </div>
 
       <div class="container hero-bottom">
@@ -565,28 +549,5 @@
       <a href="/st-john-primitive-baptist" data-scroll-target="home">Back to top</a>
     </div>
   </footer>
-
-  <!-- WELCOME FILM -->
-  <dialog id="film-dialog" aria-labelledby="film-title">
-    <div class="dialog-heading">
-      <h2 id="film-title">A welcome to worship</h2>
-      <button id="close-film" aria-label="Close welcome film">✕</button>
-    </div>
-
-    <video
-      id="welcome-video"
-      controls
-      playsinline
-      preload="none"
-      poster="image/welcome-poster.webp"
-    >
-      <source src="image/welcome.mp4" type="video/mp4">
-    </video>
-
-    <p>
-      Illustrative film from the Cedar Grove demo.
-      Replace with Saint John’s own footage before launch.
-    </p>
-  </dialog>
 </body>
 </html>

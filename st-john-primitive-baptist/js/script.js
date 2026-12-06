@@ -51,24 +51,6 @@
     update();
   }
 
-  const dialog = document.querySelector('#film-dialog');
-  const film = document.querySelector('#welcome-video');
-  const openFilm = document.querySelector('#open-film');
-  const closeFilm = document.querySelector('#close-film');
-  if (dialog && film && openFilm && closeFilm) {
-    openFilm.addEventListener('click', async () => {
-      dialog.showModal();
-      try { await film.play(); } catch { /* Native controls are available. */ }
-    });
-    closeFilm.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => { film.pause(); openFilm.focus(); });
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-    });
-  }
-
   const load = document.querySelector('#load-facebook');
   const feed = document.querySelector('#facebook-feed');
   if (load && feed) load.addEventListener('click', () => {
