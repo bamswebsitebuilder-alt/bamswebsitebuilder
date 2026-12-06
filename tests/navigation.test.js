@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source = fs.readFileSync(new URL('../js/navigation.js', import.meta.url), 'utf8');
-function page(path, language='en') {
+function page(path, language='en', hash='') {
   const events = {}, windowEvents = {}, bands = [];
   const classes = () => { const values=new Set(); return {toggle(k,on){on?values.add(k):values.delete(k)}, contains(k){return values.has(k)}}; };
   const element = () => ({classList:classes(),attributes:{},listeners:{},hidden:false,
@@ -19,7 +19,7 @@ function page(path, language='en') {
     querySelector(s){return s==='.mobile-menu'?menu:s==='footer'?{insertAdjacentElement(_,band){bands.push(band)}}:null},
     querySelectorAll(){return []},createElement(){return element()},addEventListener(k,v){events[k]=v}};
   const window={addEventListener(k,v){windowEvents[k]=v},matchMedia(){return {matches:false,addEventListener(){}}},requestAnimationFrame(cb){cb()},scrollY:0};
-  vm.runInNewContext(source,{document,window,location:{pathname:path},navigator:{},localStorage:{getItem(){return 'dark'}}});
+  vm.runInNewContext(source,{document,window,location:{pathname:path,hash},navigator:{},localStorage:{getItem(){return 'dark'}}});
   const clickToggle = () => toggle.listeners.click({ preventDefault(){}, stopPropagation(){} });
   return {document,menu,toggle,overlay,close,first,last,events,windowEvents,bands,clickToggle};
 }
@@ -39,6 +39,15 @@ test('closed drawer is inert; open drawer traps keyboard focus and Escape restor
 });
 test('overlay and close button both close the mobile drawer',()=>{
   const p=page('/');for (const button of [p.overlay,p.close]) {p.clickToggle();button.listeners.click();assert.equal(p.menu.inert,true);assert.equal(p.document.activeElement,p.toggle)}
+});
+
+test('a malformed fragment on a missing page does not interrupt menu initialization', () => {
+  const p = page('/missing-page', 'en', '#%');
+  p.clickToggle();
+  assert.equal(p.toggle.attributes['aria-expanded'], 'true');
+  p.windowEvents.hashchange();
+  p.events.keydown({key: 'Escape'});
+  assert.equal(p.toggle.attributes['aria-expanded'], 'false');
 });
 
 test('following a link injected into the drawer closes it',()=>{
