@@ -77,3 +77,16 @@ header .nav{min-height:66px;max-width:1280px}
 .hype-profile-video .hype-video-title{font-size:17px;line-height:1.45;color:#e7e8ec;margin:10px 0 16px}
 .hype-video-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border:1px solid #ff873b;border-radius:6px;padding:12px 16px;color:#ffbe90;font-weight:700;font-size:16px;transition:background .2s,color .2s}
 .hype-video-link:hover{background:#ff711d;color:#111}.hype-video-link:focus-visible{outline:3px solid #ffb36e;outline-offset:4px}
+
+/* Instagram's supplied players open without leaving the coach profile. */
+.hype-play-video{display:block;width:100%;min-height:48px;margin:0 0 12px;padding:13px 16px;border:0;border-radius:6px;background:#ff711d;color:#111;font:800 16px 'Barlow',Arial,sans-serif;cursor:pointer}
+.hype-play-video:hover{background:#ffa260}.hype-play-video:focus-visible,.hype-player-close:focus-visible{outline:3px solid #ffb36e;outline-offset:4px}
+.hype-video-dialog{box-sizing:border-box;width:calc(100% - 24px);max-width:580px;max-height:calc(100dvh - 24px);margin:auto;padding:18px;border:1px solid #80502e;border-radius:12px;background:#111317;color:#fff;overflow-y:auto;overscroll-behavior:contain}
+.hype-video-dialog::backdrop{background:rgba(0,0,0,.85)}
+.hype-player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.hype-player-heading h2{font-size:25px!important;line-height:1.2!important;margin:0!important;max-width:none}
+.hype-player-close{flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid #ff873b;border-radius:6px;background:#202226;color:#fff;font:700 15px 'Barlow',Arial,sans-serif;cursor:pointer}
+.hype-instagram-player{min-width:0;background:#fff;border-radius:4px;overflow:hidden}
+.hype-instagram-player .instagram-media,.hype-instagram-player iframe{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
+.hype-video-dialog .hype-player-status{font:15px/1.5 'Barlow',Arial,sans-serif;color:#ddd;margin:12px 0}
+@media(max-width:400px){.hype-video-dialog{width:calc(100% - 12px);padding:10px}.hype-player-heading h2{font-size:22px!important}}
