@@ -1436,3 +1436,6 @@ summary:focus-visible{outline:3px solid var(--gold-dark);outline-offset:5px}
 
 /* Local social brand icons */
 .social-links img{width:20px;height:20px;object-fit:contain}.social-links a[aria-label*="YouTube"] img{width:22px}.social-letter img{object-fit:contain}
+
+/* Visit invitation at the bottom of the homepage. */
+.homepage-visit-bottom{padding-block:65px;background:white;border-top:1px solid var(--border)}.homepage-visit-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}.homepage-visit-inner h2{margin-bottom:18px}.homepage-visit-inner p:last-child{margin:0;color:var(--muted);font-size:.9rem}.homepage-visit-inner .button{flex-shrink:0}@media(max-width:780px){.homepage-visit-inner{display:block}.homepage-visit-inner .button{margin-top:25px}}

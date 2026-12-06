@@ -97,3 +97,48 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* Section navigation without visible hashtags. */
+(() => {
+  'use strict';
+  const key = 'st-john-scroll-target';
+  const normalize = pathname => pathname.replace(/\/+$/, '') || '/';
+  function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+      if (!target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once:true});
+      }
+      target.focus({preventScroll:true});
+    }));
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-scroll-target]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin) return;
+    const id = link.dataset.scrollTarget;
+    if (normalize(url.pathname) === normalize(location.pathname)) {
+      if (!document.getElementById(id)) return;
+      event.preventDefault();
+      history.replaceState(null, '', location.pathname + location.search);
+      scrollToSection(id);
+    } else {
+      try { sessionStorage.setItem(key, JSON.stringify({path:normalize(url.pathname),id})); } catch {}
+    }
+  });
+  let initial = location.hash.slice(1);
+  if (initial) {
+    try { initial = decodeURIComponent(initial); } catch { initial = ''; }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+    sessionStorage.removeItem(key);
+    if (saved && saved.path === normalize(location.pathname)) initial = saved.id;
+  } catch {}
+  if (initial) scrollToSection(initial);
+})();
