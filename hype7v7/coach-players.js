@@ -5,7 +5,6 @@
   const content = document.getElementById('hype-player-content');
   const title = document.getElementById('hype-player-title');
   const status = document.getElementById('hype-player-status');
-  const original = document.getElementById('hype-player-original');
   const close = dialog.querySelector('.hype-player-close');
   let trigger;
   let instagramScript;
@@ -27,7 +26,7 @@
     const frame = content.querySelector('iframe');
     if (frame) {
       frame.title = title.textContent + ' — Instagram video';
-      status.textContent = 'If the player is unavailable, use the Instagram link below.';
+      status.textContent = '';
     }
   });
   observer.observe(content, { childList: true, subtree: true });
@@ -37,18 +36,24 @@
       if (!template || dialog.open) return;
       trigger = button;
       title.textContent = button.dataset.coachName;
-      original.href = 'https://www.instagram.com/reel/' + button.dataset.coachReel + '/';
+
       content.replaceChildren(template.content.cloneNode(true));
       status.textContent = 'Loading Instagram video…';
       dialog.showModal();
       close.focus();
+      const nativeVideo = content.querySelector('video');
+      if (nativeVideo) {
+        status.textContent = '';
+        nativeVideo.play().catch(() => { status.textContent = 'Press play in the video to start.'; });
+        return;
+      }
       try {
         await loadInstagram();
         if (!dialog.open) return;
         if (!window.instgrm?.Embeds) throw new Error('Instagram player unavailable');
         window.instgrm.Embeds.process();
       } catch {
-        status.textContent = 'Instagram could not load here. You can still watch using the link below.';
+        status.textContent = 'The video could not load. Please try again later.';
       }
     });
   });
