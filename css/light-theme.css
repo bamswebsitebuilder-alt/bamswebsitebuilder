@@ -177,7 +177,6 @@ html[data-theme="light"] body.recovery-page :is(.mark,.code,.eyebrow,.brand stro
 html[data-theme="light"] body.recovery-page :is(p,.message,.help,footer) { color: var(--bam-muted); }
 html[data-theme="light"] body.recovery-page :is(button,.button) { background: var(--bam-gold); color: #fff; border-color: var(--bam-gold); }
 html[data-theme="light"] body.recovery-page .secondary { background: var(--bam-panel); color: var(--bam-gold); }
-html[data-theme="light"] body .error-card .error-code { color: var(--bam-text); }
 
 @media (max-width: 650px) {
   html[data-theme="light"] body .personal-preview-dialog .preview-controls>* { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
