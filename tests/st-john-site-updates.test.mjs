@@ -36,3 +36,25 @@ test('all church pages have connected dropdowns, automatic year and valid local 
   assert.equal((mothers.match(/<li>/g)||[]).length,12);
   assert.equal((fs.readFileSync(new URL('articles-of-faith.html',root),'utf8').match(/class="faith-article"/g)||[]).length,16);
 });
+
+test('public Facebook feed refreshes on schedule and resume, preserving an engaged player', () => {
+  let now = 0, reloads = 0, serviceWindow = false;
+  const listeners = {}, windowListeners = {}, timers = [];
+  let src = 'https://www.facebook.com/plugins/page.php?width=500';
+  const frame = {get src(){return src;},set src(value){src=value;reloads++;}};
+  const container = {querySelector:()=>frame,getBoundingClientRect:()=>({width:500})};
+  const button = {addEventListener:(event,fn)=>{listeners.refresh=fn;},closest:()=>({contains:()=>true})};
+  const doc = {hidden:false,activeElement:null,querySelectorAll:selector=>selector==='[data-facebook-feed]'?[container]:selector==='[data-refresh-facebook]'?[button]:[],addEventListener:(event,fn)=>{listeners[event]=fn;}};
+  class Clock extends Date { static now(){return now;} }
+  const sandbox = {document:doc,window:{addEventListener:(event,fn)=>{windowListeners[event]=fn;},StJohnWorshipSchedule:{nextSundayService:()=>({scheduledWindow:serviceWindow})}},matchMedia:()=>({addEventListener(){}}),Date:Clock,URL,Intl,setInterval:(fn,ms)=>{timers.push({fn,ms});},setTimeout:fn=>fn()};
+  vm.runInNewContext(fs.readFileSync(new URL('../st-john-primitive-baptist/js/site-updates.js',import.meta.url),'utf8'),sandbox);
+  const refresh = timers.find(timer=>timer.fn.name==='refreshUnattendedFeeds').fn;
+  now=299999; refresh(); assert.equal(reloads,0);
+  now=300000; refresh(); assert.equal(reloads,1);
+  serviceWindow=true; now+=60000; refresh(); assert.equal(reloads,2);
+  doc.hidden=true; now+=300000; refresh(); assert.equal(reloads,2);
+  doc.hidden=false; listeners.visibilitychange(); assert.equal(reloads,3);
+  doc.activeElement=frame; windowListeners.blur(); now+=60000; refresh(); assert.equal(reloads,3);
+  listeners.refresh(); assert.equal(reloads,4);
+  now+=60000; refresh(); assert.equal(reloads,5);
+});
