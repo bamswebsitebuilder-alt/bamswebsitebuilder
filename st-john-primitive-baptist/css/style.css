@@ -1439,3 +1439,13 @@ summary:focus-visible{outline:3px solid var(--gold-dark);outline-offset:5px}
 
 /* Visit invitation at the bottom of the homepage. */
 .homepage-visit-bottom{padding-block:65px;background:white;border-top:1px solid var(--border)}.homepage-visit-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}.homepage-visit-inner h2{margin-bottom:18px}.homepage-visit-inner p:last-child{margin:0;color:var(--muted);font-size:.9rem}.homepage-visit-inner .button{flex-shrink:0}@media(max-width:780px){.homepage-visit-inner{display:block}.homepage-visit-inner .button{margin-top:25px}}
+
+/* Keep service times and navigation together, including wrapped mobile banners. */
+:root { --masthead-height: 145px; }
+.site-masthead { position: sticky; top: 0; z-index: 40; background: var(--primary); }
+.site-masthead .site-header { position: relative; top: auto; }
+html { scroll-padding-top: calc(var(--masthead-height) + 20px); }
+html body main [id] { scroll-margin-top: 0; }
+@media (max-width: 1100px) {
+  .nav-ready .site-masthead .site-header nav { max-height: calc(100dvh - var(--masthead-height)); overflow-y: auto; overscroll-behavior: contain; }
+}

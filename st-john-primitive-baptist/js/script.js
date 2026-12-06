@@ -1,6 +1,13 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const masthead = document.querySelector('.site-masthead');
+  if (masthead) {
+    const measureMasthead = () => root.style.setProperty('--masthead-height', `${Math.ceil(masthead.getBoundingClientRect().height)}px`);
+    measureMasthead();
+    if ('ResizeObserver' in window) new ResizeObserver(measureMasthead).observe(masthead);
+    else window.addEventListener('resize', measureMasthead, {passive: true});
+  }
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
   if (menu && nav) {
