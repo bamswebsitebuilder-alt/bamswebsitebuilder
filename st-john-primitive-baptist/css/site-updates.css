@@ -1,0 +1,31 @@
+.site-header .nav-dropdown{position:relative;display:flex;align-items:center;gap:3px}
+.dropdown-toggle{border:0;background:transparent;color:var(--gold-light);padding:12px 5px;cursor:pointer;font:inherit}
+.dropdown-toggle[aria-expanded="true"]{color:white}
+.site-header .nav-submenu{position:absolute;top:100%;left:0;min-width:220px;padding:8px;background:white;color:var(--primary);box-shadow:0 15px 35px #21061033;border-top:3px solid var(--gold);z-index:60}
+.site-header .nav-submenu[hidden]{display:none}
+.site-header .nav-submenu a{display:block;padding:12px 14px;white-space:normal;color:var(--primary);border:0;line-height:1.5}
+.site-header .nav-submenu a:hover,.site-header .nav-submenu a.active{background:var(--cream);color:var(--primary-dark)}
+.dropdown-toggle:focus-visible,.site-header .nav-submenu a:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
+.leadership-landing-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
+.leadership-landing-grid figure{margin:0;background:var(--cream);padding:1.5rem;text-align:center}
+.leadership-landing-grid figure img{display:block;width:100%;max-height:650px;object-fit:contain}
+.leadership-landing-grid figcaption{font-size:.85rem;line-height:1.7;margin-top:1rem;color:var(--muted)}
+.leadership-landing-grid .church-roster{margin-top:1.5rem}
+.leadership-meeting{margin:2rem 0;line-height:1.8}.leadership-meeting h3{color:var(--primary);font-family:var(--heading-font);font-size:1.5rem}
+.landing-intro{max-width:720px;line-height:1.8;color:#eedee4;margin-top:1.5rem}
+.landing-page-hero>.container{padding-top:32px;padding-bottom:64px}
+.landing-page-hero .giving-breadcrumbs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:#eedee4;font-size:.85rem;margin-bottom:32px}
+.landing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin:2rem 0}
+.auto-facebook-feed{background:white;max-width:100%;min-height:500px;display:flex;justify-content:center;overflow:hidden}
+.auto-facebook-feed iframe{display:block;width:100%;max-width:500px;min-height:620px;border:0}
+.facebook-sermon-feed{max-width:500px;border:1px solid var(--border);margin:2rem 0}
+.live-feed-actions{display:flex;flex-wrap:wrap;gap:12px;padding:20px;background:var(--primary-dark)}
+.facebook-availability{padding:0 20px 20px;margin:0;background:var(--primary-dark);color:#eedee4;line-height:1.7;font-size:.9rem}
+.worship-countdown{padding:25px;background:var(--primary-dark);color:white;margin:0;border-top:1px solid #ffffff30}
+.countdown-date{color:var(--gold-light);font-size:.95rem;margin-bottom:20px}
+.countdown-digits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px}
+.countdown-digits span{text-align:center;border:1px solid #d4af3755;padding:12px 5px;font-size:.75rem}
+.countdown-digits b{display:block;font-size:clamp(1.6rem,4vw,2.5rem);font-variant-numeric:tabular-nums;font-weight:500;line-height:1.3;color:var(--gold-light)}
+[data-countdown-status]{font-size:.88rem;line-height:1.7;margin:20px 0 0}.sermon-actions{margin-top:30px}
+@media(max-width:1100px){.site-header .nav-dropdown{width:100%;flex-wrap:wrap;justify-content:space-between}.site-header .nav-dropdown>a{flex:1}.dropdown-toggle{padding:12px 18px}.site-header .nav-submenu{position:static;min-width:0;width:100%;box-shadow:none;border-top:1px solid #ffffff30;background:var(--primary-dark);padding:4px 12px}.site-header .nav-submenu a{color:white}.site-header .nav-submenu a:hover,.site-header .nav-submenu a.active{background:#ffffff12;color:var(--gold-light)}}
+@media(max-width:780px){.leadership-landing-grid{grid-template-columns:1fr;gap:2rem}.live-feed-actions{padding:16px}.worship-countdown{padding:20px 16px}.countdown-digits{gap:6px}.countdown-digits span{font-size:.7rem}.landing-actions{align-items:stretch;flex-direction:column}}

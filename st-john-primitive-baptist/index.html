@@ -19,6 +19,9 @@
   <script src="js/script.js" defer></script>
 <link rel="icon" type="image/jpeg" href="image/icon%20logo.jpg">
 <link rel="stylesheet" href="css/church-content.css">
+<script src="js/worship-schedule.js" defer></script>
+<script src="js/site-updates.js" defer></script>
+<link rel="stylesheet" href="css/site-updates.css">
 </head>
 
 <body>
@@ -33,7 +36,7 @@
         <span>Sunday Worship <b>9:30 AM</b></span>
         <span>Wednesday Bible Study <b>Noon &amp; 7 PM*</b></span>
       </p>
-      <a href="/st-john-primitive-baptist/messages">Watch online</a>
+      <a href="/st-john-primitive-baptist/messages">Facebook Live</a>
     </div>
   </div>
 
@@ -60,15 +63,7 @@
         <span>Menu</span>
       </button>
 
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="/st-john-primitive-baptist" class="active" aria-current="page">Home</a>
-        <a href="/st-john-primitive-baptist/about">About</a>
-        <a href="/st-john-primitive-baptist/ministries">Ministries</a>
-        <a href="/st-john-primitive-baptist/messages">Messages</a>
-        <a href="/st-john-primitive-baptist/events">Events</a>
-        <a href="/st-john-primitive-baptist/contact">Contact</a>
-        <a class="nav-give" href="/st-john-primitive-baptist/giving">Giving</a>
-      </nav>
+      <nav id="main-nav" aria-label="Main navigation"><a href="/st-john-primitive-baptist" class="active" aria-current="page">Home</a><div class="nav-dropdown"><a href="/st-john-primitive-baptist/about">About</a><button class="dropdown-toggle" type="button" aria-label="Open About menu" aria-expanded="false" aria-controls="about-submenu"><span aria-hidden="true">▾</span></button><div class="nav-submenu" id="about-submenu" hidden><a href="/st-john-primitive-baptist/about">About St. John</a><a href="/st-john-primitive-baptist/pastor">Our Pastor</a><a href="/st-john-primitive-baptist/articles-of-faith">Articles of Faith</a></div></div><div class="nav-dropdown"><a href="/st-john-primitive-baptist/ministries">Ministries</a><button class="dropdown-toggle" type="button" aria-label="Open Ministries menu" aria-expanded="false" aria-controls="ministries-submenu"><span aria-hidden="true">▾</span></button><div class="nav-submenu" id="ministries-submenu" hidden><a href="/st-john-primitive-baptist/ministries">All Ministries</a><a href="/st-john-primitive-baptist/deacons">Deacons</a><a href="/st-john-primitive-baptist/mothers">Mothers</a></div></div><a href="/st-john-primitive-baptist/messages">Messages</a><a href="/st-john-primitive-baptist/events">Events</a><a href="/st-john-primitive-baptist/contact">Contact</a><a class="nav-give" href="/st-john-primitive-baptist/giving">Giving</a></nav>
     </div>
   </header>
 </div>
@@ -183,20 +178,31 @@
         </div>
 
         <div class="section-copy">
-          <p class="eyebrow">WELCOME HOME</p>
+          <p class="eyebrow">WELCOME TO OUR CHURCH FAMILY</p>
 
-          <h2>There’s a place<br>for <em>you here.</em></h2>
+          <h2>A place to worship.<br>A place to <em>belong.</em></h2>
 
           <p>
-            Thanks for visiting St. John Primitive Baptist Church. We’ve designed this site with you in mind. Whether you’re visiting for the first time or looking for a church home, we invite you to join the St. John family.
+            St. John Primitive Baptist Church is a congregation
+            in Clearwater, Florida, where worship, biblical teaching
+            and fellowship bring our church family together.
           </p>
 
           <p>
-            Here in Clearwater, we gather to worship, grow through
-            Scripture, and care for one another and our community.
+            We want people to encounter the love of Jesus Christ,
+            grow in their understanding of Scripture and put their
+            faith into practice through service.
           </p>
 
-          <a class="text-link" href="/st-john-primitive-baptist" data-scroll-target="visit">Join us this Sunday</a>
+          <p>
+            Whether you are exploring faith, returning to church
+            or looking for a church home, we invite you to get
+            to know St. John.
+          </p>
+
+          <a class="text-link" href="/st-john-primitive-baptist" data-scroll-target="visit">
+            Come worship with us
+          </a>
         </div>
       </div>
     </section>
@@ -305,7 +311,7 @@
             “Serve the Savior, Seek the Strayed &amp; Strengthen the Saved.”
           </blockquote>
 
-          <p class="quote-credit">THE ST. JOHN MISSION</p><a class="text-link" href="/st-john-primitive-baptist/about" data-scroll-target="pastor">Meet our pastor</a>
+          <p class="quote-credit">THE ST. JOHN MISSION</p><a class="text-link" href="/st-john-primitive-baptist/pastor">Meet our pastor</a>
         </div>
       </div>
     </section>
@@ -333,8 +339,8 @@
           >Facebook Live</a>
 
           <a
-            href="/st-john-primitive-baptist/messages" data-scroll-target="recordings"
-          >Past Messages</a>
+            href="/st-john-primitive-baptist/messages" data-scroll-target="facebook-streams"
+          >Facebook Live Sermons</a>
 
           <a
             href="https://www.youtube.com/channel/UCwvPp-jfXAqq6yqWMV_PV8w"
@@ -353,40 +359,9 @@
               <strong>9:30 AM <small>EASTERN</small></strong>
             </div>
 
-            <div class="broadcast-poster">
-              <span class="church-logo broadcast-logo">
-                <img
-                  src="image/st-john-logo.png"
-                  alt="St. John Primitive Baptist Church logo"
-                  width="905"
-                  height="141"
-                >
-              </span>
-
-              <p class="broadcast-church">St. John</p>
-              <p class="broadcast-denomination">
-                PRIMITIVE BAPTIST CHURCH
-              </p>
-              <h3>The Place of Grace</h3>
-
-              <a
-                class="button gold"
-                href="https://www.facebook.com/StJohnPrimitiveBaptistChurch/live"
-                target="_blank"
-                rel="noopener"
-              >
-                <span aria-hidden="true">▶</span>
-                Open Facebook Live
-              </a>
-
-              <p class="broadcast-caption">
-                Watch on our official Facebook page.
-              </p>
-            </div>
-
-            <p class="audio-help">
+            <div class="auto-facebook-feed" data-facebook-feed="home"><iframe title="St. John Facebook Live and latest church updates" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FStJohnPrimitiveBaptistChurch&amp;tabs=timeline&amp;width=500&amp;height=620&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" width="500" height="620" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="live-feed-actions"><a class="button gold" href="https://www.facebook.com/StJohnPrimitiveBaptistChurch/live" target="_blank" rel="noopener">Open the Current Facebook Live</a><button class="button outline" type="button" data-refresh-facebook>Refresh Facebook Feed</button></div><p class="facebook-availability">Latest public updates load automatically from Facebook and refresh before you start watching. If Facebook asks you to sign in or cannot display a broadcast here, use the current-live button.</p><div class="worship-countdown" data-worship-countdown><p class="eyebrow light">NEXT SUNDAY WORSHIP · 9:30 AM EASTERN</p><p class="countdown-date" data-countdown-date></p><div class="countdown-digits" aria-hidden="true"><span><b data-countdown-days>—</b>Days</span><span><b data-countdown-hours>—</b>Hours</span><span><b data-countdown-minutes>—</b>Minutes</span><span><b data-countdown-seconds>—</b>Seconds</span></div><p data-countdown-status role="status">Sunday worship begins at 9:30 AM Eastern.</p></div><p class="audio-help">
               <b>Having trouble hearing?</b>
-              Check the mute button and volume inside the Facebook player.
+              Check the mute button and volume inside the Facebook player. The countdown follows the published service schedule; Facebook confirms when a broadcast is available.
             </p>
           </div>
 
@@ -414,7 +389,7 @@
               <h3>Keep growing in the Word.</h3>
 
               <a
-                href="/st-john-primitive-baptist/messages" data-scroll-target="recordings"
+                href="/st-john-primitive-baptist/messages" data-scroll-target="facebook-streams"
               >
                 <span aria-hidden="true">▶</span>
                 <span>
@@ -438,37 +413,7 @@
           </aside>
         </div>
 
-        <details class="church-updates">
-          <summary>See church updates from Facebook</summary>
-
-          <div class="facebook-card">
-            <div class="facebook-title">
-              <span class="social-letter" aria-hidden="true"><img src="image/facebook.svg" alt="" width="24" height="24"></span>
-
-              <div>
-                <h3>St. John on Facebook</h3>
-                <p>Messages, fellowship &amp; church updates</p>
-              </div>
-            </div>
-
-            <div id="facebook-feed" class="facebook-feed">
-              <p>See recent videos and updates from our church family.</p>
-
-              <button id="load-facebook" class="button maroon">
-                Load Facebook Feed
-              </button>
-
-              <small>Loads content provided by Facebook.</small>
-            </div>
-
-            <a
-              class="feed-fallback"
-              href="https://www.facebook.com/StJohnPrimitiveBaptistChurch"
-              target="_blank"
-              rel="noopener"
-            >Open St. John on Facebook</a>
-          </div>
-        </details>
+        <div class="sermon-actions"><a class="button outline" href="/st-john-primitive-baptist/messages" data-scroll-target="facebook-streams">Facebook Live Sermons &amp; Recordings</a></div>
       </div>
     </section>
 
@@ -614,7 +559,7 @@
           <a href="/st-john-primitive-baptist/messages">Messages</a>
           <a href="/st-john-primitive-baptist/events">Events</a>
           <a href="/st-john-primitive-baptist/contact">Contact</a><a href="/st-john-primitive-baptist/contact" data-scroll-target="first-time-visitor">First-Time Visitor Signup</a>
-          <a href="/st-john-primitive-baptist/giving">Online giving</a>
+          <a href="/st-john-primitive-baptist/giving">Online giving</a><a href="/st-john-primitive-baptist/mothers">Mothers</a><a href="/st-john-primitive-baptist/deacons">Deacons</a><a href="/st-john-primitive-baptist/articles-of-faith">Articles of Faith</a><a href="/st-john-primitive-baptist/pastor">Our Pastor</a>
         </div>
       </div>
     </div>

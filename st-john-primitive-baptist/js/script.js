@@ -26,7 +26,7 @@
       if (!event.target.closest('.site-header')) close();
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) close(true);
+      if (event.key === 'Escape' && nav.classList.contains('is-open') && !nav.querySelector('.dropdown-toggle[aria-expanded="true"]')) close(true);
     });
     window.matchMedia('(min-width: 1101px)').addEventListener('change', () => close());
     root.classList.add('nav-ready');
