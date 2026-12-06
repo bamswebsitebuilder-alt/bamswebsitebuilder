@@ -32,3 +32,8 @@
 [data-countdown-status]{font-size:.88rem;line-height:1.7;margin:20px 0 0}.sermon-actions{margin-top:30px}
 @media(max-width:1100px){.site-header .nav-dropdown{width:100%;flex-wrap:wrap;justify-content:space-between}.site-header .nav-dropdown>a{flex:1}.dropdown-toggle{padding:12px 18px}.site-header .nav-submenu{position:static;min-width:0;width:100%;box-shadow:none;border-top:1px solid #ffffff30;background:var(--primary-dark);padding:4px 12px}.site-header .nav-submenu a{color:white}.site-header .nav-submenu a:hover,.site-header .nav-submenu a.active{background:#ffffff12;color:var(--gold-light)}}
 @media(max-width:780px){.leadership-landing-grid{grid-template-columns:1fr;gap:2rem}.live-feed-actions{padding:16px}.worship-countdown{padding:20px 16px}.countdown-digits{gap:6px}.countdown-digits span{font-size:.7rem}.landing-actions{align-items:stretch;flex-direction:column}}
+
+@media(max-width:1100px){
+  .nav-ready .site-header #main-nav{flex-wrap:nowrap}
+  .nav-ready .site-header #main-nav> *{flex-shrink:0}
+}

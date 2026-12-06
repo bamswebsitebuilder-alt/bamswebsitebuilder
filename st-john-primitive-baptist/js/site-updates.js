@@ -13,7 +13,6 @@
       const open = button.getAttribute('aria-expanded') !== 'true';
       closeOthers(group); expand(group, open);
     });
-    group.addEventListener('focusout', () => { requestAnimationFrame(() => { if (!group.contains(document.activeElement)) expand(group, false); }); });
     button.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown') { event.preventDefault(); expand(group, true); group.querySelector('.nav-submenu a').focus(); }
     });
