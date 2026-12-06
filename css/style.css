@@ -246,8 +246,11 @@ body.menu-open {
     transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.desktop-navigation a[data-page="booking"]::after {
-    display: none;
+.desktop-navigation a[data-page="booking"]::after,
+.desktop-navigation a.nav-book-call::after,
+.desktop-navigation a.nav-cta::after {
+    content: none !important;
+    display: none !important;
 }
 
 .desktop-navigation a[data-page="booking"]:hover,
