@@ -9,7 +9,7 @@
     player.src = 'https://www.youtube-nocookie.com/embed/' + choice.dataset.recording + '?rel=0&autoplay=1';
     player.title = choice.dataset.title;
     title.textContent = choice.dataset.title;
-    choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.recording === choice.dataset.recording)));
     container.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   }));
   let timer;
