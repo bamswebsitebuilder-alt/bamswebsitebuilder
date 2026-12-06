@@ -70,6 +70,10 @@
     const total = Math.max(0, Math.floor((start - now.getTime()) / 1000));
     const values = {days:Math.floor(total / 86400), hours:Math.floor(total % 86400 / 3600), minutes:Math.floor(total % 3600 / 60), seconds:total % 60};
     countdowns.forEach(container => {
+      const label = container.querySelector('[data-countdown-label]');
+      if (label) label.textContent = scheduledWindow ? 'Sunday worship · scheduled now' : 'Sunday worship in';
+      const digits = container.querySelector('[data-countdown-values]');
+      if (digits) digits.hidden = scheduledWindow;
       for (const [key, value] of Object.entries(values)) container.querySelector(`[data-countdown-${key}]`).textContent = String(value).padStart(2, '0');
       container.querySelector('[data-countdown-date]').textContent = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'}).format(new Date(start));
       const status = container.querySelector('[data-countdown-status]');
