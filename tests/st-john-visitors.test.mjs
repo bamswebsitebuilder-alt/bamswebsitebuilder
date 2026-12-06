@@ -49,6 +49,11 @@ test('readiness verifies a permitted active sender without sending a message or 
   assert.equal(calls.length, 1);
 });
 
+test('an active sender identified by the verified business name can be used', async () => {
+  const {handler} = setup({senders: [{id: 8, active: true, email: 'business-alias@example.com', name: "BAM’s Website Builder"}]});
+  assert.equal((await request(handler, null, {method: 'GET'})).code, 200);
+});
+
 test('visitor consent and valid contact fields are required', async () => {
   for (const changed of [{consent: false}, {email: 'invalid'}, {name: 'Bad\r\nHeader'}, {guests: '999'}, {visitType: 'unknown'}, {visitDate: '2026-02-31'}, {token: ''}]) {
     const {handler, calls} = setup();
