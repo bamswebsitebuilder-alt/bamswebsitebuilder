@@ -13,6 +13,7 @@
     html[data-theme="light"] .final-cta .home-eyebrow{color:#141414!important}html[data-theme="light"] .final-cta .home-title{color:#20201d!important;text-shadow:none!important}html[data-theme="light"] .final-cta p{color:#4b4b4b!important}
     html[data-theme="light"] .final-cta .home-button{background:#141414!important;border-color:#141414!important;color:#fff!important}html[data-theme="light"] .final-cta .home-button-secondary{background:#fff!important;border-color:#737373!important;color:#141414!important}
     @media(max-width:1100px){.desktop-theme-toggle{display:none!important}}
+    @media(max-width:1180px){html[lang|="es"] .desktop-theme-toggle{display:none!important}}
   `;
   if (!document.getElementById('bam-theme-enhancements')) {
     const style = document.createElement('style');
@@ -108,7 +109,7 @@
 
     const menuStyles = document.createElement('link');
     menuStyles.rel = 'stylesheet';
-    menuStyles.href = '/css/mobile-navigation.css?v=4';
+    menuStyles.href = '/css/mobile-navigation.css?v=5';
     document.head.append(menuStyles);
 
     menu.inert = true;
@@ -118,7 +119,7 @@
     if (!document.getElementById('bam-mobile-menu-reliability-style')) {
       const style = document.createElement('style');
       style.id = 'bam-mobile-menu-reliability-style';
-      style.textContent = `@media (max-width:1100px){
+      style.textContent = `@media (max-width:1180px){
         body .menu-overlay.active,body .menu-overlay.open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
         body .mobile-menu.active,body .mobile-menu.open{display:flex!important;visibility:visible!important;opacity:1!important;transform:translate3d(0,0,0)!important;pointer-events:auto!important;z-index:6000!important}
         body .header-container>.menu-toggle{pointer-events:auto!important;cursor:pointer!important}
@@ -447,7 +448,7 @@
   const syncMenuCurrentPage = () => {
     const normalize = path => path.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
     const here = normalize(location.pathname);
-    const currentHash = decodeURIComponent(location.hash || '');
+    const currentHash = location.hash || '';
     document.querySelectorAll('.desktop-navigation a[data-page], .mobile-navigation a[data-page], .booking-mobile-links a[data-page]').forEach(link => {
       const url = new URL(link.getAttribute('href') || '', location.href);
       const samePage = url.origin === location.origin && normalize(url.pathname) === here;
