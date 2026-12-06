@@ -81,3 +81,5 @@
 .ministry-photo-grid figcaption strong{display:block;color:var(--primary);font-family:var(--heading-font);font-size:1.4rem;font-weight:400}
 .ministry-photo-grid figcaption span{display:block;color:var(--muted);font-size:.75rem;margin-top:7px}
 @media(max-width:780px){.ministry-photo-grid{grid-template-columns:1fr;gap:25px}.deacons-photo{width:min(100%,390px);margin-inline:auto!important}.deacons-photo>img{height:auto;max-height:500px}.ministry-photo-grid figure{padding:15px}}
+
+.ministry-photo-grid-single{grid-template-columns:1fr;max-width:960px;margin-inline:auto}
