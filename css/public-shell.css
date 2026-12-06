@@ -1,18 +1,36 @@
 /* One public website shell, independent of page-specific stylesheets. */
 html body .site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:74px!important;min-height:74px!important;padding:0!important;z-index:5000!important;background:#090909!important;border-bottom:1px solid rgba(212,166,55,.25)!important;font-family:Arial,Helvetica,sans-serif!important}
-html body .header-container{box-sizing:border-box;display:flex!important;align-items:center!important;width:100%!important;max-width:1500px!important;height:74px!important;margin:0 auto!important;padding:0 clamp(20px,3vw,48px)!important;gap:0!important}
+html body .site-header .header-container{box-sizing:border-box;display:flex!important;align-items:center!important;width:100%!important;max-width:1500px!important;height:74px!important;margin:0 auto!important;padding:0 clamp(16px,2vw,36px)!important;gap:clamp(10px,1vw,16px)!important}
 html body .site-brand{display:flex!important;flex-shrink:0!important;text-decoration:none!important}
 html body .brand-text{display:flex!important;flex-direction:column!important;line-height:1!important}
 html body .brand-text strong{font:900 1.55rem/1 Arial,Helvetica,sans-serif!important;letter-spacing:-.025em!important;color:#f0c45a!important}
 html body .brand-text small{margin-top:5px!important;font:700 .49rem/1 Arial,Helvetica,sans-serif!important;letter-spacing:.34em!important;color:#fff!important}
-html body .desktop-navigation{align-items:center!important;margin-left:auto!important;gap:clamp(16px,1.5vw,26px)!important}
-html body .desktop-navigation>a,html body .desktop-navigation .nav-more>summary{font-family:Arial,Helvetica,sans-serif!important;font-size:.72rem!important;font-weight:800!important;letter-spacing:.055em!important;text-transform:uppercase!important}
-html body .desktop-language{display:flex!important;align-items:center!important;margin-left:18px!important;gap:8px!important;font-family:Arial,Helvetica,sans-serif!important}
+html body .site-header .desktop-navigation{flex:1 1 auto;align-items:center!important;justify-content:space-between!important;margin:0!important;gap:10px!important}
+html body .site-header .desktop-navigation > :is(a, details),
+html body .site-header .desktop-navigation > details > summary{flex-shrink:0;white-space:nowrap}
+html body .site-header .desktop-navigation > a,
+html body .site-header .desktop-navigation > details > summary{font:800 .72rem/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body .site-header .desktop-navigation > details > summary{gap:4px}
+html body .site-header .desktop-language{align-items:center!important;margin:0!important;gap:6px!important;white-space:nowrap;font-family:Arial,Helvetica,sans-serif!important}
+html body .site-header .desktop-theme-toggle{flex-shrink:0;margin:0!important}
 html[data-theme=light] body .site-header{background:#fff8e8!important;border-color:rgba(118,83,0,.25)!important}
 html[data-theme=light] body .brand-text strong{color:#765300!important}
 html[data-theme=light] body .brand-text small{color:#20201d!important}
-@media(min-width:1101px){html body .desktop-navigation{display:flex!important}html body .menu-toggle{display:none!important}}
-@media(max-width:1100px){html body .desktop-navigation,html body .desktop-language{display:none!important}html body .menu-toggle{display:flex!important;margin-left:auto!important}}
+@media (width >= 1280px) {
+  html body .site-header .header-container > :is(.desktop-navigation, .desktop-language) { display:flex!important }
+  html body .site-header .header-container > .menu-toggle { display:none!important }
+}
+@media (width < 1280px) {
+  html body .site-header .header-container > :is(.desktop-navigation, .desktop-language, .desktop-theme-toggle) { display:none!important }
+  html body .site-header .header-container > .menu-toggle {
+    display:flex!important;
+    margin-inline-start:auto!important;
+    position:relative!important;
+    flex-shrink:0!important;
+    touch-action:manipulation;
+    z-index:2!important;
+  }
+}
 @media(max-width:650px){html body .brand-text strong{font-size:1.35rem!important}}
 
 /* A single desktop booking action complements the three menu groups. */
@@ -21,16 +39,13 @@ html body .desktop-navigation>a.nav-book-call:hover{background:#f4d58c!important
 html body .desktop-navigation>a.nav-book-call:focus-visible{outline:3px solid #efc66a;outline-offset:4px}
 html body .desktop-navigation>a.nav-book-call[hidden]{display:none!important}
 html[data-theme=light] body .desktop-navigation>a.nav-book-call{background:#765300!important;border-color:#765300!important;color:#fff!important}
-@media(min-width:1101px) and (max-width:1280px){html body .desktop-navigation{gap:12px!important}html body .desktop-navigation>a,html body .desktop-navigation .nav-more>summary{font-size:.65rem!important;letter-spacing:0!important}html body .desktop-language{margin-left:12px!important;gap:6px!important}html body .desktop-navigation>a.nav-book-call{padding:10px!important}}
 
 /* Match the fixed 74px public header with its document offset on all core pages. */
 html body{padding-top:74px!important}
 html{scroll-padding-top:90px}
-@media(max-width:1100px){html body .menu-toggle{position:relative;z-index:1}}
 
 /* Keep navigation pinned in iOS Safari and avoid accidental scroll transforms. */
 html body .site-header,html body .site-header.scrolled,html body .site-header.header-scrolled{position:fixed!important;inset:0 0 auto 0!important;transform:none!important;will-change:auto!important}
-@media(max-width:1100px){html body .header-container>.menu-toggle{display:flex!important;position:relative!important;flex-shrink:0!important;touch-action:manipulation;z-index:2!important}}
 
 /* Keep the booking action visually secondary to the quote button. */
 html body .desktop-navigation > a.nav-secondary-action {

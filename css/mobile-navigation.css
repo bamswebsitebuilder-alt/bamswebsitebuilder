@@ -1,4 +1,4 @@
-@media (max-width: 1180px) {
+@media (width < 1280px) {
   html {
     --drawer-paper: var(--bam-brand-panel, #1a1a1a);
     --drawer-ink: var(--bam-brand-ink, #f7f7f7);
