@@ -33,10 +33,10 @@ test('valid signup emails only the church, uses visitor reply-to, and does not s
   assert.deepEqual(result.body, {ok: true});
   assert.equal(calls.length, 3);
   const mail = JSON.parse(calls[2].options.body);
-  assert.deepEqual(mail.to, [{email: 'sjPBc@tampabay.rr.com', name: 'St. John Primitive Baptist Church'}]);
+  assert.deepEqual(mail.to, [{email: 'sjPBc@tampabay.rr.com', name: 'Saint John Primitive Baptist Church'}]);
   assert.deepEqual(mail.replyTo, {email: 'visitor@example.com', name: 'Example Visitor'});
   assert.deepEqual(mail.sender, {id: 7});
-  assert.match(mail.textContent, /agreed that St. John may contact/);
+  assert.match(mail.textContent, /agreed that Saint John may contact/);
   assert.equal(result.headers['Cache-Control'], 'private, no-store');
   assert(!calls.some(call => call.url.includes('/contacts')));
 });

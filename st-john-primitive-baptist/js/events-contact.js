@@ -65,7 +65,7 @@
     mapButton.addEventListener('click', () => {
       const frame = document.createElement('iframe');
       frame.src = 'https://maps.google.com/maps?q=1002%20Palmetto%20Street%20Clearwater%20FL%2033755&output=embed';
-      frame.title = 'Map to St. John Primitive Baptist Church, 1002 Palmetto Street, Clearwater';
+      frame.title = 'Map to Saint John Primitive Baptist Church, 1002 Palmetto Street, Clearwater';
       frame.loading = 'lazy';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       map.replaceChildren(frame);

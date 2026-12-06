@@ -69,7 +69,7 @@
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error('Signup not accepted');
       form.reset();
-      status.textContent = 'Thank you! Your first-time visitor signup has been sent to St. John. We look forward to welcoming you.';
+      status.textContent = 'Thank you! Your first-time visitor signup has been sent to Saint John. We look forward to welcoming you.';
       status.dataset.state = 'success';
       status.focus();
     } catch {

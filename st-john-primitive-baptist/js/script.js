@@ -75,7 +75,7 @@
     const frame = document.createElement('iframe');
     const params = new URLSearchParams({href:'https://www.facebook.com/StJohnPrimitiveBaptistChurch',tabs:'timeline',width:'340',height:'380',small_header:'true',adapt_container_width:'true',hide_cover:'false',show_facepile:'false'});
     frame.src = `https://www.facebook.com/plugins/page.php?${params}`;
-    frame.title = 'St. John Primitive Baptist Church Facebook feed';
+    frame.title = 'Saint John Primitive Baptist Church Facebook feed';
     frame.loading = 'lazy';
     frame.allow = 'encrypted-media; picture-in-picture';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

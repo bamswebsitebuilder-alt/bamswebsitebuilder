@@ -37,6 +37,11 @@
       "source": "/blend-lab/es/index.html",
       "destination": "/blend-lab/es",
       "permanent": true
+    },
+    {
+      "source": "/st-john-primitive-baptist/messages",
+      "destination": "/st-john-primitive-baptist/sermons",
+      "permanent": true
     }
   ],
   "headers": [
