@@ -90,3 +90,14 @@ header .nav{min-height:66px;max-width:1280px}
 .hype-instagram-player .instagram-media,.hype-instagram-player iframe{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
 .hype-video-dialog .hype-player-status{font:15px/1.5 'Barlow',Arial,sans-serif;color:#ddd;margin:12px 0}
 @media(max-width:400px){.hype-video-dialog{width:calc(100% - 12px);padding:10px}.hype-player-heading h2{font-size:22px!important}}
+
+/* Native reel background and founder video. */
+.hype-home-hero{min-height:650px!important;padding:80px 0!important;background:#090b0d url('/hype7v7/photos/training.jpg') center 50%/cover!important}
+.hype-home-hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,10,.96),rgba(7,8,10,.85) 35%,rgba(7,8,10,.28) 100%)}
+.hype-home-hero::after{z-index:1}.hype-home-hero .hype-hero-layout{display:block;z-index:2}.hype-home-hero .hype-hero-copy{max-width:640px}
+.hype-hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;pointer-events:none}
+.hype-hero-toggle{position:absolute;right:22px;bottom:-45px;min-height:44px;padding:10px 15px;border:1px solid #d6d6d6;border-radius:6px;background:rgba(0,0,0,.75);color:#fff;font:700 14px 'Barlow',Arial,sans-serif;cursor:pointer}
+.hype-hero-toggle[hidden]{display:none}.hype-hero-toggle:focus-visible{outline:3px solid #ffb36e;outline-offset:4px}
+.hype-local-player{display:block;width:100%;max-height:70dvh;min-height:220px;background:#000;object-fit:contain}
+.hype-video-dialog .hype-player-status:empty{display:none}.hype-profile-video .hype-play-video:last-child{margin-bottom:0}
+@media(max-width:700px){.hype-home-hero{min-height:620px!important;padding:48px 0 88px!important}.hype-home-hero::before{background:linear-gradient(90deg,rgba(7,8,10,.89),rgba(7,8,10,.62))}.hype-hero-toggle{bottom:-62px;right:22px}.hype-home-hero .hype-hero-copy{max-width:100%}}
