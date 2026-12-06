@@ -1,0 +1,33 @@
+/* Giving page: load after css/style.css. */
+.giving-hero{background:radial-gradient(ellipse at 90% 20%,#842d4570,transparent 60%),linear-gradient(115deg,var(--primary-dark),var(--primary));color:white}
+.giving-hero-inner{padding-block:28px 70px}
+.giving-breadcrumbs{display:flex;gap:12px;margin-bottom:45px;color:#ead6dd;font-size:.8rem}
+.giving-breadcrumbs a:hover{color:var(--gold-light)}
+.giving-hero-grid{display:grid;grid-template-columns:1.3fr .8fr;align-items:center;gap:75px}
+.giving-page h1{font-size:clamp(2.8rem,4.9vw,4.6rem)}
+.giving-intro{max-width:540px;color:#eedee4;font-size:1rem;margin-bottom:28px}
+.giving-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.giving-emblem{margin:0;padding:16px;border:1px solid #d4af3766;background:white;box-shadow:0 20px 55px #16040a22}
+.giving-emblem img{width:100%;height:auto;object-fit:contain}.giving-emblem figcaption{text-align:center;color:var(--primary);font-family:var(--heading-font);font-size:1.5rem;padding:0 10px 12px}
+.giving-note{display:block;margin-top:17px;color:#dfcbd2;font-size:.73rem}
+.giving-purpose{background:var(--cream);border-bottom:1px solid var(--border)}
+.giving-purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.giving-purpose-grid h2{margin-bottom:0}.giving-purpose-copy p{font-size:.95rem;color:var(--muted)}.giving-purpose-copy p:last-child{margin:0}
+.giving-section-heading{max-width:740px;margin:0 auto 38px;text-align:center}.giving-section-heading .eyebrow{justify-content:center}.giving-section-heading>p:last-child{color:var(--muted);font-size:.95rem}
+.giving-options{display:grid;grid-template-columns:1.15fr 1fr;gap:30px}
+.giving-option{padding:35px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:start}
+.giving-option.primary-option{border-top:4px solid var(--gold);background:var(--cream)}
+.giving-option .card-kicker{display:block;margin-bottom:18px}.giving-option h3{color:var(--primary);font-family:var(--heading-font);font-size:1.9rem;font-weight:400;margin-bottom:20px}
+.giving-option>p{color:var(--muted);font-size:.93rem}.giving-option .button,.giving-option>.text-link{margin-top:auto}.giving-option small{color:var(--muted);font-size:.73rem;display:block;margin-top:16px}
+.giving-steps{padding-left:20px;margin:0 0 28px;color:var(--muted);font-size:.88rem}.giving-steps li{padding-left:5px;margin-bottom:10px}.giving-option address{font-style:normal;color:var(--primary);font-size:.95rem;margin-bottom:25px}
+.giving-questions{background:var(--cream);border-block:1px solid var(--border)}
+.giving-questions-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:75px;align-items:start}.giving-question-copy>p:not(.eyebrow){color:var(--muted);font-size:.95rem}
+.giving-faq{border-top:1px solid var(--border)}.giving-faq details{border-bottom:1px solid var(--border)}
+.giving-faq summary{position:relative;list-style:none;cursor:pointer;padding:22px 34px 22px 0;color:var(--primary);font-size:.94rem;font-weight:600}
+.giving-faq summary::-webkit-details-marker{display:none}.giving-faq summary:after{content:'+';position:absolute;right:4px;top:17px;color:var(--gold-dark);font-size:1.5rem;font-weight:400}.giving-faq details[open] summary:after{content:'−'}
+.giving-answer{padding:0 16px 24px 0}.giving-answer p{color:var(--muted);font-size:.9rem;margin-bottom:15px}.giving-answer p:last-child{margin:0}
+.giving-closing{background:var(--primary-dark);color:white}.giving-closing-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}.giving-closing h2{color:white;margin-bottom:18px}.giving-closing h2 em{color:var(--gold-light)}.giving-closing p:not(.eyebrow){color:#eadbe1;font-size:.95rem;max-width:600px;margin:0}.giving-closing .button{flex-shrink:0}
+.giving-page .strip-inner p>span:last-child{display:inline}
+@media(max-width:1050px){.giving-hero-grid,.giving-purpose-grid,.giving-questions-grid{gap:45px}.giving-option{padding:28px}}
+@media(max-width:780px){.giving-hero-inner{padding-block:24px 55px}.giving-breadcrumbs{margin-bottom:35px}.giving-hero-grid,.giving-purpose-grid,.giving-options,.giving-questions-grid{grid-template-columns:1fr;gap:30px}.giving-page h1{font-size:clamp(2.6rem,7.8vw,4rem)}.giving-emblem{max-width:380px;width:100%;margin-inline:auto}.giving-section-heading{text-align:left}.giving-section-heading .eyebrow{justify-content:start}.giving-closing-inner{display:block}.giving-closing .button{margin-top:28px}}
+@media(max-width:420px){.giving-actions .button{width:100%}.giving-option{padding:25px}}

@@ -1,0 +1,83 @@
+/* Ministries page. Shared colors and navigation come from style.css. */
+.ministries-page .ministries-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 15%,#842d4570,transparent 60%),linear-gradient(115deg,var(--primary-dark),var(--primary));color:var(--white)}
+.ministries-hero-inner{position:relative;padding-block:28px 80px}
+.ministry-breadcrumbs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:55px;color:#ead6dd;font-size:.8rem}
+.ministry-breadcrumbs a:hover{color:var(--gold-light)}
+.ministry-hero-grid{display:grid;grid-template-columns:1.35fr .8fr;align-items:center;gap:80px}
+.ministries-page h1{margin-bottom:25px;font-size:clamp(2.8rem,5.3vw,4.8rem)}
+.ministry-hero-description{max-width:510px;margin-bottom:30px;color:#eedee4;font-size:1.02rem;line-height:1.85}
+.ministry-actions{display:flex;flex-wrap:wrap;gap:14px}
+.ministry-arch{position:absolute;z-index:-1;top:55px;right:7%;width:300px;height:440px;border:1px solid #d4af3738;border-radius:160px 160px 0 0;transform:rotate(10deg)}
+.ministry-arch:before{content:'';position:absolute;inset:22px;border:1px solid #d4af3726;border-radius:inherit}
+.ministry-hero-note{padding:38px 30px;border-block:1px solid #d4af3760;text-align:center}
+.ministry-note-symbol{display:block;margin-bottom:20px;color:var(--gold-light);font-size:2.4rem;line-height:1}
+.ministry-hero-note>p{margin-bottom:22px;color:white;font-family:var(--heading-font);font-size:clamp(1.6rem,2.3vw,2.1rem);font-style:italic;line-height:1.5}
+.ministry-note-credit{color:var(--gold-light);font-size:.67rem;font-weight:600;letter-spacing:.14em}
+.ministry-intro-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:85px}
+.ministry-intro-grid h2{margin-bottom:0}
+.ministry-intro-copy p{color:var(--muted);font-size:.95rem}
+.ministry-intro-copy p:last-child{margin-bottom:0}
+.ministry-directory{border-block:1px solid var(--border);background:var(--cream)}
+.ministry-directory-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:32px}
+.ministry-directory-heading h2{margin-bottom:0}
+.ministry-directory-heading>p{max-width:280px;margin-bottom:4px;color:var(--muted);font-size:.9rem}
+.ministry-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ministry-filters[hidden]{display:none}
+.filter-button{min-height:44px;padding:10px 18px;border:1px solid var(--border);border-radius:2px;background:var(--white);color:var(--primary);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filter-button:hover{border-color:var(--primary)}
+.filter-button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary);color:white}
+.filter-button:focus-visible{outline:3px solid var(--gold-dark);outline-offset:4px}
+.ministry-count{margin-bottom:24px;color:var(--muted);font-size:.8rem}
+.ministry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.ministry-card{display:flex;flex-direction:column;min-width:0;padding:30px 27px;border:1px solid var(--border);border-top:3px solid var(--gold);background:white;transition:box-shadow .25s,transform .25s}
+.ministry-card[hidden]{display:none}
+.ministry-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #3d101e0b}
+.ministry-card-top{margin-bottom:24px}
+.ministry-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border:1px solid #d4af3760;border-radius:50%;color:var(--gold-dark);font-size:1.8rem;line-height:1}
+.ministry-category{display:block;color:var(--gold-dark);font-size:.66rem;font-weight:700;letter-spacing:.12em}
+.ministry-card h3{margin-bottom:18px;color:var(--primary);font-family:var(--heading-font);font-size:1.65rem;font-weight:500;line-height:1.25}
+.ministry-card>p{color:var(--muted);font-size:.9rem}
+.ministry-tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 27px;padding:0;list-style:none}
+.ministry-tags li{padding:4px 9px;border:1px solid var(--border);background:var(--cream);color:var(--muted);font-size:.69rem;line-height:1.6}
+.ministry-card>.text-link{align-self:flex-start;margin-top:auto;font-size:.82rem}
+.ministry-directory-note{max-width:720px;margin:30px auto 0;color:var(--muted);font-size:.8rem;text-align:center}
+.ministry-word-section{background:var(--primary-dark);color:white}
+.ministry-word-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:85px}
+.ministry-word-grid h2{color:white}
+.ministry-word-grid h2 em{color:var(--gold-light)}
+.ministry-word-grid>div>p:not(.eyebrow){max-width:470px;margin-bottom:28px;color:#ebdce2;font-size:.95rem}
+.ministry-study-card{padding:32px;border-top:4px solid var(--gold);background:white;color:var(--text)}
+.ministry-study-label{display:block;margin-bottom:23px;color:var(--gold-dark);font-size:.7rem;font-weight:700;letter-spacing:.12em}
+.ministry-study-card dl{margin:0}
+.ministry-study-card dl>div{padding-block:17px;border-top:1px solid var(--border)}
+.ministry-study-card dt{margin-bottom:5px;color:var(--primary);font-size:.9rem;font-weight:600}
+.ministry-study-card dd{margin:0;color:var(--muted);font-size:.85rem;font-weight:400;white-space:normal}
+.ministry-study-card>p{margin:18px 0 0;color:var(--muted);font-size:.75rem}
+.ministry-next-section .center-heading{max-width:700px;margin-inline:auto}
+.ministry-next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px}
+.ministry-next-grid article{padding-left:24px;border-left:2px solid var(--gold)}
+.ministry-next-grid h3{margin-bottom:15px;color:var(--primary);font-family:var(--heading-font);font-size:1.5rem;font-weight:500}
+.ministry-next-grid p{margin-bottom:0;color:var(--muted);font-size:.9rem}
+.ministry-contact-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:22px;margin-top:40px}
+.ministry-visit-banner{padding-block:55px;border-top:1px solid var(--border);background:var(--cream)}
+.ministry-visit-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
+.ministry-visit-inner h2{margin-bottom:15px;font-size:clamp(1.9rem,3vw,2.7rem)}
+.ministry-visit-inner .eyebrow{margin-bottom:14px}
+.ministry-visit-inner p:last-child{margin-bottom:0;color:var(--muted);font-size:.9rem}
+.ministry-visit-inner .button{flex-shrink:0}
+@media(max-width:1050px){.ministry-hero-grid,.ministry-intro-grid,.ministry-word-grid{gap:45px}.ministry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.ministries-page .strip-inner p>span:last-child{display:inline}}
+@media(max-width:780px){.ministries-hero-inner{padding-block:24px 55px}.ministry-breadcrumbs{margin-bottom:38px}.ministry-hero-grid,.ministry-intro-grid,.ministry-word-grid{grid-template-columns:1fr;gap:35px}.ministries-page h1{font-size:clamp(2.7rem,8vw,4rem)}.ministry-hero-description{max-width:540px;font-size:.98rem}.ministry-hero-note{max-width:540px;padding:27px 20px;text-align:left}.ministry-hero-note>p{font-size:1.6rem}.ministry-note-symbol{font-size:2rem}.ministry-arch{right:-100px;opacity:.5}.ministry-directory-heading{display:block}.ministry-directory-heading>p{max-width:none;margin:20px 0 0}.ministry-grid{grid-template-columns:1fr}.ministry-card{padding:28px 25px}.ministry-study-card{padding:27px}.ministry-next-grid{grid-template-columns:1fr;gap:30px}.ministry-contact-actions{justify-content:flex-start}.ministry-visit-inner{display:block}.ministry-visit-inner .button{margin-top:25px}.filter-button{padding-inline:14px;font-size:.78rem}}
+@media(max-width:420px){.ministry-actions{flex-direction:column}.ministry-actions .button{width:100%}.ministry-contact-actions{align-items:flex-start;flex-direction:column}.ministry-hero-description{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){.ministry-card,.filter-button{transition:none}.ministry-card:hover{transform:none}}
+
+/* Actual photographs from the original St. John website. */
+.ministry-photos-section{background:white;border-top:1px solid var(--border)}
+.ministry-photos-section .center-heading{max-width:750px;margin-inline:auto}
+.ministry-photo-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center}
+.ministry-photo-grid figure{margin:0;border:1px solid var(--border);background:white;padding:18px}
+.deacons-photo>img{width:auto;height:440px;max-width:100%;object-fit:contain;margin:auto}
+.worship-photo>img{width:100%;height:auto;object-fit:cover}
+.ministry-photo-grid figcaption{padding:20px 5px 5px;border-top:1px solid var(--border);margin-top:18px}
+.ministry-photo-grid figcaption strong{display:block;color:var(--primary);font-family:var(--heading-font);font-size:1.4rem;font-weight:400}
+.ministry-photo-grid figcaption span{display:block;color:var(--muted);font-size:.75rem;margin-top:7px}
+@media(max-width:780px){.ministry-photo-grid{grid-template-columns:1fr;gap:25px}.deacons-photo{width:min(100%,390px);margin-inline:auto!important}.deacons-photo>img{height:auto;max-height:500px}.ministry-photo-grid figure{padding:15px}}

@@ -1,0 +1,29 @@
+/* Actual St. John worship photography behind the four page introductions. */
+.about-page .page-hero,
+.ministries-page .ministries-hero,
+.events-page .church-page-hero,
+.contact-page .church-page-hero {
+  background-color: var(--primary-dark);
+  background-image:
+    linear-gradient(90deg, rgba(40, 7, 19, .92) 0%, rgba(61, 16, 30, .83) 43%, rgba(61, 16, 30, .52) 100%),
+    url('../image/original-slide.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  color: white;
+}
+.about-page .hero-decoration,
+.ministries-page .ministry-arch,
+.events-page .church-page-hero::after,
+.contact-page .church-page-hero::after { display: none; }
+@media (max-width: 780px) {
+  .about-page .page-hero,
+  .ministries-page .ministries-hero,
+  .events-page .church-page-hero,
+  .contact-page .church-page-hero {
+    background-image:
+      linear-gradient(90deg, rgba(40, 7, 19, .90), rgba(61, 16, 30, .73)),
+      url('../image/original-slide.jpg');
+    background-position: 80% center;
+  }
+}
