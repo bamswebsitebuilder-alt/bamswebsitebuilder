@@ -249,6 +249,7 @@
     </section>
     <section data-step="2" aria-labelledby="bc-step-2">
      <h2 id="bc-step-2" data-step-heading tabindex="-1">Pick a starting point</h2>
+     <p class="bc-help" data-payment-preference hidden></p>
      <p class="bc-help" data-refresh-note hidden>No new package needed for a refresh. Just tell us what you want changed.</p>
      <fieldset class="bc-group" data-package-options aria-describedby="bc-package-help"><legend>Website package</legend><p class="bc-help" id="bc-package-help">For a rebuild, choose a package or select “Not sure.” A refresh does not require a new package.</p><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Starter</span><small>$250 · up to 3 pages</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Business Website"><span>Business</span><small>$500 · up to 6 pages</small><small class="bc-tag">Most popular</small></label>
@@ -390,7 +391,7 @@
   const params = new URLSearchParams(location.search);
   const incomingAddons = new Set(params.getAll('addons[]'));
   const requestedAddons = fields('addons[]').map(control => control.value).filter(value => incomingAddons.has(value));
-  const scopeKey = ['template','demo','package','plan','project','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600)
+  const scopeKey = ['template','demo','package','plan','payment','project','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600)
     + (requestedAddons.length ? '\u001f' + JSON.stringify(requestedAddons) : '');
   const key = 'bam-contact-draft-v2';
   const draftAge = 30 * 60 * 1000;
@@ -455,6 +456,15 @@
     if (!hidden.isConnected) form.append(hidden);
   };
   appendHidden('request_context', context.join('\n'));
+  const payment = safeParam('payment').toLowerCase() || (planPackage ? 'monthly' : '');
+  const paymentLabels = {full: 'Pay in full', deposit: '50/50 split', monthly: '12 monthly payments through PayPal'};
+  if (Object.hasOwn(paymentLabels, payment)) {
+    const label = paymentLabels[payment];
+    appendHidden('payment_preference', label);
+    const note = find('[data-payment-preference]');
+    note.textContent = 'Payment preference for your quote: ' + label + '.';
+    note.hidden = false;
+  }
 
   if (chosenOption) {
     setValues('template', [chosenOption.value]);

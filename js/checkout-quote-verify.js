@@ -78,7 +78,10 @@ async function load(user){
  message('Checking your accepted quotes in the Client Portal…');
  try{
   const root=['users',user.uid,'agreements'];
-  const requested=new URLSearchParams(location.search).get('quote');
+  const preferences=new URLSearchParams(location.search);
+  const requested=preferences.get('quote');
+  const packagePreference=preferences.get('package');
+  const monthlyPackage=preferences.get('payment')==='monthly'&&Object.hasOwn(plans,packagePreference)?packagePreference:null;
   const choices=[];
   if(requested&&/^[a-f0-9]{64}$/.test(requested)){
    const item=await getDoc(doc(db,...root,requested));
@@ -95,7 +98,7 @@ async function load(user){
    const acceptance=receipt.data();
    if(acceptance.clientUid!==user.uid||acceptance.quoteId!==item.id||acceptance.termsVersion!==item.quote.termsVersion)continue;
    const original=identify(item.quote);
-   if(!original)continue;
+   if(!original||(!requested&&monthlyPackage&&monthlyPackage!==original.package))continue;
    let choiceDoc=null;
    try{choiceDoc=await getDoc(doc(db,...root,item.id,'paymentSelections','current'));}
    catch(e){if(e.code!=='permission-denied')throw e; /* Firebase rules deployment pending; original quote remains usable. */}
@@ -114,7 +117,8 @@ async function load(user){
    $('ck-quote-project').textContent=item.quote.projectName||'Website project';
    $('ck-quote-schedule').textContent=item.quote.paymentSchedule;
    $('ck-quote-details').hidden=false;
-   const initial=storedChoice||original;
+   const wantsMonthly=monthlyPackage===original.package;
+   const initial=storedChoice||(wantsMonthly?{...original,method:'monthly'}:original);
    const packageInput=document.querySelector('input[name="ck-package"][value="'+initial.package+'"]');
    const methodInput=document.querySelector('input[name="ck-method"][value="'+initial.method+'"]');
    if(packageInput)packageInput.checked=true;
@@ -122,6 +126,11 @@ async function load(user){
    refreshChoice();return;
   }
   if(version!==loadingVersion)return;
+  if(version!==loadingVersion)return;
+  if(!requested&&monthlyPackage) {
+   message('No accepted quote is available for this package. Request a quote or review your existing quotes in the Client Portal.');
+   return;
+  }
   message(choices.length?'No accepted standard quote is available. Open Billing in your Client Portal to review existing quotes, or ask BAM for a revised quote.':'No issued quote found. Ask BAM to issue a quote in your Client Portal.');
  }catch(e){if(version===loadingVersion)message('Unable to verify your quote securely. Sign in again or open your Client Portal.');}
 }
