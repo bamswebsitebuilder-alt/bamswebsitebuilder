@@ -23,10 +23,11 @@ function page(path, language='en', hash='') {
   const clickToggle = () => toggle.listeners.click({ preventDefault(){}, stopPropagation(){} });
   return {document,menu,toggle,overlay,close,first,last,events,windowEvents,bands,clickToggle};
 }
-test('shared navigation leaves quote and pricing prompts to the page',()=>{
-  for (const [path,lang] of [['/portfolio','en'],['/es/portfolio','es'],['/es/portfolio.html','es'],['/es/subscriptions','es'],['/prices','en'],['/website-tips','en']]) {
-    assert.equal(page(path,lang).bands.length,0,path);
+test('quote prompt uses the correct language for English, Spanish, and HTML aliases',()=>{
+  for (const [path,lang,target] of [['/portfolio','en','/contact'],['/es/portfolio','es','/es/contact'],['/es/portfolio.html','es','/es/contact'],['/subscriptions.html','en','/contact']]) {
+    const p=page(path,lang);assert.equal(p.bands.length,1);assert.ok(p.bands[0].innerHTML.includes(`href="${target}"`));
   }
+  for (const path of ['/','/es/','/contact','/es/contact','/login','/es/client-portal']) assert.equal(page(path).bands.length,0);
 });
 test('closed drawer is inert; open drawer traps keyboard focus and Escape restores the trigger',()=>{
   const p=page('/');assert.equal(p.menu.inert,true);p.clickToggle();
