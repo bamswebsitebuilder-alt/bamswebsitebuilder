@@ -38,17 +38,6 @@
     templateGrid.insertAdjacentElement('afterend', plans);
   }
 
-  const homePath = (location.pathname.replace(/\/$/, '') || '/').replace(/\.html$/, '');
-  if ((homePath === '/' || homePath.endsWith('/home') || homePath === '/es') && !document.querySelector('.founder-preview')) {
-    const hero = document.querySelector('.hero');
-    if (hero) {
-      const section = document.createElement('section');
-      section.className = 'founder-preview';
-      section.innerHTML = `<div class="founder-preview-inner"><img src="/images/braion-moreland.webp" alt="Braion Moreland"><div><p class="founder-preview-kicker">${spanish?'La persona detrás de BAM\'s':'THE PERSON BEHIND BAM\'S'}</p><h2>${spanish?'Conoce a Braion Moreland':'Meet Braion Moreland'}</h2><p>${spanish?'Fundador y diseñador web dedicado a crear sitios profesionales y a construir un futuro significativo para su familia.':'Founder and web designer dedicated to creating professional websites and building something meaningful for his family\'s future.'}</p><a href="${spanish?'/es/about':'/about'}">${spanish?'Conoce mi historia':'Read My Story'} →</a></div></div>`;
-      hero.insertAdjacentElement('afterend', section);
-    }
-  }
-
   const main = document.querySelector('main') || document.querySelector('section');
   if (main && !main.id) main.id = 'main-content';
   if (main && !document.querySelector('.skip-link, .site-skip-link, a[href="#main-content"]')) {
