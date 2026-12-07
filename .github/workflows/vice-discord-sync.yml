@@ -1,0 +1,31 @@
+name: Vice District public announcements
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: vice-discord-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: ${{ vars.VICE_DISCORD_CHANNEL_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node vice-district/scripts/sync-discord.mjs
+        env:
+          VICE_DISCORD_BOT_TOKEN: ${{ secrets.VICE_DISCORD_BOT_TOKEN }}
+          VICE_DISCORD_CHANNEL_ID: ${{ vars.VICE_DISCORD_CHANNEL_ID }}
+      - run: |
+          git config user.name 'discord-sync[bot]'
+          git config user.email 'discord-sync[bot]@users.noreply.github.com'
+          git add vice-district/data/announcements.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Sync Vice District public announcements'
+            git push
+          fi
