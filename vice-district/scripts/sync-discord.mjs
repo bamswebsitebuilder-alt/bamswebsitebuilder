@@ -1,0 +1,4 @@
+import {writeFile} from 'node:fs/promises';
+const token=process.env.VICE_DISCORD_BOT_TOKEN, channel=process.env.VICE_DISCORD_CHANNEL_ID;
+if(!token||!/^\d+$/.test(channel||''))throw Error('Configure public announcement channel and bot.');
+const response=await fetch('https://discord.com/api/v10/channels/'+channel+'/messages?limit=100',{headers:{Authorization:'Bot '+token},signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error('Discord API returned '+response.status);const messages=await response.json();const posts=messages.filter(m=>[0,19].includes(m.type)&&typeof m.content==='string'&&m.content.trim()).map(m=>({id:m.id,timestamp:m.timestamp,content:m.content}));await writeFile(new URL('../data/announcements.json',import.meta.url),JSON.stringify(posts,null,2)+'\n');
