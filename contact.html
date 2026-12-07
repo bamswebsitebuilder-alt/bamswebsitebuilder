@@ -162,7 +162,7 @@
 .bam-contact[data-contact-estimate] .bc-review dl>div{grid-template-columns:minmax(70px,auto) 1fr;padding:5px 0}
 .bam-contact .bc-edit-estimate{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline}
 .bam-contact .bc-progress{border-bottom:1px solid var(--line);margin:0 0 24px;padding-bottom:16px}
-.bam-contact .bc-progress ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0 0 8px}
+.bam-contact .bc-progress ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0 0 8px}
 .bam-contact .bc-progress li{color:var(--muted)!important;font-size:clamp(.7rem,1.8vw,.86rem);text-align:center;line-height:1.25!important;overflow-wrap:normal}
 .bam-contact .bc-progress li::before{content:"";display:block;height:5px;border-radius:6px;background:var(--line);margin-bottom:7px}
 .bam-contact .bc-progress li[aria-current="step"],.bam-contact .bc-progress li.is-complete{font-weight:700;color:var(--gold-ink)!important}
@@ -174,14 +174,11 @@
 .bam-contact .bc-group{border:0;min-width:0;margin:0 0 18px;padding:0}
 .bam-contact .bc-group legend{margin-bottom:8px;padding:0}
 .bam-contact .bc-grid,.bam-contact .bc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.bam-contact .bc-packages{grid-template-columns:repeat(3,minmax(0,1fr))}
-.bam-contact .bc-packages .bc-small-option{grid-column:1/-1}
 .bam-contact .bc-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bam-contact .bc-choice{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:44px;padding:11px 13px 11px 39px;margin:0;border:1.5px solid var(--control);border-radius:12px;cursor:pointer;background:#fff;color:var(--ink)!important;line-height:1.35;transition:background-color .15s,border-color .15s}
 .bam-contact .bc-choice input{position:absolute;top:50%;left:12px;transform:translateY(-50%);width:17px;height:17px;margin:0;accent-color:var(--gold-ink)}
 .bam-contact .bc-choice:has(input:checked){background:var(--selected);border-color:var(--gold-ink)}
 .bam-contact .bc-choice small{font-weight:400;line-height:1.35!important}
-.bam-contact .bc-choice .bc-tag{color:var(--gold-ink)!important;font-weight:700;font-size:.75rem}
 .bam-contact .bc-chips .bc-choice{border-radius:100px}
 .bam-contact .bc-form-grid .bc-wide{grid-column:1/-1}
 .bam-contact .bc-form-grid .bc-field{margin-bottom:10px}
@@ -240,27 +237,24 @@
     <input type="hidden" name="_template" value="table">
     <div class="bc-banner" data-template-banner hidden><p data-template-banner-text></p><button type="button" data-clear-template aria-label="Clear selected template">×</button></div>
     <div class="bc-progress" data-js-only hidden>
-     <ol aria-label="Form progress"><li data-progress-step="1">Project</li><li data-progress-step="2">Package</li><li data-progress-step="3">Timing</li><li data-progress-step="4">Your details</li></ol>
-     <p class="bc-meta" data-step-status aria-live="polite">Step 1 of 4</p>
+     <ol aria-label="Form progress"><li data-progress-step="1">Project</li><li data-progress-step="3">Timing</li><li data-progress-step="4">Your details</li></ol>
+     <p class="bc-meta" data-step-status aria-live="polite">Step 1 of 3</p>
     </div>
     <section data-step="1" aria-labelledby="bc-step-1">
      <h2 id="bc-step-1" data-step-heading tabindex="-1">What can I help you with?</h2>
      <fieldset class="bc-group"><legend>Project type <span class="bc-required">(required)</span></legend><div class="bc-grid"><label class="bc-choice "><input type="radio" name="project_type" value="new" required aria-describedby="bc-error-project_type"><span>New website</span><small>I don’t have a site yet</small></label>
-<label class="bc-choice "><input type="radio" name="project_type" value="redesign" required aria-describedby="bc-error-project_type"><span>Website Rebuild</span><small>I need to replace my existing site. Pick a package or ask for a recommendation.</small></label>
+<label class="bc-choice "><input type="radio" name="project_type" value="redesign" required aria-describedby="bc-error-project_type"><span>Website Rebuild</span><small>I need to replace my existing site.</small></label>
 <label class="bc-choice"><input type="radio" name="project_type" value="website_refresh" required aria-describedby="bc-error-project_type"><span>Website Refresh</span><small>BAM built my site. I want to update the look or a few pages.</small></label>
 <label class="bc-choice "><input type="radio" name="project_type" value="template" required aria-describedby="bc-error-project_type"><span>Use a template</span><small>I found a design I like</small></label>
 <label class="bc-choice "><input type="radio" name="project_type" value="unsure" required aria-describedby="bc-error-project_type"><span>Not sure yet</span><small>Help me figure it out</small></label></div><p id="bc-error-project_type" class="bc-error" data-error-for="project_type" role="alert" hidden></p></fieldset>
      <div class="bc-field" data-current-site><label for="bc-current_site">Current website</label><input id="bc-current_site" type="text" name="current_site" aria-describedby="bc-help-current_site bc-error-current_site" inputmode="url" autocomplete="url" maxlength="2048" placeholder="yourbusiness.com"><p id="bc-help-current_site" class="bc-help">You can leave off https://.</p><p id="bc-error-current_site" class="bc-error" data-error-for="current_site" role="alert" hidden></p></div>
+     <a class="bc-compare" href="/checkout">Price your website</a>
     </section>
-    <section data-step="2" aria-labelledby="bc-step-2">
-     <h2 id="bc-step-2" data-step-heading tabindex="-1">Pick a starting point</h2>
-     <p class="bc-help" data-payment-preference hidden></p>
-     <p class="bc-help" data-refresh-note hidden>No new package needed for a refresh. Just tell us what you want changed.</p>
-     <fieldset class="bc-group" data-package-options aria-describedby="bc-package-help"><legend>Website package</legend><p class="bc-help" id="bc-package-help">For a rebuild, choose a package or select “Not sure.” A refresh does not require a new package.</p><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Starter</span><small>up to 3 pages</small></label>
+    <div data-step="2" hidden inert>
+     <fieldset class="bc-group" data-package-options><legend>Website package</legend><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Starter</span><small>up to 3 pages</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Business Website"><span>Business</span><small>up to 6 pages</small><small class="bc-tag">Most popular</small></label>
 <label class="bc-choice "><input type="radio" name="package" value="Premium Website"><span>Premium</span><small>up to 10 pages</small></label>
-<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>Not sure</span><small>Recommend one for me</small></label></div><a class="bc-compare" href="/prices#compare" target="_blank" rel="noopener">See package pricing <span class="bc-required">&nbsp;(new tab)</span></a><p id="bc-error-package" class="bc-error" data-error-for="package" role="alert" hidden></p></fieldset>
-     <div class="bc-field" data-js-only hidden><label for="bc-template-search">Search templates</label><input id="bc-template-search" type="search" data-template-search autocomplete="off" placeholder="Try restaurant, dental, or Ember Sage" aria-controls="bc-template"><p class="bc-help" data-template-match-status aria-live="polite"></p></div>
+<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>Not sure</span><small>Recommend one for me</small></label></div></fieldset>
      <div class="bc-field"><label for="bc-template">Template <span class="bc-required">(optional)</span></label><select id="bc-template" name="template"><option value="">No template — design something new</option><optgroup label="Home Services">
   <option value="Summit Roofing Co.">Summit Roofing Co.</option>
   <option value="IronPeak Roofing">IronPeak Roofing</option>
@@ -330,7 +324,7 @@
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Logo design"><span>Logo design</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Other"><span>Other</span></label></div></fieldset>
      <div class="bc-field" data-addons-other><label for="bc-addons_other">Other add-on</label><input id="bc-addons_other" type="text" name="addons_other" maxlength="150"></div>
-    </section>
+    </div>
     <section data-step="3" aria-labelledby="bc-step-3">
      <h2 id="bc-step-3" data-step-heading tabindex="-1">Timing and budget</h2>
      <fieldset class="bc-group"><legend>When do you want to launch? <span class="bc-required">(optional)</span></legend><div class="bc-chips"><label class="bc-choice "><input type="radio" name="timing" value="As soon as possible"><span>As soon as possible</span></label>
@@ -381,9 +375,10 @@
   const find = selector => root.querySelector(selector);
   const all = selector => [...root.querySelectorAll(selector)];
   const form = find('[data-contact-form]');
-  const steps = all('[data-step]').sort((a, b) => +a.dataset.step - +b.dataset.step);
+  const steps = all('section[data-step]');
+  const stepOrder = steps.map(section => Number(section.dataset.step));
   const back = find('[data-back]'), next = find('[data-continue]'), send = find('[data-send]');
-  if (!form || steps.length !== 4 || !back || !next || !send) return;
+  if (!form || steps.length !== 3 || !back || !next || !send) return;
 
   const fields = name => [...form.elements].filter(control => control.name === name);
   const field = name => fields(name)[0];
@@ -410,7 +405,6 @@
   const success = find('[data-contact-success]');
   const summary = find('[data-summary]');
   const template = field('template');
-  const search = find('[data-template-search]');
   const banner = find('[data-template-banner]');
   const bannerText = find('[data-template-banner-text]');
   const clearTemplate = find('[data-clear-template]');
@@ -469,9 +463,6 @@
   if (paymentLabel) {
     const label = paymentLabel;
     appendHidden('payment_preference', label);
-    const note = find('[data-payment-preference]');
-    note.textContent = 'Payment preference for your quote: ' + label + '.';
-    note.hidden = false;
   }
 
   if (chosenOption) {
@@ -512,10 +503,8 @@
 
   function refreshConditional() {
     const project = value('project_type'), isRefresh = project === 'website_refresh';
-    const packageOptions = find('[data-package-options]'), refreshNote = find('[data-refresh-note]');
-    if (packageOptions) packageOptions.hidden = packageOptions.disabled = isRefresh;
-    if (refreshNote) refreshNote.hidden = !isRefresh;
-    if (project !== 'redesign' || value('package')) showError('package', '');
+    const packageOptions = find('[data-package-options]');
+    if (packageOptions) packageOptions.disabled = isRefresh;
     const pairs = [
       ['[data-current-site]', 'current_site', ['redesign', 'website_refresh'].includes(project)],
       ['[data-addons-other]', 'addons_other', checked('addons[]').includes('Other')]
@@ -532,28 +521,6 @@
       banner.hidden = !selected;
       if (selected && bannerText) bannerText.textContent = 'You picked the ' + chosenOption.value + ' template. Nice choice.';
     }
-  }
-
-  const tree = template ? [...template.children].map(item => item.tagName === 'OPTGROUP' ? {item, options: [...item.children]} : {item}) : [];
-  function filterTemplates() {
-    if (!template || !search) return;
-    const query = slug(search.value), selected = template.value;
-    const frag = document.createDocumentFragment();
-    let count = 0;
-    const include = (option, group = '') => !query || [option.textContent, option.value, group].some(text => slug(text).includes(query));
-    for (const row of tree) {
-      if (!row.options) {
-        if (!row.item.value || include(row.item) || row.item.value === selected) frag.append(row.item);
-      } else {
-        const options = row.options.filter(option => include(option, row.item.label) || option.value === selected);
-        count += row.options.filter(option => include(option, row.item.label)).length;
-        if (options.length) { row.item.replaceChildren(...options); frag.append(row.item); }
-      }
-    }
-    template.replaceChildren(frag);
-    template.value = selected;
-    const result = find('[data-template-match-status]');
-    if (result) result.textContent = query ? count + (count === 1 ? ' matching template' : ' matching templates') : '';
   }
 
   function showError(name, message) {
@@ -575,7 +542,6 @@
     const control = field(name);
     if (!control || control.disabled) return '';
     const raw = value(name);
-    if (name === 'package' && value('project_type') === 'redesign' && !raw) return 'Choose a package for your rebuild or select “Not sure.”';
     if (!raw && required[name]) return required[name];
     if (name === 'email' && (control.validity?.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))) return 'Enter a valid email address.';
     if (name === 'current_site' && raw && !normalizeSite(raw)) return 'Enter a website URL, such as example.com.';
@@ -587,7 +553,7 @@
     const rows = fromEstimate
       ? [[2, 'Package', ['package']], [0, 'Extras', ['addons[]']], [0, 'Payment', ['payment_preference']]]
       : [[1, 'Project', ['project_type', 'current_site']],
-         [2, 'Package', ['package', 'template', 'addons[]', 'addons_other']],
+         [0, 'Website options', ['package', 'template', 'addons[]', 'addons_other']],
          [3, 'Timing', ['timing', 'budget']]];
     if (!fromEstimate && paymentLabel) rows.push([0, 'Payment', ['payment_preference']]);
     for (const [stepNumber, title, keys] of rows) {
@@ -598,6 +564,7 @@
         return selected.length ? selected.map(labelText).join(', ') : '';
       }).filter(Boolean);
       if (stepNumber === 1 && context.length) parts.push(...context);
+      if (!fromEstimate && stepNumber === 0 && !parts.length) continue;
       term.textContent = title;
       detail.textContent = parts.join(' · ') || 'Not selected';
       row.append(term, detail);
@@ -629,8 +596,9 @@
     back.hidden = fromEstimate || step === 1;
     next.hidden = step === 4;
     send.hidden = step !== 4;
-    const heading = steps[step - 1].querySelector('[data-step-heading]');
-    if (status) status.textContent = 'Step ' + step + ' of 4' + (heading ? ': ' + heading.textContent.trim() : '');
+    const position = stepOrder.indexOf(step);
+    const heading = steps[position].querySelector('[data-step-heading]');
+    if (status) status.textContent = 'Step ' + (position + 1) + ' of ' + steps.length + (heading ? ': ' + heading.textContent.trim() : '');
     if (step === 4) renderSummary();
     const finalNote = find('[data-final-note]');
     if (finalNote) finalNote.hidden = step !== 4;
@@ -641,7 +609,7 @@
   }
   function valid(onlyStep) {
     let invalid;
-    for (const name of ['project_type', 'current_site', 'package', 'name', 'email', 'details']) {
+    for (const name of ['project_type', 'current_site', 'name', 'email', 'details']) {
       if (onlyStep && sectionFor(name) !== onlyStep) continue;
       const error = errorFor(name);
       showError(name, error);
@@ -662,7 +630,7 @@
     title.className = 'bc-estimate-title';
     title.textContent = 'Request this quote';
     card.prepend(title);
-    const heading = steps[3].querySelector('[data-step-heading]');
+    const heading = steps.at(-1).querySelector('[data-step-heading]');
     heading.textContent = 'Your project details';
     const review = summary.closest('.bc-review');
     heading.after(review);
@@ -691,24 +659,31 @@
   refreshConditional();
   const requestedStep = Math.min(4, Math.max(1, Math.trunc(Number(draft?.step)) || 1));
   const earliestError = Object.keys(required).map(name => errorFor(name) ? sectionFor(name) : 4);
-  showStep(fromEstimate ? 4 : Math.min(requestedStep, ...earliestError), false);
-  back.addEventListener('click', () => { if (!pending && step > 1) { showStep(step - 1); saveDraft(); } });
-  next.addEventListener('click', () => { if (!pending && step < 4 && valid(step)) { showStep(step + 1); saveDraft(); } });
-  search?.addEventListener('input', filterTemplates);
+  const startingStep = stepOrder.find(number => number >= Math.min(requestedStep, ...earliestError));
+  showStep(fromEstimate ? 4 : startingStep, false);
+  function advance() {
+    if (pending || step === 4 || !valid(step)) return;
+    showStep(stepOrder[stepOrder.indexOf(step) + 1]);
+    saveDraft();
+  }
+  back.addEventListener('click', () => {
+    if (pending || fromEstimate || step === 1) return;
+    showStep(stepOrder[stepOrder.indexOf(step) - 1]);
+    saveDraft();
+  });
+  next.addEventListener('click', advance);
   clearTemplate?.addEventListener('click', () => {
     if (!template) return;
     template.value = '';
-    if (search) { search.value = ''; filterTemplates(); }
     refreshConditional();
     if (step === 4) renderSummary();
     saveDraft();
-    if (template.closest('[hidden]')) steps[step - 1].querySelector('[data-step-heading]')?.focus();
-    else template.focus();
+    steps[stepOrder.indexOf(step)].querySelector('[data-step-heading]')?.focus();
   });
   form.addEventListener('click', event => {
     const button = event.target.closest('[data-edit-step]');
     const target = Number(button?.dataset.editStep);
-    if (!pending && target >= 1 && target < 4) { showStep(target); saveDraft(); }
+    if (!pending && stepOrder.includes(target) && target !== 4) { showStep(target); saveDraft(); }
   });
   form.addEventListener('input', event => {
     const name = event.target.name;
@@ -735,7 +710,7 @@
       notice('Your request wasn’t sent. Please reload the page and try again.');
       return;
     }
-    if (step < 4) { event.preventDefault(); if (valid(step)) { showStep(step + 1); saveDraft(); } return; }
+    if (step < 4) { event.preventDefault(); advance(); return; }
     if (!valid()) { event.preventDefault(); return; }
     if (value('current_site')) field('current_site').value = normalizeSite(value('current_site'));
     saveDraft();
