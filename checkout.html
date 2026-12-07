@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="/js/theme-init.js?v=20261028-1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Website Payment Options | BAM's Website Builder</title><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.bamswebsitebuilder.com/checkout"><link href="/images/icon-dark.jpg" rel="icon" type="image/jpeg"><link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4"><link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1"><link href="/css/animations.css?v=2" rel="stylesheet"/><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261110-skipfix-2"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1"><link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1"><link rel="stylesheet" href="/animations.css"><link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><style id="checkout-layout">
+<html lang="en"><head><script src="/js/theme-init.js?v=20261028-1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price Your Website | BAM's Website Builder</title><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.bamswebsitebuilder.com/checkout"><link href="/images/icon-dark.jpg" rel="icon" type="image/jpeg"><link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4"><link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1"><link href="/css/animations.css?v=2" rel="stylesheet"/><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261110-skipfix-2"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1"><link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1"><link rel="stylesheet" href="/animations.css"><link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><style id="checkout-layout">
 .checkout-main {
   --gold: #fff;
   --on-gold: #141414;
@@ -161,6 +161,20 @@ html[data-theme="light"] .checkout-main {
 .ck-sum-row { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0; }
 .ck-sum-row span { color: var(--muted); }
 .ck-sum-row strong { text-align: right; }
+#ck-summary-title { scroll-margin-top: 100px; }
+.ck-estimate-lines { list-style: none; margin: 0; padding: 0; }
+#ck-estimate-addons h3 { font-size: 1rem; margin: 18px 0 8px; }
+.ck-mobile-estimate { display: none; }
+@media (max-width: 880px) {
+  .ck-mobile-estimate:not([hidden]) {
+    position: sticky; top: var(--header-height, 66px); z-index: 3;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    min-height: 48px; margin: 0 0 16px; padding: 10px 14px;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; text-underline-offset: 3px;
+  }
+  #ck-summary-title { scroll-margin-top: calc(var(--header-height, 66px) + 66px); }
+}
 .ck-sum-divider { border-top: 1px solid var(--border); margin: 17px 0; }
 .ck-gate,
 .ck-browser-help {
@@ -307,11 +321,14 @@ html[data-theme="light"] .checkout-main {
 <script type="application/json" id="bam-paypal-hosted-buttons">{"starter":{"deposit":{"hostedButtonId":"GUZ4TBCXRDA84","expectedAmount":"125.00"},"full":{"url":"https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82","expectedAmount":"250.00"},"monthly":{"planId":"P-2X4855030H9632908NJ47KRQ","expectedAmount":"20.83","expectedCycles":12,"verification":"not-confirmed-with-paypal"}},"business":{"deposit":{"hostedButtonId":"M453MYHXYUMUG","expectedAmount":"250.00"},"full":{"url":"https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A","expectedAmount":"500.00"},"monthly":{"planId":"P-0A9124042N887170MNJ47NZQ","expectedAmount":"41.67","expectedCycles":12,"verification":"not-confirmed-with-paypal"}},"premium":{"deposit":{"hostedButtonId":"74N62C7J4EWWU","expectedAmount":"425.00"},"full":{"url":"https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG","expectedAmount":"850.00"},"monthly":{"planId":"P-1DF06614NY927051XNJ47PDA","expectedAmount":"70.83","expectedCycles":12,"verification":"not-confirmed-with-paypal"}}}</script>
 <div class="ck-top">
   <div>
-    <h1>Website checkout</h1>
-    <p>Choose your package and payment option. Your written quote confirms the price before you pay.</p>
+    <h1 id="ck-page-title">Price Your Website</h1>
+    <p>Choose a website package, add-ons, and a payment schedule to see your estimate.</p>
   </div>
   <a class="ck-top-link" href="/prices">Compare packages</a>
 </div>
+<a class="ck-mobile-estimate" id="ck-mobile-estimate" href="#ck-summary-title">
+  <span>View estimate</span><strong id="ck-mobile-total">$500.00</strong>
+</a>
 <div class="ck-layout">
 <div>
 <section class="ck-panel" aria-labelledby="ck-packages-title">
@@ -332,30 +349,30 @@ html[data-theme="light"] .checkout-main {
 </section>
 <section class="ck-panel ck-addons" id="ck-addons" aria-labelledby="ck-addons-title">
   <h2 id="ck-addons-title">Optional add-ons</h2>
-  <p class="ck-note">Select any extras you want included in your quote. These starting prices are separate from the website package estimate.</p>
-  <fieldset class="ck-addon-group"><legend>Monthly care</legend>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting"><span>Managed hosting</span><strong>$39/mo</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Maintenance"><span>Website maintenance</span><strong>$50/mo</strong></label>
+  <p class="ck-note">Select the extras you want in your quote. Monthly services are shown separately from the website project total.</p>
+  <fieldset class="ck-addon-group" data-cadence="monthly"><legend>Monthly care</legend>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting" data-price="39"><span>Managed hosting</span><strong>$39/mo</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Maintenance" data-price="50"><span>Website maintenance</span><strong>$50/mo</strong></label>
   </fieldset>
-  <fieldset class="ck-addon-group"><legend>One-time services</legend>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Content updates"><span>Content updates</span><strong>$25</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Business email"><span>Business email setup</span><strong>$40</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Domain setup"><span>Connect your domain</span><strong>$50</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Extra pages"><span>Extra page</span><strong>$75</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Google Business Profile"><span>Google Business Profile setup</span><strong>$75</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Booking system"><span>Booking system</span><strong>$100</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="SEO"><span>Search engine optimization</span><strong>$150</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Sports team features"><span>Sports team features</span><strong>$150</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Online store"><span>Online store setup</span><strong>$300</strong></label>
+  <fieldset class="ck-addon-group" data-cadence="once"><legend>One-time services</legend>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Content updates" data-price="25"><span>Content updates</span><strong>$25</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Business email" data-price="40"><span>Business email setup</span><strong>$40</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Domain setup" data-price="50"><span>Connect your domain</span><strong>$50</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Extra pages" data-price="75"><span>Extra page</span><strong>$75</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Google Business Profile" data-price="75"><span>Google Business Profile setup</span><strong>$75</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Booking system" data-price="100"><span>Booking system</span><strong>$100</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="SEO" data-price="150"><span>Search engine optimization</span><strong>$150</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Sports team features" data-price="150"><span>Sports team features</span><strong>$150</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Online store" data-price="300"><span>Online store setup</span><strong>$300</strong></label>
   </fieldset>
   <p class="ck-note">Domain purchase is separate. Live sports-data features are quoted separately.</p>
   <p class="ck-note">A full website rebuild uses a package, not an add-on. <a href="/prices#bam-existing-sites">See rebuild and refresh options</a>.</p>
 </section>
 </div>
 <aside class="ck-summary" aria-labelledby="ck-summary-title">
-  <h2 id="ck-summary-title">Order summary</h2>
+  <h2 id="ck-summary-title" tabindex="-1">Your estimate</h2>
   <div class="ck-cost" aria-live="polite" aria-atomic="true">
-    <div class="ck-total-label" id="ck-due-label">Estimated first payment</div>
+    <div class="ck-total-label" id="ck-due-label">Estimated first website payment</div>
     <div class="ck-total" id="ck-summary-due">$500.00</div>
     <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
   </div>
@@ -364,9 +381,20 @@ html[data-theme="light"] .checkout-main {
   <div class="ck-sum-row"><span>Payment option</span><strong id="ck-summary-method">Pay in full</strong></div>
   <div class="ck-sum-divider"></div>
   <div class="ck-sum-row"><span>Website package total</span><strong id="ck-summary-total">$500.00</strong></div>
-  <div class="ck-sum-row"><span>Hosting &amp; maintenance</span><strong>Separate</strong></div>
+  <div id="ck-estimate-addons" hidden aria-live="polite">
+    <div id="ck-project-extras" hidden>
+      <h3>One-time extras</h3>
+      <ul class="ck-estimate-lines" id="ck-project-line-items"></ul>
+      <div class="ck-sum-row"><span>Estimated website project total</span><strong id="ck-project-total"></strong></div>
+    </div>
+    <div id="ck-recurring-extras" hidden>
+      <h3>Separate monthly services</h3>
+      <ul class="ck-estimate-lines" id="ck-recurring-line-items"></ul>
+      <div class="ck-sum-row"><span>Monthly services total</span><strong id="ck-recurring-total"></strong></div>
+    </div>
+  </div>
   <div class="ck-sum-divider"></div>
-  <a class="ck-button" id="checkout-quote-link" href="/contact?package=business&amp;payment=full">Request a website quote</a>
+  <a class="ck-button" id="checkout-quote-link" href="/contact?from=estimate&amp;package=business&amp;payment=full">Request this quote</a>
   <div class="ck-gate" id="ck-verified-quote">
     <strong id="ck-quote-heading">Already have a quote?</strong>
     <p class="ck-small" id="ck-quote-status" role="status">Review your approved quote and payment schedule in the Client Portal.</p>
@@ -482,13 +510,16 @@ html[data-theme="light"] .checkout-main {
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
-<script type="module" src="/js/checkout-quote-verify.js?v=20261127-billing"></script><script id="checkout-ui-v3">
+<script type="module" src="/js/checkout-quote-verify.js?v=20261207-monthly-selection"></script><script id="checkout-ui-v3">
 (() => {
 'use strict';
 const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83,full:'https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82',button:'GUZ4TBCXRDA84'},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67,full:'https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A',button:'M453MYHXYUMUG'},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83,full:'https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG',button:'74N62C7J4EWWU'}};
 const client='BAA6joxBZ6sjxxXUmFgEjcDCIdITuhcl4TrDJzgxMYK_oo4F_Sa1QPAiP08xBd7UyFxIu43PpLazAN0AjY';
 const planIds={starter:'P-2X4855030H9632908NJ47KRQ',business:'P-0A9124042N887170MNJ47NZQ',premium:'P-1DF06614NY927051XNJ47PDA'};
 const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
+const preferences = new URLSearchParams(location.search);
+const portalPrefix = preferences.get('lang') === 'es' ? '/es' : '';
+$('ck-verified-quote').querySelector('.ck-quote-portal-link').href = portalPrefix + '/client-portal#billing';
 const agent=navigator.userAgent||'';
 const inAppBrowser=/ChatGPT|Instagram|FBAN|FBAV|FB_IAB|TikTok|Line\//i.test(agent)||
  (/iP(?:hone|ad|od)/i.test(agent)&&/AppleWebKit/i.test(agent)&&!/Safari/i.test(agent));
@@ -531,6 +562,31 @@ async function renderDeposit(key){
  try{const sdk=await paypalSDK();if(!sdk?.HostedButtons)throw new Error('Hosted Buttons SDK missing');await sdk.HostedButtons({hostedButtonId:p[key].button}).render('#ck-paypal-'+key);rendered[key]=true;}
  catch(e){$('ck-pay-status').textContent='PayPal could not load the deposit button. Please contact BAM’s for a secure payment request.';}
 }
+function renderEstimateAddons(addons, websiteTotal) {
+ const groups = {once: [], monthly: []};
+ for (const input of addons) groups[input.closest('fieldset').dataset.cadence].push(input);
+ const renderGroup = (items, section, list, output, base = 0, unit = '') => {
+  const rows = items.map(input => {
+   const row = document.createElement('li');
+   row.className = 'ck-sum-row';
+   const name = document.createElement('span');
+   name.textContent = input.closest('label').querySelector('span').textContent;
+   const price = document.createElement('strong');
+   price.textContent = money(input.dataset.price) + unit;
+   row.append(name, price);
+   return row;
+  });
+  const total = items.reduce((sum, input) => sum + Number(input.dataset.price), base);
+  $(list).replaceChildren(...rows);
+  $(section).hidden = items.length === 0;
+  $(output).textContent = money(total) + unit;
+  return total;
+ };
+ $('ck-estimate-addons').hidden = addons.length === 0;
+ const projectTotal = renderGroup(groups.once, 'ck-project-extras', 'ck-project-line-items', 'ck-project-total', websiteTotal);
+ renderGroup(groups.monthly, 'ck-recurring-extras', 'ck-recurring-line-items', 'ck-recurring-total', 0, '/mo');
+ $('ck-mobile-total').textContent = money(projectTotal);
+}
 function update(){
  const key=document.querySelector('input[name="ck-package"]:checked').value,method=document.querySelector('input[name="ck-method"]:checked').value,a=p[key];
  const due=method==='full'?a.price:method==='deposit'?a.deposit:a.monthly;
@@ -538,22 +594,27 @@ function update(){
  $('ck-summary-package').textContent=a.name;$('ck-summary-pages').textContent='Up to '+a.pages;
  $('ck-summary-method').textContent=method==='full'?'Pay in full':method==='deposit'?'50 / 50 split':'12 monthly payments';
  $('ck-summary-due').textContent=money(due)+(method==='monthly'?' /mo':'');$('ck-summary-total').textContent=money(total);
- $('ck-summary-detail').textContent=method==='full'?'One payment after quote approval.':method==='deposit'?money(a.deposit)+' after quote approval, then '+money(a.deposit)+' before launch.':'12 monthly payments of '+money(a.monthly)+'.';
+ $('ck-summary-detail').textContent=method==='full'?'One payment after quote approval.':method==='deposit'?money(a.deposit)+' after quote approval, then '+money(a.deposit)+' before launch.':'12 monthly payments of '+money(a.monthly)+' through PayPal, with no deposit. Subscribe after your quote is approved.';
  document.querySelector('[data-method-price="full"]').textContent=money(a.price);
  document.querySelector('[data-method-price="deposit"]').textContent=money(a.deposit)+' first';
  document.querySelector('[data-method-price="monthly"]').textContent=money(a.monthly)+'/mo';
- const quoteParams = new URLSearchParams({package: key, payment: method});
+ const selectedAddons = [...document.querySelectorAll('input[name="ck-addon"]:checked')];
+ const quoteParams = new URLSearchParams({from: 'estimate', package: key, payment: method});
  if (method === 'monthly') quoteParams.set('plan', key + '-monthly');
- document.querySelectorAll('input[name="ck-addon"]:checked').forEach(input => quoteParams.append('addons[]', input.value));
- $('checkout-quote-link').href = '/contact?' + quoteParams;
+ selectedAddons.forEach(input => quoteParams.append('addons[]', input.value));
+ $('checkout-quote-link').href = portalPrefix + '/contact?' + quoteParams;
  const approved=window.bamAcceptedQuote;
  const matching=!!approved&&approved.package===key&&approved.method===method;
  const ready=matching&&$('terms-acknowledged').checked;
- $('ck-due-label').textContent=matching?'First payment':'Estimated first payment';
+ $('ck-due-label').textContent=matching?'First website payment':'Estimated first website payment';
  $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your approved quote':'Already have a quote?';
  const alreadyQuoted = window.bamQuoteBase?.package === key || matching;
  $('checkout-quote-link').hidden = alreadyQuoted;
  $('ck-addons').hidden = alreadyQuoted;
+ $('ck-page-title').textContent = alreadyQuoted ? 'Website checkout' : 'Price Your Website';
+ $('ck-summary-title').textContent = alreadyQuoted ? 'Order summary' : 'Your estimate';
+ $('ck-mobile-estimate').hidden = alreadyQuoted;
+ renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
  $('ck-payment-terms').hidden=!matching;
  if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser);
  $('ck-paypal-actions').hidden=!ready;
@@ -569,12 +630,15 @@ document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],inpu
 ['terms-acknowledged'].forEach(id=>$(id).addEventListener('input',update));
 window.addEventListener('bam-quote-verified',update);
 // URL selections are public preferences. A verified quote can override them.
-const preferences=new URLSearchParams(location.search);
 for(const [group,param] of [['ck-package','package'],['ck-method','payment']]){
  const value=(preferences.get(param)||'').trim().toLowerCase();
  const matching=Array.from(document.querySelectorAll('input[name="'+group+'"]')).find(input=>input.value===value);
  if(matching)matching.checked=true;
 }
+const chosenAddons = new Set(preferences.getAll('addons[]'));
+document.querySelectorAll('input[name="ck-addon"]').forEach(input => {
+ input.checked = chosenAddons.has(input.value);
+});
 update();
 })();
 </script>

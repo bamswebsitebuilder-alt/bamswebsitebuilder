@@ -271,6 +271,11 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
 .bam-contact .bc-help,.bam-contact .bc-meta{font-size:.88rem;margin:0}
 .bam-contact .bc-card .bc-error{color:var(--error)!important;font-weight:700;margin:0;font-size:.9rem}
 .bam-contact .bc-error::before{content:"!";display:inline-grid;place-items:center;width:1.15em;height:1.15em;border:1px solid currentColor;border-radius:50%;line-height:1;margin-inline-end:.45em}
+.bam-contact .bc-estimate-title{color:var(--ink);font-size:clamp(1.9rem,5vw,2.65rem);margin:0 0 18px}
+.bam-contact[data-contact-estimate] .bc-layout{grid-template-columns:minmax(0,1fr);max-width:760px}
+.bam-contact[data-contact-estimate] :is(.bc-aside,.bc-progress){display:none}
+.bam-contact[data-contact-estimate] .bc-review dl>div{grid-template-columns:minmax(70px,auto) 1fr;padding:5px 0}
+.bam-contact .bc-edit-estimate{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline}
 .bam-contact .bc-progress{border-bottom:1px solid var(--line);margin:0 0 24px;padding-bottom:16px}
 .bam-contact .bc-progress ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0 0 8px}
 .bam-contact .bc-progress li{color:var(--muted)!important;font-size:clamp(.7rem,1.8vw,.86rem);text-align:center;line-height:1.25!important;overflow-wrap:normal}
@@ -361,11 +366,12 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     </section>
     <section data-step="2" aria-labelledby="bc-step-2">
      <h2 id="bc-step-2" data-step-heading tabindex="-1">Elige un punto de partida</h2>
+     <p class="bc-help" data-payment-preference hidden></p>
      <p class="bc-help" data-refresh-note hidden>Para tu renovación, no hace falta elegir un paquete nuevo. Cuéntanos qué quieres cambiar.</p>
-     <fieldset class="bc-group" data-package-options aria-describedby="bc-package-help"><legend>Paquete de sitio web</legend><p class="bc-help" id="bc-package-help">Para una reconstrucción, elige un paquete o selecciona «No estoy seguro». La renovación no requiere un paquete nuevo.</p><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Inicial</span><small>$250 · Hasta 3 páginas</small></label>
-<label class="bc-choice "><input type="radio" name="package" value="Business Website"><span>Negocio</span><small>$500 · Hasta 6 páginas</small><small class="bc-tag">Más popular</small></label>
-<label class="bc-choice "><input type="radio" name="package" value="Premium Website"><span>Premium</span><small>$850 · Hasta 10 páginas</small></label>
-<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>No estoy seguro</span><small>Recomiéndame un paquete</small></label></div><a class="bc-compare" href="/es/prices#package-comparison" target="_blank" rel="noopener">Comparar paquetes <span class="bc-required">&nbsp;(nueva pestaña)</span></a><p id="bc-error-package" class="bc-error" data-error-for="package" role="alert" hidden></p></fieldset>
+     <fieldset class="bc-group" data-package-options aria-describedby="bc-package-help"><legend>Paquete de sitio web</legend><p class="bc-help" id="bc-package-help">Para una reconstrucción, elige un paquete o selecciona «No estoy seguro». La renovación no requiere un paquete nuevo.</p><div class="bc-grid bc-packages"><label class="bc-choice "><input type="radio" name="package" value="Starter Website"><span>Inicial</span><small>Hasta 3 páginas</small></label>
+<label class="bc-choice "><input type="radio" name="package" value="Business Website"><span>Negocio</span><small>Hasta 6 páginas</small><small class="bc-tag">Más popular</small></label>
+<label class="bc-choice "><input type="radio" name="package" value="Premium Website"><span>Premium</span><small>Hasta 10 páginas</small></label>
+<label class="bc-choice bc-small-option"><input type="radio" name="package" value="Not sure"><span>No estoy seguro</span><small>Recomiéndame un paquete</small></label></div><a class="bc-compare" href="/es/prices#package-comparison" target="_blank" rel="noopener">Consultar precios de paquetes <span class="bc-required">&nbsp;(nueva pestaña)</span></a><p id="bc-error-package" class="bc-error" data-error-for="package" role="alert" hidden></p></fieldset>
      <div class="bc-field" data-js-only hidden><label for="bc-template-search">Buscar plantillas</label><input id="bc-template-search" type="search" data-template-search autocomplete="off" placeholder="Prueba restaurante, dental o Ember Sage" aria-controls="bc-template"><p class="bc-help" data-template-match-status aria-live="polite"></p></div>
      <div class="bc-field"><label for="bc-template">Plantilla <span class="bc-required">(opcional)</span></label><select id="bc-template" name="template"><option value="">Sin plantilla: crear un diseño nuevo</option><optgroup label="Servicios para el hogar">
   <option value="Summit Roofing Co.">Summit Roofing Co.</option>
@@ -440,7 +446,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
      <fieldset class="bc-group"><legend>¿Cuándo quieres lanzar tu sitio? <span class="bc-required">(opcional)</span></legend><div class="bc-chips"><label class="bc-choice "><input type="radio" name="timing" value="As soon as possible"><span>Lo antes posible</span></label>
 <label class="bc-choice "><input type="radio" name="timing" value="Within 1 month"><span>En un mes o menos</span></label>
 <label class="bc-choice "><input type="radio" name="timing" value="1–3 months"><span>Entre 1 y 3 meses</span></label>
-<label class="bc-choice "><input type="radio" name="timing" value="Just exploring"><span>Por ahora solo estoy explorando</span></label></div></fieldset><fieldset class="bc-group"><legend>Presupuesto <span class="bc-required">(opcional)</span></legend><div class="bc-chips"><label class="bc-choice "><input type="radio" name="budget" value="Under $500"><span>Menos de $500</span></label>
+<label class="bc-choice "><input type="radio" name="timing" value="Just exploring"><span>Por ahora solo estoy explorando</span></label></div></fieldset><fieldset class="bc-group"><legend>Presupuesto de tu proyecto <span class="bc-required">(opcional)</span></legend><div class="bc-chips"><label class="bc-choice "><input type="radio" name="budget" value="Under $500"><span>Menos de $500</span></label>
 <label class="bc-choice "><input type="radio" name="budget" value="$500–$1,000"><span>$500–$1,000</span></label>
 <label class="bc-choice "><input type="radio" name="budget" value="$1,000–$2,500"><span>$1,000–$2,500</span></label>
 <label class="bc-choice "><input type="radio" name="budget" value="$2,500+"><span>$2,500+</span></label>
@@ -498,8 +504,11 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   const names = ['project_type', 'package', 'template', 'addons[]', 'addons_other', 'budget', 'timing', 'current_site', 'name', 'email', 'phone', 'business', 'details'];
   const required = {project_type: 'Elige un tipo de proyecto.', name: 'Escribe tu nombre completo.', email: 'Escribe tu correo electrónico para que pueda enviarte la cotización.', details: 'Cuéntame un poco sobre tu proyecto.'};
   const params = new URLSearchParams(location.search);
-  const scopeKey = ['template','demo','package','plan','project','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600);
-  const key = 'bam-contact-draft-es-v2';
+  const incomingAddons = new Set(params.getAll('addons[]'));
+  const requestedAddons = fields('addons[]').map(control => control.value).filter(value => incomingAddons.has(value));
+  const scopeKey = ['template','demo','package','plan','payment','project','service','domain','date','zip'].map(key => params.get(key) || '').join('\u001f').slice(0, 1600)
+    + (requestedAddons.length ? '\u001f' + JSON.stringify(requestedAddons) : '');
+  const standardDraftKey = 'bam-contact-draft-es-v2';
   const draftAge = 30 * 60 * 1000;
   let step = 1, pending = false, completed = false;
   const checked = name => fields(name).filter(item => item.checked).map(item => item.value);
@@ -564,6 +573,18 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     if (!hidden.isConnected) form.append(hidden);
   };
   appendHidden('request_context', context.join('\n'));
+  const payment = safeParam('payment').toLowerCase() || (planPackage ? 'monthly' : '');
+  const paymentLabels = {full: 'Pago único', deposit: 'Pago en dos partes (50/50)', monthly: '12 pagos mensuales con PayPal'};
+  const paymentLabel = Object.hasOwn(paymentLabels, payment) ? paymentLabels[payment] : '';
+  const fromEstimate = params.get('from') === 'estimate' && /^(starter|business|premium)$/.test(packageKey) && Boolean(requestedPackage && paymentLabel);
+  const key = fromEstimate ? 'bam-contact-estimate-draft-es-v1' : standardDraftKey;
+  if (paymentLabel) {
+    const label = paymentLabel;
+    appendHidden('payment_preference', label);
+    const note = find('[data-payment-preference]');
+    note.textContent = 'Forma de pago para tu cotización: ' + label + '.';
+    note.hidden = false;
+  }
 
   if (chosenOption) {
     setValues('template', [chosenOption.value]);
@@ -573,11 +594,16 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     if (project === 'rebuild' || project === 'refresh') setValues('project_type', [project === 'rebuild' ? 'redesign' : 'website_refresh']);
   }
   if (requestedPackage) setValues('package', [requestedPackage]);
+  if (requestedAddons.length) setValues('addons[]', requestedAddons);
+  if (fromEstimate) {
+    setValues('project_type', ['unsure']);
+    appendHidden('request_source', 'Website estimate');
+  }
   const readDraft = () => {
     try {
       const data = JSON.parse(sessionStorage.getItem(key) || 'null');
       if (!data || Date.now() - data.when > draftAge) { sessionStorage.removeItem(key); return null; }
-      return data.scope === scopeKey && data.when <= Date.now() && data.values && Object.getPrototypeOf(data.values) === Object.prototype ? data : null;
+      return (fromEstimate || data.scope === scopeKey) && data.when <= Date.now() && data.values && Object.getPrototypeOf(data.values) === Object.prototype ? data : null;
     } catch { return null; }
   };
   const saveDraft = () => {
@@ -591,7 +617,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   };
   const draft = readDraft();
   if (draft) names.forEach(name => {
-    if (!Object.hasOwn(draft.values, name)) return;
+    if (!Object.hasOwn(draft.values, name) || (fromEstimate && sectionFor(name) !== 4)) return;
     if (!draft.values[name]?.length && fields(name).some(matchesRadio)) setValues(name, []);
     else setValues(name, draft.values[name]);
   });
@@ -670,11 +696,13 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   function renderSummary() {
     if (!summary) return;
     const frag = document.createDocumentFragment();
-    for (const [stepNumber, title, keys] of [
-      [1, 'Proyecto', ['project_type', 'current_site']],
-      [2, 'Paquete', ['package', 'template', 'addons[]', 'addons_other']],
-      [3, 'Plazos', ['timing', 'budget']]
-    ]) {
+    const rows = fromEstimate
+      ? [[2, 'Paquete', ['package']], [0, 'Extras', ['addons[]']], [0, 'Pago', ['payment_preference']]]
+      : [[1, 'Proyecto', ['project_type', 'current_site']],
+         [2, 'Paquete', ['package', 'template', 'addons[]', 'addons_other']],
+         [3, 'Plazos', ['timing', 'budget']]];
+    if (!fromEstimate && paymentLabel) rows.push([0, 'Pago', ['payment_preference']]);
+    for (const [stepNumber, title, keys] of rows) {
       const row = document.createElement('div');
       const term = document.createElement('dt'), detail = document.createElement('dd');
       const parts = keys.map(name => {
@@ -684,14 +712,17 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
       if (stepNumber === 1 && context.length) parts.push(...context);
       term.textContent = title;
       detail.textContent = parts.join(' · ') || 'Sin elegir';
-      const edit = document.createElement('button');
-      edit.type = 'button';
-      edit.dataset.editStep = stepNumber;
-      edit.setAttribute('aria-label', 'Editar ' + title.toLowerCase());
-      edit.textContent = 'Editar';
-      const action = document.createElement('dd');
-      action.append(edit);
-      row.append(term, detail, action);
+      row.append(term, detail);
+      if (!fromEstimate && stepNumber) {
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.dataset.editStep = stepNumber;
+        edit.setAttribute('aria-label', 'Editar ' + title.toLowerCase());
+        edit.textContent = 'Editar';
+        const action = document.createElement('dd');
+        action.append(edit);
+        row.append(action);
+      }
       frag.append(row);
     }
     summary.replaceChildren(frag);
@@ -707,7 +738,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
       if (index === step) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
     }
-    back.hidden = step === 1;
+    back.hidden = fromEstimate || step === 1;
     next.hidden = step === 4;
     send.hidden = step !== 4;
     const heading = steps[step - 1].querySelector('[data-step-heading]');
@@ -737,7 +768,27 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
 
   all('[data-js-only]').forEach(element => { element.hidden = false; });
   const local = find('.bc-local'), aside = find('.bc-aside'), card = find('.bc-card');
-  if (local && aside && card && typeof matchMedia === 'function') {
+  if (fromEstimate) {
+    root.dataset.contactEstimate = '';
+    const title = document.createElement('h1');
+    title.className = 'bc-estimate-title';
+    title.textContent = 'Solicitar esta cotización';
+    card.prepend(title);
+    const heading = steps[3].querySelector('[data-step-heading]');
+    heading.textContent = 'Detalles de tu proyecto';
+    const review = summary.closest('.bc-review');
+    heading.after(review);
+    const edit = document.createElement('a');
+    const estimate = new URLSearchParams({package: packageKey, payment});
+    requestedAddons.forEach(addon => estimate.append('addons[]', addon));
+    estimate.set('lang', 'es');
+    edit.href = '/checkout?' + estimate;
+    edit.className = 'bc-edit-estimate';
+    edit.textContent = 'Editar estimación (inglés)';
+    review.append(edit);
+    send.textContent = 'Solicitar esta cotización';
+  }
+  if (!fromEstimate && local && aside && card && typeof matchMedia === 'function') {
     const small = matchMedia('(max-width: 960px)');
     const place = () => {
       if (small.matches) card.after(local);
@@ -752,7 +803,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   refreshConditional();
   const requestedStep = Math.min(4, Math.max(1, Math.trunc(Number(draft?.step)) || 1));
   const earliestError = Object.keys(required).map(name => errorFor(name) ? sectionFor(name) : 4);
-  showStep(Math.min(requestedStep, ...earliestError), false);
+  showStep(fromEstimate ? 4 : Math.min(requestedStep, ...earliestError), false);
   back.addEventListener('click', () => { if (!pending && step > 1) { showStep(step - 1); saveDraft(); } });
   next.addEventListener('click', () => { if (!pending && step < 4 && valid(step)) { showStep(step + 1); saveDraft(); } });
   search?.addEventListener('input', filterTemplates);

@@ -560,11 +560,27 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
  };
  const buttons = [...toggle.querySelectorAll('[data-package-payment]')];
  buttons.forEach(button => button.addEventListener('click', () => {
-  const amounts = choices[button.dataset.packagePayment];
+  const choice = button.dataset.packagePayment;
+  const amounts = choices[choice];
   buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   cards.forEach((card, i) => {
    card.querySelector('.price').textContent = amounts[i][0];
    card.querySelector('.price-note').textContent = amounts[i][1];
+   const action = card.querySelector('.price-button');
+   const packageName = ['starter', 'business', 'premium'][i];
+   const params = new URLSearchParams({package: packageName});
+   if (choice === 'monthly') {
+    params.set('payment', 'monthly');
+    params.set('lang', 'es');
+    action.href = '/checkout?' + params + '#ck-summary-title';
+    action.hreflang = 'en';
+    action.textContent = 'Ver estimación mensual con PayPal (inglés)';
+   } else {
+    if (choice === 'half') params.set('payment', 'deposit');
+    action.href = '/es/contact?' + params;
+    action.removeAttribute('hreflang');
+    action.textContent = 'Solicitar cotización';
+   }
   });
   status.hidden = false;
   status.textContent = ['Inicial','Negocio','Premium'].map((name,i) =>

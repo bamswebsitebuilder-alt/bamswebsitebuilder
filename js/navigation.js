@@ -353,39 +353,6 @@
         links.prepend(link);
       }
     });
-
-
-    /* BAM site-wide purchase path */
-    const publicPath = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
-    const localPath = publicPath.replace(/^\/es(?=\/|$)/, '') || '/';
-    const skipPurchasePath = ['/', '/contact', '/booking', '/login', '/register', '/forgot-password', '/client-portal', '/admin-dashboard'];
-    const publicPages = ['/services','/prices','/subscriptions','/portfolio','/templates','/reviews','/about','/website-tips','/project-stories'];
-    if (publicPages.includes(localPath) && !skipPurchasePath.includes(localPath) && !document.querySelector('.bam-next-step')) {
-      const spanishPage = document.documentElement.lang.toLowerCase().startsWith('es') || publicPath.startsWith('/es/');
-      const band = document.createElement('section');
-      band.className = 'bam-next-step';
-      band.setAttribute('aria-label', spanishPage ? 'Siguiente paso' : 'Next step');
-      band.innerHTML = spanishPage ? `
-        <div class="bam-next-step-inner">
-          <div><span>¿LISTO PARA EMPEZAR?</span><h2>Elige el siguiente paso que mejor te convenga.</h2></div>
-          <div class="bam-next-step-actions">
-            <a class="bam-next-primary" href="/es/contact">Solicitar cotización web</a>
-            <a href="/es/subscriptions">Planes mensuales</a>
-            <a href="/es/prices">Precios de pago único</a>
-          </div>
-        </div>`
-      : `
-        <div class="bam-next-step-inner">
-          <div><span>READY TO GET STARTED?</span><h2>Choose the next step that fits your business.</h2></div>
-          <div class="bam-next-step-actions">
-            <a class="bam-next-primary" href="/contact">Request a Website Quote</a>
-            <a href="/prices#compare">Website payment plans</a>
-            <a href="/prices">One-Time Pricing</a>
-          </div>
-        </div>`;
-      const footer = document.querySelector('footer');
-      footer?.insertAdjacentElement('beforebegin', band);
-    }
   });
 
   // Standardize public quote links and expose the blog in navigation.
@@ -417,12 +384,15 @@
       if (/^(get a quote|request a website quote|request a quote|discuss your website)$/i.test(current)) a.textContent='Get a Free Quote';
     });
   });
-  // Ensure payment options are discoverable from every page's shared navigation.
+  // Expose the website estimator in the shared Pricing menu.
   ready(() => {
+    const spanish = document.documentElement.lang.toLowerCase().startsWith('es');
+    const checkoutHref = spanish ? '/checkout?lang=es' : '/checkout';
+    const label = spanish ? 'Calcula el precio de tu sitio' : 'Price your website';
     const desktop = document.querySelector('.desktop-navigation [data-menu-group="services"] .nav-more-links');
     if (desktop && !desktop.querySelector('a[href="/checkout"]')) {
       const a = document.createElement('a');
-      a.href = '/checkout'; a.dataset.page = 'checkout'; a.textContent = 'Website checkout';
+      a.href = checkoutHref; a.dataset.page = 'checkout'; a.textContent = label;
       desktop.appendChild(a);
     }
     const mobile = document.querySelector('.mobile-navigation');
@@ -430,13 +400,12 @@
       let a = mobile.querySelector('a[href="/checkout"]');
       if (!a) {
         a = document.createElement('a');
-        a.href = '/checkout';
+        a.href = checkoutHref;
         const services = mobile.querySelector('.mobile-nav-group[aria-labelledby="mobile-group-services"]');
         (services || mobile).append(a);
       }
       a.dataset.page = 'checkout';
       if (!a.querySelector('.mobile-link-icon')) {
-        const label = document.documentElement.lang.toLowerCase().startsWith('es') ? 'Pagar sitio web' : 'Website checkout';
         a.innerHTML = `<span class="mobile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 10h19M6.5 15h5M17 15h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span>${label}</span>`;
       }
     }
