@@ -4,16 +4,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/subscriptions",
-      "destination": "/prices#compare",
-      "statusCode": 301
-    },
-    {
-      "source": "/subscriptions.html",
-      "destination": "/prices#compare",
-      "statusCode": 301
-    },
-    {
       "source": "/booking.html",
       "destination": "/booking",
       "permanent": true
