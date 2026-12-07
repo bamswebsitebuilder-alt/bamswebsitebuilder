@@ -417,12 +417,15 @@
       if (/^(get a quote|request a website quote|request a quote|discuss your website)$/i.test(current)) a.textContent='Get a Free Quote';
     });
   });
-  // Ensure payment options are discoverable from every page's shared navigation.
+  // Expose the website estimator in the shared Pricing menu.
   ready(() => {
+    const spanish = document.documentElement.lang.toLowerCase().startsWith('es');
+    const checkoutHref = spanish ? '/checkout?lang=es' : '/checkout';
+    const label = spanish ? 'Calcula el precio de tu sitio' : 'Price your website';
     const desktop = document.querySelector('.desktop-navigation [data-menu-group="services"] .nav-more-links');
     if (desktop && !desktop.querySelector('a[href="/checkout"]')) {
       const a = document.createElement('a');
-      a.href = '/checkout'; a.dataset.page = 'checkout'; a.textContent = 'Website checkout';
+      a.href = checkoutHref; a.dataset.page = 'checkout'; a.textContent = label;
       desktop.appendChild(a);
     }
     const mobile = document.querySelector('.mobile-navigation');
@@ -430,13 +433,12 @@
       let a = mobile.querySelector('a[href="/checkout"]');
       if (!a) {
         a = document.createElement('a');
-        a.href = '/checkout';
+        a.href = checkoutHref;
         const services = mobile.querySelector('.mobile-nav-group[aria-labelledby="mobile-group-services"]');
         (services || mobile).append(a);
       }
       a.dataset.page = 'checkout';
       if (!a.querySelector('.mobile-link-icon')) {
-        const label = document.documentElement.lang.toLowerCase().startsWith('es') ? 'Pagar sitio web' : 'Website checkout';
         a.innerHTML = `<span class="mobile-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M2.5 10h19M6.5 15h5M17 15h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span><span>${label}</span>`;
       }
     }

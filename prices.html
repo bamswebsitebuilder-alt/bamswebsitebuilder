@@ -122,7 +122,7 @@ root.querySelectorAll('[data-payment]').forEach(button=>button.addEventListener(
   const action = card.querySelector('[data-quote-link]');
   const params = new URLSearchParams({package:card.dataset.package,payment:method});
   action.href = choice === 'monthly' ? '/checkout?' + params + '#ck-summary-title' : '/contact?' + params;
-  action.textContent = choice === 'monthly' ? 'View PayPal subscription' : 'Request a quote';
+  action.textContent = choice === 'monthly' ? 'See monthly PayPal estimate' : 'Request a quote';
  });
  document.querySelectorAll('[data-checkout-link]').forEach(link=>{ link.href='/checkout?'+new URLSearchParams({payment:method}); });
  const status=root.querySelector('.bam-payment-status');
