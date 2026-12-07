@@ -1,0 +1,12 @@
+.hype-photo-recap{padding:clamp(2.75rem,7vw,5.5rem) 0;background:#141414;scroll-margin-top:6rem}
+.hype-photo-recap h2{margin:.38em 0 .25em}
+.hype-photo-recap p{max-width:56ch;margin:.45rem 0;color:#dedede}
+.hype-photo-recap .hype-photo-hint{font-size:.95rem}
+.hype-photo-recap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,1.8vw,1rem);margin:1.4rem 0;padding:0;list-style:none}
+.hype-photo-teaser .hype-photo-recap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hype-photo-recap-grid a{display:block;overflow:hidden;border:1px solid #474747;border-radius:3px;background:#222}
+.hype-photo-recap-grid a:focus-visible,.hype-photo-cta:focus-visible{outline:3px solid #ff8c3b;outline-offset:3px}
+.hype-photo-recap-grid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.hype-photo-teaser .hype-photo-recap-grid img{aspect-ratio:1/1}
+.hype-photo-cta{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:720px){.hype-photo-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
