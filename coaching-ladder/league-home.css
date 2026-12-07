@@ -103,7 +103,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .btn:hover { background: #ffe2a0; border-color: #ffe2a0; }
 .btn.ghost { background: #15151cd6; border-color: #64616c; color: var(--ink); }
 .btn.ghost:hover { border-color: var(--gold); color: var(--gold); }
-.nav-apply { min-height: 42px; }
+.nav-apply, .nav-login { min-height: 42px; }
 .arrow {
   position: relative;
   display: inline-block;
@@ -287,7 +287,7 @@ h2 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.55rem); letter-spacing: -.04em
 .footer-links a:hover { text-decoration: underline; }
 .copyright { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 
-@media (max-width: 950px) {
+@media (max-width: 1080px) {
   .menu-btn {
     display: inline-flex;
     align-items: center;
