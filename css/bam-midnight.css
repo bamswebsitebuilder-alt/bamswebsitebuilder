@@ -179,3 +179,67 @@ html:not([data-theme="light"]) main > .bam-contact #bam-design-preview {
 html[data-theme="light"] main#main-content > .bam-portfolio {
   background: var(--bam-bg, #faf7ef) !important;
 }
+
+/* The dedicated payment plans and services pages share the public palette. */
+#main-content.bam-payment-plans,
+#main-content.bam-payment-plans :is(.pricing-section, .plan-essentials, .client-comparison),
+#main-content.bam-services-page {
+  --bam-text: var(--design-ink);
+  --bam-panel: var(--design-panel);
+  --bam-border: var(--design-line);
+  background: var(--design-canvas);
+  color: var(--design-ink);
+}
+
+#main-content.bam-payment-plans :is(.price-card, .paypal-note, .client-guide-card, .plan-essentials-grid article),
+#main-content.bam-services-page .bam-marquee {
+  background: var(--design-panel) !important;
+  color: var(--design-ink) !important;
+  border-color: var(--design-line) !important;
+  box-shadow: none !important;
+}
+
+#main-content.bam-payment-plans .price-card.featured-card {
+  background: var(--bam-brand-featured) !important;
+  border-color: var(--design-gold) !important;
+}
+
+#main-content.bam-payment-plans :is(.card-top, .client-table-scroll th),
+#main-content.bam-services-page .service-category-heading > span {
+  background: var(--design-raised) !important;
+  color: var(--design-ink) !important;
+  border-color: var(--design-line) !important;
+}
+
+#main-content.bam-payment-plans :is(.pricing-heading h1 span, .price, .dollar-sign, .card-top h2, .plan-essentials-grid h3, .paypal-note strong, .client-comparison caption),
+#main-content.bam-services-page :is(.hero-content h4, .service-category-heading h3) {
+  color: var(--design-ink) !important;
+}
+
+#main-content.bam-payment-plans :is(.term-note, .monthly-price small, .card-top p, .plan-essentials > p, .plan-essentials-grid p, .client-guide-muted, .cancellation-policy-note),
+#main-content.bam-services-page .service-category-heading p {
+  color: var(--design-muted) !important;
+}
+
+#main-content.bam-payment-plans .feature-list li::before,
+#main-content.bam-payment-plans :is(.client-comparison, .client-resource-links, .cancellation-policy-note) a {
+  color: var(--design-gold) !important;
+}
+
+#main-content.bam-payment-plans :is(.plan-request-button, .popular-badge) {
+  background: var(--design-gold) !important;
+  color: var(--design-on-gold) !important;
+  border-color: var(--design-gold) !important;
+}
+
+#main-content.bam-payment-plans .plan-request-button:hover {
+  background: var(--bam-brand-action-hover) !important;
+}
+
+#main-content.bam-services-page .hero::after {
+  background: var(--design-glow);
+}
+
+#main-content.bam-services-page .bam-marquee__list li::before {
+  background: var(--design-gold);
+}

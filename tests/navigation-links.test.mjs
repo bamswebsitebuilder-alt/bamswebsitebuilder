@@ -7,12 +7,22 @@ test('homepage delivery CTA points to a present package comparison',()=>{
   assert.match(read('index.html'),/href="\/prices#compare">Compare delivery estimates/);
   assert.match(read('prices.html'),/id="compare"/);
 });
-test('retired English subscriptions URL is not advertised as a canonical page',()=>{
-  const config=JSON.parse(read('vercel.json'));
-  assert.ok(config.redirects.some(r=>r.source==='/subscriptions'&&r.statusCode===301&&r.destination==='/prices#compare'));
-  const sitemap=read('sitemap.xml');
-  assert.doesNotMatch(sitemap,/\.com\/subscriptions(?:<|")/);
-  assert.match(sitemap,/<loc>https:\/\/www\.bamswebsitebuilder\.com\/es\/subscriptions<\/loc>/);
+test('website payment plans has a dedicated page in both languages', () => {
+  const config = JSON.parse(read('vercel.json'));
+  assert.ok(!config.redirects.some(rule => ['/subscriptions', '/subscriptions.html'].includes(rule.source)));
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/www\.bamswebsitebuilder\.com\/subscriptions<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/www\.bamswebsitebuilder\.com\/es\/subscriptions<\/loc>/);
+  const prices = read('prices.html');
+  assert.equal((prices.match(/data-page="subscriptions" href="\/subscriptions"/g) || []).length, 2);
+  assert.match(prices, /href="\/subscriptions">Website payment plans/);
+  assert.doesNotMatch(read('js/navigation.js'), /setAttribute\('href', '\/prices#compare'\)/);
+  for (const [page, language] of [['subscriptions.html', ''], ['es/subscriptions.html', '&amp;lang=es']]) {
+    const plans = read(page);
+    for (const name of ['starter', 'business', 'premium']) {
+      assert.ok(plans.includes('/checkout?package=' + name + '&amp;payment=monthly' + language + '#ck-summary-title'), page + ': ' + name);
+    }
+  }
 });
 test('demo contact links and the ConnectSphere preview controls have valid destinations',()=>{
   for(const folder of ['', 'es/']) {
