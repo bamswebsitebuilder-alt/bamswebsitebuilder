@@ -6,9 +6,9 @@
   const spanish = document.documentElement.lang.toLowerCase().startsWith('es');
 
   const copy = spanish ? {
-    message: 'Al seleccionar “Aceptar”, aceptas el uso de cookies y tecnologías similares para mejorar la navegación del sitio, recordar preferencias y, cuando estén habilitadas, ayudar con análisis y marketing.',
-    privacy: 'Ver nuestra Política de Privacidad',
-    accept: 'Aceptar',
+    message: 'Usamos cookies necesarias para que el sitio funcione. Puedes elegir si permites cookies de funciones, análisis y marketing.',
+    privacy: 'Política de privacidad (EN)',
+    accept: 'Aceptar todo',
     decline: 'Rechazar todo',
     settings: 'Configuración',
     title: 'Preferencias de privacidad',
@@ -24,9 +24,9 @@
     cancel: 'Cancelar',
     close: 'Cerrar preferencias de cookies'
   } : {
-    message: 'By clicking “Accept”, you agree to the use of cookies and similar technologies to improve site navigation, remember preferences, and, when enabled, support analytics and marketing.',
-    privacy: 'View our Privacy Policy',
-    accept: 'Accept',
+    message: 'We use essential cookies to run the site. You can choose whether to allow cookies for features, analytics, and marketing.',
+    privacy: 'Privacy policy',
+    accept: 'Accept All',
     decline: 'Decline All',
     settings: 'Settings',
     title: 'Privacy Preferences',
@@ -85,7 +85,11 @@
       .bam-consent-close{position:absolute;right:22px;top:18px;width:42px;height:42px;border:0;background:transparent;color:#fff;font-size:38px;line-height:1;cursor:pointer}
       .bam-consent-message{font-size:clamp(1rem,2.4vw,1.22rem);line-height:1.55;margin:0 46px 18px 0;color:#f4f4f4}
       .bam-consent-privacy{display:inline-block;color:#fff;text-decoration:underline;text-underline-offset:4px;margin-bottom:26px}
-      .bam-consent-actions{display:grid;gap:14px}
+      .bam-consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .bam-consent-actions .bam-consent-btn{min-height:44px;padding:6px 4px;border-radius:8px;font-size:.93rem}
+      .bam-consent-links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:12px}
+      .bam-consent-links :is(.bam-consent-settings-link,.bam-consent-privacy){display:inline-flex;align-items:center;min-height:44px;padding:0 2px;margin:0;font-size:.88rem}
+      .bam-consent-main .bam-consent-message{margin-bottom:10px}
       .bam-consent-btn{width:100%;min-height:58px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease}
       .bam-consent-btn:hover{transform:translateY(-1px)}
       .bam-consent-btn.primary{background:#fff;color:#090909}
@@ -121,9 +125,10 @@
 
       }
       @media(max-width:520px){
-        .bam-consent-panel{padding:28px 22px calc(24px + env(safe-area-inset-bottom));border-radius:0;max-height:92vh}
-        .bam-consent-message{font-size:1.03rem;margin-right:38px}
-        .bam-consent-close{right:12px;top:14px}
+        .bam-consent-panel{padding:14px 14px calc(4px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;max-height:92vh}
+        .bam-consent-panel:has(.bam-consent-settings.is-open){padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+        .bam-consent-message{font-size:.95rem;line-height:1.4;margin-right:42px}
+        .bam-consent-close{right:4px;top:3px;width:44px;height:44px;font-size:30px}
       }
     `;
     document.head.appendChild(style);
@@ -147,10 +152,12 @@
       <button class="bam-consent-close" type="button" aria-label="${copy.close}">×</button>
       <div class="bam-consent-main">
         <p class="bam-consent-message">${copy.message}</p>
-        <a class="bam-consent-privacy" href="/privacy-policy">${copy.privacy}</a>
         <div class="bam-consent-actions">
-          <button class="bam-consent-btn primary" type="button" data-consent-action="accept">${copy.accept}</button>
+          <button class="bam-consent-btn" type="button" data-consent-action="accept">${copy.accept}</button>
           <button class="bam-consent-btn" type="button" data-consent-action="decline">${copy.decline}</button>
+        </div>
+        <div class="bam-consent-links">
+          <a class="bam-consent-privacy" href="/privacy-policy">${copy.privacy}</a>
           <button class="bam-consent-settings-link" type="button" data-consent-action="settings">${copy.settings}</button>
         </div>
       </div>
