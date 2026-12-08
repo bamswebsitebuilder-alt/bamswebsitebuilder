@@ -3,11 +3,11 @@
   if (!form || !window.fetch || !window.AbortController) return;
   const native = new URL(form.action);
   const thanks = new URL(form.elements._next.value);
+  const es = document.documentElement.lang.startsWith('es');
   const thankYouPath = es ? '/es/review-thank-you' : '/review-thank-you';
   if (native.origin !== 'https://formsubmit.co' || !/^\/[^/]+$/.test(native.pathname) ||
       thanks.origin !== 'https://www.bamswebsitebuilder.com' || thanks.pathname !== thankYouPath) return;
 
-  const es = document.documentElement.lang.startsWith('es');
   const t = (en, spanish) => es ? spanish : en;
   const status = form.querySelector('[data-review-status]');
   const submit = form.querySelector('[type="submit"]');
