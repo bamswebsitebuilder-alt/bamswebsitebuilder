@@ -116,7 +116,16 @@
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/css/bam-design.css">
 <link rel="stylesheet" href="/css/feature-marquee.css">
-<script src="/js/feature-marquee.js" defer></script>
+<style id="services-quick-links-layout">
+#main-content.bam-services-page .hero { background: var(--bam-brand-canvas,#111) !important; background-image: none !important; }
+#main-content.bam-services-page .hero::before,#main-content.bam-services-page .hero::after { display: none !important; }
+.bam-services-page .bam-marquee { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 650px) {
+  .bam-services-page .bam-marquee { margin-block: 1rem; }
+  .bam-services-page .bam-marquee__list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem .65rem; }
+    .bam-services-page .bam-marquee + .content-section { padding-top: 2rem; }
+}
+</style>
 <link rel="stylesheet" href="/css/bam-midnight.css?v=20261207-services-plans">
 </head>
  <body><a class="site-skip-link" href="#main-content">Saltar al contenido</a>
@@ -196,8 +205,7 @@
   <!-- HERO -->
   <main id="main-content" class="bam-services-page" tabindex="-1">
 <section class="hero">
-   <img decoding="async" width="1500" height="1500" alt="BAM's Website Builder Logo" class="hero-logo-bg" src="/images/logo-dark.webp"/>
-   <div class="hero-content">
+      <div class="hero-content">
     <h4>
      NUESTROS SERVICIOS
     </h4>

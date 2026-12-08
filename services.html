@@ -26,63 +26,10 @@
 
 
 
-<style id="hero-logo-centering-fix">
-/* Final hero logo fix: centered, behind content, and protected from animation overrides */
-.hero {
-    position: relative !important;
-    display: grid !important;
-    place-items: center !important;
-    overflow: hidden !important;
-    isolation: isolate !important;
-    text-align: center !important;
-}
-
-.hero > .hero-logo-bg {
-    position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    width: min(72vw, 680px) !important;
-    max-width: none !important;
-    height: auto !important;
-    margin: 0 !important;
-    transform: translate(-50%, -50%) !important;
-    translate: none !important;
-    inset: auto !important;
-    object-fit: contain !important;
-    opacity: 0.18 !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-    user-select: none !important;
-    animation: none !important;
-    transition: none !important;
-}
-
-.hero > .hero-content {
-    position: relative !important;
-    z-index: 2 !important;
-    width: min(900px, 100%) !important;
-    margin: 0 auto !important;
-    text-align: center !important;
-}
-
-.hero .hero-buttons,
-.hero .hero-trust {
-    justify-content: center !important;
-}
-
-@media (max-width: 650px) {
-    .hero > .hero-logo-bg {
-        width: min(96vw, 480px) !important;
-        opacity: 0.14 !important;
-    }
-}
-</style>
 
 
 <style id="service-category-upgrade">
-.service-categories-section{padding-top:clamp(70px,9vw,120px)}
+.service-categories-section{padding-top:clamp(36px,6vw,80px)}
 .service-category-stack{display:grid;gap:54px;max-width:1200px;margin:48px auto 0}
 .service-category-group{padding:clamp(24px,4vw,40px);border:1px solid rgba(212,166,55,.2);border-radius:20px;background:linear-gradient(145deg,rgba(25,25,25,.92),rgba(12,12,12,.96))}
 .service-category-heading{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px}
@@ -100,7 +47,16 @@ html[data-theme="light"] .service-category-heading h3{color:#2c261a}
 <link rel="stylesheet" href="/animations.css">
 <link rel="stylesheet" href="/css/bam-design.css">
 <link rel="stylesheet" href="/css/feature-marquee.css">
-<script src="/js/feature-marquee.js" defer></script>
+<style id="services-quick-links-layout">
+#main-content.bam-services-page .hero { background: var(--bam-brand-canvas,#111) !important; background-image: none !important; }
+#main-content.bam-services-page .hero::before,#main-content.bam-services-page .hero::after { display: none !important; }
+.bam-services-page .bam-marquee { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 650px) {
+  .bam-services-page .bam-marquee { margin-block: 1rem; }
+  .bam-services-page .bam-marquee__list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem .65rem; }
+    .bam-services-page .bam-marquee + .content-section { padding-top: 2rem; }
+}
+</style>
 <link rel="stylesheet" href="/css/bam-midnight.css?v=20261207-services-plans">
 </head>
 <body><a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
@@ -158,8 +114,7 @@ html[data-theme="light"] .service-category-heading h3{color:#2c261a}
 
 <!-- HERO -->
 <main id="main-content" class="bam-services-page" tabindex="-1">
-<section class="hero reveal">
-<img decoding="async" width="1500" height="1500" alt="BAM's Website Builder Logo" class="hero-logo-bg" src="/images/logo-dark.webp"/>
+<section class="hero">
 <div class="hero-content">
 <h4>
                 OUR SERVICES
@@ -196,14 +151,14 @@ html[data-theme="light"] .service-category-heading h3{color:#2c261a}
   </button>
 </div>
 <!-- SERVICES -->
-<section class="content-section service-categories-section reveal">
+<section class="content-section service-categories-section">
   <div class="section-heading">
     <h2>Website Services Built Around Your Business</h2>
     <p>Choose what you need now and add more support as your business grows.</p>
   </div>
 
   <div class="service-category-stack">
-    <section class="service-category-group reveal" aria-labelledby="service-create">
+    <section class="service-category-group" aria-labelledby="service-create">
       <div class="service-category-heading"><span>01</span><div><p>WEBSITE CREATION</p><h3 id="service-create">Build or refresh your online presence.</h3></div></div>
       <div class="services-grid">
         <div class="service-card"><h3>Business Websites</h3><p>Professional custom websites built around your services, brand, goals, and customer journey.</p></div>
