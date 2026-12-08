@@ -162,6 +162,7 @@ html[data-theme="light"] .checkout-main {
 .ck-sum-row span { color: var(--muted); }
 .ck-sum-row strong { text-align: right; }
 #ck-summary-title { scroll-margin-top: 100px; }
+.checkout-main #ck-summary-title:focus { outline: 2px solid var(--text,#eee) !important; outline-offset: 4px; }
 .ck-estimate-lines { list-style: none; margin: 0; padding: 0; }
 #ck-estimate-addons h3 { font-size: 1rem; margin: 18px 0 8px; }
 .ck-mobile-estimate { display: none; }
@@ -322,7 +323,7 @@ html[data-theme="light"] .checkout-main {
 <div class="ck-top">
   <div>
     <h1 id="ck-page-title">Price Your Website</h1>
-    <p>Choose a website package, add-ons, and a payment schedule to see your estimate.</p>
+    <p id="ck-intro">Choose a website package, add-ons, and a payment schedule to see your estimate.</p>
   </div>
   <a class="ck-top-link" href="/prices">Compare packages</a>
 </div>
@@ -331,7 +332,13 @@ html[data-theme="light"] .checkout-main {
 </a>
 <div class="ck-layout">
 <div>
-<section class="ck-panel" aria-labelledby="ck-packages-title">
+<section class="ck-panel" id="ck-selected-plan" aria-labelledby="ck-selected-plan-title" hidden>
+  <h2 id="ck-selected-plan-title">Your selected plan</h2>
+  <p><strong id="ck-selected-plan-name"></strong></p>
+  <p class="ck-small" id="ck-selected-plan-detail"></p>
+  <button type="button" class="ck-copy-checkout" id="ck-change-plan" aria-controls="ck-package-panel ck-method-panel" aria-expanded="false">Change package or payment option</button>
+</section>
+<section class="ck-panel" id="ck-package-panel" aria-labelledby="ck-packages-title">
   <h2 id="ck-packages-title">Choose your package</h2>
   <div class="ck-options" role="radiogroup" aria-labelledby="ck-packages-title">
     <label class="ck-choice"><input type="radio" name="ck-package" value="starter"><strong>Starter</strong><span class="ck-price">$250</span><small>Up to 3 pages</small></label>
@@ -339,7 +346,7 @@ html[data-theme="light"] .checkout-main {
     <label class="ck-choice"><input type="radio" name="ck-package" value="premium"><strong>Premium</strong><span class="ck-price">$850</span><small>Up to 10 pages</small></label>
   </div>
 </section>
-<section class="ck-panel" aria-labelledby="ck-methods-title">
+<section class="ck-panel" id="ck-method-panel" aria-labelledby="ck-methods-title">
   <h2 id="ck-methods-title">Choose how to pay</h2>
   <div class="ck-methods" role="radiogroup" aria-labelledby="ck-methods-title">
     <label class="ck-method"><input name="ck-method" type="radio" value="full" checked><span><strong>Pay in full</strong><small>One payment after quote approval.</small></span><span class="ck-method-price" data-method-price="full">$500</span></label>
@@ -419,7 +426,7 @@ html[data-theme="light"] .checkout-main {
 </label>
 <div id="ck-browser-help" class="ck-browser-help" role="note" hidden>
 <strong>PayPal checkout works best in Safari or Chrome</strong>
-<p>If you opened this page inside ChatGPT, Instagram, Facebook, or another app, PayPal may open an empty popup. Open this checkout directly in Safari, then select your payment option again. Do not approve a payment twice.</p>
+<p>If you opened this page inside ChatGPT, Instagram, Facebook, or another app, PayPal may open an empty popup. Open this checkout directly in Safari and review your selected plan. Do not approve a payment twice.</p>
 <button type="button" id="ck-copy-checkout-url" class="ck-copy-checkout">Copy checkout link for Safari</button>
 <span id="ck-copy-feedback" role="status" aria-live="polite"></span>
 </div>
@@ -503,10 +510,7 @@ html[data-theme="light"] .checkout-main {
   </div>
   <div class="footer-bottom">© 2026 BAM’s Website Builder. All rights reserved.</div>
 </footer>
-<!-- Start of LiveChat (www.livechat.com) code -->
-<script src="/js/livechat.js?v=20261013-growth-2" defer></script>
-<noscript><a href="https://www.livechat.com/chat-with/19864799/" rel="nofollow">Chat with us</a>, powered by <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
-<!-- End of LiveChat code --><script src="/js/animations.js?v=5"></script>
+<script src="/js/animations.js?v=5"></script>
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
@@ -518,6 +522,18 @@ const client='BAA6joxBZ6sjxxXUmFgEjcDCIdITuhcl4TrDJzgxMYK_oo4F_Sa1QPAiP08xBd7UyF
 const planIds={starter:'P-2X4855030H9632908NJ47KRQ',business:'P-0A9124042N887170MNJ47NZQ',premium:'P-1DF06614NY927051XNJ47PDA'};
 const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
 const preferences = new URLSearchParams(location.search);
+const preference = name => (preferences.get(name) || '').trim().toLowerCase();
+const planPackage = preference('plan').match(/^(starter|business|premium)-monthly$/)?.[1] || '';
+const requestedMethod = ['full','deposit','monthly'].includes(preference('payment'))
+ ? preference('payment') : (planPackage ? 'monthly' : '');
+const requestedPackage = Object.hasOwn(p, preference('package'))
+ ? preference('package') : (requestedMethod === 'monthly' ? planPackage : '');
+const directMonthly = requestedMethod === 'monthly' && !!requestedPackage;
+let planOptionsOpen = false;
+$('ck-change-plan').addEventListener('click', () => {
+ planOptionsOpen = !planOptionsOpen;
+ update();
+});
 const portalPrefix = preferences.get('lang') === 'es' ? '/es' : '';
 $('ck-verified-quote').querySelector('.ck-quote-portal-link').href = portalPrefix + '/client-portal#billing';
 const agent=navigator.userAgent||'';
@@ -588,9 +604,32 @@ function renderEstimateAddons(addons, websiteTotal) {
  $('ck-mobile-total').textContent = money(projectTotal);
 }
 function update(){
- const key=document.querySelector('input[name="ck-package"]:checked').value,method=document.querySelector('input[name="ck-method"]:checked').value,a=p[key];
+ const key=document.querySelector('input[name="ck-package"]:checked')?.value,method=document.querySelector('input[name="ck-method"]:checked').value,a=p[key];
+ const compactPlan = directMonthly && !!a;
+ $('ck-selected-plan').hidden = !compactPlan;
+ $('ck-package-panel').hidden = compactPlan && !planOptionsOpen;
+ $('ck-method-panel').hidden = compactPlan && !planOptionsOpen;
+ $('ck-change-plan').setAttribute('aria-expanded', String(planOptionsOpen));
+ $('ck-change-plan').textContent = planOptionsOpen ? 'Hide plan options' : 'Change package or payment option';
+ $('ck-intro').textContent = compactPlan ? 'Your plan is already selected. Add any extras and review your estimate.'
+  : 'Choose a website package, add-ons, and a payment schedule to see your estimate.';
+ document.querySelectorAll('input[name="ck-package"]').forEach(input => {
+  const option=p[input.value];
+  input.closest('.ck-choice').querySelector('.ck-price').textContent = method==='monthly' ? money(option.monthly)+'/mo' : money(option.price);
+ });
+ if(!a){
+  $('ck-summary-package').textContent='Choose a package';
+  for(const id of ['ck-summary-pages','ck-summary-due','ck-summary-total','ck-mobile-total']) $(id).textContent='—';
+  $('ck-summary-method').textContent='12 monthly payments';
+  $('ck-summary-detail').textContent='Choose a package to see its monthly price.';
+  for(const item of document.querySelectorAll('[data-method-price]')) item.textContent='—';
+  $('checkout-quote-link').hidden=$('ck-payment-terms').hidden=$('ck-paypal-actions').hidden=$('ck-estimate-addons').hidden=true;
+  return;
+ }
  const due=method==='full'?a.price:method==='deposit'?a.deposit:a.monthly;
  const total=method==='monthly'?a.monthly*12:a.price;
+ $('ck-selected-plan-name').textContent=a.name+' · '+money(due)+(method==='monthly'?'/mo':method==='deposit'?' first':'');
+ $('ck-selected-plan-detail').textContent=(method==='monthly'?'12 monthly payments · '+money(total)+' total · ':method==='deposit'?'50/50 split · '+money(total)+' total · ':'Pay in full · ')+'Up to '+a.pages+' pages';
  $('ck-summary-package').textContent=a.name;$('ck-summary-pages').textContent='Up to '+a.pages;
  $('ck-summary-method').textContent=method==='full'?'Pay in full':method==='deposit'?'50 / 50 split':'12 monthly payments';
  $('ck-summary-due').textContent=money(due)+(method==='monthly'?' /mo':'');$('ck-summary-total').textContent=money(total);
@@ -630,10 +669,11 @@ document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],inpu
 ['terms-acknowledged'].forEach(id=>$(id).addEventListener('input',update));
 window.addEventListener('bam-quote-verified',update);
 // URL selections are public preferences. A verified quote can override them.
-for(const [group,param] of [['ck-package','package'],['ck-method','payment']]){
- const value=(preferences.get(param)||'').trim().toLowerCase();
- const matching=Array.from(document.querySelectorAll('input[name="'+group+'"]')).find(input=>input.value===value);
- if(matching)matching.checked=true;
+for(const [group,value] of [['ck-package',requestedPackage],['ck-method',requestedMethod]]){
+ const inputs = Array.from(document.querySelectorAll('input[name="'+group+'"]'));
+ const matching = inputs.find(input=>input.value===value);
+ if(matching) matching.checked=true;
+ else if(group==='ck-package'&&requestedMethod==='monthly') inputs.forEach(input=>{input.checked=false;});
 }
 const chosenAddons = new Set(preferences.getAll('addons[]'));
 document.querySelectorAll('input[name="ck-addon"]').forEach(input => {

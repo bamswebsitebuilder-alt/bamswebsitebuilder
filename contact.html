@@ -353,6 +353,10 @@
      <button class="bc-gold" type="submit" data-send>Send my request</button>
     </div>
     <p data-submit-status role="status" aria-live="polite"></p>
+    <div data-submit-fallback hidden>
+     <p class="bc-nav"><a class="bc-button bc-outline" data-email-draft href="mailto:bamswebsitebuilder@gmail.com">Open email draft</a> <button type="button" class="bc-button bc-outline" data-copy-quote>Copy quote details</button></p>
+     <textarea data-copy-manual readonly hidden aria-label="Copy quote details" rows="6"></textarea>
+    </div>
     <div data-final-note>
      <p class="bc-note bc-help">Sending this doesn’t commit you to anything or start a payment. Not all your content ready? That’s fine. <a href="/project-checklist">See the project checklist.</a></p>
      <nav class="bc-legal" aria-label="Service policies"><a href="/service-terms">Service terms</a><a href="/cancellation-policy">Cancellation &amp; refund policy</a></nav>
@@ -402,6 +406,34 @@
   const sectionFor = name => Number(field(name)?.closest('[data-step]')?.dataset.step) || 4;
   const status = find('[data-step-status]');
   const submitStatus = find('[data-submit-status]');
+  const fallback = find('[data-submit-fallback]');
+  const emailDraft = find('[data-email-draft]');
+  const manualCopy = find('[data-copy-manual]');
+  const draftLabels = {"name":"Name","email":"Email","phone":"Phone","business":"Business","project_type":"Project type","package":"Package","template":"Template","addons[]":"Add-ons","addons_other":"Other add-ons","budget":"Budget","timing":"Timeline","current_site":"Current site","details":"Project details","payment_preference":"Selected plan"};
+  const quoteEmailText = () => {
+    const data = new FormData(form);
+    return Object.entries(draftLabels).map(([name, label]) => {
+      const entries = data.getAll(name).filter(entry => typeof entry === 'string' && entry.trim());
+      return entries.length ? label + ': ' + entries.join(', ') : '';
+    }).filter(Boolean).join('\r\n\r\n');
+  };
+  emailDraft.addEventListener('click', () => {
+    emailDraft.href = 'mailto:bamswebsitebuilder@gmail.com?subject=' + encodeURIComponent("Website quote request") +
+      '&body=' + encodeURIComponent(quoteEmailText());
+  });
+  find('[data-copy-quote]').addEventListener('click', async () => {
+    const text = quoteEmailText();
+    try {
+      await navigator.clipboard.writeText(text);
+      submitStatus.textContent = "Quote details copied.";
+    } catch {
+      manualCopy.value = text;
+      manualCopy.hidden = false;
+      manualCopy.focus();
+      manualCopy.select();
+      submitStatus.textContent = "Select and copy the details below.";
+    }
+  });
   const success = find('[data-contact-success]');
   const summary = find('[data-summary]');
   const template = field('template');
@@ -718,6 +750,8 @@
     event.preventDefault();
     event.stopImmediatePropagation();
     updateBusy(true);
+    fallback.hidden = true;
+    manualCopy.hidden = true;
     notice('Sending your request…');
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timeout = controller && setTimeout(() => controller.abort(), 20000);
@@ -741,7 +775,8 @@
       find('[data-form-card]')?.scrollIntoView?.({block:'start', behavior:'auto'});
       heading?.focus({preventScroll:true});
     } catch {
-      notice('We couldn’t confirm that your request was sent. Your answers are still here. You can try again, or email us directly.');
+      notice("We couldn’t confirm delivery. Your answers are still here. You can email the same details instead.");
+      fallback.hidden = false;
     } finally {
       if (timeout) clearTimeout(timeout);
       updateBusy(false);

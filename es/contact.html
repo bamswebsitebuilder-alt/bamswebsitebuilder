@@ -431,6 +431,8 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Booking system"><span>Sistema de reservas</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Online store"><span>Tienda en línea</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="SEO"><span>SEO</span></label>
+<label class="bc-choice"><input type="checkbox" name="addons[]" value="Content updates"><span>Actualización de contenido</span></label>
+<label class="bc-choice"><input type="checkbox" name="addons[]" value="Sports team features"><span>Funciones para equipos deportivos</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Logo design"><span>Diseño de logotipo</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Other"><span>Otro</span></label></div></fieldset>
      <div class="bc-field" data-addons-other><label for="bc-addons_other">Otro servicio adicional</label><input id="bc-addons_other" type="text" name="addons_other" maxlength="150"></div>
@@ -463,6 +465,10 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
      <button class="bc-gold" type="submit" data-send>Enviar mi solicitud</button>
     </div>
     <p data-submit-status role="status" aria-live="polite"></p>
+    <div data-submit-fallback hidden>
+     <p class="bc-nav"><a class="bc-button bc-outline" data-email-draft href="mailto:bamswebsitebuilder@gmail.com">Abrir borrador de correo</a> <button type="button" class="bc-button bc-outline" data-copy-quote>Copiar datos de la solicitud</button></p>
+     <textarea data-copy-manual readonly hidden aria-label="Copiar datos de la solicitud" rows="6"></textarea>
+    </div>
     <div data-final-note>
      <p class="bc-note bc-help">Enviar esta solicitud no te compromete a nada ni inicia un pago. ¿Aún no tienes todo el contenido listo? No pasa nada. <a href="/es/project-checklist">Consulta la lista de preparación del proyecto.</a></p>
      <nav class="bc-legal" aria-label="Políticas del servicio"><a href="/es/service-terms">Términos del servicio</a><a href="/es/cancellation-policy">Política de cancelación y reembolsos</a></nav>
@@ -512,6 +518,34 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   const sectionFor = name => Number(field(name)?.closest('[data-step]')?.dataset.step) || 4;
   const status = find('[data-step-status]');
   const submitStatus = find('[data-submit-status]');
+  const fallback = find('[data-submit-fallback]');
+  const emailDraft = find('[data-email-draft]');
+  const manualCopy = find('[data-copy-manual]');
+  const draftLabels = {"name":"Nombre","email":"Correo electrónico","phone":"Teléfono","business":"Negocio","project_type":"Tipo de proyecto","package":"Paquete","template":"Plantilla","addons[]":"Servicios adicionales","addons_other":"Otros servicios","budget":"Presupuesto","timing":"Plazos","current_site":"Sitio actual","details":"Detalles","payment_preference":"Plan elegido"};
+  const quoteEmailText = () => {
+    const data = new FormData(form);
+    return Object.entries(draftLabels).map(([name, label]) => {
+      const entries = data.getAll(name).filter(entry => typeof entry === 'string' && entry.trim());
+      return entries.length ? label + ': ' + entries.join(', ') : '';
+    }).filter(Boolean).join('\r\n\r\n');
+  };
+  emailDraft.addEventListener('click', () => {
+    emailDraft.href = 'mailto:bamswebsitebuilder@gmail.com?subject=' + encodeURIComponent("Solicitud de cotización web") +
+      '&body=' + encodeURIComponent(quoteEmailText());
+  });
+  find('[data-copy-quote]').addEventListener('click', async () => {
+    const text = quoteEmailText();
+    try {
+      await navigator.clipboard.writeText(text);
+      submitStatus.textContent = "Datos copiados.";
+    } catch {
+      manualCopy.value = text;
+      manualCopy.hidden = false;
+      manualCopy.focus();
+      manualCopy.select();
+      submitStatus.textContent = "Selecciona y copia los datos de abajo.";
+    }
+  });
   const success = find('[data-contact-success]');
   const summary = find('[data-summary]');
   const template = field('template');
@@ -830,6 +864,8 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     event.preventDefault();
     event.stopImmediatePropagation();
     updateBusy(true);
+    fallback.hidden = true;
+    manualCopy.hidden = true;
     notice('Enviando tu solicitud…');
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timeout = controller && setTimeout(() => controller.abort(), 20000);
@@ -853,7 +889,8 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
       find('[data-form-card]')?.scrollIntoView?.({block:'start', behavior:'auto'});
       heading?.focus({preventScroll:true});
     } catch {
-      notice('No pude confirmar el envío de tu solicitud. Tus respuestas siguen aquí. Puedes intentarlo de nuevo o escribirme por correo.');
+      notice("No pudimos confirmar el envío. Tus respuestas siguen aquí. Puedes enviar los mismos datos por correo.");
+      fallback.hidden = false;
     } finally {
       if (timeout) clearTimeout(timeout);
       updateBusy(false);
