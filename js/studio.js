@@ -47,7 +47,7 @@ const assetUrl = path => new URL(path, 'https://www.bamswebsitebuilder.com').hre
 
 const showcases = {
   kade: ['Kade Mercer', 'Client website', '/images/kade-mercer-desktop.webp', 'Kade Mercer author website', '/kade-mercer/'],
-  scottie: ['Scottie Bonding Agency', 'Client website', '/images/scottie-bonding-home.webp', 'Scottie Bonding Agency website', 'https://scottiebondingagency.org'],
+  scottie: ['Scottie Bonding Agency', 'Client case study', '/images/scottie-bonding-home.webp', 'Scottie Bonding Agency website screenshot', '/project-stories#scottie-bonding-agency'],
   titan: ['Titan Athletics', 'Demo concept', '/images/titan-athletics-site-preview.webp', 'Titan Athletics sports website demo', '/titan-athletics/'],
 };
 
@@ -61,6 +61,7 @@ $('showcase-options').addEventListener('click', event => {
   $('showcase-image').src = image;
   $('showcase-image').alt = alt;
   $('showcase-link').href = url;
+  $('showcase-link').textContent = url.startsWith('/project-stories#') ? 'View case study' : 'Visit site';
   $('showcase-options').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
 });
 

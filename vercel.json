@@ -4,6 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/scottie-bail-bonds.html",
+      "destination": "/project-stories#scottie-bonding-agency",
+      "statusCode": 303
+    },
+    {
+      "source": "/scottie-bail-bonds/:path*",
+      "destination": "/project-stories#scottie-bonding-agency",
+      "statusCode": 303
+    },
+    {
       "source": "/booking.html",
       "destination": "/booking",
       "permanent": true
