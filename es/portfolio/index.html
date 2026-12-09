@@ -137,6 +137,8 @@ html[data-theme="light"] .portfolio-templates-cta h2{color:#292317}html[data-the
 <link rel="stylesheet" href="/css/public-polish.css">
 <link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1">
 <link rel="stylesheet" href="/css/site-footer.css">
+<link rel="stylesheet" href="/css/portfolio-spotlight.css">
+<script src="/js/portfolio-spotlight.js" defer></script>
 </head>
  <body>
   <header class="site-header" id="site-header">
@@ -371,7 +373,59 @@ html[data-theme="light"] .portfolio-templates-cta h2{color:#292317}html[data-the
   <!-- MAIN CONTENT -->
   <main id="main-content" tabindex="-1">
 <section class="portfolio-page">
-<div class="portfolio-header"><span class="portfolio-eyebrow">NUESTRO TRABAJO</span><h1>Sitios web terminados</h1><p>Sitios web de clientes creados y publicados por BAM’s Website Builder. Explora cada proyecto y visita el sitio terminado.</p></div>
+<div class="portfolio-header"><span class="portfolio-eyebrow">NUESTRO TRABAJO</span><h1>Sitios web terminados</h1><p>Explora sitios web de clientes y diseños de demostración creados por BAM’s Website Builder.</p></div>
+
+<section class="bam-spotlight" data-portfolio-spotlight aria-labelledby="bam-spotlight-title">
+  <h2 id="bam-spotlight-title">Proyectos destacados</h2>
+  <p class="bam-spotlight-weekly" data-spotlight-weekly-row hidden><strong>Lo mejor de la semana:</strong><a data-spotlight-weekly></a></p>
+  <div class="bam-spotlight-controls" data-spotlight-controls hidden>
+    <button type="button" data-spotlight-action="previous">Anterior</button>
+    <span class="bam-spotlight-counter" data-spotlight-counter aria-hidden="true"></span>
+    <button type="button" data-spotlight-action="next">Siguiente</button>
+    <button type="button" data-spotlight-action="pause" data-spotlight-pause data-play="Reanudar rotación" data-pause="Pausar rotación">Pausar rotación</button>
+  </div>
+  <span class="bam-spotlight-status" role="status" data-spotlight-status></span>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/images/kade-mercer-desktop.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio de autor · Proyecto de cliente</p>
+      <h3>Kade Mercer</h3>
+      <p>Un sitio para las novelas de Kade, su biografía y sus enlaces a Apple Books.</p>
+      <a href="/es/project-stories#kade-mercer">Leer la historia del proyecto</a>
+    </div>
+  </article>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/blend-lab/images/glenn-lee-at-work.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio de barbería · Proyecto de cliente</p>
+      <h3>The Blend Lab</h3>
+      <p>Un sitio móvil para una barbería, con servicios y reservas por Booksy.</p>
+      <a href="/blend-lab/es/">Ver proyecto</a>
+    </div>
+  </article>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/images/cedar-grove-church-preview.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio para iglesia · Demostración</p>
+      <h3>Cedar Grove Baptist Church</h3>
+      <p>Un sitio de ejemplo con horarios, guía para visitantes y páginas de culto en línea.</p>
+      <a href="/cedar-grove-church/">Ver demo (EN)</a>
+    </div>
+  </article>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/images/ember-sage-kitchen-preview.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio de restaurante · Demostración</p>
+      <h3>Ember Sage</h3>
+      <p>Un concepto de restaurante que destaca el menú y la experiencia gastronómica.</p>
+      <a href="/es/ember-sage-kitchen/">Ver demo</a>
+    </div>
+  </article>
+</section>
 <section class="client-case-study" id="scottie-bonding-agency-project" aria-labelledby="scottie-case-title"><p class="case-study-kicker">PROYECTO DE CLIENTE TERMINADO · PUBLICADO EL 7 DE NOVIEMBRE DE 2026</p><h2 id="scottie-case-title">Scottie Bonding Agency — sitio de negocio local</h2><p>Un sitio para una agencia familiar de St. Petersburg que atiende al condado de Pinellas y cuenta con más de 35 años de experiencia. Diseño azul y plateado, información clara y contacto directo con la agencia.</p><div class="case-study-gallery"><figure><a href="/images/scottie-bonding-home.webp" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/scottie-bonding-home.webp" width="1348" height="926" loading="lazy" alt="Scottie Bonding Agency — Inicio, identidad visual y acceso directo a llamadas"></a><figcaption>Inicio, identidad visual y acceso directo a llamadas</figcaption></figure><figure><a href="/images/scottie-bonding-contact.webp" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/scottie-bonding-contact.webp" width="1348" height="926" loading="lazy" alt="Scottie Bonding Agency — Información de contacto y horario de atención 24/7"></a><figcaption>Información de contacto y horario de atención 24/7</figcaption></figure></div><a class="portfolio-button" href="https://scottiebondingagency.org" target="_blank" rel="noopener noreferrer">Visitar el sitio publicado (en inglés)</a><a class="case-story-link" href="/es/project-stories#scottie-bonding-agency">Leer la historia del proyecto</a></section>
 <section class="client-case-study" aria-labelledby="kade-case-title"><p class="case-study-kicker">PROYECTO DE CLIENTE TERMINADO</p><h2 id="kade-case-title">Kade Mercer — sitio de autor</h2><p>Un sitio terminado que reúne las novelas de suspenso de Kade Mercer, su biografía y enlaces de compra en Apple Books. Publicado con permiso del cliente.</p><div class="case-study-gallery"><figure><a href="/images/kade-mercer-desktop.png" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/kade-mercer-desktop.webp" width="1265" height="712" alt="Captura de la página inicial de Kade Mercer, con diseño negro y rojo e introducción del autor" loading="lazy"></a><figcaption>Inicio e introducción del autor — selecciona para ampliar</figcaption></figure><figure><a href="/images/kade-mercer-books.png" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/kade-mercer-books.webp" width="1265" height="712" alt="Captura de la colección y portadas de libros de Kade Mercer" loading="lazy"></a><figcaption>Colección y portadas de libros — selecciona para ampliar</figcaption></figure></div><a class="portfolio-button" href="/kade-mercer/" target="_blank" rel="noopener noreferrer">Visitar el sitio terminado</a><a class="case-story-link" href="/es/project-stories#kade-mercer">Leer la historia del proyecto</a></section>
 <div class="portfolio-quote-band"><p>¿Listo para el sitio web de tu negocio? Hablemos de las páginas y funciones que necesitas.</p><a class="home-button" href="/es/contact">Solicitar cotización web</a></div>
