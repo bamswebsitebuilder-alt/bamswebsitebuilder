@@ -27,7 +27,7 @@ function execute(lines, year) {
 test('New Year advances plain and split notices, not business names and other dates', () => {
   assert.deepEqual(
     execute(['© ', '2026', ' BAM’s Website Builder. Established 2025.\n', 'Copyright 2026 Example 2024 Club.'], 2027),
-    { text: '© 2027 BAM’s Website Builder. Established 2025.\nCopyright 2027 Example 2024 Club.', field: '2027' }
+    { text: '© 2027 Bam’s Website Builder™. Established 2025.\nCopyright 2027 Example 2024 Club.', field: '2027' }
   );
 });
 
@@ -40,4 +40,8 @@ test('downloaded Studio websites have a self-contained footer; sandbox previews 
   const studio = readFileSync(new URL('../js/studio.js', import.meta.url), 'utf8');
   assert.match(studio, /data-copyright-year>\$\{new Date\(\).getFullYear\(\)\}/);
   assert.match(studio, /preview \? '' : '<script>document\.querySelector/);
+});
+
+ test('footer branding is normalized without duplicating the trademark', () => {
+  assert.equal(execute(['Website created by BAM\'s Website Builder™. © 2026 Example Club.'], 2026).text, 'Website created by Bam’s Website Builder™. © 2026 Example Club.');
 });

@@ -18,7 +18,7 @@
   if (!document.querySelector('meta[property="og:title"]')) {
     const socialMeta = [
       ['og:title', document.title],
-      ['og:description', document.querySelector('meta[name="description"]')?.content || 'Professional demo website created by BAM\'s Website Builder.'],
+      ['og:description', document.querySelector('meta[name="description"]')?.content || 'Professional demo website created by Bam’s Website Builder™.'],
       ['og:url', canonicalUrl],
       ['og:type', 'website']
     ];
@@ -57,7 +57,7 @@
       link.href = 'https://www.bamswebsitebuilder.com/';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = spanish ? 'Sitio web creado por BAM\'s Website Builder' : 'Website created by BAM\'s Website Builder';
+      link.textContent = spanish ? 'Sitio web creado por Bam’s Website Builder™' : 'Website created by Bam’s Website Builder™';
       node.textContent = prefix;
       node.append(link);
     });
@@ -65,7 +65,7 @@
   if (!document.querySelector('.bam-demo-credit')) {
     const credit = document.createElement('div');
     credit.className = 'bam-demo-credit';
-    credit.innerHTML = `<span>${spanish ? 'Sitio de demostración ficticio' : 'Fictional demo website'}</span><a href="https://www.bamswebsitebuilder.com/">${spanish ? 'Sitio creado por' : 'Website created by'} BAM's Website Builder</a><a href="${contactUrl}">${spanish ? 'Elegir este diseño' : 'Choose this design'}</a>`;
+    credit.innerHTML = `<span>${spanish ? 'Sitio de demostración ficticio' : 'Fictional demo website'}</span><a href="https://www.bamswebsitebuilder.com/">${spanish ? 'Sitio creado por' : 'Website created by'} Bam’s Website Builder™</a><a href="${contactUrl}">${spanish ? 'Elegir este diseño' : 'Choose this design'}</a>`;
     document.body.append(credit);
   }
   const style = document.createElement('style');

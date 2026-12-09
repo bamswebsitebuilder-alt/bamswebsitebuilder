@@ -18,6 +18,8 @@
         text += node.data;
       }
 
+      // Normalize only BAM's own visible footer branding, including existing marks.
+      // Do this after updating the year offsets below.
       // Accept the year even if the symbol and date are in separate elements.
       // A range keeps its first year, e.g. © 2024–2026 becomes © 2024–2027.
       const notices = [...text.matchAll(/(?:©|\bcopyright\s*(?:©\s*)?)\s*((?:19|20)\d{2})(?:\s*[-–—]\s*((?:19|20)\d{2}))?(?!\d)/gi)];
@@ -27,6 +29,10 @@
         const start = notice.index + notice[0].length - previous.length;
         const part = parts.find(part => part.start <= start && part.end >= start + 4);
         if (part) part.node.replaceData(start - part.start, 4, year);
+      }
+      for (const { node } of parts) {
+        const updated = node.data.replace(/\bBam(?:['’])s\s+Website\s+Builder(?:\s*™)*/gi, 'Bam’s Website Builder™');
+        if (updated !== node.data) node.replaceData(0, node.data.length, updated);
       }
     }
   }
