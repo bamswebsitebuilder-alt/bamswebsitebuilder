@@ -9,6 +9,7 @@
   <link rel="icon" href="/images/icon-dark.jpg">
   <link rel="stylesheet" href="/css/studio.css?v=20261201-parity">
   <script src="/js/studio.js?v=20261204-copyright" type="module"></script>
+<link rel="stylesheet" href="/css/site-footer.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -168,8 +169,11 @@
       </div>
     </section>
   </main>
-  <footer class="studio-footer">
-    <div class="shell"><a href="/">BAM’s Website Builder</a><a href="/client-portal">Client Portal</a><a href="/privacy-policy">Privacy Policy</a></div>
-  </footer>
-<script>(()=>{const b=document.getElementById('studio-theme');if(!b)return;const apply=t=>{window.bamApplyTheme(t);b.textContent=t==='light'?'Dark mode':'Light mode';try{localStorage.setItem('bam-theme',t)}catch{}};b.textContent=document.documentElement.dataset.theme==='light'?'Dark mode':'Light mode';b.addEventListener('click',()=>apply(document.documentElement.dataset.theme==='light'?'dark':'light'));})();</script></body>
+  <footer class="bam-compact-footer">
+  <div class="bam-footer-inner">
+    <p>© <span data-copyright-year>2026</span> <a href="/">BAM’s Website Builder™</a></p>
+    <nav class="bam-footer-meta" aria-label="Footer links"><a href="/client-portal">Client Portal</a><a href="/privacy-policy">Privacy Policy</a><a href="/?privacy=1">Privacy Choices</a></nav>
+  </div>
+</footer>
+<script>(()=>{const b=document.getElementById('studio-theme');if(!b)return;const apply=t=>{window.bamApplyTheme(t);b.textContent=t==='light'?'Dark mode':'Light mode';try{localStorage.setItem('bam-theme',t)}catch{}};b.textContent=document.documentElement.dataset.theme==='light'?'Dark mode':'Light mode';b.addEventListener('click',()=>apply(document.documentElement.dataset.theme==='light'?'dark':'light'));})();</script><script src="/js/copyright-year.js" defer></script></body>
 </html>

@@ -80,7 +80,7 @@ body.bam-headless #main-content{max-width:1200px;margin:auto;padding:clamp(24px,
 <main id="main-content" tabindex="-1"><a href="/headless">← Headless overview</a><h1>Developer workspace</h1><p>Private project planning preview. Hosting and billing are not enabled. Do not enter passwords, API keys or other secrets in project notes.</p><p id="status" role="status">Connecting to account services…</p><noscript>JavaScript is required for the workspace.</noscript><form id="credentials" class="hd-panel" hidden><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Sign in</button><button type="button" id="register">Create account</button><button type="button" id="reset">Reset password</button></form><button id="verify" hidden>Resend verification email</button><button id="logout" hidden>Sign out</button><section id="workspace" class="hd-section" hidden><h2>My projects</h2><form id="draft" class="hd-panel"><label for="name">Project name</label><input id="name" required maxlength="80"><label for="frontend">Frontend</label><select id="frontend"><option>HTML / CSS / JavaScript</option><option>React</option><option>Next.js</option><option>Other</option></select><label for="notes">Project notes</label><textarea id="notes" maxlength="4000" rows="5"></textarea><button type="submit">Save project</button></form><ul id="projects"></ul></section></main><footer class="home-footer">
   <div class="footer-grid">
     <div class="footer-brand-column">
-      <a class="footer-brand" href="/" aria-label="BAM’s Website Builder"><strong>BAM’S</strong><span>WEBSITE BUILDER</span></a>
+      <a class="footer-brand" href="/" aria-label="BAM’s Website Builder"><strong>BAM’S</strong><span>WEBSITE BUILDER™</span></a>
       <p>Websites for small businesses. Personal support, from your first idea to launch.</p>
       <nav class="bam-social-links" aria-label="Follow BAM’s">
         <a href="https://www.facebook.com/bamswebsitebuilder" target="_blank" rel="noopener noreferrer" aria-label="BAM’s on Facebook">Facebook</a>
@@ -103,17 +103,18 @@ body.bam-headless #main-content{max-width:1200px;margin:auto;padding:clamp(24px,
       <h2>Resources</h2>
       <nav class="footer-links" aria-label="Resources">
         <a href="/website-tips">Website tips</a>
-        <a href="/blog">Business blog</a>
         <a href="/website-review">Free website review</a>
-        <a href="/project-stories">Project stories</a>
         <a href="/faq">FAQs</a>
         <a href="/project-checklist">Project checklist</a>
-        <a href="/#email-updates">Email updates</a>
       </nav>
+      <details class="footer-extra"><summary>More resources</summary><div class="footer-links">
+        <a href="/blog">Business blog</a>
+        <a href="/project-stories">Project stories</a>
+        <a href="/#email-updates">Email updates</a>
+      </div></details>
     </div>
     <div>
       <h2>Let’s talk</h2>
-      <p class="footer-contact-intro">Ready for your next step?</p>
       <nav class="footer-links" aria-label="Contact BAM’s">
         <a href="tel:+17274178762">727-417-8762</a>
         <a href="mailto:bamswebsitebuilder@gmail.com">bamswebsitebuilder@gmail.com</a>

@@ -136,6 +136,9 @@ html[data-theme="light"] .portfolio-templates-cta h2{color:#292317}html[data-the
 <link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/case-study.css?v=1"><link rel="stylesheet" href="/css/site-growth.css?v=20261013-growth-1"><link rel="stylesheet" href="/css/bam-design.css">
 <link rel="stylesheet" href="/css/public-polish.css">
 <link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1">
+<link rel="stylesheet" href="/css/site-footer.css">
+<link rel="stylesheet" href="/css/portfolio-spotlight.css">
+<script src="/js/portfolio-spotlight.js" defer></script>
 </head>
  <body>
   <header class="site-header" id="site-header">
@@ -370,7 +373,59 @@ html[data-theme="light"] .portfolio-templates-cta h2{color:#292317}html[data-the
   <!-- MAIN CONTENT -->
   <main id="main-content" tabindex="-1">
 <section class="portfolio-page">
-<div class="portfolio-header"><span class="portfolio-eyebrow">NUESTRO TRABAJO</span><h1>Sitios web terminados</h1><p>Sitios web de clientes creados y publicados por BAM’s Website Builder. Explora cada proyecto y visita el sitio terminado.</p></div>
+<div class="portfolio-header"><span class="portfolio-eyebrow">NUESTRO TRABAJO</span><h1>Sitios web terminados</h1><p>Explora sitios web de clientes y diseños de demostración creados por BAM’s Website Builder.</p></div>
+
+<section class="bam-spotlight" data-portfolio-spotlight aria-labelledby="bam-spotlight-title">
+  <h2 id="bam-spotlight-title">Proyectos destacados</h2>
+  <p class="bam-spotlight-weekly" data-spotlight-weekly-row hidden><strong>Lo mejor de la semana:</strong><a data-spotlight-weekly></a></p>
+  <div class="bam-spotlight-controls" data-spotlight-controls hidden>
+    <button type="button" data-spotlight-action="previous">Anterior</button>
+    <span class="bam-spotlight-counter" data-spotlight-counter aria-hidden="true"></span>
+    <button type="button" data-spotlight-action="next">Siguiente</button>
+    <button type="button" data-spotlight-action="pause" data-spotlight-pause data-play="Reanudar rotación" data-pause="Pausar rotación">Pausar rotación</button>
+  </div>
+  <span class="bam-spotlight-status" role="status" data-spotlight-status></span>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/images/kade-mercer-desktop.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio de autor · Proyecto de cliente</p>
+      <h3>Kade Mercer</h3>
+      <p>Un sitio para las novelas de Kade, su biografía y sus enlaces a Apple Books.</p>
+      <a href="/es/project-stories#kade-mercer">Leer la historia del proyecto</a>
+    </div>
+  </article>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/blend-lab/images/glenn-lee-at-work.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio de barbería · Proyecto de cliente</p>
+      <h3>The Blend Lab</h3>
+      <p>Un sitio móvil para una barbería, con servicios y reservas por Booksy.</p>
+      <a href="/blend-lab/es/">Ver proyecto</a>
+    </div>
+  </article>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/images/cedar-grove-church-preview.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio para iglesia · Demostración</p>
+      <h3>Cedar Grove Baptist Church</h3>
+      <p>Un sitio de ejemplo con horarios, guía para visitantes y páginas de culto en línea.</p>
+      <a href="/cedar-grove-church/">Ver demo (EN)</a>
+    </div>
+  </article>
+  <article class="bam-spotlight-card" data-spotlight-card>
+    <img class="bam-spotlight-picture" src="/images/ember-sage-kitchen-preview.webp" loading="lazy" decoding="async" alt="">
+    <div class="bam-spotlight-copy">
+      <p class="bam-spotlight-badge" data-spotlight-best hidden>Lo mejor de la semana</p>
+      <p>Sitio de restaurante · Demostración</p>
+      <h3>Ember Sage</h3>
+      <p>Un concepto de restaurante que destaca el menú y la experiencia gastronómica.</p>
+      <a href="/es/ember-sage-kitchen/">Ver demo</a>
+    </div>
+  </article>
+</section>
 <section class="client-case-study" id="scottie-bonding-agency-project" aria-labelledby="scottie-case-title"><p class="case-study-kicker">PROYECTO DE CLIENTE TERMINADO · PUBLICADO EL 7 DE NOVIEMBRE DE 2026</p><h2 id="scottie-case-title">Scottie Bonding Agency — sitio de negocio local</h2><p>Un sitio para una agencia familiar de St. Petersburg que atiende al condado de Pinellas y cuenta con más de 35 años de experiencia. Diseño azul y plateado, información clara y contacto directo con la agencia.</p><div class="case-study-gallery"><figure><a href="/images/scottie-bonding-home.webp" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/scottie-bonding-home.webp" width="1348" height="926" loading="lazy" alt="Scottie Bonding Agency — Inicio, identidad visual y acceso directo a llamadas"></a><figcaption>Inicio, identidad visual y acceso directo a llamadas</figcaption></figure><figure><a href="/images/scottie-bonding-contact.webp" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/scottie-bonding-contact.webp" width="1348" height="926" loading="lazy" alt="Scottie Bonding Agency — Información de contacto y horario de atención 24/7"></a><figcaption>Información de contacto y horario de atención 24/7</figcaption></figure></div><a class="portfolio-button" href="https://scottiebondingagency.org" target="_blank" rel="noopener noreferrer">Visitar el sitio publicado (en inglés)</a><a class="case-story-link" href="/es/project-stories#scottie-bonding-agency">Leer la historia del proyecto</a></section>
 <section class="client-case-study" aria-labelledby="kade-case-title"><p class="case-study-kicker">PROYECTO DE CLIENTE TERMINADO</p><h2 id="kade-case-title">Kade Mercer — sitio de autor</h2><p>Un sitio terminado que reúne las novelas de suspenso de Kade Mercer, su biografía y enlaces de compra en Apple Books. Publicado con permiso del cliente.</p><div class="case-study-gallery"><figure><a href="/images/kade-mercer-desktop.png" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/kade-mercer-desktop.webp" width="1265" height="712" alt="Captura de la página inicial de Kade Mercer, con diseño negro y rojo e introducción del autor" loading="lazy"></a><figcaption>Inicio e introducción del autor — selecciona para ampliar</figcaption></figure><figure><a href="/images/kade-mercer-books.png" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/images/kade-mercer-books.webp" width="1265" height="712" alt="Captura de la colección y portadas de libros de Kade Mercer" loading="lazy"></a><figcaption>Colección y portadas de libros — selecciona para ampliar</figcaption></figure></div><a class="portfolio-button" href="/kade-mercer/" target="_blank" rel="noopener noreferrer">Visitar el sitio terminado</a><a class="case-story-link" href="/es/project-stories#kade-mercer">Leer la historia del proyecto</a></section>
 <div class="portfolio-quote-band"><p>¿Listo para el sitio web de tu negocio? Hablemos de las páginas y funciones que necesitas.</p><a class="home-button" href="/es/contact">Solicitar cotización web</a></div>
@@ -378,91 +433,67 @@ html[data-theme="light"] .portfolio-templates-cta h2{color:#292317}html[data-the
 </main>
   <!-- FOOTER -->
   <footer class="home-footer">
-   <div class="footer-grid">
-    <div>
-     <h3>
-      BAM'S WEBSITE BUILDER
-     </h3>
-     <p>
-      Sitios profesionales y responsivos creados para ayudar a los peque&ntilde;os negocios a fortalecer su presencia en l&iacute;nea y atraer m&aacute;s clientes.
-     </p>
+  <div class="footer-grid">
+    <div class="footer-brand-column">
+      <a class="footer-brand" href="/es/" aria-label="BAM’s Website Builder"><strong>BAM’S</strong><span>WEBSITE BUILDER™</span></a>
+      <p>Diseño web para pequeñas empresas. Atención personal, de la primera idea al lanzamiento.</p>
+      <nav class="bam-social-links" aria-label="Redes sociales">
+        <a href="https://www.facebook.com/bamswebsitebuilder" target="_blank" rel="noopener noreferrer" aria-label="BAM’s on Facebook">Facebook</a>
+        <a href="https://www.instagram.com/bamswebsitebuilder" target="_blank" rel="noopener noreferrer" aria-label="BAM’s on Instagram">Instagram</a>
+        <a href="https://x.com/bamswebsite" target="_blank" rel="noopener noreferrer" aria-label="BAM’s on X">X</a>
+      </nav>
     </div>
     <div>
-     <h4>
-      Enlaces r&aacute;pidos
-     </h4>
-     <div class="footer-links">
-      <a href="/es/services">
-       Servicios
-      </a>
-      <a href="/es/prices">
-       Precios
-      </a>
-      <a href="/es/subscriptions">
-       Planes Web
-      </a>
-      <a href="/es/portfolio">
-       Portafolio
-      </a>
-      <a href="/es/templates">
-       Plantillas
-      </a>
-      <a href="/es/reviews">
-       Rese&ntilde;as
-      </a>
-      <a href="/es/contact">
-       Contacto
-      </a>
-     </div>
+      <h2>Explora</h2>
+      <nav class="footer-links" aria-label="Explora">
+        <a href="/es/about">Nosotros</a>
+        <a href="/es/services">Servicios</a>
+        <a href="/es/prices">Precios</a>
+        <a href="/es/portfolio">Portafolio</a>
+        <a href="/es/templates">Plantillas</a>
+        <a href="/es/reviews">Reseñas</a>
+      </nav>
     </div>
     <div>
-     <h4>
-      Acceso de clientes
-     </h4>
-     <div class="footer-links">
-      <a href="/es/login">
-       Iniciar sesi&oacute;n
-      </a>
-      <a href="/es/register">
-       Crear cuenta
-      </a>
-      <a href="/es/forgot-password">
-       Olvid&eacute; mi contrase&ntilde;a
-      </a>
-     </div>
+      <h2>Recursos</h2>
+      <nav class="footer-links" aria-label="Recursos">
+        <a href="/es/website-tips">Consejos para tu sitio</a>
+        <a href="/es/website-review">Revisión gratuita</a>
+        <a href="/es/faq">Preguntas frecuentes</a>
+        <a href="/es/project-checklist">Prepara tu proyecto</a>
+      </nav>
+      <details class="footer-extra"><summary>Más recursos</summary><div class="footer-links">
+        <a href="/blog" lang="en">Blog (EN)</a>
+        <a href="/es/project-stories">Historias de proyectos</a>
+        <a href="/es/#email-updates">Recibe novedades</a>
+      </div></details>
     </div>
     <div>
-     <h4>
-      Contacto
-     </h4>
-     <div class="footer-links">
-      <a href="tel:+17274178762">
-       727-417-8762
-      </a>
-      <a href="mailto:bamswebsitebuilder@gmail.com">
-       bamswebsitebuilder@gmail.com
-      </a>
-      <a href="/es/contact">
-       Solicitar cotizaci&oacute;n
-      </a>
-      <a class="language-active" href="/es/portfolio">
-       Espa&ntilde;ol
-      </a>
-     </div>
+      <h2>Hablemos</h2>
+      <nav class="footer-links" aria-label="Contacto">
+        <a href="tel:+17274178762">727-417-8762</a>
+        <a href="mailto:bamswebsitebuilder@gmail.com">bamswebsitebuilder@gmail.com</a>
+        <a class="footer-cta" href="/es/booking">Reserva una llamada gratis <span aria-hidden="true">↗</span></a>
+        <a href="/es/contact">Solicita una cotización</a>
+      </nav>
     </div>
-   </div>
-   <div aria-label="Redes sociales de BAM's" class="bam-social-links">
-    <a href="https://www.facebook.com/bamswebsitebuilder" rel="noopener noreferrer" target="_blank">
-     Facebook
-    </a>
-    <a href="https://www.instagram.com/bamswebsitebuilder" rel="noopener noreferrer" target="_blank">
-     Instagram
-    </a>
-   <a href="https://x.com/bamswebsite" target="_blank" rel="noopener noreferrer" aria-label="BAM's Website Builder on X">X</a></div>
-    <div class="footer-bottom">
-    &copy; 2026 BAM's Website Builder. Todos los derechos reservados.
-   </div>
-  </footer>
+  </div>
+  <div class="footer-utility">
+    <nav class="client-resource-links" aria-label="Información legal">
+        <a href="/es/service-terms">Términos del servicio</a>
+        <a href="/es/cancellation-policy">Cancelaciones y reembolsos</a>
+        <a href="/privacy-policy" lang="en">Política de privacidad (EN)</a>
+
+        <a href="/cookie-policy" lang="en">Política de cookies (EN)</a>
+        <a href="/accessibility" lang="en">Accesibilidad (EN)</a></nav>
+    <nav class="footer-account-links" aria-label="Acceso e idioma">
+      <a href="/es/login">Acceso de clientes</a>
+      <a href="/" lang="en">English</a>
+    </nav>
+  </div>
+  <details class="footer-extra footer-legacy-account"><summary>Ayuda con tu cuenta</summary><nav class="footer-links"><a href="/es/register">Crear cuenta</a><a href="/es/forgot-password">Recuperar contraseña</a></nav></details>
+  <div class="footer-bottom">© 2026 BAM’s Website Builder. Todos los derechos reservados.</div>
+</footer>
   <script src="/js/navigation.js?v=20260903-3">
   </script>
 <script src="/js/animations.js?v=1">
@@ -472,5 +503,6 @@ html[data-theme="light"] .portfolio-templates-cta h2{color:#292317}html[data-the
  <!-- LiveChat -->
 <script src="/js/livechat.js?v=2"></script>
 <noscript><a href="https://www.livechat.com/chat-with/19864799/" rel="nofollow">Chatea con nosotros</a>, con tecnología de <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
+<script src="/js/cookie-consent.js" defer></script>
 </body>
 </html>
