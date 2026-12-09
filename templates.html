@@ -145,7 +145,7 @@
           <div class="bt-tools">
             <div>
               <label for="bt-search">Search templates</label>
-              <input id="bt-search" type="search" placeholder="Name, industry or feature">
+              <input id="bt-search" type="search" placeholder="Name or feature">
             </div>
             <div>
               <label for="bt-industry">Industry</label>
@@ -243,8 +243,9 @@
           root.querySelector('#bt-total').textContent = templates.length + ' designs';
 
           for (const [key, name] of groups) {
-            const total = key === 'all' ? templates.length : templates.filter(template => template[2] === key).length;
-            industry.add(new Option((key === 'all' ? 'All industries' : name) + ' (' + total + ')', key));
+            const total = templates.filter(template => template[2] === key).length;
+            const label = key === 'all' ? 'All industries' : name + ' (' + total + ')';
+            industry.add(new Option(label, key));
           }
           if (industryNames.has(queryIndustry)) industry.value = queryIndustry;
 
