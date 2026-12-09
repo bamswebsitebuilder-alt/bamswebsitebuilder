@@ -587,19 +587,23 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('footer.home-footer').forEach(footer => {
       const legal = footer.querySelector('.client-resource-links');
-      const resources = footer.querySelector('.footer-grid .footer-links') ||
-        footer.querySelector('.footer-grid nav[aria-label="Resources"]');
-      const add = (parent, href, label) => {
+      const spanish = document.documentElement.lang.toLowerCase().startsWith('es');
+      const resources = footer.querySelector('.footer-extra .footer-links') ||
+        footer.querySelector('.footer-grid nav[aria-label="Resources"], .footer-grid nav[aria-label="Recursos"]') ||
+        footer.querySelector('.footer-grid .footer-links');
+      const add = (parent, href, label, lang) => {
         if (!parent || parent.querySelector('a[href="' + href + '"]')) return;
         const link = document.createElement('a');
         link.href = href;
         link.textContent = label;
+        if (lang) link.lang = lang;
         parent.appendChild(link);
       };
-      add(legal, '/cookie-policy', 'Cookie policy');
-      add(legal, '/accessibility', 'Accessibility');
-      // Add the blog to existing resource navigation, without duplicating it.
-      if (resources && !footer.querySelector('a[href="/blog"]')) add(resources, '/blog', 'Business blog');
+      add(legal, '/cookie-policy', spanish ? 'Política de cookies (EN)' : 'Cookie policy', spanish ? 'en' : '');
+      add(legal, '/accessibility', spanish ? 'Accesibilidad (EN)' : 'Accessibility', spanish ? 'en' : '');
+      if (resources && !footer.querySelector('a[href="/blog"]')) {
+        add(resources, '/blog', spanish ? 'Blog (EN)' : 'Business blog', spanish ? 'en' : '');
+      }
     });
   });
 })();
