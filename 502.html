@@ -38,6 +38,7 @@
   </style>
 <link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
 <link rel="stylesheet" href="/css/bam-design.css">
+<link rel="stylesheet" href="/css/site-footer.css">
 </head>
 <body class="recovery-page">
   <header>
@@ -61,11 +62,16 @@
       </div>
     </div>
   </main>
-  <footer>&copy; 2026 BAM's Website Builder. All rights reserved.</footer>
+  <footer class="bam-compact-footer">
+  <div class="bam-footer-inner">
+    <p>© <span data-copyright-year>2026</span> <a href="/">BAM’s Website Builder™</a></p>
+    <nav class="bam-footer-meta" aria-label="Footer links"><a href="/privacy-policy">Privacy policy</a><a href="/?privacy=1">Privacy Choices</a></nav>
+  </div>
+</footer>
   <script>
     const retry = document.getElementById('retry');
     retry.hidden = false;
     retry.addEventListener('click', () => window.location.reload());
   </script>
-</body>
+<script src="/js/copyright-year.js" defer></script></body>
 </html>

@@ -45,31 +45,46 @@
     const text = `${link.textContent} ${link.getAttribute('aria-label') || ''}`.trim();
     if (quotePattern.test(text)) link.href = contactUrl;
   });
+  const creditPattern = /(?:portfolio demonstration created by|demo website designed by|demo website by|fictional demo created by|demo concept by|website powered by|website created by|powered by|demo by|sitio web desarrollado por|desarrollado por|sitio web creado por)\s+BAM(?:'|’)?s Website Builder(?:™)?/i;
+  let hasFooterCredit = false;
   document.querySelectorAll('footer, .footer').forEach((footer) => {
+    if (footer.closest('blockquote')) return;
+    if (creditPattern.test(footer.textContent)) hasFooterCredit = true;
     footer.querySelectorAll('*').forEach((node) => {
-      if (node.children.length !== 0 || node.closest('a') || !/BAM(?:'|’)?s Website Builder/i.test(node.textContent || '')) return;
-      const creditPattern = /(?:portfolio demonstration created by|demo website designed by|demo website by|fictional demo created by|demo concept by|website powered by|website created by|powered by|demo by|sitio web desarrollado por|desarrollado por)\s+BAM(?:'|’)?s Website Builder(?:™)?\.?/i;
-      const match = (node.textContent || '').match(creditPattern);
+      if (node.children.length !== 0 || node.closest('a')) return;
+      const original = node.textContent || '';
+      const match = original.match(creditPattern);
       if (!match) return;
-      const prefix = node.textContent.slice(0, match.index);
       const link = document.createElement('a');
       link.className = 'bam-credit-link';
       link.href = 'https://www.bamswebsitebuilder.com/';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
       link.textContent = spanish ? 'Sitio web creado por Bam’s Website Builder™' : 'Website created by Bam’s Website Builder™';
-      node.textContent = prefix;
-      node.append(link);
+      node.replaceChildren(original.slice(0, match.index), link, original.slice(match.index + match[0].length));
     });
   });
   if (!document.querySelector('.bam-demo-credit')) {
-    const credit = document.createElement('div');
+    const credit = document.createElement('nav');
     credit.className = 'bam-demo-credit';
-    credit.innerHTML = `<span>${spanish ? 'Sitio de demostración ficticio' : 'Fictional demo website'}</span><a href="https://www.bamswebsitebuilder.com/">${spanish ? 'Sitio creado por' : 'Website created by'} Bam’s Website Builder™</a><a href="${contactUrl}">${spanish ? 'Elegir este diseño' : 'Choose this design'}</a>`;
+    credit.setAttribute('aria-label', spanish ? 'Enlaces de la plantilla' : 'Template links');
+    const brand = hasFooterCredit ? '' : `<a href="https://www.bamswebsitebuilder.com/">${spanish ? 'Sitio creado por' : 'Website created by'} Bam’s Website Builder™</a>`;
+    // Kade Mercer is actual client work, not a fictional demo.
+    const label = demoPath === '/kade-mercer' ? '' : `<span>${spanish ? 'Sitio de demostración' : 'Demo website'}</span>`;
+    credit.innerHTML = `${label}${brand}
+      <a href="${spanish ? '/es/templates' : '/templates'}">${spanish ? 'Volver a plantillas' : 'Back to templates'}</a>
+      <a href="${contactUrl}">${spanish ? 'Elegir este diseño' : 'Choose this design'}</a>`;
     document.body.append(credit);
   }
   const style = document.createElement('style');
-  style.textContent = '.bam-credit-link,.bam-demo-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:800}.bam-credit-link:hover,.bam-demo-credit a:hover{color:#f0c75e!important}.bam-demo-credit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:16px 20px;background:#0b0b0a;color:#f7f4ec;border-top:1px solid rgba(216,169,40,.35);font:600 13px/1.4 Arial,sans-serif;text-align:center}.bam-demo-credit a{color:#f0c75e!important;text-decoration:none!important}.bam-demo-credit a:hover{text-decoration:underline!important}@media(max-width:600px){.bam-demo-credit{align-items:stretch;flex-direction:column;padding:18px 16px}.bam-demo-credit a{display:block;padding:10px 12px;border:1px solid rgba(240,199,94,.35);border-radius:8px}}';
+  style.textContent = `
+    .bam-credit-link {color:inherit;text-decoration:underline;text-underline-offset:3px}
+    body nav.bam-demo-credit {position:static;display:flex;flex-wrap:wrap;align-items:center;
+      justify-content:center;gap:0 20px;width:100%;height:auto;margin:0;padding:4px 16px;
+      box-sizing:border-box;background:#181818;color:#ededed;border-top:1px solid #646464;
+      font:500 .875rem/1.4 system-ui,sans-serif;text-align:center}
+    body nav.bam-demo-credit > a {display:inline-flex;align-items:center;min-height:44px;color:#fff!important;
+      text-decoration:underline;text-underline-offset:3px;font:inherit;letter-spacing:normal;text-transform:none}
+    body nav.bam-demo-credit > a:focus-visible {outline:2px solid #fff;outline-offset:2px}
+  `;
   document.head.append(style);
 })();
 
