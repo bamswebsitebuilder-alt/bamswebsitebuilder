@@ -22,16 +22,26 @@ import { previewDestination, sourceWebsite } from './preview-navigation.js?v=202
     .map(({name, demo, quote}) => ({ name, demo: demo.href, quote: quote.href }));
   if (!designs.length) return;
 
-  const section = document.createElement('section');
+  const previewSlot = document.querySelector('#bt-preview-slot');
+  const section = document.createElement(previewSlot ? 'details' : 'section');
   section.className = 'personal-preview-intro';
-  section.innerHTML = `<h2>${t('See your business in a new design', 'Ve tu negocio con un nuevo diseño')}</h2>
-    <p>${t('Enter any public website URL, including Wix or GoDaddy sites. View the full original website first, then compare a concept redesign using your business details.', 'Introduce cualquier URL pública, incluso de Wix o GoDaddy. Consulta primero el sitio original completo y luego compara una propuesta de rediseño.')}</p>
+  const intro = previewSlot
+    ? '<summary>Already have a website? Preview it with a new design</summary>'
+    : `<h2>${t('See your business in a new design', 'Ve tu negocio con un nuevo diseño')}</h2>
+      <p>${t('Enter any public website URL, including Wix or GoDaddy sites. View the full original website first, then compare a concept redesign using your business details.', 'Introduce cualquier URL pública, incluso de Wix o GoDaddy. Consulta primero el sitio original completo y luego compara una propuesta de rediseño.')}</p>`;
+  section.innerHTML = `${intro}
     <form><label for="preview-website">${t('Your website URL', 'URL de tu sitio web')}</label>
     <div class="preview-url-row"><input id="preview-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="www.yourbusiness.com" required maxlength="2048">
     <button type="submit">${t('Compare designs', 'Comparar diseños')}</button></div><a class="preview-direct-original" target="_blank" rel="noopener noreferrer" hidden>${t('Open full original website', 'Abrir sitio original completo')}</a></form>`;
-  const main = document.querySelector('main');
-  const hero = main.querySelector('.bt-hero') || main.querySelector('section');
-  hero ? hero.after(section) : main.prepend(section);
+  if (previewSlot) {
+    previewSlot.append(section);
+    previewSlot.hidden = false;
+  } else {
+    const main = document.querySelector('main');
+    const hero = main.querySelector('section');
+    if (hero) hero.after(section);
+    else main.prepend(section);
+  }
 
   const websiteField = section.querySelector('#preview-website');
   const directOriginal = section.querySelector('.preview-direct-original');
