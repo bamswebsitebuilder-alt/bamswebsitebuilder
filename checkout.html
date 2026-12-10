@@ -186,6 +186,8 @@ html[data-theme="light"] .checkout-main {
   background: var(--surface);
 }
 .ck-gate .ck-small { margin: 6px 0; }
+.ck-quote-breakdown dt { font-weight: 700; margin-top: 12px; }
+.ck-quote-breakdown dd { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ck-quote-portal-link { display: inline-block; padding: 9px 0; }
 .ck-gate a,
 .ck-terms a,
@@ -378,6 +380,7 @@ html[data-theme="light"] .checkout-main {
 </div>
 <aside class="ck-summary" aria-labelledby="ck-summary-title">
   <h2 id="ck-summary-title" tabindex="-1">Your estimate</h2>
+  <div id="ck-price-summary">
   <div class="ck-cost" aria-live="polite" aria-atomic="true">
     <div class="ck-total-label" id="ck-due-label">Estimated first website payment</div>
     <div class="ck-total" id="ck-summary-due">$500.00</div>
@@ -401,6 +404,7 @@ html[data-theme="light"] .checkout-main {
     </div>
   </div>
   <div class="ck-sum-divider"></div>
+  </div>
   <a class="ck-button" id="checkout-quote-link" href="/contact?from=estimate&amp;package=business&amp;payment=full">Request this quote</a>
   <div class="ck-gate" id="ck-verified-quote">
     <strong id="ck-quote-heading">Already have a quote?</strong>
@@ -408,7 +412,13 @@ html[data-theme="light"] .checkout-main {
     <div id="ck-quote-details" hidden>
       <p class="ck-small">Quote number <strong id="ck-quote-number"></strong></p>
       <p class="ck-small">Project <strong id="ck-quote-project"></strong></p>
-      <p class="ck-small">Agreed payment schedule <strong id="ck-quote-schedule"></strong></p>
+      <dl class="ck-quote-breakdown">
+        <div><dt>Quoted project total</dt><dd id="ck-quote-total"></dd></div>
+        <div id="ck-quote-scope-row" hidden><dt>Project scope</dt><dd id="ck-quote-scope"></dd></div>
+        <div id="ck-quote-variations-row" hidden><dt>Additional services or changes</dt><dd id="ck-quote-variations"></dd></div>
+        <div id="ck-quote-costs-row" hidden><dt>Ongoing costs</dt><dd id="ck-quote-costs"></dd></div>
+        <div><dt>Agreed payment schedule</dt><dd id="ck-quote-schedule"></dd></div>
+      </dl>
     </div>
     <a href="/client-portal#billing" class="ck-quote-portal-link">Open the Client Portal</a>
   </div>
@@ -515,7 +525,7 @@ html[data-theme="light"] .checkout-main {
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
-<script type="module" src="/js/checkout-quote-verify.js?v=20261207-monthly-selection"></script><script id="checkout-ui-v3">
+<script type="module" src="/js/checkout-quote-verify.js?v=20261210-quote-details"></script><script id="checkout-ui-v3">
 (() => {
 'use strict';
 const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83,full:'https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82',button:'GUZ4TBCXRDA84'},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67,full:'https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A',button:'M453MYHXYUMUG'},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83,full:'https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG',button:'74N62C7J4EWWU'}};
@@ -646,9 +656,15 @@ function update(){
  const approved=window.bamAcceptedQuote;
  const matching=!!approved&&approved.package===key&&approved.method===method;
  const ready=matching&&$('terms-acknowledged').checked;
+ const customQuote=window.bamQuoteBase?.custom===true;
+ $('ck-price-summary').hidden=customQuote;
+ if(customQuote){
+  for(const id of ['ck-selected-plan','ck-package-panel','ck-method-panel','ck-estimate-addons']) $(id).hidden=true;
+  $('ck-intro').textContent='Review the scope, total, and payment schedule in your approved quote.';
+ }
  $('ck-due-label').textContent=matching?'First website payment':'Estimated first website payment';
  $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your approved quote':'Already have a quote?';
- const alreadyQuoted = window.bamQuoteBase?.package === key || matching;
+ const alreadyQuoted = customQuote || window.bamQuoteBase?.package === key || matching;
  $('checkout-quote-link').hidden = alreadyQuoted;
  $('ck-addons').hidden = alreadyQuoted;
  $('ck-page-title').textContent = alreadyQuoted ? 'Website checkout' : 'Price Your Website';

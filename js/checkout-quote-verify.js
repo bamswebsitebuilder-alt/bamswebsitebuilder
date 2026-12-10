@@ -47,6 +47,18 @@ function reset(){
  const choice=$('ck-payment-addendum');if(choice)choice.hidden=true;
  announce();
 }
+function showQuote(quote){
+ $('ck-quote-number').textContent=quote.quoteNumber;
+ $('ck-quote-project').textContent=quote.projectName||'Website project';
+ $('ck-quote-total').textContent=amount(quote.amount);
+ $('ck-quote-schedule').textContent=quote.paymentSchedule;
+ for(const field of ['scope','variations','costs']){
+  const value=String(quote[field]||'').trim();
+  $('ck-quote-'+field).textContent=value;
+  $('ck-quote-'+field+'-row').hidden=!value||/^(none\.?|ninguno\.?|n\/a)$/i.test(value);
+ }
+ $('ck-quote-details').hidden=false;
+}
 function selected(){return {package:document.querySelector('input[name="ck-package"]:checked')?.value,method:document.querySelector('input[name="ck-method"]:checked')?.value};}
 function selectedSummary(name,method){
  const pricing=plans[name];
@@ -98,7 +110,14 @@ async function load(user){
    const acceptance=receipt.data();
    if(acceptance.clientUid!==user.uid||acceptance.quoteId!==item.id||acceptance.termsVersion!==item.quote.termsVersion)continue;
    const original=identify(item.quote);
-   if(!original||(!requested&&monthlyPackage&&monthlyPackage!==original.package))continue;
+   if(!requested&&monthlyPackage&&monthlyPackage!==original?.package)continue;
+   if(!original){
+    if(version!==loadingVersion)return;
+    window.bamQuoteBase={quoteNumber:item.quote.quoteNumber,agreementId:item.id,custom:true};
+    showQuote(item.quote);
+    message('Your quote is accepted. Contact BAM for a payment request for this quoted amount.');
+    announce();return;
+   }
    let choiceDoc=null;
    try{choiceDoc=await getDoc(doc(db,...root,item.id,'paymentSelections','current'));}
    catch(e){if(e.code!=='permission-denied')throw e; /* Firebase rules deployment pending; original quote remains usable. */}
@@ -113,10 +132,7 @@ async function load(user){
     storedChoice={package:itemChoice.package,method:itemChoice.method};
    }
    window.bamQuoteBase={quoteNumber:item.quote.quoteNumber,agreementId:item.id,package:original.package,originalMethod:original.method};
-   $('ck-quote-number').textContent=item.quote.quoteNumber;
-   $('ck-quote-project').textContent=item.quote.projectName||'Website project';
-   $('ck-quote-schedule').textContent=item.quote.paymentSchedule;
-   $('ck-quote-details').hidden=false;
+   showQuote(item.quote);
    const wantsMonthly=monthlyPackage===original.package;
    const initial=storedChoice||(wantsMonthly?{...original,method:'monthly'}:original);
    const packageInput=document.querySelector('input[name="ck-package"][value="'+initial.package+'"]');
