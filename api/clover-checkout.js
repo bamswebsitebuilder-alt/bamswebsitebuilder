@@ -1,9 +1,37 @@
 import {createHash} from 'node:crypto';
 import {cert, getApps, initializeApp} from 'firebase-admin/app';
 import {initializeFirestore} from 'firebase-admin/firestore';
+import {Firestore} from '@google-cloud/firestore';
+import {getVercelOidcToken} from '@vercel/oidc';
+import {ExternalAccountClient, GoogleAuth} from 'google-auth-library';
 import {send} from '../lib/paypal-sandbox.js';
 
+const firebaseProject = 'bam-client-portal';
+let federatedStore;
+
 function paymentStore() {
+  const provider = process.env.CLOVER_FIRESTORE_WIF_PROVIDER;
+  const serviceAccount = process.env.CLOVER_FIRESTORE_SERVICE_ACCOUNT;
+  if (provider || serviceAccount) {
+    if (!/^projects\/\d+\/locations\/global\/workloadIdentityPools\/[a-z0-9-]+\/providers\/[a-z0-9-]+$/.test(provider || '') ||
+        !/^[a-z0-9-]+@bam-client-portal\.iam\.gserviceaccount\.com$/.test(serviceAccount || '')) {
+      throw Object.assign(new Error('Invalid Firestore federation configuration'), {code: 'federation-config'});
+    }
+    if (!federatedStore) {
+      const authClient = ExternalAccountClient.fromJSON({
+        type: 'external_account',
+        audience: '//iam.googleapis.com/' + provider,
+        subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
+        token_url: 'https://sts.googleapis.com/v1/token',
+        service_account_impersonation_url: 'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/' + serviceAccount + ':generateAccessToken',
+        subject_token_supplier: {getSubjectToken: () => getVercelOidcToken()}
+      }, {scopes: ['https://www.googleapis.com/auth/datastore']});
+      const auth = new GoogleAuth({authClient, projectId: firebaseProject});
+      federatedStore = new Firestore({projectId: firebaseProject, auth, preferRest: true});
+    }
+    return federatedStore;
+  }
+
   const existing = getApps().find(app => app.name === 'clover-checkout');
   if (existing) return initializeFirestore(existing, {preferRest: true});
 
@@ -60,7 +88,8 @@ export default async function handler(req, res) {
   const privateToken = process.env.CLOVER_PRIVATE_TOKEN;
   const merchantId = process.env.CLOVER_MERCHANT_ID;
   if (!['sandbox', 'production'].includes(mode) || !publicToken || !privateToken ||
-      !merchantId || !process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+      !merchantId || !(process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+        (process.env.CLOVER_FIRESTORE_WIF_PROVIDER && process.env.CLOVER_FIRESTORE_SERVICE_ACCOUNT))) {
     return send(res, 503, {error: 'Card checkout is unavailable.'});
   }
 
@@ -137,7 +166,7 @@ export default async function handler(req, res) {
     await record.update({status: 'paid', chargeId: charge.id, updatedAt: new Date()});
     return send(res, 200, {id: charge.id, amount: price.due});
   } catch (error) {
-    const code = Number.isInteger(error?.code) || ['credential-format', 'credential-fields', 'app/invalid-credential', 'app/invalid-app-options'].includes(error?.code) ? error.code : undefined;
+    const code = Number.isInteger(error?.code) || ['credential-format', 'credential-fields', 'federation-config', 'app/invalid-credential', 'app/invalid-app-options'].includes(error?.code) ? error.code : undefined;
     console.error('Clover checkout failed at:', stage, 'code:', code);
     if (sandbox) res.setHeader('X-BAM-Sandbox-Failure-Stage', stage + (code === undefined ? '' : ' (' + code + ')'));
     return send(res, 503, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
