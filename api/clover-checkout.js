@@ -110,6 +110,7 @@ export default async function handler(req, res) {
   } catch (error) {
     const code = Number.isInteger(error?.code) ? error.code : undefined;
     console.error('Clover checkout failed at:', stage, 'code:', code);
+    if (sandbox) res.setHeader('X-BAM-Sandbox-Failure-Stage', stage + (code === undefined ? '' : ' (' + code + ')'));
     return send(res, 503, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
   }
 }
