@@ -1,5 +1,34 @@
 import {createHash} from 'node:crypto';
-import {firebase, send} from '../lib/paypal-sandbox.js';
+import {cert, getApps, initializeApp} from 'firebase-admin/app';
+import {initializeFirestore} from 'firebase-admin/firestore';
+import {send} from '../lib/paypal-sandbox.js';
+
+function paymentStore() {
+  const existing = getApps().find(app => app.name === 'clover-checkout');
+  if (existing) return initializeFirestore(existing, {preferRest: true});
+
+  let raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON.trim();
+  if (!raw.startsWith('{') && /^[A-Za-z0-9+/=]+$/.test(raw)) {
+    raw = Buffer.from(raw, 'base64').toString('utf8');
+  }
+  let account;
+  try {
+    account = JSON.parse(raw);
+    if (typeof account === 'string') account = JSON.parse(account);
+  } catch {
+    throw Object.assign(new Error('Invalid Firebase credential JSON'), {code: 'credential-format'});
+  }
+  const projectId = account?.project_id ?? account?.projectId;
+  const clientEmail = account?.client_email ?? account?.clientEmail;
+  const privateKey = account?.private_key ?? account?.privateKey;
+  if (projectId !== 'bam-client-portal' || typeof clientEmail !== 'string' || typeof privateKey !== 'string') {
+    throw Object.assign(new Error('Invalid Firebase service account fields'), {code: 'credential-fields'});
+  }
+
+  const credential = cert({projectId, clientEmail, privateKey: privateKey.replaceAll('\\n', '\n')});
+  const app = initializeApp({credential, projectId}, 'clover-checkout');
+  return initializeFirestore(app, {preferRest: true});
+}
 
 const packages = Object.freeze({starter: 25000, business: 50000, premium: 85000});
 const extras = Object.freeze({
@@ -56,7 +85,7 @@ export default async function handler(req, res) {
   const id = createHash('sha256').update(source).digest('hex');
   let stage = 'initialize payment storage';
   try {
-    const {db} = firebase();
+    const db = paymentStore();
     stage = 'reserve payment';
     const record = db.collection('cloverWebsitePayments').doc(id);
     const prior = await db.runTransaction(async transaction => {
@@ -108,7 +137,7 @@ export default async function handler(req, res) {
     await record.update({status: 'paid', chargeId: charge.id, updatedAt: new Date()});
     return send(res, 200, {id: charge.id, amount: price.due});
   } catch (error) {
-    const code = Number.isInteger(error?.code) ? error.code : undefined;
+    const code = Number.isInteger(error?.code) || ['credential-format', 'credential-fields', 'app/invalid-credential', 'app/invalid-app-options'].includes(error?.code) ? error.code : undefined;
     console.error('Clover checkout failed at:', stage, 'code:', code);
     if (sandbox) res.setHeader('X-BAM-Sandbox-Failure-Stage', stage + (code === undefined ? '' : ' (' + code + ')'));
     return send(res, 503, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
