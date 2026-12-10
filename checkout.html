@@ -431,6 +431,7 @@ html[data-theme="light"] .checkout-main {
 <label class="ck-terms"><input type="checkbox" id="ck-addendum-checkbox"><span>I have reviewed and accept this payment schedule as an amendment to my existing approved website quote.</span></label>
 <button type="button" id="ck-addendum-save" class="ck-button" disabled>Accept Selected Payment Schedule</button>
 </section>
+<p class="ck-note" id="ck-starter-payment-note" hidden>Ready to pay your quoted Starter deposit? Confirm the terms below to continue to Clover.</p>
 <label class="ck-terms" id="ck-payment-terms" hidden>
   <input type="checkbox" id="terms-acknowledged">
   <span>I have reviewed the <a href="/service-terms">Service Terms</a> and <a href="/cancellation-policy">Cancellation Policy</a>. I understand that a written project quote must be approved before payment.</span>
@@ -660,7 +661,8 @@ function update(){
  $('ck-contact-rebuild').href = portalPrefix + '/contact?' + redesignParams;
  const approved=window.bamAcceptedQuote;
  const matching=!!approved&&approved.package===key&&approved.method===method;
- const ready=matching&&$('terms-acknowledged').checked;
+ const directStarter=!window.bamQuoteBase&&!preference('quote')&&key==='starter'&&method==='deposit'&&!selectedAddons.length;
+ const ready=(matching||directStarter)&&$('terms-acknowledged').checked;
  const customQuote=window.bamQuoteBase?.custom===true;
  $('ck-price-summary').hidden=customQuote;
  if(customQuote){
@@ -676,8 +678,11 @@ function update(){
  $('ck-summary-title').textContent = alreadyQuoted ? 'Order summary' : 'Your estimate';
  $('ck-mobile-estimate').hidden = alreadyQuoted;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
- $('ck-payment-terms').hidden=!matching;
- if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser);
+ $('ck-verified-quote').hidden=directStarter;
+ $('ck-starter-payment-note').hidden=!directStarter;
+ $('checkout-quote-link').textContent=directStarter?'Request a quote first':'Request this quote';
+ $('ck-payment-terms').hidden=!(matching||directStarter);
+ if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser&&!(method==='deposit'&&key==='starter'));
  $('ck-paypal-actions').hidden=!ready;
  $('ck-pay-full').hidden=!ready||method!=='full';$('ck-pay-full').href=a.full;
  $('ck-pay-deposit').hidden=!ready||method!=='deposit';

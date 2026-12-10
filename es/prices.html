@@ -577,6 +577,13 @@ html[data-theme="light"] .pricing-section .feature-list li::before{color:var(--b
     action.textContent = 'Ver estimación mensual con PayPal (inglés)';
    } else {
     if (choice === 'half') params.set('payment', 'deposit');
+    if (choice === 'half' && packageName === 'starter') {
+     params.set('lang', 'es');
+     action.href = '/checkout?' + params + '#ck-summary-title';
+     action.hreflang = 'en';
+     action.textContent = 'Ir al pago de Inicial (inglés)';
+     return;
+    }
     action.href = '/es/contact?' + params;
     action.removeAttribute('hreflang');
     action.textContent = 'Solicitar cotización';
