@@ -1,4 +1,4 @@
-import {createHash} from 'node:crypto';
+import {createHash, timingSafeEqual} from 'node:crypto';
 import {cert, getApps, initializeApp} from 'firebase-admin/app';
 import {initializeFirestore} from 'firebase-admin/firestore';
 import {Firestore} from '@google-cloud/firestore';
@@ -81,7 +81,37 @@ export function orderPrice(packageName, method, addons) {
   return {total, due: method === 'deposit' ? Math.ceil(total / 2) : total};
 }
 
+async function verifyProductionConnection(req, res) {
+  const expected = Buffer.from(process.env.CLOVER_RELEASE_CHECK_TOKEN || '');
+  const supplied = Buffer.from(req.headers.authorization || '');
+  res.setHeader('Cache-Control', 'no-store');
+  if (process.env.VERCEL_ENV !== 'production' || !expected.length ||
+      supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+    return send(res, 404, {error: 'Not found.'});
+  }
+
+  let stage = 'firestore';
+  try {
+    const record = paymentStore().collection('cloverReleaseChecks').doc();
+    await record.create({checkedAt: new Date()});
+    await record.delete();
+    stage = 'clover';
+    const result = await fetch('https://scl.clover.com/v1/charges?created.gt=2099-01-01', {
+      headers: {Authorization: 'Bearer ' + process.env.CLOVER_PRIVATE_TOKEN},
+      signal: AbortSignal.timeout(10000)
+    });
+    await result.body?.cancel();
+    return send(res, result.ok ? 200 : 503, {firestore: true, cloverStatus: result.status});
+  } catch (error) {
+    console.error('Clover release check:', stage, error?.code);
+    return send(res, 503, {stage, code: error?.code ?? 'unavailable'});
+  }
+}
+
 export default async function handler(req, res) {
+  if (req.method === 'GET' && req.query?.releaseCheck === '1') {
+    return verifyProductionConnection(req, res);
+  }
   const mode = process.env.CLOVER_CHECKOUT_MODE;
   const sandbox = mode === 'sandbox';
   const publicToken = process.env.CLOVER_PUBLIC_TOKEN;
