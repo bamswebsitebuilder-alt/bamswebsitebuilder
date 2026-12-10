@@ -1,0 +1,107 @@
+import {createHash} from 'node:crypto';
+import {firebase, send} from '../lib/paypal-sandbox.js';
+
+const packages = Object.freeze({starter: 25000, business: 50000, premium: 85000});
+const extras = Object.freeze({
+  'Content updates': 2500,
+  'Business email': 4000,
+  'Domain setup': 5000,
+  'Extra pages': 7500,
+  'Google Business Profile': 7500,
+  'Booking system': 10000,
+  SEO: 15000,
+  'Sports team features': 15000,
+  'Online store': 30000
+});
+
+export function orderPrice(packageName, method, addons) {
+  if (!Object.hasOwn(packages, packageName) || !['full', 'deposit'].includes(method) ||
+      !Array.isArray(addons) || addons.length > Object.keys(extras).length ||
+      new Set(addons).size !== addons.length ||
+      addons.some(addon => typeof addon !== 'string' || !Object.hasOwn(extras, addon))) return null;
+
+  const total = addons.reduce((sum, addon) => sum + extras[addon], packages[packageName]);
+  return {total, due: method === 'deposit' ? Math.ceil(total / 2) : total};
+}
+
+export default async function handler(req, res) {
+  const mode = process.env.CLOVER_CHECKOUT_MODE;
+  const sandbox = mode === 'sandbox';
+  const publicToken = process.env.CLOVER_PUBLIC_TOKEN;
+  const privateToken = process.env.CLOVER_PRIVATE_TOKEN;
+  const merchantId = process.env.CLOVER_MERCHANT_ID;
+  if (!['sandbox', 'production'].includes(mode) || !publicToken || !privateToken ||
+      !merchantId || !process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+    return send(res, 503, {error: 'Card checkout is unavailable.'});
+  }
+
+  if (req.method === 'GET') return send(res, 200, {publicToken, merchantId, sandbox});
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'GET, POST');
+    return send(res, 405, {error: 'Method not allowed.'});
+  }
+
+  const host = req.headers.host;
+  if (req.headers.origin !== 'https://' + host || !req.headers['content-type']?.startsWith('application/json')) {
+    return send(res, 403, {error: 'Invalid checkout origin.'});
+  }
+  const {packageName, method, addons, expectedAmount, source, email, termsAccepted} = req.body || {};
+  const price = orderPrice(packageName, method, addons);
+  if (!price || price.due !== expectedAmount || termsAccepted !== true ||
+      typeof source !== 'string' || !/^clv_[A-Za-z0-9_-]{8,200}$/.test(source) ||
+      typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return send(res, 400, {error: 'Check your selections and payment details.'});
+  }
+
+  const id = createHash('sha256').update(source).digest('hex');
+  try {
+    const {db} = firebase();
+    const record = db.collection('cloverWebsitePayments').doc(id);
+    const prior = await db.runTransaction(async transaction => {
+      const existing = await transaction.get(record);
+      if (existing.exists) return existing.data();
+      transaction.create(record, {
+        packageName, method, addons, email, mode, amount: price.due, total: price.total,
+        status: 'processing', startedAt: new Date()
+      });
+      return null;
+    });
+
+    if (prior) {
+      if (prior.status === 'paid' && prior.mode === mode && prior.amount === price.due &&
+          prior.packageName === packageName && prior.method === method && prior.email === email &&
+          JSON.stringify(prior.addons) === JSON.stringify(addons)) {
+        return send(res, 200, {id: prior.chargeId, amount: prior.amount});
+      }
+      return send(res, 409, {error: 'Check the status of this payment with BAM before trying again.'});
+    }
+
+    const base = sandbox ? 'https://scl-sandbox.dev.clover.com' : 'https://scl.clover.com';
+    const response = await fetch(base + '/v1/charges', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + privateToken,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': id.slice(0, 32)
+      },
+      body: JSON.stringify({amount: price.due, currency: 'usd', source, capture: true, receipt_email: email}),
+      signal: AbortSignal.timeout(12000)
+    });
+
+    const charge = await response.json();
+    if (response.status === 402) {
+      await record.update({status: 'declined', updatedAt: new Date()});
+      return send(res, 402, {error: 'Your card was declined. Check your details or use another card.'});
+    }
+    if (!response.ok || charge.status !== 'succeeded' || charge.paid !== true || charge.captured !== true ||
+        charge.amount !== price.due || charge.currency !== 'usd' || typeof charge.id !== 'string') {
+      await record.update({status: 'needs-review', updatedAt: new Date()});
+      return send(res, 502, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
+    }
+
+    await record.update({status: 'paid', chargeId: charge.id, updatedAt: new Date()});
+    return send(res, 200, {id: charge.id, amount: price.due});
+  } catch {
+    return send(res, 503, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
+  }
+}
