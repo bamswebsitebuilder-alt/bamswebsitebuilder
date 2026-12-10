@@ -54,8 +54,10 @@ export default async function handler(req, res) {
   }
 
   const id = createHash('sha256').update(source).digest('hex');
+  let stage = 'initialize payment storage';
   try {
     const {db} = firebase();
+    stage = 'reserve payment';
     const record = db.collection('cloverWebsitePayments').doc(id);
     const prior = await db.runTransaction(async transaction => {
       const existing = await transaction.get(record);
@@ -77,6 +79,7 @@ export default async function handler(req, res) {
     }
 
     const base = sandbox ? 'https://scl-sandbox.dev.clover.com' : 'https://scl.clover.com';
+    stage = 'send charge to Clover';
     const response = await fetch(base + '/v1/charges', {
       method: 'POST',
       headers: {
@@ -88,7 +91,9 @@ export default async function handler(req, res) {
       signal: AbortSignal.timeout(12000)
     });
 
+    stage = 'read Clover response';
     const charge = await response.json();
+    if (!response.ok) console.warn('Clover charge HTTP status:', response.status);
     if (response.status === 402) {
       await record.update({status: 'declined', updatedAt: new Date()});
       return send(res, 402, {error: 'Your card was declined. Check your details or use another card.'});
@@ -99,9 +104,12 @@ export default async function handler(req, res) {
       return send(res, 502, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
     }
 
+    stage = 'record captured charge';
     await record.update({status: 'paid', chargeId: charge.id, updatedAt: new Date()});
     return send(res, 200, {id: charge.id, amount: price.due});
-  } catch {
+  } catch (error) {
+    const code = Number.isInteger(error?.code) ? error.code : undefined;
+    console.error('Clover checkout failed at:', stage, 'code:', code);
     return send(res, 503, {error: 'Payment could not be confirmed. Contact BAM before paying again.'});
   }
 }
