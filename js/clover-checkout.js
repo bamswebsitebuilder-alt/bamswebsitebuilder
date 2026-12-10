@@ -1,0 +1,115 @@
+const form = document.getElementById('ck-clover-form');
+const status = document.getElementById('ck-clover-status');
+const open = document.getElementById('ck-clover-open');
+const submit = form.querySelector('button');
+const email = form.querySelector('input');
+let selection;
+let clover;
+let mounting;
+let paying = false;
+let completed = false;
+
+const money = cents => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(cents / 100);
+
+function mount(config) {
+  if (mounting) return mounting;
+  mounting = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = config.sandbox ? 'https://checkout.sandbox.dev.clover.com/sdk.js' : 'https://checkout.clover.com/sdk.js';
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  }).then(() => {
+    clover = new window.Clover(config.publicToken, {merchantId: config.merchantId});
+    const elements = clover.elements();
+    for (const field of form.querySelectorAll('[data-clover-field]')) {
+      elements.create(field.dataset.cloverField).mount('#' + field.id);
+    }
+  });
+  return mounting;
+}
+
+try {
+  const response = await fetch('/api/clover-checkout');
+  if (response.ok) {
+    const config = await response.json();
+    window.bamEmbeddedClover = true;
+    window.bamUpdateClover = next => {
+      const unchanged = JSON.stringify(selection) === JSON.stringify(next);
+      selection = next;
+      open.hidden = !next || completed;
+      if (!unchanged && !paying && !completed) {
+        form.hidden = true;
+        status.textContent = '';
+      }
+      if (next) {
+        open.textContent = 'Pay ' + money(next.expectedAmount) + ' by card';
+        submit.textContent = 'Pay ' + money(next.expectedAmount);
+      }
+    };
+
+    open.addEventListener('click', async () => {
+      const order = selection;
+      open.disabled = true;
+      try {
+        await mount(config);
+        if (selection === order && !completed) {
+          form.hidden = false;
+          email.focus();
+        }
+      } catch {
+        status.textContent = 'Card entry could not load. Contact BAM for help.';
+      } finally {
+        open.disabled = false;
+      }
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (paying || completed || !selection || form.hidden) return;
+      const order = selection;
+      paying = true;
+      submit.disabled = true;
+      status.textContent = 'Checking card details…';
+      let submitted = false;
+      try {
+        const token = await clover.createToken();
+        if (!token.token || selection !== order) {
+          status.textContent = 'Check your card details and confirm your checkout selection.';
+          return;
+        }
+        status.textContent = 'Processing payment…';
+        submitted = true;
+        const result = await fetch('/api/clover-checkout', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({...order, email: email.value.trim(), source: token.token, termsAccepted: true})
+        });
+        const data = await result.json();
+        if (result.ok && data.id && data.amount === order.expectedAmount) {
+          completed = true;
+          open.hidden = form.hidden = true;
+          status.textContent = 'Payment confirmed. Reference: ' + data.id;
+        } else {
+          if (![400, 402].includes(result.status)) completed = true;
+          if (completed) open.hidden = form.hidden = true;
+          status.textContent = data.error || 'Payment could not be confirmed. Contact BAM before paying again.';
+        }
+      } catch {
+        if (submitted) {
+          completed = true;
+          open.hidden = form.hidden = true;
+          status.textContent = 'Payment could not be confirmed. Contact BAM before paying again.';
+        } else {
+          status.textContent = 'Card details could not be verified. Please try again.';
+        }
+      } finally {
+        paying = false;
+        submit.disabled = completed;
+      }
+    });
+    window.dispatchEvent(new Event('bam-clover-ready'));
+  }
+} catch {
+  // The existing checkout remains available if Clover is not configured.
+}
