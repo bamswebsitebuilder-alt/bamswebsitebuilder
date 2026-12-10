@@ -458,7 +458,7 @@ html[data-theme="light"] .checkout-main {
 <p class="ck-notice">Your approved quote confirms the scope and final price.</p>
 </aside></div>
 <nav class="ck-help" aria-label="Checkout help">
-  <a href="/contact">Contact us</a><a href="/booking">Book a free call</a>
+  <a id="ck-contact-question" href="/contact">Ask a question before paying</a><a id="ck-contact-rebuild" href="/contact?project=rebuild">Request a redesign quote</a><a href="/booking">Book a free call</a>
 </nav>
 </main><footer class="home-footer">
   <div class="footer-grid">
@@ -653,6 +653,10 @@ function update(){
  if (method === 'monthly') quoteParams.set('plan', key + '-monthly');
  selectedAddons.forEach(input => quoteParams.append('addons[]', input.value));
  $('checkout-quote-link').href = portalPrefix + '/contact?' + quoteParams;
+ $('ck-contact-question').href = portalPrefix + '/contact?' + quoteParams;
+ const redesignParams = new URLSearchParams(quoteParams);
+ redesignParams.set('project', 'rebuild');
+ $('ck-contact-rebuild').href = portalPrefix + '/contact?' + redesignParams;
  const approved=window.bamAcceptedQuote;
  const matching=!!approved&&approved.package===key&&approved.method===method;
  const ready=matching&&$('terms-acknowledged').checked;

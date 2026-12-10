@@ -605,6 +605,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   const paymentLabels = {full: 'Pago único', deposit: 'Pago en dos partes (50/50)', monthly: '12 pagos mensuales con PayPal'};
   const paymentLabel = Object.hasOwn(paymentLabels, payment) ? paymentLabels[payment] : '';
   const fromEstimate = params.get('from') === 'estimate' && /^(starter|business|premium)$/.test(packageKey) && Boolean(requestedPackage && paymentLabel);
+  const rebuildFromCheckout = fromEstimate && params.get('project') === 'rebuild';
   const key = fromEstimate ? 'bam-contact-estimate-draft-es-v1' : standardDraftKey;
   if (paymentLabel) {
     const label = paymentLabel;
@@ -621,7 +622,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   if (requestedPackage) setValues('package', [requestedPackage]);
   if (requestedAddons.length) setValues('addons[]', requestedAddons);
   if (fromEstimate) {
-    setValues('project_type', ['unsure']);
+    setValues('project_type', [rebuildFromCheckout ? 'redesign' : 'unsure']);
     appendHidden('request_source', 'Website estimate');
   }
   const readDraft = () => {
@@ -642,7 +643,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
   };
   const draft = readDraft();
   if (draft) names.forEach(name => {
-    if (!Object.hasOwn(draft.values, name) || (fromEstimate && sectionFor(name) !== 4)) return;
+    if (!Object.hasOwn(draft.values, name) || (fromEstimate && sectionFor(name) !== 4 && !(rebuildFromCheckout && name === 'current_site'))) return;
     if (!draft.values[name]?.length && fields(name).some(matchesRadio)) setValues(name, []);
     else setValues(name, draft.values[name]);
   });
@@ -660,6 +661,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
       if (wrapper) wrapper.hidden = !show;
       const control = field(name);
       if (control) control.disabled = !show;
+      if (control && name === 'current_site') control.required = project === 'redesign';
       if (!show) showError(name, '');
     }
     if (banner) {
@@ -689,6 +691,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     if (!control || control.disabled) return '';
     const raw = value(name);
     if (!raw && required[name]) return required[name];
+    if (name === 'current_site' && !raw && value('project_type') === 'redesign') return 'Escribe la dirección del sitio que quieres rediseñar.';
     if (name === 'email' && (control.validity?.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw))) return 'Escribe un correo electrónico válido.';
     if (name === 'current_site' && raw && !normalizeSite(raw)) return 'Escribe la dirección de un sitio web, por ejemplo ejemplo.com.';
     return '';
@@ -780,6 +783,10 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     heading.textContent = 'Detalles de tu proyecto';
     const review = summary.closest('.bc-review');
     heading.after(review);
+    if (rebuildFromCheckout) {
+      title.textContent = 'Solicita una cotización de rediseño';
+      review.after(find('[data-current-site]'));
+    }
     const edit = document.createElement('a');
     const estimate = new URLSearchParams({package: packageKey, payment});
     requestedAddons.forEach(addon => estimate.append('addons[]', addon));
