@@ -300,9 +300,7 @@ html[data-theme] body .checkout-surface > main#main-content.checkout-main {
   .ck-method-price { font-size: .875rem; }
 }
 
-html[data-theme] body.bam-review-checkout #site-header,
-html[data-theme] body.bam-review-checkout #mobile-menu,
-html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
+html[data-theme] body.bam-review-checkout #site-header { display: none; }
 .ck-review-header {
   display: flex; justify-content: space-between; align-items: center;
   gap: 16px; padding: 16px max(16px, calc((100% - 1180px) / 2));
@@ -407,6 +405,35 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondar
   .ck-schedule .ck-method { min-height: 46px; padding-block: 6px; }
   .ck-payment-panel #ck-payment-terms { margin-block: 8px; padding-block: 6px; }
 }
+
+.ck-review-tools { display: flex; align-items: center; gap: clamp(10px, 2vw, 20px); }
+html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle { display: none; }
+@media (width < 1280px) {
+  html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 44px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #999;
+    border-radius: 8px;
+    background: #fff;
+    color: #161616;
+    position: static;
+  }
+  html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle > span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    margin: 0;
+    background: #161616;
+  }
+}
 </style><link rel="stylesheet" href="/css/bam-design.css">
 </head><body class="bam-review-checkout"><a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
 <div class="header-container">
@@ -422,9 +449,7 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondar
 <span aria-hidden="true">|</span>
 <a href="/es/prices">Español</a>
 </div>
-<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="menu-toggle" type="button">
-<span></span><span></span><span></span>
-</button>
+
 </div>
 </header><div class="menu-overlay" id="menu-overlay"></div><aside aria-hidden="true" aria-label="Mobile navigation" class="mobile-menu" id="mobile-menu">
 <div class="mobile-menu-header">
@@ -465,7 +490,12 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondar
 <div class="checkout-surface">
 <div class="ck-review-header">
   <a class="ck-review-brand" href="/" aria-label="BAM's Website Builder home"><strong>BAM&rsquo;S</strong><span>WEBSITE BUILDER</span></a>
+  <div class="ck-review-tools">
   <a class="ck-edit-link" href="#ck-project-editor">Edit package</a>
+    <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="menu-toggle" type="button">
+<span></span><span></span><span></span>
+</button>
+  </div>
 </div>
 <main id="main-content" class="checkout-main">
 <div class="ck-layout">
@@ -497,8 +527,8 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondar
   <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
   </div>
 </aside>
-<details class="ck-project-editor" id="ck-project-editor">
-  <summary>Edit package and add-ons</summary>
+<details class="ck-project-editor" id="ck-project-editor" open>
+  <summary>Package and add-ons</summary>
 <section class="ck-panel" id="ck-selected-plan" aria-labelledby="ck-selected-plan-title" hidden>
   <h2 id="ck-selected-plan-title">Your selected plan</h2>
   <p><strong id="ck-selected-plan-name"></strong></p>
@@ -514,12 +544,8 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondar
   </div>
 </section>
 <section class="ck-panel ck-addons" id="ck-addons" aria-labelledby="ck-addons-title">
-  <h2 id="ck-addons-title">Optional add-ons</h2>
-  <p class="ck-note">Select the extras you want in your quote. Monthly services are shown separately from the website project total.</p>
-  <fieldset class="ck-addon-group" data-cadence="monthly"><legend>Monthly care</legend>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting" data-price="39"><span>Managed hosting</span><strong>$39/mo</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Maintenance" data-price="50"><span>Website maintenance</span><strong>$50/mo</strong></label>
-  </fieldset>
+  <h2 id="ck-addons-title">Additional services</h2>
+  <p class="ck-note">Select any add-ons for your package. One-time services update your project estimate. Monthly services are listed separately.</p>
   <fieldset class="ck-addon-group" data-cadence="once"><legend>One-time services</legend>
     <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Content updates" data-price="25"><span>Content updates</span><strong>$25</strong></label>
     <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Business email" data-price="40"><span>Business email setup</span><strong>$40</strong></label>
@@ -530,6 +556,10 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondar
     <label class="ck-addon"><input type="checkbox" name="ck-addon" value="SEO" data-price="150"><span>Search engine optimization</span><strong>$150</strong></label>
     <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Sports team features" data-price="150"><span>Sports team features</span><strong>$150</strong></label>
     <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Online store" data-price="300"><span>Online store setup</span><strong>$300</strong></label>
+  </fieldset>
+  <fieldset class="ck-addon-group" data-cadence="monthly"><legend>Monthly care</legend>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting" data-price="39"><span>Managed hosting</span><strong>$39/mo</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Maintenance" data-price="50"><span>Website maintenance</span><strong>$50/mo</strong></label>
   </fieldset>
   <p class="ck-note">Domain purchase is separate. Live sports-data features are quoted separately.</p>
   <p class="ck-note">A full website rebuild uses a package, not an add-on. <a href="/prices#bam-existing-sites">See rebuild and refresh options</a>.</p>
@@ -850,6 +880,19 @@ function update(){
  window.bamUpdateClover?.(embedded&&termsAccepted?{
   quoteId:card.quoteId,method:card.method,expectedAmount:card.due
  }:null);
+ if(!window.bamQuoteBase && !approved){
+  const extrasCents=selectedAddons.reduce((cents,input)=>
+   input.closest('[data-cadence]').dataset.cadence==='once' ? cents+Math.round(Number(input.dataset.price)*100) : cents,0);
+  const estimateCents=Math.round(a.price*100)+extrasCents;
+  const depositCents=Math.ceil(estimateCents/2);
+  document.querySelector('[data-method-price="full"]').textContent=money(estimateCents/100);
+  document.querySelector('[data-method-price="deposit"]').textContent=money(depositCents/100)+' first';
+  if(method!=='monthly'){
+   const estimatedDue=method==='deposit'?depositCents:estimateCents;
+   $('ck-summary-due').textContent=money(estimatedDue/100);
+   if(method==='deposit')$('ck-summary-detail').textContent=money((estimateCents-estimatedDue)/100)+' estimated remaining before launch.';
+  }
+ }
  const customQuote=window.bamQuoteBase?.custom===true;
  $('ck-price-summary').hidden=customQuote;
  if(customQuote){
@@ -883,6 +926,13 @@ function update(){
      : 'To pay by card, sign in with a verified account and accept your project quote.';
  $('ck-addons').hidden = alreadyQuoted;
  $('ck-project-editor').hidden = !!customQuote;
+ if(window.bamQuoteBase && !$('ck-project-editor').dataset.quoteMode){
+  $('ck-project-editor').open = false;
+  $('ck-project-editor').dataset.quoteMode = 'true';
+ } else if(!window.bamQuoteBase && $('ck-project-editor').dataset.quoteMode){
+  delete $('ck-project-editor').dataset.quoteMode;
+  $('ck-project-editor').open = true;
+ }
  document.querySelector('.ck-edit-link').hidden = !!customQuote;
  $('ck-intro').hidden = !customQuote;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
