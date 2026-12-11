@@ -224,8 +224,36 @@ html[data-theme="light"] .checkout-main {
 .ck-button:hover { box-shadow: 0 0 0 2px var(--gold); }
 .ck-button:disabled { opacity: .55; cursor: default; }
 .ck-payment-verified { margin: 12px 0; font-weight: 750; }
-.ck-clover-form { display: grid; gap: 10px; margin-block: 12px; }
-.ck-clover-field { display: block; min-height: 44px; padding: 6px; background: #fff; color: #111; border: 1px solid #777; border-radius: 6px; }
+.ck-clover-form {
+  display: grid;
+  gap: 14px;
+  padding: clamp(12px, 3vw, 20px);
+  margin-block: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.ck-clover-form h3 { margin: 0; font-size: 1.1rem; }
+.ck-clover-group { display: grid; gap: 6px; min-width: 0; font-size: .9rem; font-weight: 650; }
+.ck-clover-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ck-clover-email, .ck-clover-field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  min-width: 0;
+  background: #fff;
+  color: #111;
+  border: 1px solid #777;
+  border-radius: 8px;
+}
+.ck-clover-email { padding: 0 12px; font: inherit; font-size: 16px; }
+.ck-clover-field { position: relative; }
+.ck-clover-field iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.ck-clover-email:focus-visible, .ck-clover-field:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+.ck-quote-secondary { background: transparent; color: inherit !important; border-color: var(--border); }
+@media (max-width: 480px) {
+  .ck-clover-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ck-clover-postal { grid-column: 1 / -1; }
+}
 .ck-paypal-target { min-height: 48px; margin-block: 12px; }
 .ck-note { margin: 10px 0 0; }
 .ck-notice { margin: 16px 0 0; }
@@ -436,7 +464,7 @@ html[data-theme="light"] .checkout-main {
 <p class="ck-note" id="ck-starter-payment-note" hidden>Ready to pay your quoted Starter deposit? Confirm the terms below to continue to Clover.</p>
 <label class="ck-terms" id="ck-payment-terms" hidden>
   <input type="checkbox" id="terms-acknowledged">
-  <span>I have reviewed the <a href="/service-terms">Service Terms</a> and <a href="/cancellation-policy">Cancellation Policy</a>. I understand that a written project quote must be approved before payment.</span>
+  <span>I have reviewed the <a href="/service-terms">Service Terms</a> and <a href="/cancellation-policy">Cancellation Policy</a>. <span id="ck-quote-terms">I understand that a written project quote must be approved before payment.</span></span>
 </label>
 <div id="ck-browser-help" class="ck-browser-help" role="note" hidden>
 <strong>PayPal checkout works best in Safari or Chrome</strong>
@@ -447,11 +475,24 @@ html[data-theme="light"] .checkout-main {
 <div id="ck-clover-actions">
   <button type="button" class="ck-button" id="ck-clover-open" hidden>Pay by card</button>
   <form id="ck-clover-form" class="ck-clover-form" hidden>
-    <label>Receipt email <input type="email" autocomplete="email" maxlength="254" required></label>
-    <div>Card number <div class="ck-clover-field" id="ck-card-number" data-clover-field="CARD_NUMBER"></div></div>
-    <div>Expiration date <div class="ck-clover-field" id="ck-card-date" data-clover-field="CARD_DATE"></div></div>
-    <div>Security code <div class="ck-clover-field" id="ck-card-cvv" data-clover-field="CARD_CVV"></div></div>
-    <div>Billing ZIP code <div class="ck-clover-field" id="ck-card-postal" data-clover-field="CARD_POSTAL_CODE"></div></div>
+    <h3>Card payment</h3>
+    <label class="ck-clover-group">Receipt email
+      <input class="ck-clover-email" type="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <div class="ck-clover-group">Card number
+      <div class="ck-clover-field" id="ck-card-number" data-clover-field="CARD_NUMBER"></div>
+    </div>
+    <div class="ck-clover-details">
+      <div class="ck-clover-group">Expires
+        <div class="ck-clover-field" id="ck-card-date" data-clover-field="CARD_DATE"></div>
+      </div>
+      <div class="ck-clover-group">Security code
+        <div class="ck-clover-field" id="ck-card-cvv" data-clover-field="CARD_CVV"></div>
+      </div>
+      <div class="ck-clover-group ck-clover-postal">Billing ZIP
+        <div class="ck-clover-field" id="ck-card-postal" data-clover-field="CARD_POSTAL_CODE"></div>
+      </div>
+    </div>
     <button type="submit" class="ck-button">Pay by card</button>
   </form>
   <p id="ck-clover-status" class="ck-note" role="status"></p>
@@ -541,7 +582,7 @@ html[data-theme="light"] .checkout-main {
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
-<script type="module" src="/js/checkout-quote-verify.js?v=20261210-quote-details"></script><script type="module" src="/js/clover-checkout.js"></script><script id="checkout-ui-v3">
+<script type="module" src="/js/checkout-quote-verify.js?v=20261210-quote-details"></script><script type="module" src="/js/clover-checkout.js?v=20261210-card-layout"></script><script id="checkout-ui-v3">
 (() => {
 'use strict';
 const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83,full:'https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82'},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67,full:'https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A',button:'M453MYHXYUMUG'},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83,full:'https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG',button:'74N62C7J4EWWU'}};
@@ -709,8 +750,10 @@ function update(){
  $('ck-mobile-estimate').hidden = alreadyQuoted;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
  $('ck-verified-quote').hidden=directStarter||(embedded&&!matching);
- $('ck-starter-payment-note').hidden=!directStarter;
- $('checkout-quote-link').textContent=directStarter?'Request a quote first':'Request this quote';
+ $('ck-starter-payment-note').hidden=!directStarter||embedded;
+ $('ck-quote-terms').hidden=embedded&&!matching;
+ $('checkout-quote-link').classList.toggle('ck-quote-secondary',!!embedded);
+ $('checkout-quote-link').textContent=embedded?'Request a written quote':directStarter?'Request a quote first':'Request this quote';
  $('ck-payment-terms').hidden=!(matching||directStarter||embedded);
  if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser&&!(method==='deposit'&&key==='starter'));
  $('ck-paypal-actions').hidden=!ready;

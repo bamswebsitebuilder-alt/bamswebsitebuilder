@@ -37,13 +37,13 @@ try {
     window.bamUpdateClover = next => {
       const unchanged = JSON.stringify(selection) === JSON.stringify(next);
       selection = next;
-      open.hidden = !next || completed;
       if (!unchanged && !paying && !completed) {
         form.hidden = true;
         status.textContent = '';
       }
+      open.hidden = !next || completed || !form.hidden;
       if (next) {
-        open.textContent = 'Pay ' + money(next.expectedAmount) + ' by card';
+        open.textContent = 'Enter card details';
         submit.textContent = 'Pay ' + money(next.expectedAmount);
       }
     };
@@ -55,7 +55,9 @@ try {
         await mount(config);
         if (selection === order && !completed) {
           form.hidden = false;
-          email.focus();
+          open.hidden = true;
+          email.focus({preventScroll: true});
+          form.scrollIntoView({block: 'nearest'});
         }
       } catch {
         status.textContent = 'Card entry could not load. Contact BAM for help.';
