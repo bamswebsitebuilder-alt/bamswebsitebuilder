@@ -1,4 +1,7 @@
 import {createHash} from 'node:crypto';
+import {isIP} from 'node:net';
+import {getAuth} from 'firebase-admin/auth';
+import {validQuoteId, acceptsQuote, quotedCardPayment} from '../js/approved-quote-payment.js';
 import {cert, getApps, initializeApp} from 'firebase-admin/app';
 import {initializeFirestore} from 'firebase-admin/firestore';
 import {Firestore} from '@google-cloud/firestore';
@@ -58,29 +61,19 @@ function paymentStore() {
   return initializeFirestore(app, {preferRest: true});
 }
 
-const packages = Object.freeze({starter: 25000, business: 50000, premium: 85000});
-const extras = Object.freeze({
-  'Content updates': 2500,
-  'Business email': 4000,
-  'Domain setup': 5000,
-  'Extra pages': 7500,
-  'Google Business Profile': 7500,
-  'Booking system': 10000,
-  SEO: 15000,
-  'Sports team features': 15000,
-  'Online store': 30000
-});
+const verificationApp = () => getApps().find(app => app.name === 'clover-bam-identity') ||
+  initializeApp({projectId: firebaseProject}, 'clover-bam-identity');
 
-export function orderPrice(packageName, method, addons) {
-  if (!Object.hasOwn(packages, packageName) || !['full', 'deposit'].includes(method) ||
-      !Array.isArray(addons) || addons.length > Object.keys(extras).length ||
-      new Set(addons).size !== addons.length ||
-      addons.some(addon => typeof addon !== 'string' || !Object.hasOwn(extras, addon))) return null;
-
-  const total = addons.reduce((sum, addon) => sum + extras[addon], packages[packageName]);
-  return {total, due: method === 'deposit' ? Math.ceil(total / 2) : total};
+async function readQuoteDocument(token, path) {
+  const url = 'https://firestore.googleapis.com/v1/projects/' + firebaseProject + '/databases/(default)/documents/' +
+    path.map(encodeURIComponent).join('/');
+  const response = await fetch(url, {headers:{Authorization:'Bearer '+token}, signal:AbortSignal.timeout(6500)});
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('Quote could not be verified');
+  const {fields = {}} = await response.json();
+  return Object.fromEntries(Object.entries(fields).map(([key,value]) => [key,
+    value.stringValue ?? value.doubleValue ?? (value.integerValue !== undefined ? Number(value.integerValue) : value.timestampValue)]));
 }
-
 export default async function handler(req, res) {
   const mode = process.env.CLOVER_CHECKOUT_MODE;
   const sandbox = mode === 'sandbox';
@@ -103,36 +96,71 @@ export default async function handler(req, res) {
   if (req.headers.origin !== 'https://' + host || !req.headers['content-type']?.startsWith('application/json')) {
     return send(res, 403, {error: 'Invalid checkout origin.'});
   }
-  const {packageName, method, addons, expectedAmount, source, email, termsAccepted} = req.body || {};
-  const price = orderPrice(packageName, method, addons);
-  if (!price || price.due !== expectedAmount || termsAccepted !== true ||
-      typeof source !== 'string' || !/^clv_[A-Za-z0-9_-]{8,200}$/.test(source) ||
-      typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return send(res, 400, {error: 'Check your selections and payment details.'});
+  const authorization = req.headers.authorization;
+  if (typeof authorization !== 'string' || !/^Bearer [A-Za-z0-9._-]{100,8192}$/.test(authorization)) {
+    return send(res, 401, {error: 'Sign in to your verified BAM account to pay your quote.'});
+  }
+  const {quoteId, method, expectedAmount, source, termsAccepted} = req.body || {};
+  if (!validQuoteId(quoteId) || !['full','deposit'].includes(method) || !Number.isSafeInteger(expectedAmount) || termsAccepted !== true ||
+      typeof source !== 'string' || !/^clv_[A-Za-z0-9_-]{8,200}$/.test(source)) {
+    return send(res, 400, {error: 'Review your approved quote and payment details.'});
+  }
+  const clientIp = req.headers['x-vercel-forwarded-for'];
+  if (typeof clientIp !== 'string' || !isIP(clientIp)) {
+    return send(res, 503, {error: 'Card checkout is unavailable. Try again from the BAM website.'});
+  }
+  // A hosted sandbox must never write payment attempts to the live portal database.
+  if (sandbox) {
+    return send(res, 503, {error: 'This preview is not connected to isolated test payment storage.'});
   }
 
-  const id = createHash('sha256').update(source).digest('hex');
-  let stage = 'initialize payment storage';
+  const token = authorization.slice(7);
+  let user;
+  try { user = await getAuth(verificationApp()).verifyIdToken(token); }
+  catch { return send(res, 401, {error:'Sign in again to pay your quote.'}); }
+  if (user.email_verified !== true || !/^[A-Za-z0-9_-]{1,128}$/.test(user.uid || '') ||
+      typeof user.email !== 'string' || user.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) {
+    return send(res, 403, {error:'Verify the email on your BAM account to continue.'});
+  }
+  const email = user.email;
+  let stage = 'verify approved quote';
   try {
-    const db = paymentStore();
+    const root = ['users', user.uid, 'agreements', quoteId];
+    const [quote, receipt, selection] = await Promise.all([
+      readQuoteDocument(token, root),
+      readQuoteDocument(token, [...root,'acceptances','client']),
+      readQuoteDocument(token, [...root,'paymentSelections','current'])
+    ]);
+    const price = acceptsQuote(quote, receipt, user, quoteId) ? quotedCardPayment(quote, selection, user.uid, quoteId) : null;
+    if (!price || price.method !== method || price.due !== expectedAmount) {
+      return send(res, 403, {error: 'This payment must match an accepted quote and its approved amount.'});
+    }
+
     stage = 'reserve payment';
-    const record = db.collection('cloverWebsitePayments').doc(id);
+    const db = paymentStore();
+    const id = createHash('sha256').update(mode + ':' + user.uid + ':' + quoteId + ':initial').digest('hex');
+    const attempt = createHash('sha256').update(id + ':' + source).digest('hex');
+    const record = db.collection('cloverQuotePayments').doc(id);
     const prior = await db.runTransaction(async transaction => {
       const existing = await transaction.get(record);
-      if (existing.exists) return existing.data();
-      transaction.create(record, {
-        packageName, method, addons, email, mode, amount: price.due, total: price.total,
-        status: 'processing', startedAt: new Date()
+      if (existing.exists) {
+        const saved = existing.data();
+        // Only a provider-confirmed decline may start a new attempt, using a fresh Clover token.
+        if (saved.status !== 'declined' || saved.attempt === attempt) return saved;
+      }
+      transaction.set(record, {
+        clientUid:user.uid, quoteId, method, termsVersion:quote.termsVersion, mode,
+        amount:price.due, total:price.total, attempt, status:'processing', startedAt:new Date()
       });
       return null;
     });
 
     if (prior) {
-      if (prior.status === 'paid' && prior.mode === mode && prior.amount === price.due &&
-          prior.packageName === packageName && prior.method === method && prior.email === email &&
-          JSON.stringify(prior.addons) === JSON.stringify(addons)) {
+      if (prior.status === 'paid' && prior.mode === mode && prior.amount === price.due && prior.method === method &&
+          prior.termsVersion === quote.termsVersion && typeof prior.chargeId === 'string') {
         return send(res, 200, {id: prior.chargeId, amount: prior.amount});
       }
+      if (prior.status === 'declined') return send(res, 402, {error:'Use a new card entry to retry a declined payment.'});
       return send(res, 409, {error: 'Check the status of this payment with BAM before trying again.'});
     }
 
@@ -143,7 +171,8 @@ export default async function handler(req, res) {
       headers: {
         Authorization: 'Bearer ' + privateToken,
         'Content-Type': 'application/json',
-        'Idempotency-Key': id.slice(0, 32),
+        'Idempotency-Key': attempt.slice(0, 32),
+        'X-Forwarded-For': clientIp,
         'User-Agent': 'BAMCheckout/1.0 (BAM Website Builder)'
       },
       body: JSON.stringify({amount: price.due, currency: 'usd', source, capture: true, receipt_email: email}),

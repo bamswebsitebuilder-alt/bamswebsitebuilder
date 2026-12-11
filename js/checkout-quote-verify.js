@@ -1,4 +1,6 @@
 import {auth,db} from './firebase-config.js';
+import {acceptAgreement} from './agreement-store.js?v=1';
+import {acceptsQuote, quotedCardPayment} from './approved-quote-payment.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js';
 import {collection,doc,getDoc,getDocs,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 
@@ -13,7 +15,9 @@ const plans={
 };
 const amount=n=>'$'+Number(n).toFixed(2);
 const statement='I accept this payment schedule as an amendment to my approved website project quote.';
-let loggedIn=null,verified=null,storedChoice=null,saving=false,loadingVersion=0;
+let loggedIn=null,verified=null,storedChoice=null,saving=false,loadingVersion=0,pendingQuote=null;
+const spanish=new URLSearchParams(location.search).get('lang')==='es';
+const tr=(en,es)=>spanish?es:en;
 function message(value){const node=$('ck-quote-status');if(node)node.textContent=value;}
 function announce(){window.dispatchEvent(new Event('bam-quote-verified'));}
 function methodForSchedule(schedule){
@@ -42,7 +46,10 @@ function amountsFor(name,method){
  };
 }
 function reset(){
- window.bamAcceptedQuote=null;window.bamQuoteBase=null;verified=null;storedChoice=null;
+ window.bamAcceptedQuote=null;window.bamQuoteBase=null;window.bamApprovedCard=null;verified=null;storedChoice=null;pendingQuote=null;
+ $('ck-accept-quote').hidden=true;
+ $('ck-accept-checked').checked=false;
+ $('ck-attached-terms').textContent='';
  $('ck-quote-details').hidden=true;
  const choice=$('ck-payment-addendum');if(choice)choice.hidden=true;
  announce();
@@ -73,6 +80,8 @@ function refreshChoice(){
  const selectedChoice=storedChoice||original;
  const matches=selectedPack===selectedChoice.package&&method===selectedChoice.method;
  window.bamAcceptedQuote=matches?{...selectedChoice,quoteNumber:verified.quote.quoteNumber,agreementId:verified.id}:null;
+ const card=matches?quotedCardPayment(verified.quote,storedChoice,loggedIn.uid,verified.id):null;
+ window.bamApprovedCard=card?{...card,quoteId:verified.id}:null;
  $('ck-payment-addendum').hidden=matches||!!storedChoice||selectedPack!==original.package;
  $('ck-selected-schedule').textContent=selectedPack===original.package?selectedSummary(selectedPack,method):'The selected package does not match your approved quote. Ask BAM for a new quote.';
  $('ck-addendum-checkbox').checked=false;
@@ -85,9 +94,10 @@ function refreshChoice(){
 }
 async function load(user){
  const version=++loadingVersion;reset();loggedIn=user;
- if(!user){message('Sign in to your Client Portal. Your approved quote will be retrieved automatically.');return;}
- if(!user.emailVerified){message('Verify your account email to access your approved quote.');return;}
- message('Checking your accepted quotes in the Client Portal…');
+ $('ck-account-actions').hidden=!!user?.emailVerified;
+ if(!user){message(tr('Sign in or create an account to review and pay your quote. You can request a free quote without an account.','Inicia sesión o crea una cuenta para revisar y pagar tu cotización. Puedes pedir una cotización gratis sin cuenta.'));return;}
+ if(!user.emailVerified){message(tr('Verify your email and sign in again to access your quote.','Verifica tu correo y vuelve a iniciar sesión para acceder a tu cotización.'));return;}
+ message(tr('Checking your project quote…','Verificando tu cotización…'));
  try{
   const root=['users',user.uid,'agreements'];
   const preferences=new URLSearchParams(location.search);
@@ -106,30 +116,43 @@ async function load(user){
   for(const item of choices){
    if(item.quote.state!=='issued')continue;
    const receipt=await getDoc(doc(db,...root,item.id,'acceptances','client'));
-   if(!receipt.exists())continue;
-   const acceptance=receipt.data();
-   if(acceptance.clientUid!==user.uid||acceptance.quoteId!==item.id||acceptance.termsVersion!==item.quote.termsVersion)continue;
-   const original=identify(item.quote);
-   if(!requested&&monthlyPackage&&monthlyPackage!==original?.package)continue;
-   if(!original){
-    if(version!==loadingVersion)return;
+   if(version!==loadingVersion)return;
+   if(!receipt.exists()){
+    if(!requested)continue;
     window.bamQuoteBase={quoteNumber:item.quote.quoteNumber,agreementId:item.id,custom:true};
     showQuote(item.quote);
-    message('Your quote is accepted. Contact BAM for a payment request for this quoted amount.');
+    const expires=item.quote.expiresAt?.toMillis?.()||0;
+    if(expires > Date.now()){
+      pendingQuote=item.id;
+      $('ck-attached-terms').textContent=String(item.quote.termsText||'');
+      $('ck-accept-name').value=user.displayName||'';
+      $('ck-accept-quote').hidden=false;
+      message(tr('Review and accept your quote before paying. Accepting does not charge you.','Revisa y acepta tu cotización antes de pagar. Aceptarla no genera un cobro.'));
+    }else message(tr('This quote has expired. Ask BAM for an updated quote.','La cotización venció. Pide a BAM una cotización actualizada.'));
     announce();return;
    }
-   let choiceDoc=null;
-   try{choiceDoc=await getDoc(doc(db,...root,item.id,'paymentSelections','current'));}
-   catch(e){if(e.code!=='permission-denied')throw e; /* Firebase rules deployment pending; original quote remains usable. */}
+   if(!acceptsQuote(item.quote,receipt.data(),user,item.id))continue;
+   const original=identify(item.quote);
+   if(!requested&&monthlyPackage&&monthlyPackage!==original?.package)continue;
+   const choiceDoc=await getDoc(doc(db,...root,item.id,'paymentSelections','current'));
    if(version!==loadingVersion)return;
+   if(!original){
+    window.bamQuoteBase={quoteNumber:item.quote.quoteNumber,agreementId:item.id,custom:true};
+    const card=quotedCardPayment(item.quote,choiceDoc.exists()?choiceDoc.data():null,user.uid,item.id);
+    window.bamApprovedCard=card?{...card,quoteId:item.id}:null;
+    showQuote(item.quote);
+    message(card?tr('Your quote is accepted. Review the amount due before paying.','Tu cotización está aceptada. Revisa el importe antes de pagar.'):tr('Your quote is accepted. Contact BAM to confirm the amount and payment schedule for this quote.','Tu cotización está aceptada. Contacta a BAM para confirmar el importe y el calendario de pagos.'));
+    announce();return;
+   }
    verified={...item,original};storedChoice=null;
    if(choiceDoc?.exists()){
     const itemChoice=choiceDoc.data();
+    if(!Object.hasOwn(plans,itemChoice.package)||!['full','deposit','monthly'].includes(itemChoice.method)){message('Payment addendum needs an administrator review. Contact BAM.');return;}
     const expected=amountsFor(itemChoice.package,itemChoice.method);
     if(itemChoice.package!==original.package||!['full','deposit','monthly'].includes(itemChoice.method)||
       itemChoice.dueNowCents!==expected.dueNowCents||itemChoice.totalCents!==expected.totalCents||
       itemChoice.billingCycles!==expected.billingCycles){message('Payment addendum needs an administrator review. Contact BAM.');return;}
-    storedChoice={package:itemChoice.package,method:itemChoice.method};
+    storedChoice=itemChoice;
    }
    window.bamQuoteBase={quoteNumber:item.quote.quoteNumber,agreementId:item.id,package:original.package,originalMethod:original.method};
    showQuote(item.quote);
@@ -142,12 +165,11 @@ async function load(user){
    refreshChoice();return;
   }
   if(version!==loadingVersion)return;
-  if(version!==loadingVersion)return;
   if(!requested&&monthlyPackage) {
    message('No accepted quote is available for this package. Request a quote or review your existing quotes in the Client Portal.');
    return;
   }
-  message(choices.length?'No accepted standard quote is available. Open Billing in your Client Portal to review existing quotes, or ask BAM for a revised quote.':'No issued quote found. Ask BAM to issue a quote in your Client Portal.');
+  message(requested?tr('This quote was not found for this account. Use the email address BAM issued the quote to, or contact BAM.','No encontramos esta cotización en esta cuenta. Usa el correo al que BAM emitió la cotización o contacta a BAM.'):tr('No accepted quote is available. Request a free quote or open the quote link BAM sent you.','No hay una cotización aceptada. Solicita una gratis o abre el enlace que te envió BAM.'));
  }catch(e){if(version===loadingVersion)message('Unable to verify your quote securely. Sign in again or open your Client Portal.');}
 }
 const save=$('ck-addendum-save');
@@ -164,7 +186,7 @@ if(save){
     clientUid:loggedIn.uid,quoteId:verified.id,package:chosen.package,method:chosen.method,
     ...expected,termsVersion:verified.quote.termsVersion,statement,acceptedAt:serverTimestamp()
    });
-   storedChoice={...chosen};
+   storedChoice={...chosen,...expected,clientUid:loggedIn.uid,quoteId:verified.id,termsVersion:verified.quote.termsVersion,statement};
    refreshChoice();
    message('Your new payment schedule has been saved and accepted. Review the terms checkbox to proceed to PayPal.');
   }catch(e){
@@ -173,4 +195,15 @@ if(save){
  });
 }
 document.querySelectorAll('input[name="ck-package"],input[name="ck-method"]').forEach(input=>input.addEventListener('change',refreshChoice));
+$('ck-accept-submit').addEventListener('click',async()=>{
+ const user=loggedIn, id=pendingQuote;
+ if(!user?.emailVerified||!id)return;
+ const button=$('ck-accept-submit');
+ button.disabled=true;
+ try{
+  await acceptAgreement(db,user,id,$('ck-accept-name').value,$('ck-accept-checked').checked);
+  if(loggedIn?.uid===user.uid)await load(user);
+ }catch(error){if(loggedIn?.uid===user.uid)message(error?.message||tr('The quote could not be accepted.','No se pudo aceptar la cotización.'));}
+ finally{button.disabled=false;}
+});
 onAuthStateChanged(auth,user=>{load(user);});

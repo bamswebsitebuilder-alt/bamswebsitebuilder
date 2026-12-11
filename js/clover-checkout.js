@@ -1,3 +1,4 @@
+import {auth} from './firebase-config.js';
 const form = document.getElementById('ck-clover-form');
 const status = document.getElementById('ck-clover-status');
 const open = document.getElementById('ck-clover-open');
@@ -50,6 +51,9 @@ try {
 
     open.addEventListener('click', async () => {
       const order = selection;
+      const user = auth.currentUser;
+      if (!user?.emailVerified) return;
+      email.value = user.email || '';
       open.disabled = true;
       try {
         await mount(config);
@@ -70,13 +74,16 @@ try {
       event.preventDefault();
       if (paying || completed || !selection || form.hidden) return;
       const order = selection;
+      const user = auth.currentUser;
+      if (!user?.emailVerified) return;
       paying = true;
       submit.disabled = true;
       status.textContent = 'Checking card details…';
       let submitted = false;
       try {
+        const bearer = await user.getIdToken();
         const token = await clover.createToken();
-        if (!token.token || selection !== order) {
+        if (!token.token || selection !== order || auth.currentUser?.uid !== user.uid) {
           status.textContent = 'Check your card details and confirm your checkout selection.';
           return;
         }
@@ -84,8 +91,8 @@ try {
         submitted = true;
         const result = await fetch('/api/clover-checkout', {
           method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({...order, email: email.value.trim(), source: token.token, termsAccepted: true})
+          headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + bearer},
+          body: JSON.stringify({...order, source: token.token, termsAccepted: true})
         });
         const data = await result.json();
         if (result.ok && data.id && data.amount === order.expectedAmount) {
