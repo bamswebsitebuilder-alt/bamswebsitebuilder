@@ -4,7 +4,7 @@
   background: #f4f3f1;
   color: #181818;
 }
-html[data-theme] body .checkout-surface > main.checkout-main {
+html[data-theme] body .checkout-surface > main#main-content.checkout-main {
   --gold: #161616;
   --on-gold: #fff;
   --text: #181818;
@@ -355,6 +355,58 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
   .ck-schedule .ck-method { grid-template-columns: auto minmax(0, 1fr) auto; min-height: 52px; align-content: center; }
   .ck-schedule .ck-method-price { grid-column: 3; }
 }
+
+html[data-theme] body.bam-review-checkout { padding-top: 0 !important; }
+html[data-theme] body.bam-review-checkout .checkout-surface > main#main-content.checkout-main {
+  background: transparent !important;
+  padding-top: clamp(18px, 3vw, 38px);
+}
+html[data-theme] body.bam-review-checkout .ck-payment-panel,
+html[data-theme] body.bam-review-checkout .ck-project-editor {
+  --bam-brand-ink: #181818;
+  --bam-brand-muted: #505050;
+  --bam-brand-action: #161616;
+  --bam-brand-on-action: #fff;
+  --bam-brand-action-hover: #303030;
+  color: #181818;
+}
+html[data-theme] body.bam-review-checkout .ck-payment-panel :is(h1,h2,h3,h4,p,label,summary,strong),
+html[data-theme] body.bam-review-checkout .ck-project-editor :is(h2,p,label,summary,legend,strong) { color: #181818 !important; }
+html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-method-price,
+html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-next-step { color: #505050 !important; }
+html[data-theme] body.bam-review-checkout .ck-payment-panel :is(.ck-clover-email,#ck-accept-name) {
+  color: #181818 !important; background: #fff !important;
+  border: 1px solid #8c8882 !important; border-radius: 8px;
+  box-sizing: border-box; padding: 10px 12px; max-width: 100%;
+}
+html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondary {
+  background: transparent !important; color: #181818 !important;
+  border: 1px solid #8c8882 !important; min-height: 44px; margin: 0 0 8px;
+}
+.ck-next-step { margin: 0 0 12px; line-height: 1.45; }
+.ck-payment-panel .ck-gate.ck-quote-payable {
+  background: transparent; border: 0; padding: 0; margin-block: 8px;
+}
+.ck-quote-payable #ck-quote-heading, .ck-quote-payable #ck-quote-status { display: none; }
+#ck-quote-details > summary { cursor: pointer; padding: 6px 0; font-weight: 650; }
+@media (max-width: 540px) {
+  .ck-review-header { padding-block: 8px; }
+  .checkout-surface .ck-summary { padding: 13px 16px; }
+  .checkout-surface .ck-summary h2 { font-size: 1.25rem; margin-bottom: 3px; }
+  .ck-summary .ck-summary-meta { display: none; }
+  .ck-summary .ck-sum-divider { margin: 7px 0; }
+  .ck-summary .ck-sum-row { margin: 5px 0; font-size: .875rem; }
+  .checkout-surface .ck-summary .ck-cost { margin: 8px 0 3px; padding: 8px 10px; }
+  .ck-summary .ck-total-note { margin-top: 4px; }
+  .ck-project-editor { margin-top: 3px; }
+  .ck-project-editor > summary { padding-block: 8px; }
+  .ck-redesign-link { min-height: 34px; }
+  .ck-payment-panel h1 { margin-bottom: 12px; }
+  .ck-schedule { margin-bottom: 12px; }
+  .ck-schedule .ck-methods { gap: 6px; }
+  .ck-schedule .ck-method { min-height: 46px; padding-block: 6px; }
+  .ck-payment-panel #ck-payment-terms { margin-block: 8px; padding-block: 6px; }
+}
 </style><link rel="stylesheet" href="/css/bam-design.css">
 </head><body class="bam-review-checkout"><a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
 <div class="header-container">
@@ -439,35 +491,10 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
   <div class="ck-sum-divider"></div>
   <div class="ck-sum-row ck-project-total"><strong>Project total</strong><strong id="ck-project-total">$500.00</strong></div>
   <div class="ck-cost" aria-live="polite" aria-atomic="true">
-    <div class="ck-total-label" id="ck-due-label">Estimated due today</div>
+    <div class="ck-total-label" id="ck-due-label">Estimated payment</div>
     <div class="ck-total" id="ck-summary-due">$500.00</div>
   </div>
   <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
-  </div>
-  <div class="ck-gate" id="ck-verified-quote">
-    <strong id="ck-quote-heading">Already have a quote?</strong>
-    <p class="ck-small" id="ck-quote-status" role="status">Review your approved quote and payment schedule in the Client Portal.</p>
-    <div id="ck-quote-details" hidden>
-      <p class="ck-small">Quote number <strong id="ck-quote-number"></strong></p>
-      <p class="ck-small">Project <strong id="ck-quote-project"></strong></p>
-      <dl class="ck-quote-breakdown">
-        <div><dt>Quoted project total</dt><dd id="ck-quote-total"></dd></div>
-        <div id="ck-quote-scope-row" hidden><dt>Project scope</dt><dd id="ck-quote-scope"></dd></div>
-        <div id="ck-quote-variations-row" hidden><dt>Additional services or changes</dt><dd id="ck-quote-variations"></dd></div>
-        <div id="ck-quote-costs-row" hidden><dt>Ongoing costs</dt><dd id="ck-quote-costs"></dd></div>
-        <div><dt>Agreed payment schedule</dt><dd id="ck-quote-schedule"></dd></div>
-      </dl>
-    </div>
-    <div id="ck-account-actions" hidden>
-      <a class="ck-quote-portal-link" id="ck-account-login" href="/login">Sign in</a>
-      <a class="ck-quote-portal-link" id="ck-account-register" href="/register">Create an account</a>
-    </div>
-    <div id="ck-accept-quote" hidden>
-      <details><summary>Review attached project terms</summary><p id="ck-attached-terms" style="white-space:pre-wrap"></p></details>
-      <p><label for="ck-accept-name">Full name</label><br><input id="ck-accept-name" autocomplete="name" maxlength="150"></p>
-      <label class="ck-terms"><input id="ck-accept-checked" type="checkbox"> I accept this quote and its attached project terms.</label>
-      <button class="ck-button" id="ck-accept-submit" type="button">Accept this quote</button>
-    </div>
   </div>
 </aside>
 <details class="ck-project-editor" id="ck-project-editor">
@@ -518,11 +545,38 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
   <div class="ck-methods" role="radiogroup" aria-labelledby="ck-methods-title">
     <label class="ck-method"><input name="ck-method" type="radio" value="full" checked><span><strong>Pay in full</strong></span><span class="ck-method-price" data-method-price="full">$500</span></label>
     <label class="ck-method"><input name="ck-method" type="radio" value="deposit"><span><strong>50% deposit</strong></span><span class="ck-method-price" data-method-price="deposit">$250 first</span></label>
-    <label class="ck-method"><input name="ck-method" type="radio" value="monthly"><span><strong>Monthly</strong><small>PayPal</small></span><span class="ck-method-price" data-method-price="monthly">$41.67/mo</span></label>
+    <label class="ck-method"><input name="ck-method" type="radio" value="monthly"><span><strong>Monthly</strong><small>PayPal after approval</small></span><span class="ck-method-price" data-method-price="monthly">$41.67/mo</span></label>
   </div>
 </section>
 
+  <p class="ck-next-step" id="ck-next-step" role="status">A verified account and an accepted quote are required before payment.</p>
   <a class="ck-button" id="checkout-quote-link" href="/contact?from=estimate&amp;package=business&amp;payment=full">Request this quote</a>
+  <div class="ck-gate" id="ck-verified-quote">
+    <strong id="ck-quote-heading">Already have a quote?</strong>
+    <p class="ck-small" id="ck-quote-status" role="status">Sign in to review and pay your accepted quote.</p>
+    <details id="ck-quote-details" hidden><summary>View your quote details</summary>
+      <p class="ck-small">Quote number <strong id="ck-quote-number"></strong></p>
+      <p class="ck-small">Project <strong id="ck-quote-project"></strong></p>
+      <dl class="ck-quote-breakdown">
+        <div><dt>Quoted project total</dt><dd id="ck-quote-total"></dd></div>
+        <div id="ck-quote-scope-row" hidden><dt>Project scope</dt><dd id="ck-quote-scope"></dd></div>
+        <div id="ck-quote-variations-row" hidden><dt>Additional services or changes</dt><dd id="ck-quote-variations"></dd></div>
+        <div id="ck-quote-costs-row" hidden><dt>Ongoing costs</dt><dd id="ck-quote-costs"></dd></div>
+        <div><dt>Agreed payment schedule</dt><dd id="ck-quote-schedule"></dd></div>
+      </dl>
+    </details>
+    <div id="ck-account-actions" hidden>
+      <a class="ck-quote-portal-link" id="ck-account-login" href="/login">Sign in</a>
+      <a class="ck-quote-portal-link" id="ck-account-register" href="/register">Create an account</a>
+    </div>
+    <div id="ck-accept-quote" hidden>
+      <details><summary>Review attached project terms</summary><p id="ck-attached-terms" style="white-space:pre-wrap"></p></details>
+      <p><label for="ck-accept-name">Full name</label><br><input id="ck-accept-name" autocomplete="name" maxlength="150"></p>
+      <label class="ck-terms"><input id="ck-accept-checked" type="checkbox"> I accept this quote and its attached project terms.</label>
+      <button class="ck-button" id="ck-accept-submit" type="button">Accept this quote</button>
+    </div>
+  </div>
+
 <section id="ck-payment-addendum" class="ck-gate" hidden aria-labelledby="ck-addendum-heading">
 <h3 id="ck-addendum-heading">Review your new payment arrangement</h3>
 <p class="ck-small">Your existing project quote remains accepted. To change how you pay, you must also accept the following payment schedule amendment. The website package and deliverables remain unchanged.</p>
@@ -534,7 +588,7 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
 <p class="ck-note" id="ck-starter-payment-note" hidden>Ready to pay your quoted Starter deposit? Confirm the terms below to continue to Clover.</p>
 <label class="ck-terms" id="ck-payment-terms" hidden>
   <input type="checkbox" id="terms-acknowledged">
-  <span>I have reviewed the <a href="/service-terms">Service Terms</a> and <a href="/cancellation-policy">Cancellation Policy</a>. <span id="ck-quote-terms">I understand that a written project quote must be approved before payment.</span></span>
+  <span>I have reviewed the <a href="/service-terms">Service Terms</a> and <a href="/cancellation-policy">Cancellation Policy</a>. <span id="ck-quote-terms" hidden>I understand that a written project quote must be approved before payment.</span></span>
 </label>
 <div id="ck-browser-help" class="ck-browser-help" role="note" hidden>
 <strong>PayPal checkout works best in Safari or Chrome</strong>
@@ -577,7 +631,6 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
   </div>
   <p class="ck-note" id="ck-pay-status" role="status"></p>
 </div>
-<p class="ck-notice">Your approved quote confirms the scope and final price.</p>
 </section>
 </div>
 <nav class="ck-help" aria-label="Checkout help">
@@ -754,6 +807,7 @@ function update(){
  if(!a){
   $('ck-project-editor').open=true;
   $('ck-card-heading').hidden=true;
+  $('ck-next-step').textContent='Choose a package to see your payment estimate.';
   $('ck-project-total').textContent='—';
   $('ck-summary-package').textContent='Choose a package';
   for(const id of ['ck-summary-pages','ck-summary-due','ck-summary-total']) $(id).textContent='—';
@@ -802,7 +856,9 @@ function update(){
   for(const id of ['ck-selected-plan','ck-package-panel','ck-method-panel','ck-estimate-addons']) $(id).hidden=true;
   $('ck-intro').textContent='Review the scope, total, and payment schedule in your approved quote.';
  }
- $('ck-due-label').textContent=matching||embedded?'Due today':'Estimated due today';
+ $('ck-due-label').textContent = method==='monthly'
+   ? (matching ? 'Monthly payment' : 'Estimated monthly payment')
+   : (card ? 'Due today' : (method==='deposit' ? 'Estimated deposit' : 'Estimated payment'));
  if(card){
   $('ck-summary-due').textContent=money(card.due/100);
   $('ck-summary-total').textContent=money(card.total/100);
@@ -814,16 +870,26 @@ function update(){
  $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your project quote':'Already have a quote?';
  const alreadyQuoted = Boolean(window.bamQuoteBase || approved);
  $('checkout-quote-link').hidden = alreadyQuoted;
- $('checkout-quote-link').textContent='Request this quote';
+ $('checkout-quote-link').textContent='Request a quote';
+ $('checkout-quote-link').classList.add('ck-quote-secondary');
+ const canPay = embedded || (matching && method==='monthly');
+ const nextStep = $('ck-next-step');
+ nextStep.hidden = canPay || alreadyQuoted;
+ const recurring = selectedAddons.some(input=>input.closest('[data-cadence]').dataset.cadence==='monthly');
+ nextStep.textContent = method==='monthly'
+   ? 'Monthly payments use PayPal after you verify your account and accept your quote.'
+   : recurring
+     ? 'Monthly hosting and maintenance are billed separately. Request a quote to confirm your card payment and monthly services.'
+     : 'To pay by card, sign in with a verified account and accept your project quote.';
  $('ck-addons').hidden = alreadyQuoted;
  $('ck-project-editor').hidden = !!customQuote;
- for(const id of ['ck-selected-plan','ck-package-panel','ck-method-panel','ck-estimate-addons']) $(id).hidden=!!customQuote;
  document.querySelector('.ck-edit-link').hidden = !!customQuote;
  $('ck-intro').hidden = !customQuote;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
- $('ck-verified-quote').hidden=false;
+ $('ck-verified-quote').hidden = canPay && !alreadyQuoted;
+ $('ck-verified-quote').classList.toggle('ck-quote-with-details', alreadyQuoted);
+ $('ck-verified-quote').classList.toggle('ck-quote-payable', canPay);
  $('ck-starter-payment-note').hidden=true;
- $('ck-quote-terms').hidden=false;
  $('ck-payment-terms').hidden=!(embedded||(matching&&method==='monthly'));
  if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser);
  $('ck-paypal-actions').hidden=!ready;
@@ -836,7 +902,11 @@ function update(){
  if(ready)renderMonthly(key);
 }
 document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],input[name="ck-addon"]').forEach(el=>el.addEventListener('change',update));
-['terms-acknowledged'].forEach(id=>$(id).addEventListener('input',update));
+$('terms-acknowledged').addEventListener('input', () => {
+ update();
+ const cardEntry = $('ck-clover-open');
+ if ($('terms-acknowledged').checked && !cardEntry.hidden && !cardEntry.disabled) cardEntry.click();
+});
 window.addEventListener('bam-quote-verified',update);
 window.addEventListener('bam-clover-ready',update);
 // URL selections are public preferences. A verified quote can override them.
