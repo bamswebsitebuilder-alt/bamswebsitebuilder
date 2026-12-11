@@ -1,7 +1,9 @@
 /* Buyer-facing industry pages. Isolated from checkout and client sites. */
 html body.bam-industry-page { padding-top:74px !important; }
 html body.bam-industry-page .site-header { position:fixed !important; inset:0 0 auto !important; width:100% !important; z-index:5000 !important; }
-html body.bam-industry-page .menu-toggle { position:relative; z-index:1; }
+html body.bam-industry-page .menu-toggle { position:relative; z-index:1; color:#f4f4f4 !important; border-color:#777 !important; }
+html[data-theme="light"] body.bam-industry-page .menu-toggle { color:#171717 !important; }
+html body.bam-industry-page .menu-toggle span { background-color:currentColor !important; }
 @media (max-width:1100px) { html body.bam-industry-page .menu-toggle { display:flex !important; } }
 
 .bam-industry {
@@ -18,7 +20,7 @@ html[data-theme="light"] .bam-industry {
 .bam-industry .bi-hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); align-items:center; gap:clamp(22px,5vw,72px); }
 .bam-industry :is(h1,h2,h3) { color:var(--bi-ink); margin:0; text-wrap:balance; }
 .bam-industry .bi-kicker { color:var(--bi-muted); font-size:.81rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; margin:0 0 14px; }
-.bam-industry h1 { font-size:clamp(2.25rem,5vw,4rem); line-height:1.08; letter-spacing:-.045em; }
+html body.bam-industry-page .bam-industry h1 { font-size:clamp(2.2rem,4.2vw,3.55rem) !important; line-height:1.08; letter-spacing:-.045em; }
 .bam-industry h2 { font-size:clamp(1.5rem,3.4vw,2.25rem); line-height:1.2; }
 .bam-industry h3 { font-size:1.15rem; line-height:1.35; }
 .bam-industry .bi-lede, .bam-industry :is(.bi-grid,.bi-close,.bi-proof) p { color:var(--bi-muted); line-height:1.6; margin:12px 0 0; }
