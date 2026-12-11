@@ -416,7 +416,6 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
   <a class="ck-edit-link" href="#ck-project-editor">Edit package</a>
 </div>
 <main id="main-content" class="checkout-main">
-<script type="application/json" id="bam-paypal-hosted-buttons">{"starter":{"deposit":{"provider":"clover","url":"https://link.clover.com/urlshortener/9cWZSS","expectedAmount":"125.00"},"full":{"url":"https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82","expectedAmount":"250.00"},"monthly":{"planId":"P-2X4855030H9632908NJ47KRQ","expectedAmount":"20.83","expectedCycles":12,"verification":"not-confirmed-with-paypal"}},"business":{"deposit":{"hostedButtonId":"M453MYHXYUMUG","expectedAmount":"250.00"},"full":{"url":"https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A","expectedAmount":"500.00"},"monthly":{"planId":"P-0A9124042N887170MNJ47NZQ","expectedAmount":"41.67","expectedCycles":12,"verification":"not-confirmed-with-paypal"}},"premium":{"deposit":{"hostedButtonId":"74N62C7J4EWWU","expectedAmount":"425.00"},"full":{"url":"https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG","expectedAmount":"850.00"},"monthly":{"planId":"P-1DF06614NY927051XNJ47PDA","expectedAmount":"70.83","expectedCycles":12,"verification":"not-confirmed-with-paypal"}}}</script>
 <div class="ck-layout">
 <div class="ck-project-column">
 <aside class="ck-summary" aria-labelledby="ck-summary-title">
@@ -459,7 +458,16 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
         <div><dt>Agreed payment schedule</dt><dd id="ck-quote-schedule"></dd></div>
       </dl>
     </div>
-    <a href="/client-portal#billing" class="ck-quote-portal-link">Open the Client Portal</a>
+    <div id="ck-account-actions" hidden>
+      <a class="ck-quote-portal-link" id="ck-account-login" href="/login">Sign in</a>
+      <a class="ck-quote-portal-link" id="ck-account-register" href="/register">Create an account</a>
+    </div>
+    <div id="ck-accept-quote" hidden>
+      <details><summary>Review attached project terms</summary><p id="ck-attached-terms" style="white-space:pre-wrap"></p></details>
+      <p><label for="ck-accept-name">Full name</label><br><input id="ck-accept-name" autocomplete="name" maxlength="150"></p>
+      <label class="ck-terms"><input id="ck-accept-checked" type="checkbox"> I accept this quote and its attached project terms.</label>
+      <button class="ck-button" id="ck-accept-submit" type="button">Accept this quote</button>
+    </div>
   </div>
 </aside>
 <details class="ck-project-editor" id="ck-project-editor">
@@ -538,8 +546,8 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
   <div class="ck-card-heading" id="ck-card-heading" hidden><h2>Card payment</h2><span>Clover</span></div>
   <button type="button" class="ck-button" id="ck-clover-open" hidden>Pay by card</button>
   <form id="ck-clover-form" class="ck-clover-form" hidden>
-    <label class="ck-clover-group">Receipt email
-      <input class="ck-clover-email" type="email" autocomplete="email" maxlength="254" required>
+    <label class="ck-clover-group">Receipt email (your verified account)
+      <input class="ck-clover-email" type="email" autocomplete="email" maxlength="254" readonly>
     </label>
     <div class="ck-clover-group">Card number
       <div class="ck-clover-field" id="ck-card-number" data-clover-field="CARD_NUMBER"></div>
@@ -558,15 +566,10 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
     <button type="submit" class="ck-button">Pay by card</button>
   </form>
   <p id="ck-clover-status" class="ck-note" role="status"></p>
+  <p id="ck-card-unavailable" class="ck-note" hidden>Card payment is not available for this quote. Contact BAM before paying.</p>
 </div>
 <div id="ck-paypal-actions" hidden>
   <h3 class="ck-payment-verified" id="ck-payment-provider">Pay with PayPal</h3>
-  <a id="ck-pay-full" class="ck-button" href="#" rel="noopener noreferrer" hidden>Continue to PayPal</a>
-  <div id="ck-pay-deposit" hidden>
-    <a id="ck-clover-starter" class="ck-button" href="https://link.clover.com/urlshortener/9cWZSS" hidden>Pay $125.00 Starter Deposit</a>
-    <div id="ck-paypal-business" class="ck-paypal-target" hidden></div>
-    <div id="ck-paypal-premium" class="ck-paypal-target" hidden></div>
-  </div>
   <div id="ck-pay-monthly" hidden>
     <div id="ck-subscription-starter" class="ck-paypal-target" hidden></div>
     <div id="ck-subscription-business" class="ck-paypal-target" hidden></div>
@@ -645,10 +648,10 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
-<script type="module" src="/js/checkout-quote-verify.js?v=20261210-quote-details"></script><script type="module" src="/js/clover-checkout.js?v=20261210-card-layout-2"></script><script id="checkout-ui-v3">
+<script type="module" src="/js/checkout-quote-verify.js?v=20261211-account"></script><script type="module" src="/js/clover-checkout.js?v=20261211-account"></script><script id="checkout-ui-v3">
 (() => {
 'use strict';
-const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83,full:'https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82'},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67,full:'https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A',button:'M453MYHXYUMUG'},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83,full:'https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG',button:'74N62C7J4EWWU'}};
+const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83}};
 const client='BAA6joxBZ6sjxxXUmFgEjcDCIdITuhcl4TrDJzgxMYK_oo4F_Sa1QPAiP08xBd7UyFxIu43PpLazAN0AjY';
 const planIds={starter:'P-2X4855030H9632908NJ47KRQ',business:'P-0A9124042N887170MNJ47NZQ',premium:'P-1DF06614NY927051XNJ47PDA'};
 const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
@@ -666,7 +669,14 @@ $('ck-change-plan').addEventListener('click', () => {
  update();
 });
 const portalPrefix = preferences.get('lang') === 'es' ? '/es' : '';
-$('ck-verified-quote').querySelector('.ck-quote-portal-link').href = portalPrefix + '/client-portal#billing';
+for(const [id,route] of [['ck-account-login','login'],['ck-account-register','register']]){
+ const next='/checkout'+location.search;
+ $(id).href=portalPrefix+'/'+route+'?next='+encodeURIComponent(next);
+}
+if(portalPrefix){
+ $('ck-account-login').textContent='Iniciar sesión';
+ $('ck-account-register').textContent='Crear una cuenta';
+}
 const agent=navigator.userAgent||'';
 const inAppBrowser=/ChatGPT|Instagram|FBAN|FBAV|FB_IAB|TikTok|Line\//i.test(agent)||
  (/iP(?:hone|ad|od)/i.test(agent)&&/AppleWebKit/i.test(agent)&&!/Safari/i.test(agent));
@@ -676,8 +686,7 @@ $('ck-copy-checkout-url')?.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(href);$('ck-copy-feedback').textContent='Copied. Paste this link into Safari to use PayPal checkout.';}
  catch(e){$('ck-copy-feedback').textContent='Copy the address from your browser and paste it into Safari: '+href;}
 });
-let sdkPromise=null,subscriptionSdkPromise=null;const rendered={},subscriptionRendered={};
-function paypalSDK(){if(sdkPromise)return sdkPromise;sdkPromise=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(client)+'&components=hosted-buttons&enable-funding=venmo&currency=USD';tag.setAttribute('data-namespace','bamHostedPayPal');tag.onload=()=>resolve(window.bamHostedPayPal);tag.onerror=()=>reject(new Error('Unable to load PayPal'));document.body.appendChild(tag);});return sdkPromise;}
+let subscriptionSdkPromise=null;const subscriptionRendered={};
 function paypalSubscriptionSDK(){
  if(subscriptionSdkPromise)return subscriptionSdkPromise;
  subscriptionSdkPromise=new Promise((resolve,reject)=>{
@@ -703,11 +712,6 @@ async function renderMonthly(key){
   }).render('#ck-subscription-'+key);
   subscriptionRendered[key]=true;
  }catch(e){$('ck-pay-status').textContent='PayPal subscription button could not load. Please contact BAM to complete the payment setup.';}
-}
-async function renderDeposit(key){
- if(rendered[key])return;
- try{const sdk=await paypalSDK();if(!sdk?.HostedButtons)throw new Error('Hosted Buttons SDK missing');await sdk.HostedButtons({hostedButtonId:p[key].button}).render('#ck-paypal-'+key);rendered[key]=true;}
- catch(e){$('ck-pay-status').textContent='PayPal could not load the deposit button. Please contact BAM’s for a secure payment request.';}
 }
 function renderEstimateAddons(addons, websiteTotal) {
  const groups = {once: [], monthly: []};
@@ -782,23 +786,15 @@ function update(){
  $('ck-contact-rebuild').href = portalPrefix + '/contact?' + redesignParams;
  const approved=window.bamAcceptedQuote;
  const matching=!!approved&&approved.package===key&&approved.method===method;
- const directStarter=!window.bamQuoteBase&&!preference('quote')&&key==='starter'&&method==='deposit'&&!selectedAddons.length;
- const embedded=window.bamEmbeddedClover&&method!=='monthly'&&(
-   (!window.bamQuoteBase&&!preference('quote'))||matching
- )&&(!matching||selectedAddons.length===0)&&selectedAddons.every(input=>input.closest('[data-cadence]').dataset.cadence==='once');
- const projectCents=Math.round((a.price+selectedAddons.reduce((sum,input)=>sum+Number(input.dataset.price),0))*100);
- const cloverDue=method==='deposit'?Math.ceil(projectCents/2):projectCents;
- const standardOneTime = window.bamEmbeddedClover && !window.bamQuoteBase && !preference('quote') &&
-   selectedAddons.every(input=>input.closest('[data-cadence]').dataset.cadence==='once');
- if(standardOneTime){
-  document.querySelector('[data-method-price="full"]').textContent=money(projectCents/100);
-  document.querySelector('[data-method-price="deposit"]').textContent=money(Math.ceil(projectCents/2)/100);
- }
- $('ck-card-heading').hidden=!embedded;
+ const approvedCard=window.bamApprovedCard;
+ const card=approvedCard && (window.bamQuoteBase?.custom || matching) ? approvedCard : null;
+ const embedded=!!card&&!!window.bamEmbeddedClover;
  const termsAccepted=$('terms-acknowledged').checked;
- const ready=!embedded&&(matching||directStarter)&&termsAccepted;
+ const ready=matching&&method==='monthly'&&termsAccepted;
+ $('ck-card-heading').hidden=!embedded;
+ $('ck-card-unavailable').hidden=embedded||!(card||(matching&&method!=='monthly'));
  window.bamUpdateClover?.(embedded&&termsAccepted?{
-  packageName:key,method,addons:selectedAddons.map(input=>input.value),expectedAmount:cloverDue
+  quoteId:card.quoteId,method:card.method,expectedAmount:card.due
  }:null);
  const customQuote=window.bamQuoteBase?.custom===true;
  $('ck-price-summary').hidden=customQuote;
@@ -807,43 +803,37 @@ function update(){
   $('ck-intro').textContent='Review the scope, total, and payment schedule in your approved quote.';
  }
  $('ck-due-label').textContent=matching||embedded?'Due today':'Estimated due today';
- if(embedded){
-  $('ck-summary-due').textContent=money(cloverDue/100);
-  $('ck-summary-detail').textContent=method==='deposit'
-   ? 'Remaining before launch: '+money((projectCents-cloverDue)/100)
-   : 'One payment for your package and selected services.';
+ if(card){
+  $('ck-summary-due').textContent=money(card.due/100);
+  $('ck-summary-total').textContent=money(card.total/100);
+  $('ck-summary-detail').textContent=card.method==='deposit'
+   ? 'Remaining before launch: '+money((card.total-card.due)/100)
+   : 'One payment for the approved project.';
+  if(customQuote)$('ck-intro').textContent='Due today: '+money(card.due/100)+'. Review your approved quote below before paying.';
  }
- $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your approved quote':'Already have a quote?';
- const alreadyQuoted = customQuote || window.bamQuoteBase?.package === key || matching;
+ $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your project quote':'Already have a quote?';
+ const alreadyQuoted = Boolean(window.bamQuoteBase || approved);
  $('checkout-quote-link').hidden = alreadyQuoted;
+ $('checkout-quote-link').textContent='Request this quote';
  $('ck-addons').hidden = alreadyQuoted;
- $('ck-project-editor').hidden = customQuote;
- document.querySelector('.ck-edit-link').hidden = customQuote;
+ $('ck-project-editor').hidden = !!customQuote;
+ for(const id of ['ck-selected-plan','ck-package-panel','ck-method-panel','ck-estimate-addons']) $(id).hidden=!!customQuote;
+ document.querySelector('.ck-edit-link').hidden = !!customQuote;
  $('ck-intro').hidden = !customQuote;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
- $('ck-verified-quote').hidden=directStarter||(embedded&&!matching);
- $('ck-starter-payment-note').hidden=!directStarter||embedded;
- $('ck-quote-terms').hidden=embedded&&!matching;
- $('checkout-quote-link').classList.toggle('ck-quote-secondary',!!embedded);
- $('checkout-quote-link').textContent=embedded?'Request a written quote':directStarter?'Request a quote first':'Request this quote';
- $('ck-payment-terms').hidden=!(matching||directStarter||embedded);
- if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser&&!(method==='deposit'&&key==='starter'));
+ $('ck-verified-quote').hidden=false;
+ $('ck-starter-payment-note').hidden=true;
+ $('ck-quote-terms').hidden=false;
+ $('ck-payment-terms').hidden=!(embedded||(matching&&method==='monthly'));
+ if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser);
  $('ck-paypal-actions').hidden=!ready;
- $('ck-pay-full').hidden=!ready||method!=='full';$('ck-pay-full').href=a.full;
- $('ck-pay-deposit').hidden=!ready||method!=='deposit';
- $('ck-pay-monthly').hidden=!ready||method!=='monthly';
- const cloverDeposit=ready&&method==='deposit'&&key==='starter';
- $('ck-clover-starter').hidden=!cloverDeposit;
- const provider=cloverDeposit?'Clover':'PayPal';
- $('ck-payment-provider').textContent='Pay with '+provider;
+ $('ck-pay-monthly').hidden=!ready;
+ $('ck-payment-provider').textContent='Pay with PayPal';
  for(const k of Object.keys(p)){
-  const depositTarget=$('ck-paypal-'+k);
-  if(depositTarget)depositTarget.hidden=!ready||method!=='deposit'||k!==key;
-  $('ck-subscription-'+k).hidden=!ready||method!=='monthly'||k!==key;
+  $('ck-subscription-'+k).hidden=!ready||k!==key;
  }
- $('ck-pay-status').textContent=ready?'Confirm the amount and terms in '+provider+' before authorizing.':'';
- if(ready&&method==='deposit'&&!cloverDeposit)renderDeposit(key);
- if(ready&&method==='monthly')renderMonthly(key);
+ $('ck-pay-status').textContent=ready?'Confirm the amount and terms in PayPal before authorizing.':'';
+ if(ready)renderMonthly(key);
 }
 document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],input[name="ck-addon"]').forEach(el=>el.addEventListener('change',update));
 ['terms-acknowledged'].forEach(id=>$(id).addEventListener('input',update));

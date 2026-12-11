@@ -1,4 +1,4 @@
-import { loginDestination } from "./portal-routing.js?v=2";
+import { loginDestination, checkoutReturn } from "./portal-routing.js?v=20261211-quote";
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -108,8 +108,10 @@ const getUserRole = async (user) => {
 };
 
 const redirectAfterLogin = async (user) => {
-  const role = await getUserRole(user);
   const requestedPage = new URLSearchParams(window.location.search).get("next");
+  const back = checkoutReturn(requestedPage, window.location.origin);
+  if (back) { window.location.replace(back); return; }
+  const role = await getUserRole(user);
   const isSpanish = document.documentElement.lang
     .toLowerCase()
     .startsWith("es");
@@ -129,6 +131,15 @@ if (loginForm) {
   const submit = document.getElementById("login-submit");
   const pageParams = new URLSearchParams(window.location.search);
   const spanish = document.documentElement.lang.toLowerCase().startsWith("es");
+
+  const back = checkoutReturn(pageParams.get("next"), window.location.origin);
+  if (back) {
+    document.querySelectorAll('main a[href="/register"], main a[href="/es/register"]').forEach(link => {
+      const url = new URL(link.href);
+      url.searchParams.set("next",back);
+      link.href = url.pathname + url.search;
+    });
+  }
 
   if (pageParams.get("verify") === "1") {
     setAlert(
@@ -257,7 +268,8 @@ if (registerForm) {
           ? "/es/login?verify=1"
           : "/login?verify=1";
 
-      window.location.replace(loginPath);
+      const back = checkoutReturn(new URLSearchParams(window.location.search).get("next"), window.location.origin);
+      window.location.replace(loginPath + (back ? "&next=" + encodeURIComponent(back) : ""));
     } catch (error) {
       setAlert(alert, friendlyAuthError(error));
       setBusy(submit, false);

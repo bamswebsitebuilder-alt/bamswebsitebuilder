@@ -1,4 +1,5 @@
 import {db} from './firebase-config.js';
+import {oneTimeSchedule} from './approved-quote-payment.js';
 import {collection,doc,onSnapshot,runTransaction,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 import {TERMS_VERSION,validateQuote,downloadAgreement} from './agreement-model.js?v=1';
 import {renderAgreement} from './agreement-view.js?v=1';
@@ -16,6 +17,25 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   const fields=['number','provider','project','language','amount','payments','delivery','revisions','scope','costs','variations','plan','payment'];
   const field=id=>document.getElementById('agreement-'+id);
   const issueButton=form.querySelector('button[type=submit]');
+  const fullOption=document.createElement('option');
+  fullOption.value='full';
+  fullOption.textContent=t('One-time: pay in full','Pago único: pagar el total');
+  field('payment').append(fullOption);
+  const applyPaymentButton=document.createElement('button');
+  applyPaymentButton.type='button';
+  applyPaymentButton.textContent=t('Use this payment schedule','Usar este calendario de pagos');
+  field('payments').after(applyPaymentButton);
+  applyPaymentButton.addEventListener('click',()=>{
+    const method=field('payment').value==='full'?'full':field('payment').value==='one-time'?'deposit':null;
+    const value=Number(field('amount').value);
+    const cents=Math.round(value*100);
+    if(!method||!Number.isFinite(value)||cents<=0||cents>100000000||Math.abs(value*100-cents)>.000001){
+      status.textContent=t('Enter the exact quote total and choose pay in full or 50/50. Monthly plans use the existing package schedule.','Escribe el total exacto y elige pago único o 50/50. Los pagos mensuales usan el calendario del paquete.');
+      return;
+    }
+    field('payments').value=oneTimeSchedule(cents,method,field('language').value==='es');
+    automaticPreview();
+  });
   const capture=()=>Object.fromEntries(fields.map(id=>[id,field(id).value]));
   function persist(){try{if(draftOwner)sessionStorage.setItem('bam-agreement-drafts-'+draftOwner,JSON.stringify([...drafts]));}catch{}}
   function remember(){if(activeClient){drafts.set(activeClient,{...capture(),issued:issueButton.dataset.issued==='true'});persist();}}
@@ -40,6 +60,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     const current=capture();
     if(!activeClient)return;
     const draft=prepareAgreementDraft({project:{title:current.project},plan:current.plan,payment:current.payment,language:current.language,quoteNumber:current.number});
+    if(current.payment==='full'&&draft.amount)draft.payments=oneTimeSchedule(Math.round(Number(draft.amount)*100),'full',current.language==='es');
     fill({...draft,provider:current.provider,scope:current.scope,costs:current.costs,variations:current.variations});
     automaticPreview();
   }
