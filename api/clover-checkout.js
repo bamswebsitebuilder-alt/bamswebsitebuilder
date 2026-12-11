@@ -8,6 +8,7 @@ import {send} from '../lib/paypal-sandbox.js';
 
 const firebaseProject = 'bam-client-portal';
 let federatedStore;
+let federatedAuth;
 
 function paymentStore() {
   const provider = process.env.CLOVER_FIRESTORE_WIF_PROVIDER;
@@ -26,8 +27,8 @@ function paymentStore() {
         service_account_impersonation_url: 'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/' + serviceAccount + ':generateAccessToken',
         subject_token_supplier: {getSubjectToken: () => getVercelOidcToken()}
       }, {scopes: ['https://www.googleapis.com/auth/datastore']});
-      const auth = new GoogleAuth({authClient, projectId: firebaseProject});
-      federatedStore = new Firestore({projectId: firebaseProject, auth, preferRest: true});
+      federatedAuth = new GoogleAuth({authClient, projectId: firebaseProject});
+      federatedStore = new Firestore({projectId: firebaseProject, auth: federatedAuth, preferRest: true});
     }
     return federatedStore;
   }
@@ -90,9 +91,12 @@ async function verifyProductionConnection(req, res) {
     return send(res, 404, {error: 'Not found.'});
   }
 
-  let stage = 'firestore';
+  let stage = 'federation';
   try {
-    const record = paymentStore().collection('cloverReleaseChecks').doc();
+    const db = paymentStore();
+    if (federatedAuth) await federatedAuth.getAccessToken();
+    stage = 'firestore';
+    const record = db.collection('cloverReleaseChecks').doc();
     await record.create({checkedAt: new Date()});
     await record.delete();
     stage = 'clover';
@@ -103,8 +107,18 @@ async function verifyProductionConnection(req, res) {
     await result.body?.cancel();
     return send(res, result.ok ? 200 : 503, {firestore: true, cloverStatus: result.status});
   } catch (error) {
-    console.error('Clover release check:', stage, error?.code);
-    return send(res, 503, {stage, code: error?.code ?? 'unavailable'});
+    const description = [
+      error?.message, error?.details, error?.response?.data?.error_description,
+      error?.response?.data?.error?.message
+    ].filter(value => typeof value === 'string').join(' ');
+    const reason = [
+      ['service-account-impersonation', /iam\.serviceAccounts\.getAccessToken/i],
+      ['provider-condition', /attribute condition/i],
+      ['provider-audience', /audience/i],
+      ['provider-issuer', /issuer/i],
+      ['firestore-write-permission', /datastore\.entities\.(create|update|delete)/i]
+    ].find(([, pattern]) => pattern.test(description))?.[0];
+    return send(res, 503, {stage, code: error?.code ?? 'unavailable', reason});
   }
 }
 
