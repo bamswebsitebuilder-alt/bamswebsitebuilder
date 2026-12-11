@@ -36,7 +36,7 @@ try {
     window.bamEmbeddedClover = true;
     window.bamUpdateClover = next => {
       const unchanged = JSON.stringify(selection) === JSON.stringify(next);
-      selection = next;
+      if (!unchanged) selection = next;
       if (!unchanged && !paying && !completed) {
         form.hidden = true;
         status.textContent = '';
