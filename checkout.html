@@ -72,7 +72,7 @@ html[data-theme] body .checkout-surface > main#main-content.checkout-main {
   background: var(--pane);
   padding: clamp(16px, 2.4vw, 27px);
 }
-.ck-payment-panel #checkout-quote-link { width: fit-content; }
+.ck-payment-panel #checkout-quote-link { width: 100%; }
 .ck-payment-panel #ck-clover-open,
 .ck-payment-panel #ck-clover-form button { width: 100%; }
 .ck-payment-panel .ck-clover-form { padding: 0; border: 0; }
@@ -377,9 +377,12 @@ html[data-theme] body.bam-review-checkout .ck-payment-panel :is(.ck-clover-email
   border: 1px solid #8c8882 !important; border-radius: 8px;
   box-sizing: border-box; padding: 10px 12px; max-width: 100%;
 }
-html[data-theme] body.bam-review-checkout #checkout-quote-link.ck-quote-secondary {
-  background: transparent !important; color: #181818 !important;
-  border: 1px solid #8c8882 !important; min-height: 44px; margin: 0 0 8px;
+html[data-theme] body.bam-review-checkout #checkout-quote-link {
+  background: #161616 !important; color: #fff !important;
+  border-color: #161616 !important; min-height: 52px; margin: 0 0 8px;
+}
+html[data-theme] body.bam-review-checkout #checkout-quote-link:hover {
+  background: #303030 !important;
 }
 .ck-next-step { margin: 0 0 12px; line-height: 1.45; }
 .ck-payment-panel .ck-gate.ck-quote-payable {
@@ -653,7 +656,7 @@ html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle { displa
   <p id="ck-card-unavailable" class="ck-note" hidden>Card payment is not available for this quote. Contact BAM before paying.</p>
 </div>
 <div id="ck-paypal-actions" hidden>
-  <h3 class="ck-payment-verified" id="ck-payment-provider">Pay with PayPal</h3>
+  <h3 class="ck-payment-verified" id="ck-payment-provider">Continue to PayPal</h3>
   <div id="ck-pay-monthly" hidden>
     <div id="ck-subscription-starter" class="ck-paypal-target" hidden></div>
     <div id="ck-subscription-business" class="ck-paypal-target" hidden></div>
@@ -731,7 +734,7 @@ html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle { displa
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
-<script type="module" src="/js/checkout-quote-verify.js?v=20261211-account"></script><script type="module" src="/js/clover-checkout.js?v=20261211-account"></script><script id="checkout-ui-v3">
+<script type="module" src="/js/checkout-quote-verify.js?v=20261211-account"></script><script type="module" src="/js/clover-checkout.js?v=20261211-payment-action"></script><script id="checkout-ui-v3">
 (() => {
 'use strict';
 const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83}};
@@ -913,17 +916,15 @@ function update(){
  $('ck-quote-heading').textContent=window.bamQuoteBase||approved?'Your project quote':'Already have a quote?';
  const alreadyQuoted = Boolean(window.bamQuoteBase || approved);
  $('checkout-quote-link').hidden = alreadyQuoted;
- $('checkout-quote-link').textContent='Request a quote';
- $('checkout-quote-link').classList.add('ck-quote-secondary');
  const canPay = embedded || (matching && method==='monthly');
  const nextStep = $('ck-next-step');
  nextStep.hidden = canPay || alreadyQuoted;
  const recurring = selectedAddons.some(input=>input.closest('[data-cadence]').dataset.cadence==='monthly');
  nextStep.textContent = method==='monthly'
-   ? 'Monthly payments use PayPal after you verify your account and accept your quote.'
+   ? 'Request your quote first. Once you accept it with a verified account, you can start monthly payments through PayPal.'
    : recurring
      ? 'Monthly hosting and maintenance are billed separately. Request a quote to confirm your card payment and monthly services.'
-     : 'To pay by card, sign in with a verified account and accept your project quote.';
+     : 'Request your quote first. Once you accept it with a verified account, you can pay by card.';
  $('ck-addons').hidden = alreadyQuoted;
  $('ck-project-editor').hidden = !!customQuote;
  if(window.bamQuoteBase && !$('ck-project-editor').dataset.quoteMode){
@@ -944,7 +945,6 @@ function update(){
  if(browserHelp)browserHelp.hidden=!(ready&&inAppBrowser);
  $('ck-paypal-actions').hidden=!ready;
  $('ck-pay-monthly').hidden=!ready;
- $('ck-payment-provider').textContent='Pay with PayPal';
  for(const k of Object.keys(p)){
   $('ck-subscription-'+k).hidden=!ready||k!==key;
  }

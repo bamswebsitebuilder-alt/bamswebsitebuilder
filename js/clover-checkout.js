@@ -45,7 +45,7 @@ try {
       open.hidden = !next || completed || !form.hidden;
       if (next) {
         open.textContent = 'Enter card details';
-        submit.textContent = 'Pay ' + money(next.expectedAmount);
+        submit.textContent = 'Pay ' + money(next.expectedAmount) + (next.method === 'deposit' ? ' deposit' : ' in full');
       }
     };
 
