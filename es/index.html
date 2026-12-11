@@ -211,11 +211,23 @@
 }
 </script><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4">
 <link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
-<link rel="stylesheet" href="/css/home-glow.css?v=20261108-3">
-<link rel="stylesheet" href="/css/home-cinematic.css">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/css/bam-design.css">
 <link rel="stylesheet" href="/css/home-desktop-layout.css?v=20261206-404-menu">
+<style id="bam-focused-home-css">
+body.polished-home .bam-focused-hero .bam-hero-showcase{display:block;min-width:0}
+body.polished-home .bam-focused-hero .bam-hero-browser img{display:block;opacity:1;width:100%;height:auto}
+body.polished-home .bam-home-review{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+body.polished-home .bam-fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+body.polished-home .bam-fit-card{box-sizing:border-box;display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--bam-brand-rule,#747474);border-radius:16px;color:inherit;background:var(--bam-brand-panel,transparent);text-decoration:none;transition:border-color .15s}
+body.polished-home .bam-fit-card strong{color:inherit;font-size:1.1rem;line-height:1.35}
+body.polished-home .bam-fit-card span{color:inherit;line-height:1.55}
+body.polished-home .bam-fit-card:hover,body.polished-home .bam-fit-card:focus-visible{border-color:currentColor}
+body.polished-home :is(.bam-fit-card,.bam-home-review):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+body.polished-home .bam-home-proof-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0}
+@media(max-width:720px){body.polished-home .bam-fit-grid{grid-template-columns:1fr}body.polished-home .bam-focused-hero .bam-hero-showcase{width:100%;max-width:460px;margin:24px auto 0}}
+@media(prefers-reduced-motion:reduce){body.polished-home .bam-fit-card{transition:none}}
+</style>
 </head>
  <body class="polished-home"><a class="site-skip-link" href="#main-content">Saltar al contenido</a>
   <header class="site-header" id="site-header">
@@ -292,32 +304,8 @@
   <!-- HEADER -->
   <!-- SHARED STICKY NAVIGATION -->
   <!-- HERO -->
-  <main id="main-content" tabindex="-1"><section class="hero hero-conversion hero-gold-motion"><div class="hero-atmosphere" aria-hidden="true"><div class="hero-gold-glow"></div><div class="hero-gold-particles"><span style="--x:8%;--y:82%;--delay:-0.0s"></span><span style="--x:21%;--y:74%;--delay:-1.7s"></span><span style="--x:36%;--y:88%;--delay:-3.4s"></span><span style="--x:49%;--y:71%;--delay:-5.1s"></span><span style="--x:61%;--y:62%;--delay:-6.8s"></span><span style="--x:71%;--y:35%;--delay:-8.5s"></span><span style="--x:79%;--y:20%;--delay:-10.2s"></span><span style="--x:88%;--y:48%;--delay:-11.9s"></span><span style="--x:94%;--y:15%;--delay:-13.6s"></span><span style="--x:57%;--y:91%;--delay:-15.3s"></span><span style="--x:84%;--y:79%;--delay:-17.0s"></span><span style="--x:96%;--y:65%;--delay:-18.7s"></span></div></div><div class="hero-content"><p class="home-eyebrow">SITIOS WEB PARA PEQUEÑOS NEGOCIOS</p><h1>Sitios web para tu negocio, sin complicaciones.</h1><p>Diseño a medida para pequeños negocios de Clearwater y Tampa Bay, con páginas adaptadas a móviles y apoyo personal.</p><div class="hero-buttons"><a class="btn" href="/es/contact">Solicitar cotización web</a><a class="secondary-button" href="/es/portfolio">Ver nuestro trabajo</a></div><div class="hero-trust"><span>Diseño a medida</span><span>Precios claros</span><span>Soporte personal</span></div></div><button class="hero-motion-toggle" type="button" aria-pressed="false" hidden>Pausar animación</button></section>
-<section class="home-section home-section-alt bam-cinematic" id="cinematic-preview" aria-labelledby="cinematic-preview-title">
-  <div class="home-container bam-cinematic-layout">
-    <div>
-      <h2 class="home-title" id="cinematic-preview-title">Del código al sitio web.</h2>
-      <p class="home-intro">Mira cómo el HTML y el CSS se convierten en la página de inicio que creamos para Kade Mercer, autor de novelas de suspenso.</p>
-      <div class="home-actions">
-        <a class="home-button" href="/kade-mercer/">Visitar el sitio de Kade Mercer</a>
-        <a class="home-button-secondary" href="/es/contact">Solicitar una cotización</a>
-      </div>
-    </div>
-    <div>
-      <div class="bam-cinematic-stage">
-        <div class="bam-cinematic-browser" aria-hidden="true"><span>bamswebsitebuilder.com/kade-mercer</span></div>
-        <div class="bam-cinematic-screen">
-          <img src="/images/kade-mercer-desktop.webp" width="1265" height="712" loading="lazy" decoding="async" alt="Sitio web del autor de novelas de suspenso Kade Mercer">
-        </div>
-        <div class="bam-cinematic-editor" aria-hidden="true">
-          <div class="bam-cinematic-browser"><span>index.html · style.css</span></div>
-          <pre><code><span class="bam-code-line"><span class="bam-code-tag">&lt;section</span> class=<span class="bam-code-accent">"hero"</span><span class="bam-code-tag">&gt;</span></span><span class="bam-code-line">  <span class="bam-code-tag">&lt;h1&gt;</span>Stories Built</span><span class="bam-code-line">  <span class="bam-code-tag">&lt;span&gt;</span>For the Shadows.<span class="bam-code-tag">&lt;/span&gt;</span></span><span class="bam-code-line">  <span class="bam-code-tag">&lt;/h1&gt;</span></span><span class="bam-code-line"><span class="bam-code-tag">&lt;/section&gt;</span></span><span class="bam-code-line"><span class="bam-code-selector">.hero</span> { display: flex;</span><span class="bam-code-line">  min-height: <span class="bam-code-accent">100vh</span>; }</span></code></pre>
-        </div>
-      </div>
-      <button class="bam-cinematic-replay" type="button" data-replay-label="Volver a reproducir" hidden>Reproducir vista previa</button>
-    </div>
-  </div>
-</section>
+  <main id="main-content" tabindex="-1"><section class="hero hero-conversion bam-focused-hero"><div class="hero-content"><p class="home-eyebrow">SITIOS WEB PARA PEQUEÑOS NEGOCIOS</p><h1>Sitios web que ayudan a destacar a los negocios locales.</h1><p>Diseño a medida para negocios de Clearwater y Tampa Bay. Ayuda a tus clientes a encontrarte, conocerte y dar el siguiente paso desde cualquier pantalla.</p><div class="hero-buttons"><a class="btn" href="/es/contact">Solicita una cotización gratis</a><a class="secondary-button" href="/es/portfolio">Ver nuestro trabajo</a></div><a class="bam-home-review" href="/es/reviews">Leer reseñas de clientes</a></div><figure class="bam-hero-showcase" aria-label="Sitio web de un cliente destacado"><div class="bam-hero-browser"><div class="bam-browser-bar"><span class="bam-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bam-browser-url">bamswebsitebuilder.com/kade-mercer</span></div><img src="/images/kade-mercer-desktop.webp" alt="Página de inicio diseñada para el autor de suspenso Kade Mercer" width="1265" height="712" fetchpriority="high"></div><figcaption class="bam-showcase-tag"><strong>Kade Mercer · Sitio web de autor</strong>Diseñado por BAM’s Website Builder</figcaption></figure></section>
+<section class="home-section home-section-alt" id="cinematic-preview" aria-labelledby="bam-fit-heading"><div class="home-container"><div class="home-section-heading"><div><h2 class="home-title" id="bam-fit-heading">Un sitio para tu tipo de negocio</h2><p>Facilita que tus clientes encuentren lo que ofreces y se pongan en contacto.</p></div></div><div class="bam-fit-grid"><a class="bam-fit-card" href="/es/templates"><strong>Restaurantes</strong><span>Destaca el menú, el horario y los enlaces para hacer pedidos.</span></a><a class="bam-fit-card" href="/es/templates"><strong>Barberías y salones</strong><span>Muestra tu trabajo y facilita las reservas.</span></a><a class="bam-fit-card" href="/es/services"><strong>Negocios de servicios</strong><span>Explica qué haces, dónde trabajas y cómo pedir una cotización.</span></a></div><p class="bam-home-proof-links"><a class="bam-home-review" href="/es/project-stories">Leer historias de proyectos</a><a class="bam-home-review" id="website-build-video" href="https://www.youtube.com/watch?v=bXn3l9BRd_A">Ver nuestro anuncio (en inglés)</a></p></div></section>
 <section class="home-section" aria-labelledby="process-title"><div class="home-container"><div class="home-section-heading"><div><p class="home-eyebrow">CÓMO FUNCIONA</p><h2 class="home-title" id="process-title">De la primera idea al lanzamiento.</h2></div></div><div class="process-grid"><article class="home-card process-card"><div class="process-number">01</div><h3>Consulta</h3><p>Cuéntanos sobre tu negocio, tus clientes y lo que necesitas. Recibe una cotización escrita antes de pagar.</p></article><article class="home-card process-card"><div class="process-number">02</div><h3>Diseño</h3><p>Acordamos el alcance y creamos un diseño a medida para tu marca y las páginas incluidas.</p></article><article class="home-card process-card"><div class="process-number">03</div><h3>Revisión</h3><p>Revisa el sitio y comparte tus comentarios en las rondas de revisión acordadas.</p></article><article class="home-card process-card"><div class="process-number">04</div><h3>Lanzamiento</h3><p>Con tu aprobación, publicamos el sitio y entregamos los archivos y accesos acordados.</p></article></div><div class="home-actions"><a class="home-link" href="/es/prices#package-comparison">Comparar paquetes y plazos de entrega</a><a class="home-link" href="/es/subscriptions">Ver planes de pago mensual</a></div></div></section>
 <section class="final-cta"><div class="home-container"><h2 class="home-title">Hablemos de tu sitio web.</h2><p>Cuéntanos qué necesitas. La consulta inicial y la cotización son gratuitas.</p><div class="home-actions"><a class="home-button" href="/es/contact">Solicitar cotización web</a><a class="home-button-secondary" href="/es/booking">Reserva una llamada gratis</a></div></div></section>
 <section class="bam-email-updates" id="email-updates" aria-labelledby="email-updates-title">
@@ -401,8 +389,6 @@
 <noscript><a href="https://www.livechat.com/chat-with/19864799/" rel="nofollow">Chatea con nosotros</a>, con tecnología de <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/newsletter-captcha.js?v=20261013-growth-2" defer></script>
-<script src="/js/navigation.js?v=20261129-menu-parity"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script>
-<script src="/js/home-glow.js?v=20261108-3" defer></script>
-<script src="/js/home-cinematic.js" defer></script>
+<script src="/js/navigation.js?v=20261211-focused-nav"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script>
 </body>
 </html>
