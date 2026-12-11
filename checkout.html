@@ -56,7 +56,11 @@ html[data-theme="light"] .checkout-main {
   grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
   gap: clamp(16px, 2.5vw, 28px);
   align-items: start;
+  grid-template-areas: "options summary" "payment summary";
 }
+.ck-order-controls { grid-area: options; min-width: 0; }
+.ck-payment-panel { grid-area: payment; }
+.ck-summary { grid-area: summary; }
 .ck-panel,
 .ck-summary {
   min-width: 0;
@@ -65,6 +69,13 @@ html[data-theme="light"] .checkout-main {
   background: var(--pane);
   padding: clamp(16px, 2.4vw, 27px);
 }
+.ck-payment-panel #checkout-quote-link { width: fit-content; }
+.ck-payment-panel #ck-clover-open,
+.ck-payment-panel #ck-clover-form button { width: 100%; }
+.ck-payment-panel .ck-clover-form { padding: 0; border: 0; }
+.ck-payment-panel #ck-payment-terms { margin-block: 16px; }
+.ck-summary { scroll-margin-top: calc(var(--header-height, 78px) + 18px); }
+.ck-summary .ck-cost { margin: 0; }
 .ck-panel + .ck-panel { margin-top: 16px; }
 .ck-panel h2,
 .ck-summary h2 { margin: 0 0 18px; font-size: clamp(1.22rem, 2vw, 1.5rem); }
@@ -280,7 +291,7 @@ html[data-theme="light"] .checkout-main {
   }
 }
 @media (max-width: 880px) {
-  .ck-layout { grid-template-columns: minmax(0, 1fr); }
+  .ck-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "options" "summary" "payment"; }
 }
 @media (max-width: 540px) {
   .ck-options { grid-template-columns: minmax(0, 1fr); }
@@ -361,10 +372,10 @@ html[data-theme="light"] .checkout-main {
   <a class="ck-top-link" href="/prices">Compare packages</a>
 </div>
 <a class="ck-mobile-estimate" id="ck-mobile-estimate" href="#ck-summary-title">
-  <span>View estimate</span><strong id="ck-mobile-total">$500.00</strong>
+  <span>View order summary</span><strong id="ck-mobile-total">$500.00</strong>
 </a>
 <div class="ck-layout">
-<div>
+<div class="ck-order-controls">
 <section class="ck-panel" id="ck-selected-plan" aria-labelledby="ck-selected-plan-title" hidden>
   <h2 id="ck-selected-plan-title">Your selected plan</h2>
   <p><strong id="ck-selected-plan-name"></strong></p>
@@ -410,13 +421,8 @@ html[data-theme="light"] .checkout-main {
 </section>
 </div>
 <aside class="ck-summary" aria-labelledby="ck-summary-title">
-  <h2 id="ck-summary-title" tabindex="-1">Your estimate</h2>
+  <h2 id="ck-summary-title" tabindex="-1">Order summary</h2>
   <div id="ck-price-summary">
-  <div class="ck-cost" aria-live="polite" aria-atomic="true">
-    <div class="ck-total-label" id="ck-due-label">Estimated first website payment</div>
-    <div class="ck-total" id="ck-summary-due">$500.00</div>
-    <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
-  </div>
   <div class="ck-sum-row"><span>Package</span><strong id="ck-summary-package">Business</strong></div>
   <div class="ck-sum-row"><span>Included pages</span><strong id="ck-summary-pages">Up to 6</strong></div>
   <div class="ck-sum-row"><span>Payment option</span><strong id="ck-summary-method">Pay in full</strong></div>
@@ -435,8 +441,12 @@ html[data-theme="light"] .checkout-main {
     </div>
   </div>
   <div class="ck-sum-divider"></div>
+  <div class="ck-cost" aria-live="polite" aria-atomic="true">
+    <div class="ck-total-label" id="ck-due-label">Estimated first website payment</div>
+    <div class="ck-total" id="ck-summary-due">$500.00</div>
+    <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
   </div>
-  <a class="ck-button" id="checkout-quote-link" href="/contact?from=estimate&amp;package=business&amp;payment=full">Request this quote</a>
+  </div>
   <div class="ck-gate" id="ck-verified-quote">
     <strong id="ck-quote-heading">Already have a quote?</strong>
     <p class="ck-small" id="ck-quote-status" role="status">Review your approved quote and payment schedule in the Client Portal.</p>
@@ -453,6 +463,10 @@ html[data-theme="light"] .checkout-main {
     </div>
     <a href="/client-portal#billing" class="ck-quote-portal-link">Open the Client Portal</a>
   </div>
+</aside>
+<section class="ck-panel ck-payment-panel" aria-labelledby="ck-payment-title">
+  <h2 id="ck-payment-title">Payment</h2>
+  <a class="ck-button" id="checkout-quote-link" href="/contact?from=estimate&amp;package=business&amp;payment=full">Request this quote</a>
 <section id="ck-payment-addendum" class="ck-gate" hidden aria-labelledby="ck-addendum-heading">
 <h3 id="ck-addendum-heading">Review your new payment arrangement</h3>
 <p class="ck-small">Your existing project quote remains accepted. To change how you pay, you must also accept the following payment schedule amendment. The website package and deliverables remain unchanged.</p>
@@ -475,7 +489,6 @@ html[data-theme="light"] .checkout-main {
 <div id="ck-clover-actions">
   <button type="button" class="ck-button" id="ck-clover-open" hidden>Pay by card</button>
   <form id="ck-clover-form" class="ck-clover-form" hidden>
-    <h3>Card payment</h3>
     <label class="ck-clover-group">Receipt email
       <input class="ck-clover-email" type="email" autocomplete="email" maxlength="254" required>
     </label>
@@ -513,7 +526,8 @@ html[data-theme="light"] .checkout-main {
   <p class="ck-note" id="ck-pay-status" role="status"></p>
 </div>
 <p class="ck-notice">Your approved quote confirms the scope and final price.</p>
-</aside></div>
+</section>
+</div>
 <nav class="ck-help" aria-label="Checkout help">
   <a id="ck-contact-question" href="/contact">Ask a question before paying</a><a id="ck-contact-rebuild" href="/contact?project=rebuild">Request a redesign quote</a><a href="/booking">Book a free call</a>
 </nav>
@@ -746,7 +760,6 @@ function update(){
  $('checkout-quote-link').hidden = alreadyQuoted;
  $('ck-addons').hidden = alreadyQuoted;
  $('ck-page-title').textContent = alreadyQuoted ? 'Website checkout' : 'Price Your Website';
- $('ck-summary-title').textContent = alreadyQuoted ? 'Order summary' : 'Your estimate';
  $('ck-mobile-estimate').hidden = alreadyQuoted;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
  $('ck-verified-quote').hidden=directStarter||(embedded&&!matching);
