@@ -1,26 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><script src="/js/theme-init.js?v=20261028-1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price Your Website | BAM's Website Builder</title><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.bamswebsitebuilder.com/checkout"><link href="/images/icon-dark.jpg" rel="icon" type="image/jpeg"><link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4"><link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1"><link href="/css/animations.css?v=2" rel="stylesheet"/><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261110-skipfix-2"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1"><link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1"><link rel="stylesheet" href="/animations.css"><link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><style id="checkout-layout">
 .checkout-surface {
-  background: #f4f3f1;
-  color: #181818;
+  --ck-canvas: #101010;
+  --ck-ink: #f5f5f5;
+  --ck-muted: #c3c3c3;
+  --ck-panel: #1b1b1b;
+  --ck-control: #262626;
+  --ck-border: #727272;
+  --ck-selected: #323232;
+  --ck-action: #f5f5f5;
+  --ck-on-action: #141414;
+  --ck-action-hover: #ddd;
+  background: var(--ck-canvas);
+  color: var(--ck-ink);
+}
+html[data-theme="light"] .checkout-surface {
+  --ck-canvas: #f4f3f1;
+  --ck-ink: #181818;
+  --ck-muted: #505050;
+  --ck-panel: #fff;
+  --ck-control: #faf9f8;
+  --ck-border: #85817c;
+  --ck-selected: #f0efed;
+  --ck-action: #161616;
+  --ck-on-action: #fff;
+  --ck-action-hover: #303030;
 }
 html[data-theme] body .checkout-surface > main#main-content.checkout-main {
-  --gold: #161616;
-  --on-gold: #fff;
-  --text: #181818;
-  --muted: #505050;
-  --pane: #fff;
-  --surface: #faf9f8;
-  --border: #d3d0cb;
-  --selected: #f0efed;
+  --gold: var(--ck-action);
+  --on-gold: var(--ck-on-action);
+  --text: var(--ck-ink);
+  --muted: var(--ck-muted);
+  --pane: var(--ck-panel);
+  --surface: var(--ck-control);
+  --border: var(--ck-border);
+  --selected: var(--ck-selected);
   box-sizing: border-box;
-  color-scheme: light;
   width: min(1260px, 100%);
   padding: clamp(24px, 4vw, 50px) clamp(16px, 4vw, 40px) clamp(36px, 6vw, 76px);
   margin-inline: auto;
   color: var(--text);
 }
-.checkout-surface a:not(.ck-button) { color: #303030; }
+.checkout-surface a:not(.ck-button) { color: var(--ck-ink); }
 .checkout-surface .ck-top { align-items: center; }
 .checkout-surface .ck-top h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
 .checkout-surface .ck-panel, .checkout-surface .ck-summary { border-radius: 14px; }
@@ -304,7 +325,7 @@ html[data-theme] body.bam-review-checkout #site-header { display: none; }
 .ck-review-header {
   display: flex; justify-content: space-between; align-items: center;
   gap: 16px; padding: 16px max(16px, calc((100% - 1180px) / 2));
-  border-bottom: 1px solid #dad7d3; background: #fbfaf9;
+  border-bottom: 1px solid var(--ck-border); background: var(--ck-panel);
 }
 .ck-review-brand { display: grid; width: fit-content; text-decoration: none; }
 .ck-review-brand strong { font: 700 clamp(1.65rem, 4vw, 2.4rem)/1 Georgia, serif; }
@@ -319,7 +340,7 @@ html[data-theme] body.bam-review-checkout #site-header { display: none; }
 .checkout-surface .ck-summary {
   --text: #fff; --muted: #dedede; --gold: #fff; --border: #666;
   --surface: #282828; position: static; color: var(--text); background: #181818;
-  border-color: #181818; box-shadow: none;
+  border-color: var(--ck-ink); box-shadow: none;
 }
 .checkout-surface .ck-summary a { color: #fff; }
 .checkout-surface .ck-summary h2 { font-size: clamp(1.65rem, 3.4vw, 2.85rem); line-height: 1.08; margin-bottom: 10px; }
@@ -361,28 +382,28 @@ html[data-theme] body.bam-review-checkout .checkout-surface > main#main-content.
 }
 html[data-theme] body.bam-review-checkout .ck-payment-panel,
 html[data-theme] body.bam-review-checkout .ck-project-editor {
-  --bam-brand-ink: #181818;
-  --bam-brand-muted: #505050;
-  --bam-brand-action: #161616;
-  --bam-brand-on-action: #fff;
-  --bam-brand-action-hover: #303030;
-  color: #181818;
+  --bam-brand-ink: var(--ck-ink);
+  --bam-brand-muted: var(--ck-muted);
+  --bam-brand-action: var(--ck-action);
+  --bam-brand-on-action: var(--ck-on-action);
+  --bam-brand-action-hover: var(--ck-action-hover);
+  color: var(--ck-ink);
 }
 html[data-theme] body.bam-review-checkout .ck-payment-panel :is(h1,h2,h3,h4,p,label,summary,strong),
-html[data-theme] body.bam-review-checkout .ck-project-editor :is(h2,p,label,summary,legend,strong) { color: #181818 !important; }
+html[data-theme] body.bam-review-checkout .ck-project-editor :is(h2,p,label,summary,legend,strong) { color: var(--ck-ink) !important; }
 html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-method-price,
-html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-next-step { color: #505050 !important; }
+html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-next-step { color: var(--ck-muted) !important; }
 html[data-theme] body.bam-review-checkout .ck-payment-panel :is(.ck-clover-email,#ck-accept-name) {
-  color: #181818 !important; background: #fff !important;
-  border: 1px solid #8c8882 !important; border-radius: 8px;
+  color: var(--ck-ink) !important; background: var(--ck-control) !important;
+  border: 1px solid var(--ck-border) !important; border-radius: 8px;
   box-sizing: border-box; padding: 10px 12px; max-width: 100%;
 }
 html[data-theme] body.bam-review-checkout #checkout-quote-link {
-  background: #161616 !important; color: #fff !important;
-  border-color: #161616 !important; min-height: 52px; margin: 0 0 8px;
+  background: var(--ck-action) !important; color: var(--ck-on-action) !important;
+  border-color: var(--ck-action) !important; min-height: 52px; margin: 0 0 8px;
 }
 html[data-theme] body.bam-review-checkout #checkout-quote-link:hover {
-  background: #303030 !important;
+  background: var(--ck-action-hover) !important;
 }
 .ck-next-step { margin: 0 0 12px; line-height: 1.45; }
 .ck-payment-panel .ck-gate.ck-quote-payable {
@@ -410,32 +431,56 @@ html[data-theme] body.bam-review-checkout #checkout-quote-link:hover {
 }
 
 .ck-review-tools { display: flex; align-items: center; gap: clamp(10px, 2vw, 20px); }
-html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle { display: none; }
-@media (width < 1280px) {
-  html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle {
-    display: inline-flex !important;
-    flex: 0 0 44px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    margin: 0;
-    padding: 0;
-    border: 1px solid #999;
-    border-radius: 8px;
-    background: #fff;
-    color: #161616;
-    position: static;
-  }
-  html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle > span {
-    display: block;
-    width: 19px;
-    height: 2px;
-    margin: 0;
-    background: #161616;
-  }
+html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle {
+  display: inline-flex !important;
+  flex: 0 0 44px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ck-border);
+  border-radius: 8px;
+  background: var(--ck-control);
+  color: var(--ck-ink);
+  position: static;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle > span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  margin: 0;
+  background: currentColor !important;
+}
+html[data-theme] body.bam-review-checkout .ck-review-tools #menu-toggle:focus-visible {
+  outline: 2px solid var(--ck-ink);
+  outline-offset: 3px;
+}
+html[data-theme] body.bam-review-checkout #mobile-menu.open {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: translate3d(0,0,0) !important;
+  pointer-events: auto !important;
+  z-index: 6000 !important;
+}
+html[data-theme] body.bam-review-checkout #menu-overlay.open {
+  transition: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  background: rgb(0 0 0 / 60%);
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 5999 !important;
 }
 </style><link rel="stylesheet" href="/css/bam-design.css">
 </head><body class="bam-review-checkout"><a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
