@@ -94,14 +94,26 @@
 .bam-build-video-note{margin:16px 0 0;color:#b8b8b8;font-size:.95rem;line-height:1.7}
 </style>
 <link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
-<link rel="stylesheet" href="/css/home-glow.css?v=20261108-3">
-<link rel="stylesheet" href="/css/home-cinematic.css">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/animations.css">
 <link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><link rel="stylesheet" href="/css/agency-refresh.css?v=20261123-white-contrast-3">
 <link rel="stylesheet" href="/css/home-professional.css?v=20261123-1">
 <link rel="stylesheet" href="/css/bam-design.css?v=20261129-featured-work">
 <link rel="stylesheet" href="/css/home-desktop-layout.css?v=20261206-404-menu">
+<style id="bam-focused-home-css">
+body.polished-home .bam-focused-hero .bam-hero-showcase{display:block;min-width:0}
+body.polished-home .bam-focused-hero .bam-hero-browser img{display:block;opacity:1;width:100%;height:auto}
+body.polished-home .bam-home-review{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+body.polished-home .bam-fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+body.polished-home .bam-fit-card{box-sizing:border-box;display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(18px,3vw,28px);border:1px solid var(--bam-brand-rule,#747474);border-radius:16px;color:inherit;background:var(--bam-brand-panel,transparent);text-decoration:none;transition:border-color .15s}
+body.polished-home .bam-fit-card strong{color:inherit;font-size:1.1rem;line-height:1.35}
+body.polished-home .bam-fit-card span{color:inherit;line-height:1.55}
+body.polished-home .bam-fit-card:hover,body.polished-home .bam-fit-card:focus-visible{border-color:currentColor}
+body.polished-home :is(.bam-fit-card,.bam-home-review):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+body.polished-home .bam-home-proof-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0}
+@media(max-width:720px){body.polished-home .bam-fit-grid{grid-template-columns:1fr}body.polished-home .bam-focused-hero .bam-hero-showcase{width:100%;max-width:460px;margin:24px auto 0}}
+@media(prefers-reduced-motion:reduce){body.polished-home .bam-fit-card{transition:none}}
+</style>
 </head>
 <body class="polished-home"><a class="site-skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header" id="site-header">
@@ -155,75 +167,9 @@
 <!-- HEADER -->
 <!-- SHARED STICKY NAVIGATION -->
 <!-- HERO -->
-<main id="main-content" tabindex="-1"><section class="hero hero-conversion hero-gold-motion"><div class="hero-atmosphere" aria-hidden="true"><div class="hero-gold-glow"></div><div class="hero-gold-particles"><span style="--x:8%;--y:82%;--delay:-0.0s"></span><span style="--x:21%;--y:74%;--delay:-1.7s"></span><span style="--x:36%;--y:88%;--delay:-3.4s"></span><span style="--x:49%;--y:71%;--delay:-5.1s"></span><span style="--x:61%;--y:62%;--delay:-6.8s"></span><span style="--x:71%;--y:35%;--delay:-8.5s"></span><span style="--x:79%;--y:20%;--delay:-10.2s"></span><span style="--x:88%;--y:48%;--delay:-11.9s"></span><span style="--x:94%;--y:15%;--delay:-13.6s"></span><span style="--x:57%;--y:91%;--delay:-15.3s"></span><span style="--x:84%;--y:79%;--delay:-17.0s"></span><span style="--x:96%;--y:65%;--delay:-18.7s"></span></div></div><div class="hero-content"><p class="home-eyebrow">WEBSITES FOR SMALL BUSINESSES</p><h1>A professional website for your next big move.</h1><p>Custom websites designed to help small businesses in Clearwater and Tampa Bay build credibility, connect with customers, and grow online.</p><div class="hero-buttons"><a class="btn" href="/contact">Request a Website Quote</a><a class="secondary-button" href="/portfolio">See Our Work</a></div><div class="hero-trust"><span>Custom design</span><span>Clear pricing</span><span>Direct support</span></div></div><div class="bam-hero-showcase" aria-label="Featured website design preview"><div class="bam-hero-browser"><div class="bam-browser-bar"><span class="bam-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bam-browser-url">scottiebondingagency.org</span></div><img src="/images/scottie-bonding-home.webp" alt="Website built for Scottie Bonding Agency" width="1348" height="926" fetchpriority="high"></div><div class="bam-showcase-tag"><strong>Real client project</strong>Designed by BAM’S Website Builder</div></div><button class="hero-motion-toggle" type="button" aria-pressed="false" hidden>Pause animation</button></section>
-<section class="home-section home-section-alt bam-cinematic" id="cinematic-preview" aria-labelledby="cinematic-preview-title">
-  <div class="home-container bam-cinematic-layout">
-    <div>
-      <h2 class="home-title" id="cinematic-preview-title">From code to a live website.</h2>
-      <p class="home-intro">Watch HTML and CSS turn into the finished homepage we built for thriller author Kade Mercer.</p>
-      <div class="home-actions">
-        <a class="home-button" href="/kade-mercer/">Visit Kade Mercer’s website</a>
-        <a class="home-button-secondary" href="/contact">Get a Website Quote</a>
-      </div>
-    </div>
-    <div>
-      <div class="bam-cinematic-stage">
-        <div class="bam-cinematic-browser" aria-hidden="true"><span>bamswebsitebuilder.com/kade-mercer</span></div>
-        <div class="bam-cinematic-screen">
-          <img src="/images/kade-mercer-desktop.webp" width="1265" height="712" loading="lazy" decoding="async" alt="Kade Mercer’s thriller author website with the headline “Stories Built For the Shadows.”">
-        </div>
-        <div class="bam-cinematic-editor" aria-hidden="true">
-          <div class="bam-cinematic-browser"><span>index.html · style.css</span></div>
-          <pre><code><span class="bam-code-line"><span class="bam-code-tag">&lt;section</span> class=<span class="bam-code-accent">"hero"</span><span class="bam-code-tag">&gt;</span></span><span class="bam-code-line">  <span class="bam-code-tag">&lt;h1&gt;</span>Stories Built</span><span class="bam-code-line">  <span class="bam-code-tag">&lt;span&gt;</span>For the Shadows.<span class="bam-code-tag">&lt;/span&gt;</span></span><span class="bam-code-line">  <span class="bam-code-tag">&lt;/h1&gt;</span></span><span class="bam-code-line"><span class="bam-code-tag">&lt;/section&gt;</span></span><span class="bam-code-line"><span class="bam-code-selector">.hero</span> { display: flex;</span><span class="bam-code-line">  min-height: <span class="bam-code-accent">100vh</span>; }</span></code></pre>
-        </div>
-      </div>
-      <button class="bam-cinematic-replay" type="button" data-replay-label="Replay preview" hidden>Play preview</button>
-    </div>
-  </div>
-</section>
-<section class="home-section home-section-alt reveal" id="website-build-video" aria-labelledby="website-build-video-title">
-  <div class="home-container">
-    <p class="home-eyebrow">BAM'S WEBSITE BUILDER COMMERCIAL</p>
-    <h2 class="home-title" id="website-build-video-title">Building Your Business, One Website at a Time.</h2>
-    <p class="home-intro">Watch our official commercial to see how BAM'S Website Builder helps bring your business online.</p>
-    <iframe class="bam-build-video" src="https://www.youtube-nocookie.com/embed/bXn3l9BRd_A" title="BAM’S Website Builder™ | Your Business Needs a Website! (Official Commercial)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen aria-describedby="website-build-video-description" style="aspect-ratio:16/9;min-height:220px;border:1px solid rgba(212,166,55,.35);"></iframe>
-    <p class="bam-build-video-note" id="website-build-video-description">Discover professional, mobile-friendly website design for your business. English voiceover and captions included.</p>
-    <div class="home-actions"><a class="home-button-secondary" href="https://www.youtube.com/watch?v=bXn3l9BRd_A" target="_blank" rel="noopener noreferrer">Watch on YouTube</a><a class="home-button" href="/contact">Let’s build your website</a></div>
-  </div>
-</section>
-<section class="home-section" aria-labelledby="process-title"><div class="home-container"><div class="home-section-heading"><div><p class="home-eyebrow">HOW IT WORKS</p><h2 class="home-title" id="process-title">From your first idea to launch.</h2></div></div><div class="process-grid"><article class="home-card process-card"><div class="process-number">01</div><h3>Consultation</h3><p>Tell us about your business, customers, and goals. Review your written quote before paying.</p></article><article class="home-card process-card"><div class="process-number">02</div><h3>Design</h3><p>We agree on the scope and create a custom design for your brand and included pages.</p></article><article class="home-card process-card"><div class="process-number">03</div><h3>Review</h3><p>Review your website and share feedback within the agreed revision rounds.</p></article><article class="home-card process-card"><div class="process-number">04</div><h3>Launch</h3><p>With your approval, we publish your website and hand over the agreed files and access.</p></article></div><div class="home-actions"><a class="home-link" href="/prices#compare">Compare delivery estimates and page counts</a><a class="home-link" href="/subscriptions">See monthly payment plans</a></div></div></section><style>
-.bam-compare-redesign{box-sizing:border-box;max-width:1160px;margin:64px auto;padding:clamp(24px,5vw,60px);border:1px solid #483a23;border-radius:24px;background:linear-gradient(145deg,#19160f,#101011 55%,#171516);color:#f5f5f5;overflow:hidden}
-.bam-compare-redesign *{box-sizing:border-box}
-.bam-compare-redesign .cmp-eyebrow{color:#e6bd6b;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin:0 0 14px}
-.bam-compare-redesign h2{color:#fff;font-size:clamp(30px,4.5vw,48px);line-height:1.13;letter-spacing:-.035em;max-width:780px;margin:0 0 15px}
-.bam-compare-redesign .cmp-intro{color:#cacacc;max-width:760px;line-height:1.7;font-size:clamp(15px,1.7vw,18px);margin:0 0 30px}
-.bam-compare-redesign .cmp-header,.bam-compare-redesign .cmp-row{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);gap:12px}
-.bam-compare-redesign .cmp-header{margin-bottom:12px;align-items:end}
-.bam-compare-redesign .cmp-header>*{padding:15px 17px;border-radius:12px;font-size:14px;font-weight:750}
-.bam-compare-redesign .cmp-header span{color:#c8c8ca;padding-left:6px}
-.bam-compare-redesign .cmp-header strong{background:#2a2112;border:1px solid #6d522d;color:#f1cf8e}
-.bam-compare-redesign .cmp-header strong:last-child{background:#202022;border-color:#39393c;color:#f3f3f4}
-.bam-compare-redesign .cmp-row{margin:0 0 12px}
-.bam-compare-redesign .cmp-topic,.bam-compare-redesign .cmp-answer{min-width:0;padding:18px 17px;border-radius:12px;border:1px solid #333336;background:#171719;line-height:1.6;font-size:14px}
-.bam-compare-redesign .cmp-topic{font-weight:750;color:#fff}
-.bam-compare-redesign .cmp-topic em{display:block;color:#dfb966;font-size:11px;font-style:normal;letter-spacing:.1em}
-.bam-compare-redesign .cmp-answer{color:#d6d6d8}
-.bam-compare-redesign .cmp-answer.bam{border-color:#64502b;background:#292114;color:#fff3dd}
-.bam-compare-redesign .cmp-mobile{display:none}
-.bam-compare-redesign .cmp-note{font-size:12px;color:#b7b7bb;line-height:1.6;margin:18px 0 24px}
-.bam-compare-redesign .cmp-cta{display:flex;flex-wrap:wrap;gap:12px}
-.bam-compare-redesign .cmp-cta a{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;min-height:48px;padding:12px 22px;border-radius:11px;background:#ebc16f;color:#17120b;font-weight:800;font-size:14px;border:1px solid #ebc16f}
-.bam-compare-redesign .cmp-cta a:last-child{background:transparent;color:#fff;border-color:#5d5547}
-.bam-compare-redesign .cmp-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-html[data-theme="light"] .bam-compare-redesign{background:var(--bam-brand-panel);border-color:var(--bam-brand-rule);color:var(--bam-brand-ink)}
-html[data-theme="light"] .bam-compare-redesign :is(.cmp-topic,.cmp-answer,.cmp-header strong){background:var(--bam-brand-canvas);border-color:var(--bam-brand-rule);color:var(--bam-brand-ink)}
-html[data-theme="light"] .bam-compare-redesign :is(.cmp-answer.bam,.cmp-header strong:first-of-type){background:var(--bam-brand-raised);border-color:var(--bam-brand-rule);color:var(--bam-brand-ink)}
-html[data-theme="light"] .bam-compare-redesign :is(.cmp-topic em,.cmp-header span,.cmp-answer .cmp-mobile){color:var(--bam-brand-muted)}
-html[data-theme="light"] .bam-compare-redesign .cmp-cta a:first-child{background:var(--bam-brand-action);border-color:var(--bam-brand-action);color:var(--bam-brand-on-action)!important}
-html[data-theme="light"] .bam-compare-redesign .cmp-cta a:last-child{border-color:var(--bam-brand-rule);color:var(--bam-brand-ink)!important}
-@media(max-width:750px){.bam-compare-redesign{margin:40px 14px;padding:26px 18px;border-radius:19px}.bam-compare-redesign .cmp-header{display:none}.bam-compare-redesign .cmp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:22px}.bam-compare-redesign .cmp-topic{padding:0 2px 2px;background:none;border:0;font-size:16px}.bam-compare-redesign .cmp-topic em{display:inline;margin-right:8px}.bam-compare-redesign .cmp-answer{padding:15px 16px}.bam-compare-redesign .cmp-mobile{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#c9c9ce;margin-bottom:4px}.bam-compare-redesign .cmp-answer.bam .cmp-mobile{color:#ecc87e}.bam-compare-redesign .cmp-cta{flex-direction:column}.bam-compare-redesign .cmp-cta a{width:100%}}
-</style><section class="bam-compare-redesign" aria-labelledby="bam-compare-heading"><p class="cmp-eyebrow">The difference is personal</p><h2 id="bam-compare-heading">Your website, built with you — not by you.</h2><p class="cmp-intro">DIY platforms can be a great fit when you enjoy doing it yourself. With BAM'S Website Builder, you work directly with a designer to bring your business online.</p><div class="cmp-header" aria-hidden="true"><span>What matters</span><strong>BAM'S Website Builder</strong><strong>Wix or Squarespace DIY</strong></div><div role="group" aria-label="BAM versus DIY website building comparison"><div class="cmp-row"><div class="cmp-topic"><em>01</em>Build time</div><div class="cmp-answer bam"><span class="cmp-mobile">BAM'S Website Builder</span>A designer builds your website to an agreed project timeline.</div><div class="cmp-answer"><span class="cmp-mobile">DIY platforms</span>You create, customize and publish your own website.</div></div><div class="cmp-row"><div class="cmp-topic"><em>02</em>Year-one costs</div><div class="cmp-answer bam"><span class="cmp-mobile">BAM'S Website Builder</span>A clear quote for design, hosting and optional care.</div><div class="cmp-answer"><span class="cmp-mobile">DIY platforms</span>A platform subscription plus any extras or paid help.</div></div><div class="cmp-row"><div class="cmp-topic"><em>03</em>Updates & changes</div><div class="cmp-answer bam"><span class="cmp-mobile">BAM'S Website Builder</span>Direct project contact with ongoing work available as agreed.</div><div class="cmp-answer"><span class="cmp-mobile">DIY platforms</span>Manage changes yourself or hire additional help.</div></div><div class="cmp-row"><div class="cmp-topic"><em>04</em>Personal guidance</div><div class="cmp-answer bam"><span class="cmp-mobile">BAM'S Website Builder</span>Communicate directly with your website designer.</div><div class="cmp-answer"><span class="cmp-mobile">DIY platforms</span>Use platform support, guides and online resources.</div></div></div><p class="cmp-note">Pricing, features and timelines vary by plan and project. Ask for a like-for-like quote before deciding.</p><div class="cmp-cta"><a href="/package-quiz">Find my package →</a><a href="/contact">Get a free quote</a></div></section>
-<section class="final-cta"><div class="home-container"><h2 class="home-title">Let’s talk about your website.</h2><p>Tell us what you need. Your initial consultation and quote are free.</p><div class="home-actions"><a class="home-button" href="/contact">Request a Website Quote</a><a class="home-button-secondary" href="/booking">Book a free call</a></div></div></section>
+<main id="main-content" tabindex="-1"><section class="hero hero-conversion bam-focused-hero"><div class="hero-content"><p class="home-eyebrow">WEBSITES FOR SMALL BUSINESSES</p><h1>Websites that help local businesses get noticed.</h1><p>Custom design for Clearwater and Tampa Bay businesses. Help customers find you, trust you, and take the next step on any screen.</p><div class="hero-buttons"><a class="btn" href="/contact">Get a Free Quote</a><a class="secondary-button" href="/portfolio">See Our Work</a></div><a class="bam-home-review" href="/reviews">Read customer reviews</a></div><figure class="bam-hero-showcase" aria-label="Featured client website"><div class="bam-hero-browser"><div class="bam-browser-bar"><span class="bam-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bam-browser-url">bamswebsitebuilder.com/kade-mercer</span></div><img src="/images/kade-mercer-desktop.webp" alt="Homepage designed for thriller author Kade Mercer" width="1265" height="712" fetchpriority="high"></div><figcaption class="bam-showcase-tag"><strong>Kade Mercer · Author website</strong>Designed by BAM’s Website Builder</figcaption></figure></section>
+<section class="home-section home-section-alt" id="cinematic-preview" aria-labelledby="bam-fit-heading"><div class="home-container"><div class="home-section-heading"><div><h2 class="home-title" id="bam-fit-heading">Built for your kind of business</h2><p>Make it easy for customers to see what you offer and get in touch.</p></div></div><div class="bam-fit-grid"><a class="bam-fit-card" href="/websites-for-restaurants"><strong>Restaurants</strong><span>Put your menu, hours, and ordering links where customers can find them.</span></a><a class="bam-fit-card" href="/websites-for-barbers-clearwater"><strong>Barbers &amp; salons</strong><span>Show off your work and make booking easy.</span></a><a class="bam-fit-card" href="/websites-for-service-businesses"><strong>Local service businesses</strong><span>Explain what you do, where you work, and how to request an estimate.</span></a></div><p class="bam-home-proof-links"><a class="bam-home-review" href="/project-stories">Read the project stories</a><a class="bam-home-review" id="website-build-video" href="https://www.youtube.com/watch?v=bXn3l9BRd_A">Watch our commercial</a></p></div></section>
+<section class="home-section" aria-labelledby="process-title"><div class="home-container"><div class="home-section-heading"><div><p class="home-eyebrow">HOW IT WORKS</p><h2 class="home-title" id="process-title">From your first idea to launch.</h2></div></div><div class="process-grid"><article class="home-card process-card"><div class="process-number">01</div><h3>Consultation</h3><p>Tell us about your business, customers, and goals. Review your written quote before paying.</p></article><article class="home-card process-card"><div class="process-number">02</div><h3>Design</h3><p>We agree on the scope and create a custom design for your brand and included pages.</p></article><article class="home-card process-card"><div class="process-number">03</div><h3>Review</h3><p>Review your website and share feedback within the agreed revision rounds.</p></article><article class="home-card process-card"><div class="process-number">04</div><h3>Launch</h3><p>With your approval, we publish your website and hand over the agreed files and access.</p></article></div><div class="home-actions"><a class="home-link" href="/prices#compare">Compare delivery estimates and page counts</a><a class="home-link" href="/subscriptions">See monthly payment plans</a></div></div></section><section class="final-cta"><div class="home-container"><h2 class="home-title">Let’s talk about your website.</h2><p>Tell us what you need. Your initial consultation and quote are free.</p><div class="home-actions"><a class="home-button" href="/contact">Request a Website Quote</a><a class="home-button-secondary" href="/booking">Book a free call</a></div></div></section>
 <section class="bam-email-updates" id="email-updates" aria-labelledby="email-updates-title">
 <div class="bam-email-updates-inner"><h2 id="email-updates-title">Business Insights &amp; Exclusive Offers</h2><p>Subscribe for website design offers, promotions, new project updates, and tips for your business.</p>
 <!-- Native Brevo form: submissions and confirmation settings are handled by Brevo. -->
@@ -306,9 +252,7 @@ html[data-theme="light"] .bam-compare-redesign .cmp-cta a:last-child{border-colo
 
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/newsletter-captcha.js?v=20261013-growth-2" defer></script>
-<script src="/js/navigation.js?v=20261129-menu-parity"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script>
-<script src="/js/home-glow.js?v=20261108-3" defer></script>
-<script src="/js/home-cinematic.js" defer></script>
+<script src="/js/navigation.js?v=20261211-focused-nav"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script>
 <script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script></body>
 </html>
