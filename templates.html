@@ -78,6 +78,7 @@
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/animations.css">
 <link rel="stylesheet" href="/css/catalog-light.css?v=20261120-1">
+  <link rel="stylesheet" href="/css/template-gallery.css?v=1">
 </head>
 
 <body>
@@ -132,56 +133,388 @@
 </div>
 </aside>
 
-  <main id="main-content" tabindex="-1"><section class="bam-templates" aria-label="Website templates"><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
-.bam-templates{--accent:var(--bam-gold,#d4a637);--bg:var(--bam-bg,#090909);--card:var(--bam-panel,#121212);--border:var(--bam-border,rgba(212,166,55,.24));--text:var(--bam-text,#f8f8f8);--muted:#b8b8b8;background:var(--bg);color:var(--text);font:400 16px/1.6 'Inter',sans-serif;padding:76px 24px 100px;min-height:100vh;isolation:isolate;color-scheme:dark}
-.bam-templates,.bam-templates *,.bam-templates *:before,.bam-templates *:after{box-sizing:border-box}
-.bam-templates .bt-wrap{width:100%;max-width:1200px;margin:auto}.bam-templates h1,.bam-templates h2,.bam-templates h3{font:700 1.4rem/1.16 'Space Grotesk',sans-serif;color:var(--text);margin:0}.bam-templates p{margin-top:0}
-.bam-templates .bt-section{margin-top:96px}.bam-templates .bt-label{color:var(--accent);font-size:.77rem;letter-spacing:.17em;font-weight:600}.bam-templates .bt-hero h1{font-size:clamp(2.2rem,5vw,4.15rem);letter-spacing:-.04em;max-width:850px;margin:14px 0 20px}.bam-templates .bt-hero>p:last-of-type{color:var(--muted);max-width:720px;font-size:1.07rem}
-.bam-templates .bt-benefits{display:flex;flex-wrap:wrap;gap:12px 27px;margin-top:27px}.bam-templates .bt-benefits span{display:inline-flex;gap:9px;align-items:center;font-size:.89rem}.bam-templates .bt-check{width:17px;height:17px;flex:0 0 17px;color:var(--accent)}
-.bam-templates .bt-filters{margin-top:55px}.bam-templates .bt-chips{display:flex;flex-wrap:wrap;gap:9px}.bam-templates .bt-chip{min-height:44px;border:1px solid var(--border);border-radius:99px;background:var(--card);padding:10px 15px;color:var(--text);font:500 .86rem 'Inter',sans-serif;cursor:pointer}.bam-templates .bt-chip[aria-pressed="true"]{background:var(--accent);color:#090909;border-color:var(--accent);font-weight:600}.bam-templates .bt-package-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:21px}.bam-templates .bt-package-filters>strong{font-size:.92rem}.bam-templates .bt-count{color:var(--muted);margin:21px 0;font-size:.91rem}
-.bam-templates .bt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}.bam-templates .bt-card{border:1px solid var(--border);border-radius:18px;background:var(--card);display:flex;flex-direction:column;overflow:hidden;min-width:0}.bam-templates .bt-card .card-img{height:190px;position:relative;overflow:hidden;background:#151515}.bam-templates .bt-browser{height:28px;display:flex;align-items:center;gap:5px;background:#191919;padding:0 12px;border-bottom:1px solid var(--border)}.bam-templates .bt-browser i{width:7px;height:7px;border-radius:50%;background:#8d8d98}.bam-templates .card-img img{display:block;width:100%;height:162px;object-fit:cover;color:var(--muted);font-size:.8rem}.bam-templates .bt-client{position:absolute;left:12px;top:39px;background:var(--accent);color:#090909;padding:5px 10px;border-radius:99px;font-size:.67rem;font-weight:700;letter-spacing:.06em}
-.bam-templates .card-img .bt-logo-preview{object-fit:contain;padding:22px;background:#151515}.bam-templates .bt-image-fallback{height:162px;background:#151515;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;color:var(--text)}.bam-templates .bt-image-fallback strong{font:700 1.2rem 'Space Grotesk',sans-serif}.bam-templates .bt-image-fallback span{font-size:.8rem;color:var(--muted)}
-.bam-templates .bt-card-body{padding:21px;display:flex;flex:1;flex-direction:column}.bam-templates .bt-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;font-size:.8rem;color:var(--muted)}.bam-templates .bt-tier{color:var(--text);font-size:.73rem;border:1px solid var(--border);background:#1b1b1b;border-radius:99px;padding:4px 10px;white-space:nowrap}.bam-templates .bt-card h2{font-size:20px;margin-top:17px}.bam-templates .bt-feature{font-size:.85rem;color:var(--muted);margin:8px 0 22px}.bam-templates .bt-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto}.bam-templates .bt-btn{min-height:46px;padding:10px 8px;display:inline-flex;justify-content:center;align-items:center;text-align:center;text-decoration:none!important;border-radius:11px;font:600 .82rem/1.3 'Inter',sans-serif}.bam-templates .bt-outline{border:1px solid rgba(212,166,55,.55);color:var(--text)!important;background:transparent}.bam-templates .bt-solid{border:1px solid var(--accent);background:var(--accent);color:#090909!important}
-.bam-templates .personal-preview-intro{margin-inline:0}.bam-templates .personal-preview-intro h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:12px}.bam-templates .bt-preview-action{display:none;grid-column:1/-1;cursor:pointer}.bam-templates[data-preview-ready] .bt-preview-action{display:inline-flex}
-.bam-templates button:focus-visible,.bam-templates a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.bam-templates .bt-empty{padding:35px;text-align:center;color:var(--muted);border:1px solid var(--border);border-radius:18px;background:var(--card)}.bam-templates [hidden]{display:none!important}
-.bam-templates .bt-heading{margin-bottom:25px}.bam-templates .bt-heading h2{font-size:clamp(1.8rem,3.4vw,2.65rem)}.bam-templates .bt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.bam-templates .bt-step{border:1px solid var(--border);background:var(--card);border-radius:18px;padding:24px}.bam-templates .bt-number{display:block;font:700 2.35rem 'Space Grotesk',sans-serif;color:var(--accent);margin-bottom:16px}.bam-templates .bt-step h3{font-size:1.1rem;margin-bottom:8px}.bam-templates .bt-step p{font-size:.85rem;color:var(--muted);margin-bottom:0}.bam-templates .bt-payment-note{color:var(--muted);font-size:.92rem;margin-top:24px}.bam-templates .bt-link{display:inline-flex;align-items:center;min-height:44px;color:var(--bam-gold-light,#f0c45a)!important;text-decoration:underline}
-.bam-templates .bt-cta{background:var(--bam-panel-2,#171717);border:1px solid var(--border);border-radius:20px;text-align:center;padding:56px 24px}.bam-templates .bt-cta h2{font-size:clamp(1.8rem,3.5vw,2.7rem)}.bam-templates .bt-cta p{color:var(--muted);max-width:600px;margin:16px auto 26px}.bam-templates .bt-cta-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.bam-templates .bt-cta-links .bt-btn{min-width:184px}
-@media(max-width:1000px){.bam-templates .bt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bam-templates .bt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.bam-templates{padding:49px 24px 80px}.bam-templates .bt-section{margin-top:80px}.bam-templates .bt-grid{grid-template-columns:1fr;gap:19px}.bam-templates .bt-benefits{display:grid;gap:12px}.bam-templates .bt-steps{grid-template-columns:1fr}.bam-templates .bt-cta{padding:40px 20px}.bam-templates .bt-cta-links .bt-btn{width:100%}}
-@media(max-width:350px){.bam-templates .bt-actions{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.bam-templates .card-anim,.bam-templates .btn-anim{transition:none!important;transform:none!important}}</style><style>
-.bam-templates .bt-hero{padding:clamp(28px,5vw,68px);border-radius:26px;border:1px solid var(--border);background:radial-gradient(ellipse at 100% 0%,rgba(212,166,55,.15),transparent 55%),var(--card)}
-.bam-templates .bt-hero-links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.bam-templates .bt-hero-links .bt-btn{padding:13px 24px}
-.bam-templates .bt-catalog-heading{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px;margin-bottom:24px}.bam-templates .bt-catalog-heading h2{font-size:clamp(1.6rem,3vw,2.5rem)}.bam-templates .bt-tools{display:flex;flex-wrap:wrap;gap:12px;flex:1;justify-content:flex-end}.bam-templates .bt-tools label{display:grid;gap:5px;font-size:.82rem;color:var(--text)}.bam-templates .bt-tools input,.bam-templates .bt-tools select{min-height:46px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);padding:10px 12px;font:inherit;max-width:100%}.bam-templates .bt-tools input{width:250px}.bam-templates .bt-tools input:focus-visible,.bam-templates .bt-tools select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.bam-templates #bt-catalog{scroll-margin-top:110px}.bam-templates .bt-filters{border-bottom:1px solid var(--border);margin-bottom:24px}.bam-templates .bt-card{box-shadow:0 8px 25px #0002;transition:border-color .2s,box-shadow .2s}.bam-templates .bt-card:hover{border-color:var(--accent);box-shadow:0 12px 30px #0004}.bam-templates .bt-card .card-img{height:auto;aspect-ratio:16/10}.bam-templates .card-img img,.bam-templates .bt-image-fallback{height:calc(100% - 28px)}.bam-templates .bt-tier{color:var(--text);background:transparent}.bam-templates .bt-card h2{font-size:1.35rem}.bam-templates .bt-empty button{margin:12px auto 0;display:block}.bam-templates .bt-cta{background:radial-gradient(ellipse at top,rgba(212,166,55,.15),transparent 70%),var(--card)}
-@media(max-width:650px){.bam-templates .bt-tools,.bam-templates .bt-tools label,.bam-templates .bt-tools input,.bam-templates .bt-tools select{width:100%}.bam-templates .bt-hero-links .bt-btn{width:100%}.bam-templates .bt-hero{padding:26px 20px}.bam-templates .bt-card .card-img{aspect-ratio:16/10}}
-</style><div class="bt-wrap"><div class="bt-hero"><p class="bt-label">WEBSITE TEMPLATES</p><h1>Find your perfect website design.</h1><p>Explore professionally designed websites for your industry. Choose a design you love, and we’ll customize it around your business, brand and goals.</p><div class="bt-hero-links"><a class="bt-btn bt-solid" href="#bt-catalog">Explore templates</a><a class="bt-btn bt-outline" href="/contact">Request a custom design</a></div><div class="bt-benefits"><span><svg class="bt-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="bt-total">Website designs</span></span><span><svg class="bt-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Customized with your brand</span><span><svg class="bt-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Launch in 2–6 weeks</span></div></div><section id="bt-catalog" class="bt-filters" aria-label="Filter designs"><div class="bt-catalog-heading"><div><p class="bt-label">THE COLLECTION</p><h2>Explore website designs</h2></div><div class="bt-tools"><label>Search templates<input id="bt-search" type="search" placeholder="Name, industry or feature"></label><label>Sort by<select id="bt-sort"><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div></div><div id="bt-industry" class="bt-chips" role="group" aria-label="Industry"></div><div class="bt-package-filters"><strong>Package:</strong><div id="bt-package" class="bt-chips" role="group" aria-label="Package tier"></div></div><p id="bt-count" class="bt-count" aria-live="polite">Loading designs…</p></section><div id="bt-grid" class="bt-grid" aria-label="Designs"></div><p id="bt-empty" class="bt-empty" hidden>No designs match your search. Try another keyword or reset your filters. <button type="button" id="bt-reset" class="bt-chip">Reset filters</button></p><section class="bt-section"><div class="bt-heading"><h2>From template to launch</h2></div><div class="bt-steps"><article class="bt-step reveal"><span class="bt-number">01</span><h3>Choose a design</h3><p>Pick the template that fits your business.</p></article><article class="bt-step reveal"><span class="bt-number">02</span><h3>Send your details</h3><p>Logo, colors, services, photos and text.</p></article><article class="bt-step reveal"><span class="bt-number">03</span><h3>Review and approve</h3><p>Ask for changes until it feels right.</p></article><article class="bt-step reveal"><span class="bt-number">04</span><h3>Launch</h3><p>Pay the balance and your site goes live.</p></article></div><p class="bt-payment-note"><a href="/prices#compare">Compare website packages and payment options</a></p></section><section class="bt-section bt-cta reveal"><h2>Can’t find your perfect design?</h2><p>We'll design one from scratch. Tell us about your business and get a free written quote.</p><div class="bt-cta-links"><a href="/contact" class="bt-btn bt-solid btn-anim">Get a Free Quote</a><a href="/booking" class="bt-btn bt-outline btn-anim">Book a free call</a></div></section></div><script>(function(){
-'use strict';
-const root=document.querySelector('.bam-templates');if(!root)return;
-const templates=[["Scottie Bonding Agency","Bail bonds","pro","custom","10-page client project with a mobile-first layout","/project-stories#scottie-bonding-agency","yes"],["Kade Mercer","Author","pro","starter","Book showcase, biography, blog","/kade-mercer/","yes"],["BAM Classic","Small business","pro","starter","Six pages, pricing, reviews","/bams-original/","no"],["FleetFlow","Shipping & logistics","pro","business","Services, quote requests, tracking","/fleetflow/","no"],["ConnectSphere","Tech & social","pro","premium","Profiles, messaging, notifications","/connectsphere/","no"],["HYPE 7V7","Sports events","sports","premium","Coaches, schedules, media credentials","/hype7v7/","no"],["Titan Athletics","School athletics","sports","premium","Scores, rosters, standings, booster sign-up","/titan-athletics/","no"],["CoreRise Fitness","Gym","sports","starter","Strength, group classes, personal training","/fitness-starter/","no"],["Forge Athletics Club","Gym","sports","premium","Performance training, nutrition support","/fitness-premium/","no"],["Ember Sage","Restaurant","food","business","Online menu, reservations, gallery","/ember-sage-kitchen/","no"],["Ember Cup Coffee","Coffee shop","food","starter","Espresso bar, mobile ordering, catering","/coffee-shop-starter/","no"],["Juniper & Roast","Coffee shop","food","premium","Specialty coffee, small-batch roasting","/coffee-shop-premium/","no"],["The Blend Lab","Barbershop","beauty","business","Services, booking, gallery","/blend-lab/?from=templates","no"],["Blush Bloom","Nail salon","beauty","business","Services and pricing, online booking, gallery","/blush-bloom/","no"],["Rainforest Glow","Waxing studio","beauty","business","Waxing and lash services, booking, gallery","/rainforest-glow/","no"],["Velvet Strand","Hair salon","beauty","business","Hair service menu, salon branding, booking preview","/velvet-strand","no"],["Summit Roofing Co.","Roofing","home","starter","Repairs, replacements, storm damage, free inspections","/roofing-starter/","no"],["IronPeak Roofing","Roofing","home","premium","Metal, luxury and commercial roofing","/roofing-premium/","no"],["Coastal Air Comfort","HVAC","home","starter","AC repair, heating, installation","/hvac-starter/","no"],["Precision Climate","HVAC","home","premium","Smart thermostats, commercial HVAC","/hvac-premium/","no"],["StoneLine Construction","Construction","home","starter","New builds, renovations, project planning","/construction-starter/","no"],["Forge & Frame Builders","Construction","home","premium","Custom homes, design-build","/construction-premium/","no"],["EverGreen Lawn Care","Lawn care","home","business","Service packages, quote requests","/evergreen-lawn-care/","no"],["Gulf Coast Pro Wash","Pressure washing","home","premium","Estimates, before-and-after gallery, customer portal","/gulf-coast-pro-wash/","no"],["Harbor Health Clinic","Medical office","health","starter","Primary care, same-day visits","/medical-office-starter/","no"],["Everwell Medical","Medical office","health","premium","Preventive care, telehealth, patient portal","/medical-office-premium/","no"],["BrightBay Dental","Dentist","health","starter","Exams, cleanings, emergency care","/dentist-office-starter/","no"],["Pearl & Pine Dentistry","Dentist","health","premium","Cosmetic, implants, Invisalign","/dentist-office-premium/","no"],["Bayline Auto Care","Auto repair","auto","starter","Diagnostics, brakes, oil changes","/auto-repair-starter/","no"],["TorqueWorks Garage","Auto repair","auto","premium","Engine repair, fleet maintenance, digital inspections","/auto-repair-premium/","no"],["Velocity Drive Rentals","Car rental","auto","premium","Vehicle listings, booking, pricing plans","/velocity-drive-rentals/","no"],["AFTERHOURS","Streetwear","retail","custom","Collection showcase, product previews, brand story","/afterhours/","no"],["Nightshift Motor Club","Car meets","retail","custom","Meet schedule, gallery, RSVP preview","/nightshift-car-meet/","no"],["Together Forward","Nonprofit","retail","custom","Mission, donations preview, volunteers, impact","/together-forward/","no"],["Cedar Grove Baptist Church","Church / Faith community","retail","custom","Eight pages, welcome film, ministry directory and visit planner","/cedar-grove-church/","no"]];
-const groups=[['all','All'],['home','Home Services'],['health','Health & Dental'],['sports','Sports & Fitness'],['food','Food & Drink'],['beauty','Beauty & Barber'],['auto','Auto'],['pro','Professional & Tech'],['retail','Retail, Events & Nonprofit']];
-const amounts={starter:'Starter · $250',business:'Business · $500',premium:'Premium · $850',custom:'Custom quote'};
+  <main id="main-content" tabindex="-1">
+  <section class="bam-templates bam-gallery" aria-labelledby="bg-title">
+    <div class="bg-wrap">
+      <header class="bg-heading">
+        <p class="bg-kicker">THE DESIGN LIBRARY</p>
+        <h1 id="bg-title">Website templates</h1>
+        <p class="bg-lead">Find a starting point. I’ll make it yours.</p>
+      </header>
+      <noscript><p>All designs are shown. Turn on JavaScript to use search and filters.</p></noscript>
+      <div id="bt-catalog" class="bg-browse">
+        <div class="bg-tools" role="search" aria-label="Search templates" hidden>
+          <label class="bg-field bg-search"><span class="bg-sr">Search templates</span><input id="bg-search" type="search" placeholder="Search templates" autocomplete="off"></label>
+          <label class="bg-field bg-industry"><span class="bg-sr">Industry</span><select id="bg-industry"><option value="all">All industries</option><option value="home">Home Services</option><option value="health">Health &amp; Dental</option><option value="sports">Sports &amp; Fitness</option><option value="food">Food &amp; Drink</option><option value="beauty">Beauty &amp; Barber</option><option value="auto">Auto</option><option value="pro">Professional &amp; Tech</option><option value="retail">Retail, Events &amp; Nonprofit</option></select></label>
+          <label class="bg-field bg-feature"><span class="bg-sr">Feature</span><select id="bg-feature"><option value="all">All features</option><option value="booking">Booking &amp; reservations</option><option value="gallery">Photo gallery</option><option value="menu">Menu &amp; services</option><option value="quotes">Quote requests</option><option value="ordering">Ordering &amp; product showcases</option></select></label>
+        </div>
+        <details class="bg-more" hidden><summary>More filters and sorting</summary><div class="bg-extra"><label class="bg-field bg-tier"><span class="bg-sr">Package</span><select id="bg-tier"><option value="any">All packages</option><option value="starter">Starter</option><option value="business">Business</option><option value="premium">Premium</option><option value="custom">Custom or client project</option></select></label><label class="bg-field bg-sort"><span class="bg-sr">Sort designs</span><select id="bg-sort"><option value="featured">Featured first</option><option value="az">Name A–Z</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div></details>
+        <div class="bg-results">
+          <h2>Explore designs</h2><p id="bg-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="bt-grid" class="bg-grid" data-preview-designs="[{&quot;name&quot;:&quot;Ember Sage&quot;,&quot;demo&quot;:&quot;/ember-sage-kitchen/&quot;,&quot;quote&quot;:&quot;/contact?template=Ember%20Sage&quot;},{&quot;name&quot;:&quot;Blush Bloom&quot;,&quot;demo&quot;:&quot;/blush-bloom/&quot;,&quot;quote&quot;:&quot;/contact?template=Blush%20Bloom&quot;},{&quot;name&quot;:&quot;Gulf Coast Pro Wash&quot;,&quot;demo&quot;:&quot;/gulf-coast-pro-wash/&quot;,&quot;quote&quot;:&quot;/contact?template=Gulf%20Coast%20Pro%20Wash&amp;package=premium&quot;},{&quot;name&quot;:&quot;BAM Classic&quot;,&quot;demo&quot;:&quot;/bams-original/&quot;,&quot;quote&quot;:&quot;/contact?template=BAM%20Classic&quot;},{&quot;name&quot;:&quot;FleetFlow&quot;,&quot;demo&quot;:&quot;/fleetflow/&quot;,&quot;quote&quot;:&quot;/contact?template=FleetFlow&quot;},{&quot;name&quot;:&quot;ConnectSphere&quot;,&quot;demo&quot;:&quot;/connectsphere/&quot;,&quot;quote&quot;:&quot;/contact?template=ConnectSphere&quot;},{&quot;name&quot;:&quot;HYPE 7V7&quot;,&quot;demo&quot;:&quot;/hype7v7/&quot;,&quot;quote&quot;:&quot;/contact?template=HYPE%207V7&quot;},{&quot;name&quot;:&quot;Titan Athletics&quot;,&quot;demo&quot;:&quot;/titan-athletics/&quot;,&quot;quote&quot;:&quot;/contact?template=Titan%20Athletics&quot;},{&quot;name&quot;:&quot;CoreRise Fitness&quot;,&quot;demo&quot;:&quot;/fitness-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=CoreRise%20Fitness&quot;},{&quot;name&quot;:&quot;Forge Athletics Club&quot;,&quot;demo&quot;:&quot;/fitness-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=Forge%20Athletics%20Club&quot;},{&quot;name&quot;:&quot;Ember Cup Coffee&quot;,&quot;demo&quot;:&quot;/coffee-shop-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=Ember%20Cup%20Coffee&quot;},{&quot;name&quot;:&quot;Juniper &amp; Roast&quot;,&quot;demo&quot;:&quot;/coffee-shop-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=Juniper%20%26%20Roast&quot;},{&quot;name&quot;:&quot;The Blend Lab&quot;,&quot;demo&quot;:&quot;/blend-lab/?from=templates&quot;,&quot;quote&quot;:&quot;/contact?template=G3%20Blend%20Lab&amp;package=business&quot;},{&quot;name&quot;:&quot;Rainforest Glow&quot;,&quot;demo&quot;:&quot;/rainforest-glow/&quot;,&quot;quote&quot;:&quot;/contact?template=Rainforest%20Glow&quot;},{&quot;name&quot;:&quot;Velvet Strand&quot;,&quot;demo&quot;:&quot;/velvet-strand&quot;,&quot;quote&quot;:&quot;/contact?template=Velvet%20Strand&quot;},{&quot;name&quot;:&quot;Summit Roofing Co.&quot;,&quot;demo&quot;:&quot;/roofing-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=Summit%20Roofing%20Co.&quot;},{&quot;name&quot;:&quot;IronPeak Roofing&quot;,&quot;demo&quot;:&quot;/roofing-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=IronPeak%20Roofing&quot;},{&quot;name&quot;:&quot;Coastal Air Comfort&quot;,&quot;demo&quot;:&quot;/hvac-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=Coastal%20Air%20Comfort&quot;},{&quot;name&quot;:&quot;Precision Climate&quot;,&quot;demo&quot;:&quot;/hvac-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=Precision%20Climate&quot;},{&quot;name&quot;:&quot;StoneLine Construction&quot;,&quot;demo&quot;:&quot;/construction-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=StoneLine%20Construction&quot;},{&quot;name&quot;:&quot;Forge &amp; Frame Builders&quot;,&quot;demo&quot;:&quot;/construction-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=Forge%20%26%20Frame%20Builders&quot;},{&quot;name&quot;:&quot;EverGreen Lawn Care&quot;,&quot;demo&quot;:&quot;/evergreen-lawn-care/&quot;,&quot;quote&quot;:&quot;/contact?template=EverGreen%20Lawn%20Care&quot;},{&quot;name&quot;:&quot;Harbor Health Clinic&quot;,&quot;demo&quot;:&quot;/medical-office-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=Harbor%20Health%20Clinic&quot;},{&quot;name&quot;:&quot;Everwell Medical&quot;,&quot;demo&quot;:&quot;/medical-office-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=Everwell%20Medical&quot;},{&quot;name&quot;:&quot;BrightBay Dental&quot;,&quot;demo&quot;:&quot;/dentist-office-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=BrightBay%20Dental&quot;},{&quot;name&quot;:&quot;Pearl &amp; Pine Dentistry&quot;,&quot;demo&quot;:&quot;/dentist-office-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=Pearl%20%26%20Pine%20Dentistry&quot;},{&quot;name&quot;:&quot;Bayline Auto Care&quot;,&quot;demo&quot;:&quot;/auto-repair-starter/&quot;,&quot;quote&quot;:&quot;/contact?template=Bayline%20Auto%20Care&quot;},{&quot;name&quot;:&quot;TorqueWorks Garage&quot;,&quot;demo&quot;:&quot;/auto-repair-premium/&quot;,&quot;quote&quot;:&quot;/contact?template=TorqueWorks%20Garage&quot;},{&quot;name&quot;:&quot;Velocity Drive Rentals&quot;,&quot;demo&quot;:&quot;/velocity-drive-rentals/&quot;,&quot;quote&quot;:&quot;/contact?template=Velocity%20Drive%20Rentals&quot;},{&quot;name&quot;:&quot;AFTERHOURS&quot;,&quot;demo&quot;:&quot;/afterhours/&quot;,&quot;quote&quot;:&quot;/contact?template=AFTERHOURS&quot;},{&quot;name&quot;:&quot;Nightshift Motor Club&quot;,&quot;demo&quot;:&quot;/nightshift-car-meet/&quot;,&quot;quote&quot;:&quot;/contact?template=Nightshift%20Motor%20Club&quot;},{&quot;name&quot;:&quot;Together Forward&quot;,&quot;demo&quot;:&quot;/together-forward/&quot;,&quot;quote&quot;:&quot;/contact?template=Together%20Forward&quot;},{&quot;name&quot;:&quot;Cedar Grove Baptist Church&quot;,&quot;demo&quot;:&quot;/cedar-grove-church/&quot;,&quot;quote&quot;:&quot;/contact?template=Cedar%20Grove%20Baptist%20Church&quot;}]">
+        <article class="bg-card" data-group="food" data-features="booking gallery menu" data-tier="business" data-name="Ember Sage">
+          <div class="bg-image"><img  decoding="async" src="/images/ember-sage-kitchen-preview.webp" alt=""><span class="bg-image-fallback" hidden>Ember Sage</span></div>
+          <h3>Ember Sage</h3>
+          <p class="bg-category">Restaurant</p>
+          <a class="bg-action" href="/ember-sage-kitchen/" aria-label="Preview design — Ember Sage">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Ember Sage</span></summary>
+            <p class="bg-card-features">Online menu, reservations, gallery</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=Ember%20Sage">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="0">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking gallery menu" data-tier="business" data-name="Blush Bloom">
+          <div class="bg-image"><img  decoding="async" src="/images/blush-bloom-gallery.webp" alt=""><span class="bg-image-fallback" hidden>Blush Bloom</span></div>
+          <h3>Blush Bloom</h3>
+          <p class="bg-category">Nail salon</p>
+          <a class="bg-action" href="/blush-bloom/" aria-label="Preview design — Blush Bloom">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Blush Bloom</span></summary>
+            <p class="bg-card-features">Services and pricing, online booking, gallery</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=Blush%20Bloom">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="1">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="gallery quotes" data-tier="premium" data-name="Gulf Coast Pro Wash">
+          <div class="bg-image"><img  decoding="async" src="/images/gulf-coast-gallery.webp" alt=""><span class="bg-image-fallback" hidden>Gulf Coast Pro Wash</span></div>
+          <h3>Gulf Coast Pro Wash</h3>
+          <p class="bg-category">Pressure washing</p>
+          <a class="bg-action" href="/gulf-coast-pro-wash/" aria-label="Preview design — Gulf Coast Pro Wash">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Gulf Coast Pro Wash</span></summary>
+            <p class="bg-card-features">Estimates, before-and-after gallery, customer portal</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Gulf%20Coast%20Pro%20Wash&amp;package=premium">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="2">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="custom" data-name="Scottie Bonding Agency">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/scottie-bonding-home.webp" alt=""><span class="bg-image-fallback" hidden>Scottie Bonding Agency</span></div>
+          <h3>Scottie Bonding Agency</h3>
+          <p class="bg-category">Bail bonds<span class="bg-client">Client project</span></p>
+          <a class="bg-action" href="/project-stories#scottie-bonding-agency" aria-label="Read case study — Scottie Bonding Agency">Read case study <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Scottie Bonding Agency</span></summary>
+            <p class="bg-card-features">10-page client project with a mobile-first layout</p>
+            <a class="bg-quote" href="/contact?template=Scottie%20Bonding%20Agency">Get a quote for a similar site</a>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="custom" data-name="Kade Mercer">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/kade-mercer-desktop.webp" alt=""><span class="bg-image-fallback" hidden>Kade Mercer</span></div>
+          <h3>Kade Mercer</h3>
+          <p class="bg-category">Author<span class="bg-client">Client project</span></p>
+          <a class="bg-action" href="/kade-mercer/" aria-label="View live site — Kade Mercer">View live site <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Kade Mercer</span></summary>
+            <p class="bg-card-features">Book showcase, biography, blog</p>
+            <a class="bg-quote" href="/contact?template=Kade%20Mercer">Get a quote for a similar site</a>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="starter" data-name="BAM Classic">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/logo-dark.webp" alt=""><span class="bg-image-fallback" hidden>BAM Classic</span></div>
+          <h3>BAM Classic</h3>
+          <p class="bg-category">Small business</p>
+          <a class="bg-action" href="/bams-original/" aria-label="Preview design — BAM Classic">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: BAM Classic</span></summary>
+            <p class="bg-card-features">Six pages, pricing, reviews</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=BAM%20Classic">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="3">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="menu quotes" data-tier="business" data-name="FleetFlow">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/fleetflow-preview-v2.png" alt=""><span class="bg-image-fallback" hidden>FleetFlow</span></div>
+          <h3>FleetFlow</h3>
+          <p class="bg-category">Shipping &amp; logistics</p>
+          <a class="bg-action" href="/fleetflow/" aria-label="Preview design — FleetFlow">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: FleetFlow</span></summary>
+            <p class="bg-card-features">Services, quote requests, tracking</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=FleetFlow">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="4">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="premium" data-name="ConnectSphere">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/connectsphere.webp" alt=""><span class="bg-image-fallback" hidden>ConnectSphere</span></div>
+          <h3>ConnectSphere</h3>
+          <p class="bg-category">Tech &amp; social</p>
+          <a class="bg-action" href="/connectsphere/" aria-label="Preview design — ConnectSphere">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: ConnectSphere</span></summary>
+            <p class="bg-card-features">Profiles, messaging, notifications</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=ConnectSphere">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="5">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="premium" data-name="HYPE 7V7">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/hype7v7/hype-logo-verified.jpg" alt=""><span class="bg-image-fallback" hidden>HYPE 7V7</span></div>
+          <h3>HYPE 7V7</h3>
+          <p class="bg-category">Sports events</p>
+          <a class="bg-action" href="/hype7v7/" aria-label="Preview design — HYPE 7V7">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: HYPE 7V7</span></summary>
+            <p class="bg-card-features">Coaches, schedules, media credentials</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=HYPE%207V7">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="6">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="premium" data-name="Titan Athletics">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/titan-athletics-site-preview.webp" alt=""><span class="bg-image-fallback" hidden>Titan Athletics</span></div>
+          <h3>Titan Athletics</h3>
+          <p class="bg-category">School athletics</p>
+          <a class="bg-action" href="/titan-athletics/" aria-label="Preview design — Titan Athletics">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Titan Athletics</span></summary>
+            <p class="bg-card-features">Scores, rosters, standings, booster sign-up</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Titan%20Athletics">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="7">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="starter" data-name="CoreRise Fitness">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/corerise-fitness.svg" alt=""><span class="bg-image-fallback" hidden>CoreRise Fitness</span></div>
+          <h3>CoreRise Fitness</h3>
+          <p class="bg-category">Gym</p>
+          <a class="bg-action" href="/fitness-starter/" aria-label="Preview design — CoreRise Fitness">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: CoreRise Fitness</span></summary>
+            <p class="bg-card-features">Strength, group classes, personal training</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=CoreRise%20Fitness">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="8">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="premium" data-name="Forge Athletics Club">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/forge-athletics-club.svg" alt=""><span class="bg-image-fallback" hidden>Forge Athletics Club</span></div>
+          <h3>Forge Athletics Club</h3>
+          <p class="bg-category">Gym</p>
+          <a class="bg-action" href="/fitness-premium/" aria-label="Preview design — Forge Athletics Club">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Forge Athletics Club</span></summary>
+            <p class="bg-card-features">Performance training, nutrition support</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Forge%20Athletics%20Club">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="9">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="food" data-features="ordering" data-tier="starter" data-name="Ember Cup Coffee">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/ember-cup-coffee.svg" alt=""><span class="bg-image-fallback" hidden>Ember Cup Coffee</span></div>
+          <h3>Ember Cup Coffee</h3>
+          <p class="bg-category">Coffee shop</p>
+          <a class="bg-action" href="/coffee-shop-starter/" aria-label="Preview design — Ember Cup Coffee">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Ember Cup Coffee</span></summary>
+            <p class="bg-card-features">Espresso bar, mobile ordering, catering</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=Ember%20Cup%20Coffee">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="10">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="food" data-features="" data-tier="premium" data-name="Juniper &amp; Roast">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/juniper-roast.svg" alt=""><span class="bg-image-fallback" hidden>Juniper &amp; Roast</span></div>
+          <h3>Juniper &amp; Roast</h3>
+          <p class="bg-category">Coffee shop</p>
+          <a class="bg-action" href="/coffee-shop-premium/" aria-label="Preview design — Juniper &amp; Roast">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Juniper &amp; Roast</span></summary>
+            <p class="bg-card-features">Specialty coffee, small-batch roasting</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Juniper%20%26%20Roast">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="11">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking gallery menu" data-tier="business" data-name="The Blend Lab">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/blend-lab/images/glenn-blend-lab-new-logo.svg" alt=""><span class="bg-image-fallback" hidden>The Blend Lab</span></div>
+          <h3>The Blend Lab</h3>
+          <p class="bg-category">Barbershop</p>
+          <a class="bg-action" href="/blend-lab/?from=templates" aria-label="Preview design — The Blend Lab">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: The Blend Lab</span></summary>
+            <p class="bg-card-features">Services, booking, gallery</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=G3%20Blend%20Lab&amp;package=business">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="12">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking gallery menu" data-tier="business" data-name="Rainforest Glow">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/rainforest-glow-preview.webp" alt=""><span class="bg-image-fallback" hidden>Rainforest Glow</span></div>
+          <h3>Rainforest Glow</h3>
+          <p class="bg-category">Waxing studio</p>
+          <a class="bg-action" href="/rainforest-glow/" aria-label="Preview design — Rainforest Glow">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Rainforest Glow</span></summary>
+            <p class="bg-card-features">Waxing and lash services, booking, gallery</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=Rainforest%20Glow">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="13">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking menu" data-tier="business" data-name="Velvet Strand">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/velvet-strand/salon-look.webp" alt=""><span class="bg-image-fallback" hidden>Velvet Strand</span></div>
+          <h3>Velvet Strand</h3>
+          <p class="bg-category">Hair salon</p>
+          <a class="bg-action" href="/velvet-strand" aria-label="Preview design — Velvet Strand">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Velvet Strand</span></summary>
+            <p class="bg-card-features">Hair service menu, salon branding, booking preview</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=Velvet%20Strand">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="14">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="starter" data-name="Summit Roofing Co.">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/summit-roofing.svg" alt=""><span class="bg-image-fallback" hidden>Summit Roofing Co.</span></div>
+          <h3>Summit Roofing Co.</h3>
+          <p class="bg-category">Roofing</p>
+          <a class="bg-action" href="/roofing-starter/" aria-label="Preview design — Summit Roofing Co.">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Summit Roofing Co.</span></summary>
+            <p class="bg-card-features">Repairs, replacements, storm damage, free inspections</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=Summit%20Roofing%20Co.">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="15">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="premium" data-name="IronPeak Roofing">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/ironpeak-roofing.svg" alt=""><span class="bg-image-fallback" hidden>IronPeak Roofing</span></div>
+          <h3>IronPeak Roofing</h3>
+          <p class="bg-category">Roofing</p>
+          <a class="bg-action" href="/roofing-premium/" aria-label="Preview design — IronPeak Roofing">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: IronPeak Roofing</span></summary>
+            <p class="bg-card-features">Metal, luxury and commercial roofing</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=IronPeak%20Roofing">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="16">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="starter" data-name="Coastal Air Comfort">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/coastal-air-comfort.svg" alt=""><span class="bg-image-fallback" hidden>Coastal Air Comfort</span></div>
+          <h3>Coastal Air Comfort</h3>
+          <p class="bg-category">HVAC</p>
+          <a class="bg-action" href="/hvac-starter/" aria-label="Preview design — Coastal Air Comfort">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Coastal Air Comfort</span></summary>
+            <p class="bg-card-features">AC repair, heating, installation</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=Coastal%20Air%20Comfort">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="17">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="premium" data-name="Precision Climate">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/precision-climate.svg" alt=""><span class="bg-image-fallback" hidden>Precision Climate</span></div>
+          <h3>Precision Climate</h3>
+          <p class="bg-category">HVAC</p>
+          <a class="bg-action" href="/hvac-premium/" aria-label="Preview design — Precision Climate">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Precision Climate</span></summary>
+            <p class="bg-card-features">Smart thermostats, commercial HVAC</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Precision%20Climate">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="18">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="starter" data-name="StoneLine Construction">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/stoneline-construction.svg" alt=""><span class="bg-image-fallback" hidden>StoneLine Construction</span></div>
+          <h3>StoneLine Construction</h3>
+          <p class="bg-category">Construction</p>
+          <a class="bg-action" href="/construction-starter/" aria-label="Preview design — StoneLine Construction">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: StoneLine Construction</span></summary>
+            <p class="bg-card-features">New builds, renovations, project planning</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=StoneLine%20Construction">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="19">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="premium" data-name="Forge &amp; Frame Builders">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/forge-frame-builders.svg" alt=""><span class="bg-image-fallback" hidden>Forge &amp; Frame Builders</span></div>
+          <h3>Forge &amp; Frame Builders</h3>
+          <p class="bg-category">Construction</p>
+          <a class="bg-action" href="/construction-premium/" aria-label="Preview design — Forge &amp; Frame Builders">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Forge &amp; Frame Builders</span></summary>
+            <p class="bg-card-features">Custom homes, design-build</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Forge%20%26%20Frame%20Builders">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="20">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="quotes" data-tier="business" data-name="EverGreen Lawn Care">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/evergreen-lawn-care-preview.svg" alt=""><span class="bg-image-fallback" hidden>EverGreen Lawn Care</span></div>
+          <h3>EverGreen Lawn Care</h3>
+          <p class="bg-category">Lawn care</p>
+          <a class="bg-action" href="/evergreen-lawn-care/" aria-label="Preview design — EverGreen Lawn Care">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: EverGreen Lawn Care</span></summary>
+            <p class="bg-card-features">Service packages, quote requests</p><p>Business · $500</p>
+            <a class="bg-quote" href="/contact?template=EverGreen%20Lawn%20Care">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="21">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="starter" data-name="Harbor Health Clinic">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/harbor-health-clinic.svg" alt=""><span class="bg-image-fallback" hidden>Harbor Health Clinic</span></div>
+          <h3>Harbor Health Clinic</h3>
+          <p class="bg-category">Medical office</p>
+          <a class="bg-action" href="/medical-office-starter/" aria-label="Preview design — Harbor Health Clinic">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Harbor Health Clinic</span></summary>
+            <p class="bg-card-features">Primary care, same-day visits</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=Harbor%20Health%20Clinic">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="22">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="premium" data-name="Everwell Medical">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/everwell-medical.svg" alt=""><span class="bg-image-fallback" hidden>Everwell Medical</span></div>
+          <h3>Everwell Medical</h3>
+          <p class="bg-category">Medical office</p>
+          <a class="bg-action" href="/medical-office-premium/" aria-label="Preview design — Everwell Medical">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Everwell Medical</span></summary>
+            <p class="bg-card-features">Preventive care, telehealth, patient portal</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Everwell%20Medical">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="23">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="starter" data-name="BrightBay Dental">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/brightbay-dental.svg" alt=""><span class="bg-image-fallback" hidden>BrightBay Dental</span></div>
+          <h3>BrightBay Dental</h3>
+          <p class="bg-category">Dentist</p>
+          <a class="bg-action" href="/dentist-office-starter/" aria-label="Preview design — BrightBay Dental">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: BrightBay Dental</span></summary>
+            <p class="bg-card-features">Exams, cleanings, emergency care</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=BrightBay%20Dental">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="24">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="premium" data-name="Pearl &amp; Pine Dentistry">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/pearl-pine-dentistry.svg" alt=""><span class="bg-image-fallback" hidden>Pearl &amp; Pine Dentistry</span></div>
+          <h3>Pearl &amp; Pine Dentistry</h3>
+          <p class="bg-category">Dentist</p>
+          <a class="bg-action" href="/dentist-office-premium/" aria-label="Preview design — Pearl &amp; Pine Dentistry">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Pearl &amp; Pine Dentistry</span></summary>
+            <p class="bg-card-features">Cosmetic, implants, Invisalign</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Pearl%20%26%20Pine%20Dentistry">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="25">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="auto" data-features="" data-tier="starter" data-name="Bayline Auto Care">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/bayline-auto-care.svg" alt=""><span class="bg-image-fallback" hidden>Bayline Auto Care</span></div>
+          <h3>Bayline Auto Care</h3>
+          <p class="bg-category">Auto repair</p>
+          <a class="bg-action" href="/auto-repair-starter/" aria-label="Preview design — Bayline Auto Care">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Bayline Auto Care</span></summary>
+            <p class="bg-card-features">Diagnostics, brakes, oil changes</p><p>Starter · $250</p>
+            <a class="bg-quote" href="/contact?template=Bayline%20Auto%20Care">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="26">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="auto" data-features="" data-tier="premium" data-name="TorqueWorks Garage">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/industry-logos/torqueworks-garage.svg" alt=""><span class="bg-image-fallback" hidden>TorqueWorks Garage</span></div>
+          <h3>TorqueWorks Garage</h3>
+          <p class="bg-category">Auto repair</p>
+          <a class="bg-action" href="/auto-repair-premium/" aria-label="Preview design — TorqueWorks Garage">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: TorqueWorks Garage</span></summary>
+            <p class="bg-card-features">Engine repair, fleet maintenance, digital inspections</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=TorqueWorks%20Garage">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="27">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="auto" data-features="booking" data-tier="premium" data-name="Velocity Drive Rentals">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/velocity-drive-site-preview.webp" alt=""><span class="bg-image-fallback" hidden>Velocity Drive Rentals</span></div>
+          <h3>Velocity Drive Rentals</h3>
+          <p class="bg-category">Car rental</p>
+          <a class="bg-action" href="/velocity-drive-rentals/" aria-label="Preview design — Velocity Drive Rentals">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Velocity Drive Rentals</span></summary>
+            <p class="bg-card-features">Vehicle listings, booking, pricing plans</p><p>Premium · $850</p>
+            <a class="bg-quote" href="/contact?template=Velocity%20Drive%20Rentals">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="28">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="ordering" data-tier="custom" data-name="AFTERHOURS">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/afterhours/campaign.png" alt=""><span class="bg-image-fallback" hidden>AFTERHOURS</span></div>
+          <h3>AFTERHOURS</h3>
+          <p class="bg-category">Streetwear</p>
+          <a class="bg-action" href="/afterhours/" aria-label="Preview design — AFTERHOURS">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: AFTERHOURS</span></summary>
+            <p class="bg-card-features">Collection showcase, product previews, brand story</p><p>Custom quote</p>
+            <a class="bg-quote" href="/contact?template=AFTERHOURS">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="29">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="gallery" data-tier="custom" data-name="Nightshift Motor Club">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/nightshift-motor-club-preview.webp" alt=""><span class="bg-image-fallback" hidden>Nightshift Motor Club</span></div>
+          <h3>Nightshift Motor Club</h3>
+          <p class="bg-category">Car meets</p>
+          <a class="bg-action" href="/nightshift-car-meet/" aria-label="Preview design — Nightshift Motor Club">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Nightshift Motor Club</span></summary>
+            <p class="bg-card-features">Meet schedule, gallery, RSVP preview</p><p>Custom quote</p>
+            <a class="bg-quote" href="/contact?template=Nightshift%20Motor%20Club">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="30">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="" data-tier="custom" data-name="Together Forward">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/together-forward/logo.svg" alt=""><span class="bg-image-fallback" hidden>Together Forward</span></div>
+          <h3>Together Forward</h3>
+          <p class="bg-category">Nonprofit</p>
+          <a class="bg-action" href="/together-forward/" aria-label="Preview design — Together Forward">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Together Forward</span></summary>
+            <p class="bg-card-features">Mission, donations preview, volunteers, impact</p><p>Custom quote</p>
+            <a class="bg-quote" href="/contact?template=Together%20Forward">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="31">Preview with my business</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="" data-tier="custom" data-name="Cedar Grove Baptist Church">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/cedar-grove-church-preview.webp" alt=""><span class="bg-image-fallback" hidden>Cedar Grove Baptist Church</span></div>
+          <h3>Cedar Grove Baptist Church</h3>
+          <p class="bg-category">Church / Faith community</p>
+          <a class="bg-action" href="/cedar-grove-church/" aria-label="Preview design — Cedar Grove Baptist Church">Preview design <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Details<span class="bg-sr">: Cedar Grove Baptist Church</span></summary>
+            <p class="bg-card-features">Eight pages, welcome film, ministry directory and visit planner</p><p>Custom quote</p>
+            <a class="bg-quote" href="/contact?template=Cedar%20Grove%20Baptist%20Church">Request a quote for this design</a><button type="button" class="bt-preview-action" data-preview-index="32">Preview with my business</button>
+          </details>
+        </article>
+        </div>
+        <div class="bg-empty" hidden><p>No designs match. Try a different search or clear your filters.</p><button id="bg-reset" type="button" class="bg-action">Clear filters</button></div>
+      </div>
+      <div class="bg-next" data-preview-placement>
+        <a href="/contact">Need a custom design?</a>
+        <a href="/prices#compare">Compare packages</a>
+        <a href="/booking">Book a free call</a>
+      </div>
 
-const assets={"Scottie Bonding Agency":"/images/scottie-bonding-home.webp","Kade Mercer":"/images/kade-mercer-desktop.webp","BAM Classic":"/images/logo-dark.webp","FleetFlow":"/images/fleetflow-preview-v2.png","ConnectSphere":"/images/connectsphere.webp","HYPE 7V7":"/hype7v7/hype-logo-verified.jpg","Titan Athletics":"/images/titan-athletics-site-preview.webp","CoreRise Fitness":"/images/industry-logos/corerise-fitness.svg","Forge Athletics Club":"/images/industry-logos/forge-athletics-club.svg","Ember Sage":"/images/ember-sage-kitchen-preview.webp","Ember Cup Coffee":"/images/industry-logos/ember-cup-coffee.svg","Juniper & Roast":"/images/industry-logos/juniper-roast.svg","The Blend Lab":"/blend-lab/images/glenn-blend-lab-new-logo.svg","Blush Bloom":"/images/blush-bloom-logo.svg","Rainforest Glow":"/images/rainforest-glow-preview.webp","Velvet Strand":"/velvet-strand/salon-look.webp","Summit Roofing Co.":"/images/industry-logos/summit-roofing.svg","IronPeak Roofing":"/images/industry-logos/ironpeak-roofing.svg","Coastal Air Comfort":"/images/industry-logos/coastal-air-comfort.svg","Precision Climate":"/images/industry-logos/precision-climate.svg","StoneLine Construction":"/images/industry-logos/stoneline-construction.svg","Forge & Frame Builders":"/images/industry-logos/forge-frame-builders.svg","EverGreen Lawn Care":"/images/evergreen-lawn-care-preview.svg","Gulf Coast Pro Wash":"/images/gulf-coast-pro-wash-preview.webp","Harbor Health Clinic":"/images/industry-logos/harbor-health-clinic.svg","Everwell Medical":"/images/industry-logos/everwell-medical.svg","BrightBay Dental":"/images/industry-logos/brightbay-dental.svg","Pearl & Pine Dentistry":"/images/industry-logos/pearl-pine-dentistry.svg","Bayline Auto Care":"/images/industry-logos/bayline-auto-care.svg","TorqueWorks Garage":"/images/industry-logos/torqueworks-garage.svg","Velocity Drive Rentals":"/images/velocity-drive-site-preview.webp","AFTERHOURS":"/afterhours/campaign.png","Nightshift Motor Club":"/images/nightshift-motor-club-preview.webp","Together Forward":"/together-forward/logo.svg","Cedar Grove Baptist Church":"/images/cedar-grove-church-preview.webp"};const svg='<svg class="bt-check" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const industryBox=root.querySelector('#bt-industry'),tierBox=root.querySelector('#bt-package'),grid=root.querySelector('#bt-grid'),count=root.querySelector('#bt-count'),empty=root.querySelector('#bt-empty');
-let industry='all',tier='any';const search=root.querySelector('#bt-search'),sort=root.querySelector('#bt-sort');root.querySelector('#bt-total').textContent=templates.length+' designs';const priceRank={starter:250,business:500,premium:850,custom:Infinity};
-const quoteFor=name=>'/contact?template='+encodeURIComponent(name==='The Blend Lab'?'G3 Blend Lab':name)+(name==='Gulf Coast Pro Wash'?'&package=premium':name==='The Blend Lab'?'&package=business':'');
-const previewDesigns=templates.filter(t=>t[6]!=='yes').map(([name,,,,,demo])=>({name,demo,quote:quoteFor(name)}));
-const previewIndexes=new Map(previewDesigns.map(({name},index)=>[name,index]));
-grid.dataset.previewDesigns=JSON.stringify(previewDesigns);
-function chip(attribute,value,label,n){const b=document.createElement('button');b.type='button';b.className='bt-chip';b.dataset[attribute]=value;b.textContent=label+(n===null?'':' ('+n+')');return b;}
-groups.forEach(g=>industryBox.append(chip('industry',g[0],g[1],g[0]==='all'?templates.length:templates.filter(x=>x[2]===g[0]).length)));
-['any','starter','business','premium','custom'].forEach(t=>tierBox.append(chip('tier',t,t==='any'?'Any':t[0].toUpperCase()+t.slice(1),null)));
-function makeCard(t){const [name,sector,group,level,features,href,isClient]=t;const client=isClient==='yes';const article=document.createElement('article');article.className='bt-card card-anim';const src=assets[name];const isLogo=src&&(/\/industry-logos\//.test(src)||/logo\./.test(src)||name==='HYPE 7V7'||name==='BAM Classic'||name==='The Blend Lab');
-article.innerHTML='<div class="card-img"><div class="bt-browser" aria-hidden="true"><i></i><i></i><i></i></div>'+(src?'<img loading="lazy" width="600" height="324" '+(isLogo?'class="bt-logo-preview" ':'')+'src="'+src+'" alt="'+escapeHTML((isLogo?'Logo or branding for ':'Preview of ')+name+' — '+sector)+'">':'<div class="bt-image-fallback"><strong>'+escapeHTML(name)+'</strong><span>'+escapeHTML(sector)+'</span></div>')+''+(client?'<span class="bt-client">CLIENT SITE</span>':'')+'</div><div class="bt-card-body"><div class="bt-meta"><span>'+escapeHTML(sector)+'</span><span class="bt-tier">'+(client?'Client project':amounts[level])+'</span></div><h2>'+escapeHTML(name)+'</h2><p class="bt-feature">'+escapeHTML(features)+'</p><div class="bt-actions"><a class="bt-btn bt-outline" href="'+href+'"'+(href.startsWith('https://')?' target="_blank" rel="noopener noreferrer"':'')+'>'+(client?(href.startsWith('/project-stories#')?'View case study':'View live site'):'Live demo')+'</a><a class="bt-btn bt-solid btn-anim" href="'+quoteFor(name)+'">'+(client?'Get one like this':'Choose design')+'</a>'+(client?'':'<button type="button" class="bt-btn bt-outline bt-preview-action" data-preview-index="'+previewIndexes.get(name)+'" aria-label="'+escapeHTML('Preview '+name+' with my business')+'">Business preview</button>')+'</div></div>';
-return article;}
-function render(){industryBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.industry===industry)));tierBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tier===tier)));const q=search.value.trim().toLowerCase();const found=templates.filter(t=>(industry==='all'||t[2]===industry)&&(tier==='any'||t[3]===tier)&&(!q||[t[0],t[1],t[4],groups.find(g=>g[0]===t[2])?.[1],t[3]].join(' ').toLowerCase().includes(q)));if(sort.value==='az')found.sort((a,b)=>a[0].localeCompare(b[0]));if(sort.value==='low'||sort.value==='high')found.sort((a,b)=>a[3]==='custom'?(b[3]==='custom'?0:1):b[3]==='custom'?-1:(priceRank[a[3]]-priceRank[b[3]])*(sort.value==='low'?1:-1));grid.replaceChildren(...found.map(makeCard));grid.hidden=found.length===0;empty.hidden=found.length!==0;count.textContent='Showing '+found.length+' '+(found.length===1?'design':'designs');}
-industryBox.addEventListener('click',e=>{const button=e.target.closest('button[data-industry]');if(!button)return;industry=button.dataset.industry;render();});
-tierBox.addEventListener('click',e=>{const button=e.target.closest('button[data-tier]');if(!button)return;tier=button.dataset.tier;render();});
-search.addEventListener('input',render);sort.addEventListener('change',render);root.querySelector('#bt-reset').addEventListener('click',()=>{industry='all';tier='any';search.value='';sort.value='featured';render();search.focus();});grid.addEventListener('error',e=>{const img=e.target;if(img.tagName!=='IMG')return;const fallback=document.createElement('div');fallback.className='bt-image-fallback';fallback.textContent=img.alt;img.replaceWith(fallback);},true);const query=new URLSearchParams(location.search).get('industry');if(groups.some(g=>g[0]===query))industry=query;
-render();
-})();</script></section></main>
+    </div>
+  </section>
+  </main>
 
   <footer class="home-footer">
   <div class="footer-grid">
@@ -271,7 +604,7 @@ render();
   </script>
 
 
-  <script type="module" src="/js/template-preview.js?v=20261120-catalog-1"></script>
+  <script type="module" src="/js/template-preview.js?v=20261211-gallery"></script>
 <script defer src="/js/site-upgrades.js?v=7"></script>
 <!-- LiveChat -->
 <script src="/js/livechat.js?v=20261013-growth-2"></script>
@@ -279,5 +612,7 @@ render();
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261123-menu-fix-2"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script>
 <script src="/animations.js" defer></script>
+
+  <script defer src="/js/template-gallery.js?v=1"></script>
 </body>
 </html>

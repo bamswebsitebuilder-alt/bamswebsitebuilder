@@ -30,7 +30,7 @@ import { previewDestination, sourceWebsite } from './preview-navigation.js?v=202
     <div class="preview-url-row"><input id="preview-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="www.yourbusiness.com" required maxlength="2048">
     <button type="submit">${t('Compare designs', 'Comparar diseños')}</button></div><a class="preview-direct-original" target="_blank" rel="noopener noreferrer" hidden>${t('Open full original website', 'Abrir sitio original completo')}</a></form>`;
   const main = document.querySelector('main');
-  const hero = main.querySelector('.bt-hero') || main.querySelector('section');
+  const hero = main.querySelector('[data-preview-placement]') || main.querySelector('.bt-hero') || main.querySelector('section');
   hero ? hero.after(section) : main.prepend(section);
 
   const websiteField = section.querySelector('#preview-website');

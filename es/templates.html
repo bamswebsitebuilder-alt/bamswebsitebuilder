@@ -117,6 +117,7 @@
 <link rel="stylesheet" href="/css/template-preview.css?v=20261013-clickable-1"><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1">
 <link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1">
 <link rel="stylesheet" href="/css/catalog-light.css?v=20261120-1">
+  <link rel="stylesheet" href="/css/template-gallery.css?v=1">
 </head>
  <body><a class="site-skip-link" href="#main-content">Saltar al contenido</a>
   <header class="site-header" id="site-header">
@@ -190,630 +191,368 @@
     </a>
    </div>
   </aside>
-  <main class="templates-page" id="main-content" tabindex="-1">
-   <section class="templates-hero">
-    <div class="templates-wrap">
-     <p class="templates-eyebrow">
-      Plantillas profesionales para sitios web
-     </p>
-     <h1>
-      Sitios web listos para usar,
-      <span>
-       Hechos para tu negocio.
-      </span>
-     </h1>
-     <p>
-      Elige un dise&ntilde;o profesional, personal&iacute;zalo con tu marca y contenido, y lanza tu sitio m&aacute;s r&aacute;pido sin sacrificar calidad.
-     </p>
-     <div class="template-benefits">
-      <span>
-       Totalmente responsivo
-      </span>
-      <span>
-       F&aacute;cil de personalizar
-      </span>
-      <span>
-       Entrega r&aacute;pida
-      </span>
-      <span>
-       Opciones de pago seguras
-      </span>
-     </div>
+  <main id="main-content" tabindex="-1">
+  <section class="bam-templates bam-gallery" aria-labelledby="bg-title">
+    <div class="bg-wrap">
+      <header class="bg-heading">
+        <p class="bg-kicker">LA BIBLIOTECA DE DISEÑOS</p>
+        <h1 id="bg-title">Plantillas web</h1>
+        <p class="bg-lead">Elige un diseño. Lo adapto a tu negocio.</p>
+      </header>
+      <noscript><p>Se muestran todos los diseños. Activa JavaScript para buscar y filtrar.</p></noscript>
+      <div id="bt-catalog" class="bg-browse">
+        <div class="bg-tools" role="search" aria-label="Buscar plantillas" hidden>
+          <label class="bg-field bg-search"><span class="bg-sr">Buscar plantillas</span><input id="bg-search" type="search" placeholder="Buscar plantillas" autocomplete="off"></label>
+          <label class="bg-field bg-industry"><span class="bg-sr">Sector</span><select id="bg-industry"><option value="all">Sectores</option><option value="home">Servicios para el hogar</option><option value="health">Salud y servicios dentales</option><option value="sports">Deportes y fitness</option><option value="food">Gastronomía</option><option value="beauty">Belleza y barbería</option><option value="auto">Automoción</option><option value="pro">Profesionales y tecnología</option><option value="retail">Comercio, eventos y organizaciones</option></select></label>
+          <label class="bg-field bg-feature"><span class="bg-sr">Función</span><select id="bg-feature"><option value="all">Funciones</option><option value="booking">Reservas y citas</option><option value="gallery">Galería de fotos</option><option value="menu">Menú y servicios</option><option value="quotes">Solicitudes de cotización</option><option value="ordering">Pedidos y catálogos</option></select></label>
+        </div>
+        <details class="bg-more" hidden><summary>Más filtros y orden</summary><div class="bg-extra"><label class="bg-field bg-tier"><span class="bg-sr">Paquete</span><select id="bg-tier"><option value="any">Todos los paquetes</option><option value="starter">Inicial</option><option value="business">Negocio</option><option value="premium">Premium</option><option value="custom">A medida o proyecto de cliente</option></select></label><label class="bg-field bg-sort"><span class="bg-sr">Ordenar diseños</span><select id="bg-sort"><option value="featured">Destacados primero</option><option value="az">Nombre A–Z</option><option value="low">Precio: menor a mayor</option><option value="high">Precio: mayor a menor</option></select></label></div></details>
+        <div class="bg-results">
+          <h2>Explora los diseños</h2><p id="bg-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="bt-grid" class="bg-grid" data-preview-designs="[{&quot;name&quot;:&quot;Ember Sage&quot;,&quot;demo&quot;:&quot;/ember-sage-kitchen/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Ember+Sage&amp;package=business&quot;},{&quot;name&quot;:&quot;Blush Bloom&quot;,&quot;demo&quot;:&quot;/blush-bloom/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Blush+Bloom&amp;package=business&quot;},{&quot;name&quot;:&quot;Gulf Coast Pro Wash&quot;,&quot;demo&quot;:&quot;/gulf-coast-pro-wash/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Gulf+Coast+Pro+Wash&amp;package=premium&quot;},{&quot;name&quot;:&quot;Nightshift Motor Club&quot;,&quot;demo&quot;:&quot;/nightshift-car-meet/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Nightshift%20Motor%20Club&quot;},{&quot;name&quot;:&quot;Cedar Grove Baptist Church&quot;,&quot;demo&quot;:&quot;/cedar-grove-church/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Cedar%20Grove%20Baptist%20Church&quot;},{&quot;name&quot;:&quot;Together Forward&quot;,&quot;demo&quot;:&quot;/es/together-forward/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Together%20Forward&quot;},{&quot;name&quot;:&quot;AFTERHOURS&quot;,&quot;demo&quot;:&quot;/afterhours/&quot;,&quot;quote&quot;:&quot;/es/contact?template=AFTERHOURS&quot;},{&quot;name&quot;:&quot;Titan Athletics&quot;,&quot;demo&quot;:&quot;/titan-athletics/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Titan+Athletics&amp;package=premium&quot;},{&quot;name&quot;:&quot;The Blend Lab&quot;,&quot;demo&quot;:&quot;/blend-lab/es/?from=templates&quot;,&quot;quote&quot;:&quot;/es/contact?template=G3+Blend+Lab&amp;package=business&quot;},{&quot;name&quot;:&quot;Velvet Strand&quot;,&quot;demo&quot;:&quot;/velvet-strand&quot;,&quot;quote&quot;:&quot;/es/contact?template=Velvet%20Strand&amp;package=business&quot;},{&quot;name&quot;:&quot;Rainforest Glow&quot;,&quot;demo&quot;:&quot;/rainforest-glow/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Rainforest+Glow&amp;package=business&quot;},{&quot;name&quot;:&quot;ConnectSphere&quot;,&quot;demo&quot;:&quot;/connectsphere/&quot;,&quot;quote&quot;:&quot;/es/contact?template=ConnectSphere&amp;package=premium&quot;},{&quot;name&quot;:&quot;Velocity Drive Rentals&quot;,&quot;demo&quot;:&quot;/velocity-drive-rentals/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Velocity+Drive+Rentals&amp;package=premium&quot;},{&quot;name&quot;:&quot;FleetFlow&quot;,&quot;demo&quot;:&quot;/fleetflow/&quot;,&quot;quote&quot;:&quot;/es/contact?template=FleetFlow&amp;package=business&quot;},{&quot;name&quot;:&quot;EverGreen Lawn Care&quot;,&quot;demo&quot;:&quot;/evergreen-lawn-care/&quot;,&quot;quote&quot;:&quot;/es/contact?template=EverGreen+Lawn+Care&amp;package=business&quot;},{&quot;name&quot;:&quot;Summit Roofing Co.&quot;,&quot;demo&quot;:&quot;/roofing-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Summit+Roofing+Co.&amp;package=starter&quot;},{&quot;name&quot;:&quot;IronPeak Roofing&quot;,&quot;demo&quot;:&quot;/roofing-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=IronPeak+Roofing&amp;package=premium&quot;},{&quot;name&quot;:&quot;Coastal Air Comfort&quot;,&quot;demo&quot;:&quot;/hvac-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Coastal+Air+Comfort&amp;package=starter&quot;},{&quot;name&quot;:&quot;Precision Climate&quot;,&quot;demo&quot;:&quot;/hvac-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Precision+Climate&amp;package=premium&quot;},{&quot;name&quot;:&quot;Harbor Health Clinic&quot;,&quot;demo&quot;:&quot;/medical-office-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Harbor+Health+Clinic&amp;package=starter&quot;},{&quot;name&quot;:&quot;Everwell Medical&quot;,&quot;demo&quot;:&quot;/medical-office-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Everwell+Medical&amp;package=premium&quot;},{&quot;name&quot;:&quot;BrightBay Dental&quot;,&quot;demo&quot;:&quot;/dentist-office-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=BrightBay+Dental&amp;package=starter&quot;},{&quot;name&quot;:&quot;Pearl &amp; Pine Dentistry&quot;,&quot;demo&quot;:&quot;/dentist-office-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Pearl+%26+Pine+Dentistry&amp;package=premium&quot;},{&quot;name&quot;:&quot;StoneLine Construction&quot;,&quot;demo&quot;:&quot;/construction-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=StoneLine+Construction&amp;package=starter&quot;},{&quot;name&quot;:&quot;Forge &amp; Frame Builders&quot;,&quot;demo&quot;:&quot;/construction-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Forge+%26+Frame+Builders&amp;package=premium&quot;},{&quot;name&quot;:&quot;CoreRise Fitness&quot;,&quot;demo&quot;:&quot;/fitness-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=CoreRise+Fitness&amp;package=starter&quot;},{&quot;name&quot;:&quot;Forge Athletics Club&quot;,&quot;demo&quot;:&quot;/fitness-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Forge+Athletics+Club&amp;package=premium&quot;},{&quot;name&quot;:&quot;Ember Cup Coffee&quot;,&quot;demo&quot;:&quot;/coffee-shop-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Ember+Cup+Coffee&amp;package=starter&quot;},{&quot;name&quot;:&quot;Juniper &amp; Roast&quot;,&quot;demo&quot;:&quot;/coffee-shop-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Juniper+%26+Roast&amp;package=premium&quot;},{&quot;name&quot;:&quot;Bayline Auto Care&quot;,&quot;demo&quot;:&quot;/auto-repair-starter/&quot;,&quot;quote&quot;:&quot;/es/contact?template=Bayline+Auto+Care&amp;package=starter&quot;},{&quot;name&quot;:&quot;TorqueWorks Garage&quot;,&quot;demo&quot;:&quot;/auto-repair-premium/&quot;,&quot;quote&quot;:&quot;/es/contact?template=TorqueWorks+Garage&amp;package=premium&quot;}]">
+        <article class="bg-card" data-group="food" data-features="booking gallery menu" data-tier="business" data-name="Ember Sage">
+          <div class="bg-image"><img  decoding="async" src="/images/ember-sage-kitchen-preview.webp" alt=""><span class="bg-image-fallback" hidden>Ember Sage</span></div>
+          <h3>Ember Sage</h3>
+          <p class="bg-category">Restaurante</p>
+          <a class="bg-action" href="/ember-sage-kitchen/" hreflang="en" aria-label="Ver diseño (inglés) — Ember Sage">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Ember Sage</span></summary>
+            <p class="bg-card-features">Menú en línea · Formulario de reservación · Galería · Diseño responsivo</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=Ember+Sage&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="0">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking gallery menu" data-tier="business" data-name="Blush Bloom">
+          <div class="bg-image"><img  decoding="async" src="/images/blush-bloom-gallery.webp" alt=""><span class="bg-image-fallback" hidden>Blush Bloom</span></div>
+          <h3>Blush Bloom</h3>
+          <p class="bg-category">Salón de uñas</p>
+          <a class="bg-action" href="/blush-bloom/" hreflang="en" aria-label="Ver diseño (inglés) — Blush Bloom">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Blush Bloom</span></summary>
+            <p class="bg-card-features">Servicios y precios · Galería · Reservas en línea · Diseño responsivo</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=Blush+Bloom&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="1">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="gallery menu quotes" data-tier="premium" data-name="Gulf Coast Pro Wash">
+          <div class="bg-image"><img  decoding="async" src="/images/gulf-coast-gallery.webp" alt=""><span class="bg-image-fallback" hidden>Gulf Coast Pro Wash</span></div>
+          <h3>Gulf Coast Pro Wash</h3>
+          <p class="bg-category">Lavado a presión</p>
+          <a class="bg-action" href="/gulf-coast-pro-wash/" hreflang="en" aria-label="Ver diseño (inglés) — Gulf Coast Pro Wash">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Gulf Coast Pro Wash</span></summary>
+            <p class="bg-card-features">Servicios residenciales y comerciales · Solicitud de cotización · Galería de proyectos · Portal del cliente</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Gulf+Coast+Pro+Wash&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="2">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="custom" data-name="Scottie Bonding Agency" id="scottie-bail-bonds-template">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/scottie-bonding-home.webp" alt=""><span class="bg-image-fallback" hidden>Scottie Bonding Agency</span></div>
+          <h3>Scottie Bonding Agency</h3>
+          <p class="bg-category">Fianzas / Servicios profesionales<span class="bg-client">Proyecto de cliente</span></p>
+          <a class="bg-action" href="/es/project-stories#scottie-bonding-agency" aria-label="Ver caso de estudio — Scottie Bonding Agency">Ver caso de estudio <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Scottie Bonding Agency</span></summary>
+            <p class="bg-card-features">10 páginas web · Atención las 24 horas · Servicio en el condado de Pinellas · Formularios de solicitud para imprimir</p>
+            <a class="bg-quote" href="/es/contact?template=Scottie%20Bonding%20Agency&amp;package=business">Solicitar cotización para un sitio similar</a>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="gallery" data-tier="custom" data-name="Nightshift Motor Club" id="nightshift-template">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/nightshift-motor-club-preview.webp" alt=""><span class="bg-image-fallback" hidden>Nightshift Motor Club</span></div>
+          <h3>Nightshift Motor Club</h3>
+          <p class="bg-category">Encuentros de autos / Club automotriz</p>
+          <a class="bg-action" href="/nightshift-car-meet/" hreflang="en" aria-label="Ver diseño (inglés) — Nightshift Motor Club">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Nightshift Motor Club</span></summary>
+            <p class="bg-card-features">Calendario de encuentros · Galería de autos · Vista previa de confirmación · Normas de la comunidad</p><p>Solicitar cotización</p>
+            <a class="bg-quote" href="/es/contact?template=Nightshift%20Motor%20Club">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="3">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="" data-tier="custom" data-name="Cedar Grove Baptist Church" id="cedar-grove-church-template">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/cedar-grove-church-preview.webp" alt=""><span class="bg-image-fallback" hidden>Cedar Grove Baptist Church</span></div>
+          <h3>Cedar Grove Baptist Church</h3>
+          <p class="bg-category">Iglesia / Comunidad de fe</p>
+          <a class="bg-action" href="/cedar-grove-church/" hreflang="en" aria-label="Ver diseño (inglés) — Cedar Grove Baptist Church">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Cedar Grove Baptist Church</span></summary>
+            <p class="bg-card-features">Ocho páginas con video de bienvenida, ministerios, mensajes y un planificador de visitas. Demo en inglés.</p><p>Solicitar cotización</p>
+            <a class="bg-quote" href="/es/contact?template=Cedar%20Grove%20Baptist%20Church">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="4">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="" data-tier="custom" data-name="Together Forward" id="together-forward-template">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/together-forward/logo.svg" alt=""><span class="bg-image-fallback" hidden>Together Forward</span></div>
+          <h3>Together Forward</h3>
+          <p class="bg-category">Organizaciones sin fines de lucro</p>
+          <a class="bg-action" href="/es/together-forward/" aria-label="Ver diseño — Together Forward">Ver diseño <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Together Forward</span></summary>
+            <p class="bg-card-features">Misión y programas · Vista previa de donaciones · Voluntariado y eventos · Impacto y transparencia</p><p>Cotización personalizada</p>
+            <a class="bg-quote" href="/es/contact?template=Together%20Forward">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="5">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="retail" data-features="ordering" data-tier="custom" data-name="AFTERHOURS" id="afterhours-template">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/afterhours/campaign.png" alt=""><span class="bg-image-fallback" hidden>AFTERHOURS</span></div>
+          <h3>AFTERHOURS</h3>
+          <p class="bg-category">Marca de Ropa / Streetwear</p>
+          <a class="bg-action" href="/afterhours/" hreflang="en" aria-label="Ver diseño (inglés) — AFTERHOURS">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: AFTERHOURS</span></summary>
+            <p class="bg-card-features">Diseño adaptable a móviles · Vista previa de la colección · Detalles de productos · Historia de la marca</p><p>Cotización</p>
+            <a class="bg-quote" href="/es/contact?template=AFTERHOURS">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="6">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="premium" data-name="Titan Athletics">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Titan Athletics</span></div>
+          <h3>Titan Athletics</h3>
+          <p class="bg-category">Deportes Escolares</p>
+          <a class="bg-action" href="/titan-athletics/" hreflang="en" aria-label="Ver diseño (inglés) — Titan Athletics">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Titan Athletics</span></summary>
+            <p class="bg-card-features">Resultados y horarios · Plantillas y perfiles de jugadores · Clasificaciones y récords · Noticias y apoyo deportivo</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Titan+Athletics&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="7">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking gallery menu" data-tier="business" data-name="The Blend Lab">
+          <div class="bg-image bg-logo"><img loading="lazy" decoding="async" src="/images/g3-blend-lab-logo.webp" alt=""><span class="bg-image-fallback" hidden>The Blend Lab</span></div>
+          <h3>The Blend Lab</h3>
+          <p class="bg-category">Barbería</p>
+          <a class="bg-action" href="/blend-lab/es/?from=templates" aria-label="Ver diseño — The Blend Lab">Ver diseño <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: The Blend Lab</span></summary>
+            <p class="bg-card-features">Presentación de servicios · Sistema de reservas · Galería · Diseño responsivo</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=G3+Blend+Lab&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="8">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking menu" data-tier="business" data-name="Velvet Strand">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/velvet-strand/salon-look.webp" alt=""><span class="bg-image-fallback" hidden>Velvet Strand</span></div>
+          <h3>Velvet Strand</h3>
+          <p class="bg-category">Salón de peluquería</p>
+          <a class="bg-action" href="/velvet-strand" hreflang="en" aria-label="Ver diseño (inglés) — Velvet Strand">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Velvet Strand</span></summary>
+            <p class="bg-card-features">Servicios y precios · Vista previa de reservas · Diseño responsivo</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=Velvet%20Strand&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="9">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="beauty" data-features="booking gallery menu" data-tier="business" data-name="Rainforest Glow">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/rainforest-glow-preview.webp" alt=""><span class="bg-image-fallback" hidden>Rainforest Glow</span></div>
+          <h3>Rainforest Glow</h3>
+          <p class="bg-category">Estudio de depilación</p>
+          <a class="bg-action" href="/rainforest-glow/" hreflang="en" aria-label="Ver diseño (inglés) — Rainforest Glow">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Rainforest Glow</span></summary>
+            <p class="bg-card-features">Servicios de depilación y pestañas · Reservas en línea · Galería · Diseño responsivo</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=Rainforest+Glow&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="10">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="premium" data-name="ConnectSphere">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/connectsphere.webp" alt=""><span class="bg-image-fallback" hidden>ConnectSphere</span></div>
+          <h3>ConnectSphere</h3>
+          <p class="bg-category">Tecnología y redes sociales</p>
+          <a class="bg-action" href="/connectsphere/" hreflang="en" aria-label="Ver diseño (inglés) — ConnectSphere">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: ConnectSphere</span></summary>
+            <p class="bg-card-features">Perfiles de usuario · Sistema de mensajería · Notificaciones · Diseño responsivo</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=ConnectSphere&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="11">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="auto" data-features="booking" data-tier="premium" data-name="Velocity Drive Rentals">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/velocity-drive-rentals.jpg" alt=""><span class="bg-image-fallback" hidden>Velocity Drive Rentals</span></div>
+          <h3>Velocity Drive Rentals</h3>
+          <p class="bg-category">Alquiler de autos</p>
+          <a class="bg-action" href="/velocity-drive-rentals/" hreflang="en" aria-label="Ver diseño (inglés) — Velocity Drive Rentals">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Velocity Drive Rentals</span></summary>
+            <p class="bg-card-features">Listado de vehículos · Sistema de reservas · Planes de precios · Diseño responsivo</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Velocity+Drive+Rentals&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="12">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="menu quotes" data-tier="business" data-name="FleetFlow">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/fleetflow-preview-v2.png" alt=""><span class="bg-image-fallback" hidden>FleetFlow</span></div>
+          <h3>FleetFlow</h3>
+          <p class="bg-category">Envíos y logística</p>
+          <a class="bg-action" href="/fleetflow/" hreflang="en" aria-label="Ver diseño (inglés) — FleetFlow">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: FleetFlow</span></summary>
+            <p class="bg-card-features">Presentación de servicios · Solicitar una cotización · Sección de rastreo · Diseño responsivo</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=FleetFlow&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="13">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="pro" data-features="" data-tier="custom" data-name="Kade Mercer">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/book1.png" alt=""><span class="bg-image-fallback" hidden>Kade Mercer</span></div>
+          <h3>Kade Mercer</h3>
+          <p class="bg-category">Autor / Escritor<span class="bg-client">Proyecto de cliente</span></p>
+          <a class="bg-action" href="/kade-mercer/" hreflang="en" aria-label="Ver sitio publicado (inglés) — Kade Mercer">Ver sitio publicado (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Kade Mercer</span></summary>
+            <p class="bg-card-features">Presentación de libros · Biografía del autor · Blog / noticias · Diseño responsivo</p>
+            <a class="bg-quote" href="/es/contact?template=Kade+Mercer&amp;package=starter">Solicitar cotización para un sitio similar</a>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="menu quotes" data-tier="business" data-name="EverGreen Lawn Care">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="/images/evergreen-lawn-care-preview.svg" alt=""><span class="bg-image-fallback" hidden>EverGreen Lawn Care</span></div>
+          <h3>EverGreen Lawn Care</h3>
+          <p class="bg-category">Cuidado de césped</p>
+          <a class="bg-action" href="/evergreen-lawn-care/" hreflang="en" aria-label="Ver diseño (inglés) — EverGreen Lawn Care">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: EverGreen Lawn Care</span></summary>
+            <p class="bg-card-features">Servicios y paquetes · Precios iniciales · Solicitudes de cotización · Portafolio de proyectos</p><p>$500</p>
+            <a class="bg-quote" href="/es/contact?template=EverGreen+Lawn+Care&amp;package=business">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="14">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="starter" data-name="Summit Roofing Co.">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Summit Roofing Co.</span></div>
+          <h3>Summit Roofing Co.</h3>
+          <p class="bg-category">Empresa de Techado</p>
+          <a class="bg-action" href="/roofing-starter/" hreflang="en" aria-label="Ver diseño (inglés) — Summit Roofing Co.">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Summit Roofing Co.</span></summary>
+            <p class="bg-card-features">Reparación de techos · Reemplazo de techos · Daños por tormentas · Inspecciones gratis</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=Summit+Roofing+Co.&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="15">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="premium" data-name="IronPeak Roofing">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>IronPeak Roofing</span></div>
+          <h3>IronPeak Roofing</h3>
+          <p class="bg-category">Empresa de Techado</p>
+          <a class="bg-action" href="/roofing-premium/" hreflang="en" aria-label="Ver diseño (inglés) — IronPeak Roofing">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: IronPeak Roofing</span></summary>
+            <p class="bg-card-features">Techos metálicos · Sistemas premium · Techos comerciales · Impermeabilización</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=IronPeak+Roofing&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="16">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="starter" data-name="Coastal Air Comfort">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Coastal Air Comfort</span></div>
+          <h3>Coastal Air Comfort</h3>
+          <p class="bg-category">Empresa de HVAC</p>
+          <a class="bg-action" href="/hvac-starter/" hreflang="en" aria-label="Ver diseño (inglés) — Coastal Air Comfort">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Coastal Air Comfort</span></summary>
+            <p class="bg-card-features">Reparación de aire · Servicio de calefacción · Instalación de sistemas · Calidad de aire interior</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=Coastal+Air+Comfort&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="17">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="premium" data-name="Precision Climate">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Precision Climate</span></div>
+          <h3>Precision Climate</h3>
+          <p class="bg-category">Empresa de HVAC</p>
+          <a class="bg-action" href="/hvac-premium/" hreflang="en" aria-label="Ver diseño (inglés) — Precision Climate">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Precision Climate</span></summary>
+            <p class="bg-card-features">Termostatos inteligentes · HVAC comercial · Sistemas multizona · Mantenimiento preventivo</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Precision+Climate&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="18">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="starter" data-name="Harbor Health Clinic">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Harbor Health Clinic</span></div>
+          <h3>Harbor Health Clinic</h3>
+          <p class="bg-category">Consultorio Médico</p>
+          <a class="bg-action" href="/medical-office-starter/" hreflang="en" aria-label="Ver diseño (inglés) — Harbor Health Clinic">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Harbor Health Clinic</span></summary>
+            <p class="bg-card-features">Atención primaria · Exámenes de bienestar · Visitas el mismo día · Recursos para pacientes</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=Harbor+Health+Clinic&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="19">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="premium" data-name="Everwell Medical">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Everwell Medical</span></div>
+          <h3>Everwell Medical</h3>
+          <p class="bg-category">Consultorio Médico</p>
+          <a class="bg-action" href="/medical-office-premium/" hreflang="en" aria-label="Ver diseño (inglés) — Everwell Medical">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Everwell Medical</span></summary>
+            <p class="bg-card-features">Medicina preventiva · Atención especializada · Telesalud · Portal del paciente</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Everwell+Medical&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="20">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="starter" data-name="BrightBay Dental">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>BrightBay Dental</span></div>
+          <h3>BrightBay Dental</h3>
+          <p class="bg-category">Consultorio Dental</p>
+          <a class="bg-action" href="/dentist-office-starter/" hreflang="en" aria-label="Ver diseño (inglés) — BrightBay Dental">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: BrightBay Dental</span></summary>
+            <p class="bg-card-features">Exámenes dentales · Limpiezas · Odontología de emergencia · Atención familiar</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=BrightBay+Dental&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="21">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="health" data-features="" data-tier="premium" data-name="Pearl &amp; Pine Dentistry">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Pearl &amp; Pine Dentistry</span></div>
+          <h3>Pearl &amp; Pine Dentistry</h3>
+          <p class="bg-category">Consultorio Dental</p>
+          <a class="bg-action" href="/dentist-office-premium/" hreflang="en" aria-label="Ver diseño (inglés) — Pearl &amp; Pine Dentistry">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Pearl &amp; Pine Dentistry</span></summary>
+            <p class="bg-card-features">Odontología cosmética · Implantes · Invisalign · Diseño de sonrisa</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Pearl+%26+Pine+Dentistry&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="22">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="starter" data-name="StoneLine Construction">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>StoneLine Construction</span></div>
+          <h3>StoneLine Construction</h3>
+          <p class="bg-category">Empresa de Construcción</p>
+          <a class="bg-action" href="/construction-starter/" hreflang="en" aria-label="Ver diseño (inglés) — StoneLine Construction">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: StoneLine Construction</span></summary>
+            <p class="bg-card-features">Construcción nueva · Renovaciones · Proyectos comerciales · Planificación</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=StoneLine+Construction&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="23">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="home" data-features="" data-tier="premium" data-name="Forge &amp; Frame Builders">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Forge &amp; Frame Builders</span></div>
+          <h3>Forge &amp; Frame Builders</h3>
+          <p class="bg-category">Empresa de Construcción</p>
+          <a class="bg-action" href="/construction-premium/" hreflang="en" aria-label="Ver diseño (inglés) — Forge &amp; Frame Builders">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Forge &amp; Frame Builders</span></summary>
+            <p class="bg-card-features">Casas personalizadas · Renovaciones de lujo · Diseño y construcción · Gestión de proyectos</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Forge+%26+Frame+Builders&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="24">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="starter" data-name="CoreRise Fitness">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>CoreRise Fitness</span></div>
+          <h3>CoreRise Fitness</h3>
+          <p class="bg-category">Gimnasio / Centro Fitness</p>
+          <a class="bg-action" href="/fitness-starter/" hreflang="en" aria-label="Ver diseño (inglés) — CoreRise Fitness">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: CoreRise Fitness</span></summary>
+            <p class="bg-card-features">Entrenamiento de fuerza · Clases grupales · Entrenamiento personal · Programas para miembros</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=CoreRise+Fitness&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="25">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="sports" data-features="" data-tier="premium" data-name="Forge Athletics Club">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Forge Athletics Club</span></div>
+          <h3>Forge Athletics Club</h3>
+          <p class="bg-category">Gimnasio / Centro Fitness</p>
+          <a class="bg-action" href="/fitness-premium/" hreflang="en" aria-label="Ver diseño (inglés) — Forge Athletics Club">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Forge Athletics Club</span></summary>
+            <p class="bg-card-features">Entrenamiento deportivo · Coaching atlético · Programas de recuperación · Apoyo nutricional</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Forge+Athletics+Club&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="26">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="food" data-features="ordering" data-tier="starter" data-name="Ember Cup Coffee">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Ember Cup Coffee</span></div>
+          <h3>Ember Cup Coffee</h3>
+          <p class="bg-category">Cafetería</p>
+          <a class="bg-action" href="/coffee-shop-starter/" hreflang="en" aria-label="Ver diseño (inglés) — Ember Cup Coffee">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Ember Cup Coffee</span></summary>
+            <p class="bg-card-features">Barra de espresso · Repostería fresca · Pedidos móviles · Catering</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=Ember+Cup+Coffee&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="27">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="food" data-features="menu" data-tier="premium" data-name="Juniper &amp; Roast">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Juniper &amp; Roast</span></div>
+          <h3>Juniper &amp; Roast</h3>
+          <p class="bg-category">Cafetería</p>
+          <a class="bg-action" href="/coffee-shop-premium/" hreflang="en" aria-label="Ver diseño (inglés) — Juniper &amp; Roast">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Juniper &amp; Roast</span></summary>
+            <p class="bg-card-features">Café de especialidad · Tostado artesanal · Menú de temporada · Eventos comunitarios</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=Juniper+%26+Roast&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="28">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="auto" data-features="" data-tier="starter" data-name="Bayline Auto Care">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>Bayline Auto Care</span></div>
+          <h3>Bayline Auto Care</h3>
+          <p class="bg-category">Taller de Reparación</p>
+          <a class="bg-action" href="/auto-repair-starter/" hreflang="en" aria-label="Ver diseño (inglés) — Bayline Auto Care">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: Bayline Auto Care</span></summary>
+            <p class="bg-card-features">Diagnóstico · Servicio de frenos · Cambios de aceite · Mantenimiento programado</p><p>$250</p>
+            <a class="bg-quote" href="/es/contact?template=Bayline+Auto+Care&amp;package=starter">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="29">Vista con mi negocio</button>
+          </details>
+        </article>
+        <article class="bg-card" data-group="auto" data-features="" data-tier="premium" data-name="TorqueWorks Garage">
+          <div class="bg-image"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt=""><span class="bg-image-fallback" hidden>TorqueWorks Garage</span></div>
+          <h3>TorqueWorks Garage</h3>
+          <p class="bg-category">Taller de Reparación</p>
+          <a class="bg-action" href="/auto-repair-premium/" hreflang="en" aria-label="Ver diseño (inglés) — TorqueWorks Garage">Ver diseño (inglés) <span aria-hidden="true">↗</span></a>
+          <details class="bg-details"><summary>Detalles<span class="bg-sr">: TorqueWorks Garage</span></summary>
+            <p class="bg-card-features">Servicio de rendimiento · Reparación de motor · Mantenimiento de flotas · Inspecciones digitales</p><p>$850</p>
+            <a class="bg-quote" href="/es/contact?template=TorqueWorks+Garage&amp;package=premium">Solicitar cotización para este diseño</a><button type="button" class="bt-preview-action" data-preview-index="30">Vista con mi negocio</button>
+          </details>
+        </article>
+        </div>
+        <div class="bg-empty" hidden><p>No hay diseños que coincidan. Prueba otra búsqueda o borra los filtros.</p><button id="bg-reset" type="button" class="bg-action">Borrar filtros</button></div>
+      </div>
+      <div class="bg-next" data-preview-placement>
+        <a href="/es/contact">¿Necesitas un diseño a medida?</a>
+        <a href="/es/prices#package-comparison">Comparar paquetes</a>
+        <a href="/es/booking">Reserva una llamada gratis</a>
+      </div>
+      <p class="cancellation-policy-note" style="max-width:75ch;margin:20px auto;padding:0 20px;line-height:1.6">Antes de pagar, revisa los <a href="/es/service-terms" style="text-decoration:underline">Términos del Servicio</a>, tu acuerdo del proyecto y nuestra <a href="/es/cancellation-policy" style="text-decoration:underline">Política de Cancelación y Reembolso</a>.</p>
     </div>
-   </section>
-   <section class="templates-content">
-    <div class="templates-wrap">
-     <div class="template-heading">
-      <p class="templates-eyebrow">
-       Explora las plantillas
-      </p>
-      <h2>
-       Elige el estilo de tu sitio web
-      </h2>
-     </div>
-     <div class="template-filters" role="group" aria-label="Filtrar plantillas">
-      <button class="template-filter active" data-filter="all" type="button">
-       Todas las plantillas
-      </button>
-      <button class="template-filter" data-filter="food" type="button">
-       Restaurante
-      </button>
-      <button class="template-filter" data-filter="beauty" type="button">
-       Belleza
-      </button>
-      <button class="template-filter" data-filter="service" type="button">
-       Negocios de servicios
-      </button>
-      <button class="template-filter" data-filter="fashion" type="button">Moda</button>
-<button class="template-filter" data-filter="professional" type="button">
-       Profesional
-      </button>
-      <button class="template-filter" data-filter="tech" type="button">
-       Tecnolog&iacute;a
-      </button>
-<button class="template-filter" data-filter="events" type="button">Eventos y clubes</button>
-<button class="template-filter" data-filter="nonprofit" type="button">Organizaciones sin fines de lucro</button>
-        </div>
-     <div class="template-grid">
-<article class="template-card" data-category="service" id="scottie-bail-bonds-template">
- <span class="template-badge">Proyecto de cliente</span>
- <div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="/images/scottie-bonding-home.webp" alt="Vista del sitio de Scottie Bonding Agency" width="1348" height="926" loading="lazy"></div>
- <div class="template-card-body"><p class="template-category">Fianzas / Servicios profesionales</p><h2>Scottie Bonding Agency</h2>
- <ul><li>10 páginas web</li><li>Atención las 24 horas</li><li>Servicio en el condado de Pinellas</li><li>Formularios de solicitud para imprimir</li></ul>
- <p>Proyecto de diseño web para una agencia de fianzas en el condado de Pinellas.</p>
-
- <div class="template-actions"><a class="template-demo" href="/es/project-stories#scottie-bonding-agency">Ver caso de estudio</a><a class="template-select" data-package="business" data-template="Scottie Bonding Agency" href="/es/contact?template=Scottie%20Bonding%20Agency&amp;package=business">Solicitar un sitio similar</a></div>
- </div>
-</article>
-
-<article class="template-card" data-category="events" id="nightshift-template">
-  <span class="template-badge">Nuevo demo</span>
-  <div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="/images/nightshift-motor-club-preview.webp" alt="Nightshift Motor Club — plantilla de encuentros de autos" width="960" height="640" loading="lazy"></div>
-  <div class="template-card-body"><p class="template-category">Encuentros de autos / Club automotriz</p><h2>Nightshift Motor Club</h2>
-    <ul><li>Calendario de encuentros</li><li>Galería de autos</li><li>Vista previa de confirmación</li><li>Normas de la comunidad</li></ul>
-    <p>Diseño para clubes y eventos de autos. Demo en inglés; integración de inscripciones disponible por separado.</p>
-    <p class="template-price"><span>Diseño personalizable</span><strong>Solicitar cotización</strong></p>
-    <div class="template-actions"><a class="template-demo" href="/nightshift-car-meet/" target="_blank" rel="noopener">Ver demo (inglés)</a><a class="template-select" data-template="Nightshift Motor Club" href="/es/contact?template=Nightshift%20Motor%20Club">Elegir diseño</a></div>
-  </div>
-</article>
-
-<article class="template-card" data-category="nonprofit" id="cedar-grove-church-template">
-  <div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="/images/cedar-grove-church-preview.webp" alt="Página de inicio de Cedar Grove Baptist Church" width="960" height="504" loading="lazy"></div>
-  <div class="template-card-body">
-    <p class="template-category">Iglesia / Comunidad de fe</p><h2>Cedar Grove Baptist Church</h2>
-    <p>Ocho páginas con video de bienvenida, ministerios, mensajes y un planificador de visitas. Demo en inglés.</p>
-    <p class="template-price"><span>Diseño personalizable</span><strong>Solicitar cotización</strong></p>
-    <div class="template-actions"><a class="template-demo" href="/cedar-grove-church/" hreflang="en" target="_blank" rel="noopener">Ver demo (inglés)</a><a class="template-select" data-template="Cedar Grove Baptist Church" href="/es/contact?template=Cedar%20Grove%20Baptist%20Church">Elegir diseño</a></div>
-  </div>
-</article>
-
-<article class="template-card" data-category="nonprofit" id="together-forward-template"><span class="template-badge">Nueva</span><div class="template-preview"><img src="/together-forward/logo.svg" alt="Together Forward — Organizaciones sin fines de lucro" width="600" height="260" loading="lazy" style="object-fit:contain;background:#173f35"></div><div class="template-card-body"><p class="template-category">Organizaciones sin fines de lucro</p><h2>Together Forward</h2><ul><li>Misión y programas</li><li>Vista previa de donaciones</li><li>Voluntariado y eventos</li><li>Impacto y transparencia</li></ul><p>Diseño adaptable para fundaciones y causas comunitarias. Integración de donaciones disponible por separado.</p><div class="template-actions"><a class="template-demo" href="/es/together-forward/" target="_blank" rel="noopener">Ver demo</a><a class="template-select" data-template="Together Forward" href="/es/contact?template=Together%20Forward">Elegir diseño</a></div></div></article>
-
-<article class="template-card" data-category="fashion" id="afterhours-template"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img decoding="async" width="1536" height="1024" src="/afterhours/campaign.png" alt="AFTERHOURS streetwear campaign" loading="lazy" class="industry-project-photo"></div><div class="template-card-body"><p class="template-category">Marca de Ropa / Streetwear</p><h2>AFTERHOURS</h2><ul><li>Diseño adaptable a móviles</li><li>Vista previa de la colección</li><li>Detalles de productos</li><li>Historia de la marca</li></ul><p>Escaparate de colección. Configuración de pagos disponible por separado.</p><p class="template-price"><span>Diseño Personalizable</span><strong>Cotización</strong></p><div class="template-actions"><a class="template-demo" href="/afterhours/" target="_blank" rel="noopener">Ver demo</a><a class="template-select" data-template="AFTERHOURS" href="/es/contact?template=AFTERHOURS">Elegir diseño</a></div></div></article>
-
-      <article class="template-card" data-category="professional"><span class="template-badge">Nueva Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Vista previa del sitio deportivo Titan Athletics" loading="lazy"><div class="industry-logo-overlay" style="color:#e8ad32;font-weight:900;font-size:1.3rem;letter-spacing:.08em;text-align:center">TITAN ATHLETICS</div></div><div class="template-card-body"><p class="template-category">Deportes Escolares</p><h2>Titan Athletics</h2><ul><li>Resultados y horarios</li><li>Plantillas y perfiles de jugadores</li><li>Clasificaciones y récords</li><li>Noticias y apoyo deportivo</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/titan-athletics/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Titan Athletics" href="/es/contact?template=Titan+Athletics&amp;package=premium">Elegir diseño</a></div></div></article>
-      <article class="template-card" data-category="food">
-       <span class="template-badge">
-        Popular
-       </span>
-       <div class="template-preview">
-        <img decoding="async" width="1536" height="1024" alt="Vista previa del sitio web del restaurante Ember Sage" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/ember-sage-kitchen-preview.webp"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Restaurante
-        </p>
-        <h2>
-         Ember Sage
-        </h2>
-        <ul>
-         <li>
-          Men&uacute; en l&iacute;nea
-         </li>
-         <li>
-          Formulario de reservaci&oacute;n
-         </li>
-         <li>
-          Galer&iacute;a
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla de Negocio
-         </span>
-         <strong>
-          $500
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/ember-sage-kitchen/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=Ember+Sage&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="beauty">
-       <span class="template-badge">
-        Popular
-       </span>
-       <div class="template-preview">
-        <img decoding="async" width="1254" height="1254" alt="Vista previa del sitio web de barber&iacute;a The Blend Lab" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/g3-blend-lab-logo.webp"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Barber&iacute;a
-        </p>
-        <h2>
-         The Blend Lab
-        </h2>
-        <ul>
-         <li>
-          Presentaci&oacute;n de servicios
-         </li>
-         <li>
-          Sistema de reservas
-         </li>
-         <li>
-          Galer&iacute;a
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla de Negocio
-         </span>
-         <strong>
-          $500
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/blend-lab/es/?from=templates">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=G3+Blend+Lab&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="beauty">
-       <span class="template-badge">
-        Nuevo
-       </span>
-       <div class="template-preview">
-        <img alt="Vista previa del sitio web del sal&oacute;n de u&ntilde;as Blush Bloom" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/blush-bloom-logo.svg"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Sal&oacute;n de u&ntilde;as
-        </p>
-        <h2>
-         Blush Bloom
-        </h2>
-        <ul>
-         <li>
-          Servicios y precios
-         </li>
-         <li>
-          Galer&iacute;a
-         </li>
-         <li>
-          Reservas en l&iacute;nea
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla de Negocio
-         </span>
-         <strong>
-          $500
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/blush-bloom/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=Blush+Bloom&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="beauty">
-       <span class="template-badge">Nuevo</span>
-       <div class="template-preview"><img alt="Vista previa de Velvet Strand, salón de peluquería" loading="lazy" width="900" height="1200" src="/velvet-strand/salon-look.webp"></div>
-       <div class="template-card-body">
-        <p class="template-category">Salón de peluquería</p>
-        <h2>Velvet Strand</h2>
-        <ul><li>Servicios y precios</li><li>Vista previa de reservas</li><li>Diseño responsivo</li></ul>
-        <p class="template-price"><span>Plantilla de Negocio</span><strong>$500</strong><small>precio inicial</small></p>
-        <div class="template-actions">
-         <a class="template-demo" href="/velvet-strand" rel="noopener" target="_blank">Ver demo (inglés)</a>
-         <a class="template-select" href="/es/contact?template=Velvet%20Strand&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="beauty">
-       <span class="template-badge">
-        Nuevo
-       </span>
-       <div class="template-preview">
-        <img decoding="async" width="1024" height="1536" alt="Vista previa del sitio web de depilaci&oacute;n y pesta&ntilde;as Rainforest Glow" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/rainforest-glow-preview.webp"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Estudio de depilaci&oacute;n
-        </p>
-        <h2>
-         Rainforest Glow
-        </h2>
-        <ul>
-         <li>
-          Servicios de depilaci&oacute;n y pesta&ntilde;as
-         </li>
-         <li>
-          Reservas en l&iacute;nea
-         </li>
-         <li>
-          Galer&iacute;a
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla de Negocio
-         </span>
-         <strong>
-          $500
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/rainforest-glow/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=Rainforest+Glow&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="tech">
-       <span class="template-badge">
-        Premium
-       </span>
-       <div class="template-preview">
-        <img decoding="async" width="1600" height="800" alt="Vista previa de la plataforma social ConnectSphere" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/connectsphere.webp"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Tecnolog&iacute;a y redes sociales
-        </p>
-        <h2>
-         ConnectSphere
-        </h2>
-        <ul>
-         <li>
-          Perfiles de usuario
-         </li>
-         <li>
-          Sistema de mensajer&iacute;a
-         </li>
-         <li>
-          Notificaciones
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla Premium
-         </span>
-         <strong>
-          $850
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/connectsphere/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=ConnectSphere&amp;package=premium">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="service">
-       <div class="template-preview">
-        <img decoding="async" width="1024" height="737" alt="Vista previa del sitio web Velocity Drive Rentals" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/velocity-drive-rentals.jpg"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Alquiler de autos
-        </p>
-        <h2>
-         Velocity Drive Rentals
-        </h2>
-        <ul>
-         <li>
-          Listado de veh&iacute;culos
-         </li>
-         <li>
-          Sistema de reservas
-         </li>
-         <li>
-          Planes de precios
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla Premium
-         </span>
-         <strong>
-          $850
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/velocity-drive-rentals/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=Velocity+Drive+Rentals&amp;package=premium">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="professional">
-       <span class="template-badge">
-        Nuevo
-       </span>
-       <div class="template-preview">
-        <img decoding="async" width="1200" height="720" alt="Vista previa del sitio web de env&iacute;os y log&iacute;stica FleetFlow" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/fleetflow-preview-v2.png"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Env&iacute;os y log&iacute;stica
-        </p>
-        <h2>
-         FleetFlow
-        </h2>
-        <ul>
-         <li>
-          Presentaci&oacute;n de servicios
-         </li>
-         <li>
-          Solicitar una cotizaci&oacute;n
-         </li>
-         <li>
-          Secci&oacute;n de rastreo
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla de Negocio
-         </span>
-         <strong>
-          $500
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/fleetflow/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=FleetFlow&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="professional">
-       <div class="template-preview">
-        <img decoding="async" width="1024" height="1536" alt="Vista previa del sitio web del autor Kade Mercer" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/book1.png"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Autor / Escritor
-        </p>
-        <h2>
-         Kade Mercer
-        </h2>
-        <ul>
-         <li>
-          Presentaci&oacute;n de libros
-         </li>
-         <li>
-          Biograf&iacute;a del autor
-         </li>
-         <li>
-          Blog / noticias
-         </li>
-         <li>
-          Dise&ntilde;o responsivo
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla Inicial
-         </span>
-         <strong>
-          $250
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/kade-mercer/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=Kade+Mercer&amp;package=starter">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="service">
-       <span class="template-badge">
-        Nuevo
-       </span>
-       <div class="template-preview">
-        <img decoding="async" width="1536" height="1024" alt="Vista previa del sitio web Gulf Coast Pro Wash" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/gulf-coast-pro-wash-preview.webp"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Lavado a presi&oacute;n
-        </p>
-        <h2>
-         Gulf Coast Pro Wash
-        </h2>
-        <ul>
-         <li>
-          Servicios residenciales y comerciales
-         </li>
-         <li>
-          Solicitud de cotizaci&oacute;n
-         </li>
-         <li>
-          Galer&iacute;a de proyectos
-         </li>
-         <li>
-          Portal del cliente
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla Premium
-         </span>
-         <strong>
-          $850
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/gulf-coast-pro-wash/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=Gulf+Coast+Pro+Wash&amp;package=premium">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-      <article class="template-card" data-category="service">
-       <span class="template-badge">
-        Nuevo
-       </span>
-       <div class="template-preview">
-        <img alt="Vista previa del sitio web EverGreen Lawn Care" loading="lazy" onerror="this.onerror=null;this.src='/images/logo-dark.jpg';" src="/images/evergreen-lawn-care-preview.svg"/>
-       </div>
-       <div class="template-card-body">
-        <p class="template-category">
-         Cuidado de c&eacute;sped
-        </p>
-        <h2>
-         EverGreen Lawn Care
-        </h2>
-        <ul>
-         <li>
-          Servicios y paquetes
-         </li>
-         <li>
-          Precios iniciales
-         </li>
-         <li>
-          Solicitudes de cotizaci&oacute;n
-         </li>
-         <li>
-          Portafolio de proyectos
-         </li>
-        </ul>
-        <p class="template-price">
-         <span>
-          Plantilla de Negocio
-         </span>
-         <strong>
-          $500
-         </strong>
-         <small>
-          precio inicial
-         </small>
-        </p>
-        <div class="template-actions">
-         <a class="template-demo" href="/evergreen-lawn-care/" rel="noopener" target="_blank">Ver demo</a>
-         <a class="template-select" href="/es/contact?template=EverGreen+Lawn+Care&amp;package=business">Elegir diseño</a>
-        </div>
-       </div>
-      </article>
-     <article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1200&q=82" alt="Summit Roofing Co. project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/summit-roofing.svg" alt="Summit Roofing Co. logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Empresa de Techado</p><h2>Summit Roofing Co.</h2><ul><li>Reparación de techos</li><li>Reemplazo de techos</li><li>Daños por tormentas</li><li>Inspecciones gratis</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/roofing-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="Summit Roofing Co." href="/es/contact?template=Summit+Roofing+Co.&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=82" alt="IronPeak Roofing project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/ironpeak-roofing.svg" alt="IronPeak Roofing logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Empresa de Techado</p><h2>IronPeak Roofing</h2><ul><li>Techos metálicos</li><li>Sistemas premium</li><li>Techos comerciales</li><li>Impermeabilización</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/roofing-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="IronPeak Roofing" href="/es/contact?template=IronPeak+Roofing&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=82" alt="Coastal Air Comfort project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/coastal-air-comfort.svg" alt="Coastal Air Comfort logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Empresa de HVAC</p><h2>Coastal Air Comfort</h2><ul><li>Reparación de aire</li><li>Servicio de calefacción</li><li>Instalación de sistemas</li><li>Calidad de aire interior</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/hvac-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="Coastal Air Comfort" href="/es/contact?template=Coastal+Air+Comfort&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=82" alt="Precision Climate project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/precision-climate.svg" alt="Precision Climate logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Empresa de HVAC</p><h2>Precision Climate</h2><ul><li>Termostatos inteligentes</li><li>HVAC comercial</li><li>Sistemas multizona</li><li>Mantenimiento preventivo</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/hvac-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Precision Climate" href="/es/contact?template=Precision+Climate&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="professional"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=82" alt="Harbor Health Clinic project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/harbor-health-clinic.svg" alt="Harbor Health Clinic logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Consultorio Médico</p><h2>Harbor Health Clinic</h2><ul><li>Atención primaria</li><li>Exámenes de bienestar</li><li>Visitas el mismo día</li><li>Recursos para pacientes</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/medical-office-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="Harbor Health Clinic" href="/es/contact?template=Harbor+Health+Clinic&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="professional"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=82" alt="Everwell Medical project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/everwell-medical.svg" alt="Everwell Medical logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Consultorio Médico</p><h2>Everwell Medical</h2><ul><li>Medicina preventiva</li><li>Atención especializada</li><li>Telesalud</li><li>Portal del paciente</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/medical-office-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Everwell Medical" href="/es/contact?template=Everwell+Medical&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="professional"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=82" alt="BrightBay Dental project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/brightbay-dental.svg" alt="BrightBay Dental logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Consultorio Dental</p><h2>BrightBay Dental</h2><ul><li>Exámenes dentales</li><li>Limpiezas</li><li>Odontología de emergencia</li><li>Atención familiar</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/dentist-office-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="BrightBay Dental" href="/es/contact?template=BrightBay+Dental&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="professional"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=82" alt="Pearl & Pine Dentistry project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/pearl-pine-dentistry.svg" alt="Pearl & Pine Dentistry logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Consultorio Dental</p><h2>Pearl & Pine Dentistry</h2><ul><li>Odontología cosmética</li><li>Implantes</li><li>Invisalign</li><li>Diseño de sonrisa</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/dentist-office-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Pearl & Pine Dentistry" href="/es/contact?template=Pearl+%26+Pine+Dentistry&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=82" alt="StoneLine Construction project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/stoneline-construction.svg" alt="StoneLine Construction logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Empresa de Construcción</p><h2>StoneLine Construction</h2><ul><li>Construcción nueva</li><li>Renovaciones</li><li>Proyectos comerciales</li><li>Planificación</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/construction-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="StoneLine Construction" href="/es/contact?template=StoneLine+Construction&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=82" alt="Forge & Frame Builders project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/forge-frame-builders.svg" alt="Forge & Frame Builders logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Empresa de Construcción</p><h2>Forge & Frame Builders</h2><ul><li>Casas personalizadas</li><li>Renovaciones de lujo</li><li>Diseño y construcción</li><li>Gestión de proyectos</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/construction-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Forge & Frame Builders" href="/es/contact?template=Forge+%26+Frame+Builders&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=82" alt="CoreRise Fitness project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/corerise-fitness.svg" alt="CoreRise Fitness logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Gimnasio / Centro Fitness</p><h2>CoreRise Fitness</h2><ul><li>Entrenamiento de fuerza</li><li>Clases grupales</li><li>Entrenamiento personal</li><li>Programas para miembros</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/fitness-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="CoreRise Fitness" href="/es/contact?template=CoreRise+Fitness&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=82" alt="Forge Athletics Club project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/forge-athletics-club.svg" alt="Forge Athletics Club logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Gimnasio / Centro Fitness</p><h2>Forge Athletics Club</h2><ul><li>Entrenamiento deportivo</li><li>Coaching atlético</li><li>Programas de recuperación</li><li>Apoyo nutricional</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/fitness-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Forge Athletics Club" href="/es/contact?template=Forge+Athletics+Club&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="food"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=82" alt="Ember Cup Coffee project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/ember-cup-coffee.svg" alt="Ember Cup Coffee logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Cafetería</p><h2>Ember Cup Coffee</h2><ul><li>Barra de espresso</li><li>Repostería fresca</li><li>Pedidos móviles</li><li>Catering</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/coffee-shop-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="Ember Cup Coffee" href="/es/contact?template=Ember+Cup+Coffee&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="food"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=82" alt="Juniper & Roast project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/juniper-roast.svg" alt="Juniper & Roast logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Cafetería</p><h2>Juniper & Roast</h2><ul><li>Café de especialidad</li><li>Tostado artesanal</li><li>Menú de temporada</li><li>Eventos comunitarios</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/coffee-shop-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="Juniper & Roast" href="/es/contact?template=Juniper+%26+Roast&amp;package=premium">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&q=82" alt="Bayline Auto Care project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/bayline-auto-care.svg" alt="Bayline Auto Care logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Taller de Reparación</p><h2>Bayline Auto Care</h2><ul><li>Diagnóstico</li><li>Servicio de frenos</li><li>Cambios de aceite</li><li>Mantenimiento programado</li></ul><p class="template-price"><span>Plantilla Inicial</span><strong>$250</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/auto-repair-starter/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="starter" data-template="Bayline Auto Care" href="/es/contact?template=Bayline+Auto+Care&amp;package=starter">Elegir diseño</a></div></div></article><article class="template-card" data-category="service"><span class="template-badge">Nuevo Demo</span><div class="template-preview industry-photo-preview"><img class="industry-project-photo" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=82" alt="TorqueWorks Garage project example" loading="lazy"><div class="industry-logo-overlay"><img src="/images/industry-logos/torqueworks-garage.svg" alt="TorqueWorks Garage logo" loading="lazy"></div></div><div class="template-card-body"><p class="template-category">Taller de Reparación</p><h2>TorqueWorks Garage</h2><ul><li>Servicio de rendimiento</li><li>Reparación de motor</li><li>Mantenimiento de flotas</li><li>Inspecciones digitales</li></ul><p class="template-price"><span>Plantilla Premium</span><strong>$850</strong><small>precio inicial</small></p><div class="template-actions"><a class="template-demo" href="/auto-repair-premium/" rel="noopener" target="_blank">Ver demo</a><a class="template-select" data-package="premium" data-template="TorqueWorks Garage" href="/es/contact?template=TorqueWorks+Garage&amp;package=premium">Elegir diseño</a></div></div></article></div>
-     <div class="template-actions"><a class="template-select" href="/es/prices#package-comparison">Comparar paquetes y formas de pago</a><a class="template-demo" href="/es/contact">Solicitar un diseño personalizado</a></div>
-    </div>
-   </section>
-   <section class="template-process">
-    <div class="templates-wrap">
-     <div class="template-heading">
-      <p class="templates-eyebrow">
-       C&oacute;mo funciona
-      </p>
-      <h2>
-       De la plantilla al lanzamiento
-      </h2>
-     </div>
-     <div class="process-grid">
-      <article class="process-step">
-       <strong>
-        1
-       </strong>
-       <h3>
-        Elige una plantilla
-       </h3>
-       <p>
-        Elige el dise&ntilde;o que mejor se adapte a tu negocio.
-       </p>
-      </article>
-      <article class="process-step">
-       <strong>
-        2
-       </strong>
-       <h3>
-        Env&iacute;a tus detalles
-       </h3>
-       <p>
-        Env&iacute;a tu logotipo, colores, servicios, fotos y contenido.
-       </p>
-      </article>
-      <article class="process-step">
-       <strong>
-        3
-       </strong>
-       <h3>
-        Revisa el sitio web
-       </h3>
-       <p>
-        Solicita cambios y aprueba el dise&ntilde;o final.
-       </p>
-      </article>
-      <article class="process-step">
-       <strong>
-        4
-       </strong>
-       <h3>
-        Lanza tu sitio
-       </h3>
-       <p>
-        Completa el pago y publica tu nuevo sitio web.
-       </p>
-      </article>
-     </div>
-    </div>
-   </section>
-  <p class="cancellation-policy-note" style="max-width:75ch;margin:20px auto;padding:0 20px;line-height:1.6">Antes de pagar, revisa los <a href="/es/service-terms" style="text-decoration:underline">Términos del Servicio</a>, tu acuerdo del proyecto y nuestra <a href="/es/cancellation-policy" style="text-decoration:underline">Política de Cancelación y Reembolso</a>.</p>
-</main>
+  </section>
+  </main>
   <footer class="home-footer">
   <div class="footer-grid">
     <div class="footer-brand-column">
@@ -876,13 +615,14 @@
   <div class="footer-bottom">© 2026 BAM’s Website Builder. Todos los derechos reservados.</div>
 </footer>
 
-  <script src="/js/templates.js?v=20261024-template-cleanup-1">
-  </script>
+
   <script defer="" src="/js/site-upgrades.js?v=8">
   </script>
  <!-- LiveChat -->
 <script src="/js/livechat.js?v=20261013-growth-2"></script>
 <noscript><a href="https://www.livechat.com/chat-with/19864799/" rel="nofollow">Chatea con nosotros</a>, con tecnología de <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
-<script type="module" src="/js/template-preview.js?v=20261013-clickable-1"></script><script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script></body>
+<script type="module" src="/js/template-preview.js?v=20261211-gallery"></script><script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script>
+  <script defer src="/js/template-gallery.js?v=1"></script>
+</body>
 </html>
