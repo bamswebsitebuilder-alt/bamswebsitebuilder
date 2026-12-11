@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 test('hair salon demo is discoverable in both galleries and selectable on both quote forms', () => {
-  assert.match(read('templates.html'), /"Velvet Strand","Hair salon","beauty","business"[^\]]+"\/velvet-strand"/);
+  const card = read('templates.html').match(/<article class="bg-card"[^>]+data-name="Velvet Strand"[\s\S]*?<\/article>/)?.[0] || '';
+  assert.match(card, /data-group="beauty"[^>]*data-tier="business"/);
+  assert.match(card, /href="\/velvet-strand"/);
   assert.match(read('es/templates.html'), /href="\/es\/contact\?template=Velvet%20Strand&amp;package=business"/);
   for (const path of ['contact.html','es/contact.html']) assert.match(read(path), /<option value="Velvet Strand">Velvet Strand<\/option>/);
   assert.match(read('velvet-strand/index.html'), /href="\/contact\?template=Velvet%20Strand&amp;package=Business"/);
