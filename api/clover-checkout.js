@@ -1,4 +1,4 @@
-import {createHash, timingSafeEqual} from 'node:crypto';
+import {createHash} from 'node:crypto';
 import {cert, getApps, initializeApp} from 'firebase-admin/app';
 import {initializeFirestore} from 'firebase-admin/firestore';
 import {Firestore} from '@google-cloud/firestore';
@@ -8,7 +8,6 @@ import {send} from '../lib/paypal-sandbox.js';
 
 const firebaseProject = 'bam-client-portal';
 let federatedStore;
-let federatedAuth;
 
 function paymentStore() {
   const provider = process.env.CLOVER_FIRESTORE_WIF_PROVIDER;
@@ -27,8 +26,8 @@ function paymentStore() {
         service_account_impersonation_url: 'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/' + serviceAccount + ':generateAccessToken',
         subject_token_supplier: {getSubjectToken: () => getVercelOidcToken()}
       }, {scopes: ['https://www.googleapis.com/auth/datastore']});
-      federatedAuth = new GoogleAuth({authClient, projectId: firebaseProject});
-      federatedStore = new Firestore({projectId: firebaseProject, auth: federatedAuth, preferRest: true});
+      const auth = new GoogleAuth({authClient, projectId: firebaseProject});
+      federatedStore = new Firestore({projectId: firebaseProject, auth, preferRest: true});
     }
     return federatedStore;
   }
@@ -82,50 +81,7 @@ export function orderPrice(packageName, method, addons) {
   return {total, due: method === 'deposit' ? Math.ceil(total / 2) : total};
 }
 
-async function verifyProductionConnection(req, res) {
-  const expected = Buffer.from(process.env.CLOVER_RELEASE_CHECK_TOKEN || '');
-  const supplied = Buffer.from(req.headers.authorization || '');
-  res.setHeader('Cache-Control', 'no-store');
-  if (process.env.VERCEL_ENV !== 'production' || !expected.length ||
-      supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
-    return send(res, 404, {error: 'Not found.'});
-  }
-
-  let stage = 'federation';
-  try {
-    const db = paymentStore();
-    if (federatedAuth) await federatedAuth.getAccessToken();
-    stage = 'firestore';
-    const record = db.collection('cloverReleaseChecks').doc();
-    await record.create({checkedAt: new Date()});
-    await record.delete();
-    stage = 'clover';
-    const result = await fetch('https://scl.clover.com/v1/charges?limit=1', {
-      headers: {Authorization: 'Bearer ' + process.env.CLOVER_PRIVATE_TOKEN, 'User-Agent': 'BAMCheckout/1.0 (BAM Website Builder)'},
-      signal: AbortSignal.timeout(10000)
-    });
-    await result.body?.cancel();
-    return send(res, result.ok ? 200 : 503, {firestore: true, cloverStatus: result.status});
-  } catch (error) {
-    const description = [
-      error?.message, error?.details, error?.response?.data?.error_description,
-      error?.response?.data?.error?.message
-    ].filter(value => typeof value === 'string').join(' ');
-    const reason = [
-      ['service-account-impersonation', /iam\.serviceAccounts\.getAccessToken/i],
-      ['provider-condition', /attribute condition/i],
-      ['provider-audience', /audience/i],
-      ['provider-issuer', /issuer/i],
-      ['firestore-write-permission', /datastore\.entities\.(create|update|delete)/i]
-    ].find(([, pattern]) => pattern.test(description))?.[0];
-    return send(res, 503, {stage, code: error?.code ?? 'unavailable', reason});
-  }
-}
-
 export default async function handler(req, res) {
-  if (req.method === 'GET' && req.query?.releaseCheck === '1') {
-    return verifyProductionConnection(req, res);
-  }
   const mode = process.env.CLOVER_CHECKOUT_MODE;
   const sandbox = mode === 'sandbox';
   const publicToken = process.env.CLOVER_PUBLIC_TOKEN;
@@ -187,7 +143,8 @@ export default async function handler(req, res) {
       headers: {
         Authorization: 'Bearer ' + privateToken,
         'Content-Type': 'application/json',
-        'Idempotency-Key': id.slice(0, 32)
+        'Idempotency-Key': id.slice(0, 32),
+        'User-Agent': 'BAMCheckout/1.0 (BAM Website Builder)'
       },
       body: JSON.stringify({amount: price.due, currency: 'usd', source, capture: true, receipt_email: email}),
       signal: AbortSignal.timeout(12000)
