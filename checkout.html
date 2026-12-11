@@ -566,6 +566,7 @@ html[data-theme] body.bam-review-checkout .menu-overlay { display: none; }
     <button type="submit" class="ck-button">Pay by card</button>
   </form>
   <p id="ck-clover-status" class="ck-note" role="status"></p>
+  <p id="ck-card-unavailable" class="ck-note" hidden>Card payment is not available for this quote. Contact BAM before paying.</p>
 </div>
 <div id="ck-paypal-actions" hidden>
   <h3 class="ck-payment-verified" id="ck-payment-provider">Pay with PayPal</h3>
@@ -791,6 +792,7 @@ function update(){
  const termsAccepted=$('terms-acknowledged').checked;
  const ready=matching&&method==='monthly'&&termsAccepted;
  $('ck-card-heading').hidden=!embedded;
+ $('ck-card-unavailable').hidden=embedded||!(card||(matching&&method!=='monthly'));
  window.bamUpdateClover?.(embedded&&termsAccepted?{
   quoteId:card.quoteId,method:card.method,expectedAmount:card.due
  }:null);
@@ -830,7 +832,7 @@ function update(){
  for(const k of Object.keys(p)){
   $('ck-subscription-'+k).hidden=!ready||k!==key;
  }
- $('ck-pay-status').textContent=ready?'Confirm the amount and terms in PayPal before authorizing.':card&&!embedded?'Card payment is not available. Contact BAM before paying.':'';
+ $('ck-pay-status').textContent=ready?'Confirm the amount and terms in PayPal before authorizing.':'';
  if(ready)renderMonthly(key);
 }
 document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],input[name="ck-addon"]').forEach(el=>el.addEventListener('change',update));
