@@ -110,7 +110,7 @@ export default async function handler(req, res) {
     return send(res, 503, {error: 'Card checkout is unavailable. Try again from the BAM website.'});
   }
   // A hosted sandbox must never write payment attempts to the live portal database.
-  if (sandbox) {
+  if (sandbox || process.env.VERCEL_ENV !== 'production') {
     return send(res, 503, {error: 'This preview is not connected to isolated test payment storage.'});
   }
 
