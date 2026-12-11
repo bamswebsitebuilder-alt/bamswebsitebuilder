@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="/js/theme-init.js?v=20261028-1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price Your Website | BAM's Website Builder</title><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.bamswebsitebuilder.com/checkout"><link href="/images/icon-dark.jpg" rel="icon" type="image/jpeg"><link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4"><link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1"><link href="/css/animations.css?v=2" rel="stylesheet"/><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261110-skipfix-2"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1"><link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1"><link rel="stylesheet" href="/animations.css"><link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><style id="checkout-layout">
+<html lang="en"><head><script src="/js/theme-init.js?v=20261028-1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price Your Website | BAM's Website Builder</title><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.bamswebsitebuilder.com/checkout"><link href="/images/icon-dark.jpg" rel="icon" type="image/jpeg"><link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4"><link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1"><link href="/css/animations.css?v=2" rel="stylesheet"/><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261110-skipfix-2"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1"><link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1"><link rel="stylesheet" href="/animations.css"><link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap"><style id="checkout-layout">
 .checkout-surface {
   --ck-canvas: #101010;
   --ck-ink: #f5f5f5;
@@ -15,16 +15,16 @@
   color: var(--ck-ink);
 }
 html[data-theme="light"] .checkout-surface {
-  --ck-canvas: #f4f3f1;
-  --ck-ink: #181818;
-  --ck-muted: #505050;
+  --ck-canvas: #f7f5f0;
+  --ck-ink: #15151a;
+  --ck-muted: #5b5b66;
   --ck-panel: #fff;
-  --ck-control: #faf9f8;
-  --ck-border: #85817c;
-  --ck-selected: #f0efed;
-  --ck-action: #161616;
-  --ck-on-action: #fff;
-  --ck-action-hover: #303030;
+  --ck-control: #fff;
+  --ck-border: #8b806a;
+  --ck-selected: #fbf1d8;
+  --ck-action: #d4a637;
+  --ck-on-action: #15151a;
+  --ck-action-hover: #eac46a;
 }
 html[data-theme] body .checkout-surface > main#main-content.checkout-main {
   --gold: var(--ck-action);
@@ -481,6 +481,53 @@ html[data-theme] body.bam-review-checkout #menu-overlay.open {
   opacity: 1 !important;
   pointer-events: auto !important;
   z-index: 5999 !important;
+}
+
+/* Match the Get a Quote page's two-column layout and form styling. */
+html[data-theme] body.bam-review-checkout .checkout-surface > main#main-content.checkout-main {
+  width: min(1298px, 100%);
+  padding: clamp(24px, 5vw, 72px) clamp(14px, 4vw, 44px);
+  font: 400 1rem/1.6 "DM Sans", Arial, sans-serif;
+}
+.bam-review-checkout .ck-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(18px, 3vw, 36px);
+}
+html[data-theme] body.bam-review-checkout .checkout-main :is(h1, h2) {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+}
+.checkout-surface .ck-summary,
+.checkout-surface .ck-payment-panel {
+  border-radius: 24px;
+  padding: clamp(17px, 4vw, 38px);
+}
+.checkout-surface .ck-summary {
+  background: var(--ck-panel);
+  border-color: var(--ck-border);
+}
+html[data-theme="light"] .checkout-surface .ck-summary {
+  background: #15151a;
+  border-color: #15151a;
+}
+.checkout-surface .ck-payment-panel {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 6%);
+}
+.checkout-surface .ck-payment-panel h1 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+.checkout-surface :is(.ck-choice, .ck-method, .ck-button, .ck-clover-field) {
+  border-radius: 12px;
+}
+.ck-project-editor { padding-inline: 4px; }
+@media (max-width: 960px) {
+  .bam-review-checkout .ck-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "summary" "payment";
+    gap: 16px;
+  }
 }
 </style><link rel="stylesheet" href="/css/bam-design.css">
 </head><body class="bam-review-checkout"><a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
