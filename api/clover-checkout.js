@@ -100,8 +100,8 @@ async function verifyProductionConnection(req, res) {
     await record.create({checkedAt: new Date()});
     await record.delete();
     stage = 'clover';
-    const result = await fetch('https://scl.clover.com/v1/charges?created.gt=2099-01-01', {
-      headers: {Authorization: 'Bearer ' + process.env.CLOVER_PRIVATE_TOKEN},
+    const result = await fetch('https://scl.clover.com/v1/charges?limit=1', {
+      headers: {Authorization: 'Bearer ' + process.env.CLOVER_PRIVATE_TOKEN, 'User-Agent': 'BAMCheckout/1.0 (BAM Website Builder)'},
       signal: AbortSignal.timeout(10000)
     });
     await result.body?.cancel();
