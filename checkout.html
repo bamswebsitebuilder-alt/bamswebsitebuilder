@@ -529,6 +529,28 @@ html[data-theme="light"] .checkout-surface .ck-summary {
     gap: 16px;
   }
 }
+
+.bam-review-checkout .ck-layout { display: block; }
+.bam-review-checkout .checkout-main { max-width: 850px; }
+.ck-progress {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; padding: 0; margin: 0 0 24px; list-style: none;
+}
+.ck-progress li { padding: 8px 2px; border-bottom: 2px solid var(--border); color: var(--muted); font-size: .875rem; }
+.ck-progress [aria-current="step"] { border-color: currentColor; color: var(--text); font-weight: 750; }
+.ck-step-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px 8px; }
+.ck-step-actions .ck-button { min-height: 44px; }
+.ck-project-column > .ck-schedule { margin: 18px 0; }
+.checkout-surface .ck-summary h1 { color: var(--text) !important; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+.ck-slide-forward { animation: ck-slide-in .24s ease-out both; --ck-slide-offset: 18px; }
+.ck-slide-back { animation: ck-slide-in .24s ease-out both; --ck-slide-offset: -18px; }
+@keyframes ck-slide-in {
+  from { opacity: 0; transform: translateX(var(--ck-slide-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-slide-forward, .ck-slide-back { animation: none; }
+}
 </style><link rel="stylesheet" href="/css/bam-design.css">
 </head><body class="bam-review-checkout"><a class="site-skip-link" href="#main-content">Skip to main content</a><header class="site-header" id="site-header">
 <div class="header-container">
@@ -593,35 +615,12 @@ html[data-theme="light"] .checkout-surface .ck-summary {
   </div>
 </div>
 <main id="main-content" class="checkout-main">
+<ol class="ck-progress" aria-label="Checkout progress" hidden>
+  <li aria-current="step">Package &amp; add-ons</li><li>Review total</li><li>Payment</li>
+</ol>
 <div class="ck-layout">
-<div class="ck-project-column">
-<aside class="ck-summary" aria-labelledby="ck-summary-title">
-  <h2 id="ck-summary-title" tabindex="-1">Your website project</h2>
-  <div id="ck-price-summary">
-  <p class="ck-package-caption"><strong id="ck-summary-package">Business</strong> package</p>
-  <p class="ck-summary-meta" id="ck-summary-pages">Up to 6 pages</p>
-  <p class="ck-summary-meta" id="ck-summary-method" hidden>Pay in full</p>
-  <div class="ck-sum-divider"></div>
-  <div class="ck-sum-row"><span>Website package</span><strong id="ck-summary-total">$500.00</strong></div>
-  <div id="ck-estimate-addons" hidden aria-live="polite">
-    <div id="ck-project-extras" hidden>
-      <ul class="ck-estimate-lines" id="ck-project-line-items"></ul>
-    </div>
-    <div id="ck-recurring-extras" hidden>
-      <h3>Separate monthly services</h3>
-      <ul class="ck-estimate-lines" id="ck-recurring-line-items"></ul>
-      <div class="ck-sum-row"><span>Monthly services total</span><strong id="ck-recurring-total"></strong></div>
-    </div>
-  </div>
-  <div class="ck-sum-divider"></div>
-  <div class="ck-sum-row ck-project-total"><strong>Project total</strong><strong id="ck-project-total">$500.00</strong></div>
-  <div class="ck-cost" aria-live="polite" aria-atomic="true">
-    <div class="ck-total-label" id="ck-due-label">Estimated payment</div>
-    <div class="ck-total" id="ck-summary-due">$500.00</div>
-  </div>
-  <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
-  </div>
-</aside>
+<div class="ck-project-column" data-ck-panel="1">
+<h1 id="ck-build-title" tabindex="-1">Package &amp; add-ons</h1>
 <details class="ck-project-editor" id="ck-project-editor" open>
   <summary>Package and add-ons</summary>
 <section class="ck-panel" id="ck-selected-plan" aria-labelledby="ck-selected-plan-title" hidden>
@@ -660,11 +659,6 @@ html[data-theme="light"] .checkout-surface .ck-summary {
   <p class="ck-note">A full website rebuild uses a package, not an add-on. <a href="/prices#bam-existing-sites">See rebuild and refresh options</a>.</p>
 </section>
 </details>
-<a id="ck-contact-rebuild" class="ck-redesign-link" href="/contact?project=rebuild">Request a redesign quote</a>
-</div>
-<section class="ck-panel ck-payment-panel" aria-labelledby="ck-payment-title">
-  <h1 id="ck-payment-title">Review &amp; pay</h1>
-  <p id="ck-intro" class="ck-quote-intro" hidden></p>
 <section class="ck-schedule" id="ck-method-panel" aria-labelledby="ck-methods-title">
   <h2 id="ck-methods-title">Payment schedule</h2>
   <div class="ck-methods" role="radiogroup" aria-labelledby="ck-methods-title">
@@ -673,6 +667,44 @@ html[data-theme="light"] .checkout-surface .ck-summary {
     <label class="ck-method"><input name="ck-method" type="radio" value="monthly"><span><strong>Monthly</strong><small>PayPal after approval</small></span><span class="ck-method-price" data-method-price="monthly">$41.67/mo</span></label>
   </div>
 </section>
+<p id="ck-package-needed" role="alert" hidden>Choose a package to continue.</p>
+<div class="ck-step-actions"><button type="button" class="ck-button" data-ck-step="2">Review total</button></div>
+<a id="ck-contact-rebuild" class="ck-redesign-link" href="/contact?project=rebuild">Request a redesign quote</a>
+</div>
+<section data-ck-panel="2" aria-labelledby="ck-summary-title">
+<aside class="ck-summary" aria-labelledby="ck-summary-title">
+  <h1 id="ck-summary-title" tabindex="-1">Review your total</h1>
+  <div id="ck-price-summary">
+  <p class="ck-package-caption"><strong id="ck-summary-package">Business</strong> package</p>
+  <p class="ck-summary-meta" id="ck-summary-pages">Up to 6 pages</p>
+  <p class="ck-summary-meta" id="ck-summary-method" hidden>Pay in full</p>
+  <div class="ck-sum-divider"></div>
+  <div class="ck-sum-row"><span>Website package</span><strong id="ck-summary-total">$500.00</strong></div>
+  <div id="ck-estimate-addons" hidden aria-live="polite">
+    <div id="ck-project-extras" hidden>
+      <ul class="ck-estimate-lines" id="ck-project-line-items"></ul>
+    </div>
+    <div id="ck-recurring-extras" hidden>
+      <h3>Separate monthly services</h3>
+      <ul class="ck-estimate-lines" id="ck-recurring-line-items"></ul>
+      <div class="ck-sum-row"><span>Monthly services total</span><strong id="ck-recurring-total"></strong></div>
+    </div>
+  </div>
+  <div class="ck-sum-divider"></div>
+  <div class="ck-sum-row ck-project-total"><strong>Project total</strong><strong id="ck-project-total">$500.00</strong></div>
+  <div class="ck-cost" aria-live="polite" aria-atomic="true">
+    <div class="ck-total-label" id="ck-due-label">Estimated payment</div>
+    <div class="ck-total" id="ck-summary-due">$500.00</div>
+  </div>
+  <p class="ck-total-note" id="ck-summary-detail">One payment after quote approval.</p>
+  </div>
+</aside>
+<div class="ck-step-actions"><button type="button" class="ck-button ck-quote-secondary" data-ck-step="1">Back</button><button type="button" class="ck-button" data-ck-step="3">Continue to payment</button></div>
+</section>
+<section class="ck-panel ck-payment-panel" data-ck-panel="3" aria-labelledby="ck-payment-title">
+  <h1 id="ck-payment-title" tabindex="-1">Payment</h1>
+  <p id="ck-intro" class="ck-quote-intro" hidden></p>
+<div id="ck-quoted-schedule"></div>
 
   <p class="ck-next-step" id="ck-next-step" role="status">A verified account and an accepted quote are required before payment.</p>
   <a class="ck-button" id="checkout-quote-link" href="/contact?from=estimate&amp;package=business&amp;payment=full">Request this quote</a>
@@ -756,6 +788,7 @@ html[data-theme="light"] .checkout-surface .ck-summary {
   </div>
   <p class="ck-note" id="ck-pay-status" role="status"></p>
 </div>
+<div class="ck-step-actions"><button type="button" class="ck-button ck-quote-secondary" data-ck-step="2">Back</button></div>
 </section>
 </div>
 <nav class="ck-help" aria-label="Checkout help">
@@ -1026,7 +1059,7 @@ function update(){
   delete $('ck-project-editor').dataset.quoteMode;
   $('ck-project-editor').open = true;
  }
- document.querySelector('.ck-edit-link').hidden = !!customQuote;
+ document.querySelector('.ck-edit-link').hidden = quoteEntry || !!customQuote;
  $('ck-intro').hidden = !customQuote;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
  $('ck-verified-quote').hidden = canPay && !alreadyQuoted;
@@ -1058,9 +1091,54 @@ for(const [group,value] of [['ck-package',requestedPackage],['ck-method',request
  if(matching) matching.checked=true;
  else if(group==='ck-package'&&requestedMethod==='monthly') inputs.forEach(input=>{input.checked=false;});
 }
-document.querySelector('.ck-edit-link').addEventListener('click', () => {
- $('ck-project-editor').open = true;
-});
+const quoteEntry = preferences.has('quote');
+const panels = [...document.querySelectorAll('[data-ck-panel]')];
+const progress = document.querySelector('.ck-progress');
+const editPackage = document.querySelector('.ck-edit-link');
+let activeStep = 0;
+function showCheckoutStep(step, moveFocus = false) {
+ const direction = step < activeStep ? 'ck-slide-back' : 'ck-slide-forward';
+ for (const panel of panels) {
+  panel.hidden = Number(panel.dataset.ckPanel) !== step;
+  panel.classList.remove('ck-slide-forward', 'ck-slide-back');
+ }
+ [...progress.children].forEach((item, index) => {
+  if (index + 1 === step) item.setAttribute('aria-current', 'step');
+  else item.removeAttribute('aria-current');
+ });
+ const panel = panels[step - 1];
+ if (moveFocus) {
+  panel.classList.add(direction);
+  const heading = panel.querySelector('h1');
+  heading.focus({preventScroll: true});
+  heading.scrollIntoView({block: 'start'});
+ }
+ activeStep = step;
+}
+if (quoteEntry) {
+ $('ck-quoted-schedule').append($('ck-method-panel'));
+ panels[2].querySelector('.ck-step-actions').hidden = true;
+} else {
+ progress.hidden = false;
+ editPackage.addEventListener('click', event => {
+  event.preventDefault();
+  $('ck-project-editor').open = true;
+  showCheckoutStep(1, true);
+ });
+ document.querySelectorAll('[data-ck-step]').forEach(button => {
+  button.addEventListener('click', () => {
+   const step = Number(button.dataset.ckStep);
+   if (activeStep === 1 && !document.querySelector('input[name="ck-package"]:checked')) {
+    $('ck-package-needed').hidden = false;
+    document.querySelector('input[name="ck-package"]').focus();
+    return;
+   }
+   $('ck-package-needed').hidden = true;
+   showCheckoutStep(step, true);
+  });
+ });
+}
+showCheckoutStep(quoteEntry ? 3 : 1);
 $('ck-change-plan').addEventListener('click', () => { $('ck-project-editor').open = true; });
 const chosenAddons = new Set(preferences.getAll('addons[]'));
 document.querySelectorAll('input[name="ck-addon"]').forEach(input => {
