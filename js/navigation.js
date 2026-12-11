@@ -458,24 +458,22 @@
       const span = document.createElement('span'); span.textContent = label; a.append(span);
       group.append(a);
     };
+    // Put buyer-facing links first; keep resources one level down under About.
     if (resources) {
+      const heading = resources.querySelector('.mobile-nav-group-title');
+      if (heading) heading.textContent = es ? 'Nosotros' : 'About';
+      const about = nav.querySelector('a[data-page="about"]');
+      if (about) heading?.after(about);
+      else addLink(resources,'about',es?'/es/about':'/about',es?'Sobre BAM’s':'About BAM’s','about');
       resources.querySelectorAll('a[data-page="website-tips"],a[data-page="blog"],a[data-page="updates"],a[data-page="email-updates"],a[data-page="faq"],a[data-page="website-review"]').forEach(a=>a.remove());
       addLink(resources,'insights',es?'/es/insights':'/insights',es?'Consejos y blog':'Insights & Blog','blog');
       addLink(resources,'whats-new',es?'/es/whats-new':'/whats-new',es?'Novedades':"What's New",'services');
       addLink(resources,'help-center',es?'/es/help-center':'/help-center',es?'Centro de ayuda':'Help Center','about');
     }
-    nav.querySelectorAll('a[data-page="studio"],a[data-page="headless"],a[href="/studio"],a[href="/headless"]').forEach(a=>a.remove());
-    const developer = document.createElement('div');
-    developer.className = 'mobile-nav-group';
-    developer.setAttribute('aria-labelledby','mobile-group-developer');
-    const devHeading = document.createElement('p');
-    devHeading.className = 'mobile-nav-group-title';
-    devHeading.id = 'mobile-group-developer';
-    devHeading.textContent = es?'Herramientas para desarrolladores':'Developer Tools';
-    developer.append(devHeading);
-    addLink(developer,'studio','/studio','BAM’S Studio','templates');
-    addLink(developer,'headless','/headless','BAM’S Headless','templates');
-    nav.append(developer);
+    nav.querySelectorAll('[aria-labelledby="mobile-group-developer"],a[data-page="studio"],a[data-page="headless"],a[href="/studio"],a[href="/headless"]').forEach(a=>a.remove());
+    const directContact = nav.querySelector(':scope > a[data-page="contact"]');
+    const quoteAction = quote?.querySelector('a:not([data-page="booking"])');
+    if (directContact && quoteAction && directContact.href === quoteAction.href) directContact.remove();
     const pricingLinks = nav.querySelectorAll('a[data-page="prices"], a[data-page="subscriptions"], a[data-page="checkout"]');
     if (pricingLinks.length) {
       const group = document.createElement('div');
@@ -495,7 +493,6 @@
       '[aria-labelledby="mobile-group-pricing"]',
       '[aria-labelledby="mobile-group-work"]',
       '[aria-labelledby="mobile-group-resources"]',
-      '[aria-labelledby="mobile-group-developer"]',
       'a[data-page="contact"]',
       'a[data-page="login"]'
     ];
@@ -506,8 +503,7 @@
       'mobile-group-pricing': 'prices',
       'mobile-group-services': 'services',
       'mobile-group-work': 'portfolio',
-      'mobile-group-resources': 'blog',
-      'mobile-group-developer': 'templates'
+      'mobile-group-resources': 'about'
     };
     const desktopNav = document.querySelector('.desktop-navigation:has([data-menu-group="services"])');
     const desktopGroups = new Map();
@@ -535,7 +531,7 @@
         desktopGroup.className = 'nav-more';
         desktopGroup.dataset.menuGroup = key;
         const desktopSummary = document.createElement('summary');
-        desktopSummary.textContent = es && key === 'developer' ? 'Desarrollo' : label.textContent;
+        desktopSummary.textContent = label.textContent;
         const desktopLinks = document.createElement('div');
         desktopLinks.className = 'nav-more-links';
         desktopLinks.append(...Array.from(group.querySelectorAll(':scope > a'), desktopLink));
@@ -550,7 +546,7 @@
 
     if (desktopNav && desktopGroups.size) {
       const desktopItems = Array.from(nav.children, item => desktopGroups.get(item) ||
-        (item.matches('a') ? desktopLink(item) : null)).filter(Boolean);
+        (item.matches('a:not([data-page="home"])') ? desktopLink(item) : null)).filter(Boolean);
       const quoteLink = quote?.querySelector('a:not([data-page="booking"])');
       if (quoteLink) {
         const primaryAction = desktopLink(quoteLink);
