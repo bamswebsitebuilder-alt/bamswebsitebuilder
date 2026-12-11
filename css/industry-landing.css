@@ -1,0 +1,48 @@
+/* Buyer-facing industry pages. Isolated from checkout and client sites. */
+html body.bam-industry-page { padding-top:74px !important; }
+html body.bam-industry-page .site-header { position:fixed !important; inset:0 0 auto !important; width:100% !important; z-index:5000 !important; }
+html body.bam-industry-page .menu-toggle { position:relative; z-index:1; color:#f4f4f4 !important; border-color:#777 !important; }
+html[data-theme="light"] body.bam-industry-page .menu-toggle { color:#171717 !important; }
+html body.bam-industry-page .menu-toggle span { background-color:currentColor !important; }
+@media (max-width:1100px) { html body.bam-industry-page .menu-toggle { display:flex !important; } }
+
+.bam-industry {
+  --bi-surface:#111; --bi-card:#1b1b1b; --bi-ink:#f6f6f6; --bi-muted:#c7c7c7; --bi-border:#636363;
+  --bi-action:#f5f5f5; --bi-action-ink:#111;
+  box-sizing:border-box; width:min(100%,1240px); margin-inline:auto;
+  padding:clamp(40px,7vw,92px) clamp(18px,5vw,52px) clamp(42px,7vw,88px); color:var(--bi-ink);
+}
+html[data-theme="light"] .bam-industry {
+  --bi-surface:#fff; --bi-card:#f7f7f7; --bi-ink:#151515; --bi-muted:#484848; --bi-border:#858585;
+  --bi-action:#151515; --bi-action-ink:#fff;
+}
+.bam-industry * { box-sizing:border-box; }
+.bam-industry .bi-hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); align-items:center; gap:clamp(22px,5vw,72px); }
+.bam-industry :is(h1,h2,h3) { color:var(--bi-ink); margin:0; text-wrap:balance; }
+.bam-industry .bi-kicker { color:var(--bi-muted); font-size:.81rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; margin:0 0 14px; }
+html body.bam-industry-page .bam-industry h1 { font-size:clamp(2.2rem,4.2vw,3.55rem) !important; line-height:1.08; letter-spacing:-.045em; }
+.bam-industry h2 { font-size:clamp(1.5rem,3.4vw,2.25rem); line-height:1.2; }
+.bam-industry h3 { font-size:1.15rem; line-height:1.35; }
+.bam-industry .bi-lede, .bam-industry :is(.bi-grid,.bi-close,.bi-proof) p { color:var(--bi-muted); line-height:1.6; margin:12px 0 0; }
+.bam-industry .bi-lede { font-size:clamp(1rem,1.5vw,1.16rem); max-width:51ch; margin-top:20px; }
+.bam-industry .bi-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:23px; }
+.bam-industry a.bi-button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 16px;
+  border:1px solid var(--bi-border); border-radius:9px; text-decoration:none; font-weight:750; line-height:1.35; text-align:center;
+}
+.bam-industry a.bi-primary { background:var(--bi-action); border-color:var(--bi-action); color:var(--bi-action-ink) !important; }
+.bam-industry a.bi-secondary { background:transparent; color:var(--bi-ink) !important; }
+.bam-industry a.bi-button:hover { text-decoration:underline; text-underline-offset:3px; }
+.bam-industry a.bi-button:focus-visible { outline:3px solid var(--bi-ink); outline-offset:3px; }
+.bam-industry .bi-proof { margin:0; min-width:0; overflow:hidden; border:1px solid var(--bi-border); background:var(--bi-card); border-radius:16px; }
+.bam-industry .bi-proof img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:center top; }
+.bam-industry .bi-proof figcaption { padding:16px 20px 19px; }
+.bam-industry .bi-proof strong { display:block; color:var(--bi-ink); margin-top:9px; font-size:1.15rem; }
+.bam-industry .bi-proof p { margin-top:5px; }
+.bam-industry .bi-badge { display:inline-block; border:1px solid var(--bi-border); border-radius:999px; color:var(--bi-ink); padding:4px 9px; font-size:.78rem; font-weight:700; }
+.bam-industry .bi-features, .bam-industry .bi-close { margin-top:clamp(38px,7vw,82px); }
+.bam-industry .bi-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:20px; }
+.bam-industry .bi-grid article { border:1px solid var(--bi-border); background:var(--bi-card); border-radius:14px; min-width:0; padding:20px; }
+.bam-industry .bi-close { padding:clamp(21px,4vw,40px); border:1px solid var(--bi-border); border-radius:16px; background:var(--bi-card); }
+@media (max-width:800px) { .bam-industry :is(.bi-hero,.bi-grid) { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:420px) { .bam-industry .bi-actions a { flex:1 1 100%; } }
