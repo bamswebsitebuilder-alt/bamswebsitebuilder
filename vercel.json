@@ -46,6 +46,10 @@
   ],
   "headers": [
     {
+      "source": "/checkout",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

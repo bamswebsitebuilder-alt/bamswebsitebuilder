@@ -1,30 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><script src="/js/theme-init.js?v=20261028-1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price Your Website | BAM's Website Builder</title><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.bamswebsitebuilder.com/checkout"><link href="/images/icon-dark.jpg" rel="icon" type="image/jpeg"><link rel="stylesheet" href="/css/style.css?v=20261120-hamburger-breakpoint-4"><link rel="stylesheet" href="/css/page-theme.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/site-upgrades.css?v=20261013-consistency-1"><link href="/css/animations.css?v=2" rel="stylesheet"/><link rel="stylesheet" href="/css/footer-fix.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/responsive-fixes.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/client-guide.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/accessibility.css?v=20261110-skipfix-2"><link rel="stylesheet" href="/css/public-polish.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/menu-organization.css?v=20261013-consistency-1"><link rel="stylesheet" href="/css/public-shell.css?v=20261031-footer-1"><link rel="stylesheet" href="/css/portal-brand.css?v=20261013-brand-4"><link rel="stylesheet" href="/css/light-theme.css?v=20261028-1"><link rel="stylesheet" href="/css/site-footer.css?v=20261109-sitewide-1"><link rel="stylesheet" href="/animations.css"><link rel="stylesheet" href="/css/growth-leads.css?v=20261120-1"><style id="checkout-layout">
-.checkout-main {
-  --gold: #fff;
-  --on-gold: #141414;
-  --text: #f7f7f7;
-  --muted: #c5c5c5;
-  --pane: #1a1a1a;
-  --surface: #242424;
-  --border: #737373;
-  --selected: #303030;
+.checkout-surface {
+  background: #f4f3f1;
+  color: #181818;
+}
+html[data-theme] .checkout-main {
+  --gold: #161616;
+  --on-gold: #fff;
+  --text: #181818;
+  --muted: #505050;
+  --pane: #fff;
+  --surface: #faf9f8;
+  --border: #d3d0cb;
+  --selected: #f0efed;
   box-sizing: border-box;
-  width: min(1180px, 100%);
-  padding: clamp(30px, 6vw, 72px) clamp(16px, 4vw, 44px) 80px;
+  color-scheme: light;
+  width: min(1260px, 100%);
+  padding: clamp(24px, 4vw, 50px) clamp(16px, 4vw, 40px) clamp(36px, 6vw, 76px);
   margin-inline: auto;
   color: var(--text);
 }
-html[data-theme="light"] .checkout-main {
-  --gold: #141414;
-  --on-gold: #fff;
-  --text: #141414;
-  --muted: #4b4b4b;
-  --pane: #fff;
-  --surface: #f7f7f7;
-  --border: #737373;
-  --selected: #e8e8e8;
-}
+.checkout-surface a:not(.ck-button) { color: #303030; }
+.checkout-surface .ck-top { align-items: center; }
+.checkout-surface .ck-top h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
+.checkout-surface .ck-panel, .checkout-surface .ck-summary { border-radius: 14px; }
+.checkout-surface .ck-summary .ck-cost { background: transparent; border: 0; padding: 6px 0 0; }
+.checkout-surface .ck-clover-email, .checkout-surface .ck-clover-field { border-color: var(--border); }
+.checkout-surface .ck-payment-panel #ck-clover-open,
+.checkout-surface .ck-payment-panel #ck-clover-form button { min-height: 52px; }
 .checkout-main [hidden] { display: none !important; }
 .checkout-main h1 {
   margin: 0 0 12px;
@@ -362,11 +365,11 @@ html[data-theme="light"] .checkout-main {
 
 
 <!-- MAIN CONTENT -->
-<main id="main-content" class="checkout-main">
+<div class="checkout-surface"><main id="main-content" class="checkout-main">
 <script type="application/json" id="bam-paypal-hosted-buttons">{"starter":{"deposit":{"provider":"clover","url":"https://link.clover.com/urlshortener/9cWZSS","expectedAmount":"125.00"},"full":{"url":"https://www.paypal.com/ncp/payment/MW3U5TAP5PZ82","expectedAmount":"250.00"},"monthly":{"planId":"P-2X4855030H9632908NJ47KRQ","expectedAmount":"20.83","expectedCycles":12,"verification":"not-confirmed-with-paypal"}},"business":{"deposit":{"hostedButtonId":"M453MYHXYUMUG","expectedAmount":"250.00"},"full":{"url":"https://www.paypal.com/ncp/payment/RBQ55HGCQXY2A","expectedAmount":"500.00"},"monthly":{"planId":"P-0A9124042N887170MNJ47NZQ","expectedAmount":"41.67","expectedCycles":12,"verification":"not-confirmed-with-paypal"}},"premium":{"deposit":{"hostedButtonId":"74N62C7J4EWWU","expectedAmount":"425.00"},"full":{"url":"https://www.paypal.com/ncp/payment/5QWFAUSHSB6SG","expectedAmount":"850.00"},"monthly":{"planId":"P-1DF06614NY927051XNJ47PDA","expectedAmount":"70.83","expectedCycles":12,"verification":"not-confirmed-with-paypal"}}}</script>
 <div class="ck-top">
   <div>
-    <h1 id="ck-page-title">Price Your Website</h1>
+    <h1 id="ck-page-title">Website checkout</h1>
     <p id="ck-intro">Choose a website package, add-ons, and a payment schedule to see your estimate.</p>
   </div>
   <a class="ck-top-link" href="/prices">Compare packages</a>
@@ -531,7 +534,7 @@ html[data-theme="light"] .checkout-main {
 <nav class="ck-help" aria-label="Checkout help">
   <a id="ck-contact-question" href="/contact">Ask a question before paying</a><a id="ck-contact-rebuild" href="/contact?project=rebuild">Request a redesign quote</a><a href="/booking">Book a free call</a>
 </nav>
-</main><footer class="home-footer">
+</main></div><footer class="home-footer">
   <div class="footer-grid">
     <div class="footer-brand-column">
       <a class="footer-brand" href="/" aria-label="BAM’s Website Builder"><strong>BAM’S</strong><span>WEBSITE BUILDER™</span></a>
@@ -759,7 +762,6 @@ function update(){
  const alreadyQuoted = customQuote || window.bamQuoteBase?.package === key || matching;
  $('checkout-quote-link').hidden = alreadyQuoted;
  $('ck-addons').hidden = alreadyQuoted;
- $('ck-page-title').textContent = alreadyQuoted ? 'Website checkout' : 'Price Your Website';
  $('ck-mobile-estimate').hidden = alreadyQuoted;
  renderEstimateAddons(alreadyQuoted ? [] : selectedAddons, total);
  $('ck-verified-quote').hidden=directStarter||(embedded&&!matching);
