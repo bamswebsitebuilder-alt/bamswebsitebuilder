@@ -464,18 +464,6 @@
       addLink(resources,'whats-new',es?'/es/whats-new':'/whats-new',es?'Novedades':"What's New",'services');
       addLink(resources,'help-center',es?'/es/help-center':'/help-center',es?'Centro de ayuda':'Help Center','about');
     }
-    nav.querySelectorAll('a[data-page="studio"],a[data-page="headless"],a[href="/studio"],a[href="/headless"]').forEach(a=>a.remove());
-    const developer = document.createElement('div');
-    developer.className = 'mobile-nav-group';
-    developer.setAttribute('aria-labelledby','mobile-group-developer');
-    const devHeading = document.createElement('p');
-    devHeading.className = 'mobile-nav-group-title';
-    devHeading.id = 'mobile-group-developer';
-    devHeading.textContent = es?'Herramientas para desarrolladores':'Developer Tools';
-    developer.append(devHeading);
-    addLink(developer,'studio','/studio','BAM’S Studio','templates');
-    addLink(developer,'headless','/headless','BAM’S Headless','templates');
-    nav.append(developer);
     const pricingLinks = nav.querySelectorAll('a[data-page="prices"], a[data-page="subscriptions"], a[data-page="checkout"]');
     if (pricingLinks.length) {
       const group = document.createElement('div');
@@ -495,7 +483,6 @@
       '[aria-labelledby="mobile-group-pricing"]',
       '[aria-labelledby="mobile-group-work"]',
       '[aria-labelledby="mobile-group-resources"]',
-      '[aria-labelledby="mobile-group-developer"]',
       'a[data-page="contact"]',
       'a[data-page="login"]'
     ];
@@ -506,8 +493,7 @@
       'mobile-group-pricing': 'prices',
       'mobile-group-services': 'services',
       'mobile-group-work': 'portfolio',
-      'mobile-group-resources': 'blog',
-      'mobile-group-developer': 'templates'
+      'mobile-group-resources': 'blog'
     };
     const desktopNav = document.querySelector('.desktop-navigation:has([data-menu-group="services"])');
     const desktopGroups = new Map();
@@ -535,7 +521,7 @@
         desktopGroup.className = 'nav-more';
         desktopGroup.dataset.menuGroup = key;
         const desktopSummary = document.createElement('summary');
-        desktopSummary.textContent = es && key === 'developer' ? 'Desarrollo' : label.textContent;
+        desktopSummary.textContent = label.textContent;
         const desktopLinks = document.createElement('div');
         desktopLinks.className = 'nav-more-links';
         desktopLinks.append(...Array.from(group.querySelectorAll(':scope > a'), desktopLink));
