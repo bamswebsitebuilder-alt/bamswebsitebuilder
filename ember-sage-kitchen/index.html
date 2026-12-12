@@ -15,14 +15,17 @@
   <link rel="icon" href="/images/template-icons/ember-sage-kitchen.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/images/template-icons/ember-sage-kitchen-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/images/template-icons/ember-sage-kitchen-touch.png" sizes="180x180">
+
+<link rel="stylesheet" href="/css/template-polish.css?v=20261212">
+<script src="/js/template-polish.js?v=20261212" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body data-template-polish="ember-sage-kitchen" data-template-brand="ember-sage-kitchen">
+  <a class="skip-link" href="#main-content" data-template-action>Skip to content</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="logo" href="#home">Ember <span>&amp;</span> Sage</a>
-      <nav aria-label="Main navigation" class="nav-links" id="navLinks"><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="mobile-booking" href="#reserve">Reserve a Table</a></nav>
-      <a class="nav-cta" href="#reserve">Reserve a Table</a>
+      <a class="logo" href="#home" data-template-action>Ember <span>&amp;</span> Sage</a>
+      <nav aria-label="Main navigation" class="nav-links" id="navLinks"><a href="#story" data-template-action>Our Story</a><a href="#menu" data-template-action>Menu</a><a href="#experience" data-template-action>Experience</a><a href="#contact" data-template-action>Contact</a><a class="mobile-booking" href="#reserve" data-template-action>Reserve a Table</a></nav>
+      <a class="nav-cta" href="#reserve" data-template-action>Reserve a Table</a>
       <button class="menu-button" id="menuButton" type="button" data-demo-menu aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">Menu</button>
     </div>
   </header>
@@ -33,7 +36,7 @@
         <p class="eyebrow">Modern American Kitchen</p>
         <h1>Fire. Flavor. <span>Fresh.</span></h1>
         <p>Seasonal ingredients, open-flame cooking, and handcrafted hospitality come together for a dining experience worth remembering.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#reserve">Book Your Table</a><a class="btn btn-outline" href="#menu">Explore the Menu</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#reserve" data-template-action>Book Your Table</a><a class="btn btn-outline" href="#menu" data-template-action>Explore the Menu</a></div>
         <div class="hero-note"><span>Open Tue–Sun</span><span>Live-fire cooking</span><span>Weekend Brunch</span></div>
       </div>
     </section>
@@ -69,7 +72,7 @@
           <p>A dinner for two. A gathering with friends. A moment worth celebrating. Find your place at our table.</p>
           <p class="reservation-help" id="bookingNotice">This is a demonstration form. No reservation will be sent or confirmed.</p>
         </div>
-        <form class="booking-form" id="bookingForm" aria-describedby="bookingNotice">
+        <form class="booking-form" id="bookingForm" aria-describedby="bookingNotice" data-demo-preview method="dialog">
           <label for="guestName">Full name<input id="guestName" name="name" required autocomplete="name" placeholder="Your name" maxlength="100"></label>
           <label for="guestEmail">Email address<input id="guestEmail" name="email" required type="email" autocomplete="email" placeholder="you@example.com"></label>
           <label for="bookingDate">Date<input id="bookingDate" name="date" required type="date" aria-describedby="dateHelp"></label>
@@ -88,5 +91,5 @@
   <footer id="contact"><div class="container"><div class="footer-grid"><div><h3>Ember &amp; Sage</h3><p>Fire-roasted flavor, seasonal ingredients, and memorable hospitality.</p></div><div><h4>Visit</h4><p>218 Garden Row<br>Clearwater, FL 33755</p></div><div><h4>Hours</h4><p>Tue–Thu: 4–9 PM<br>Fri–Sat: 4–10 PM<br>Sun: 10 AM–8 PM<br>Brunch Sat–Sun: 10 AM–2 PM</p></div><div><h4>Contact</h4><a href="tel:+17275550184">(727) 555-0184</a><a href="mailto:hello@emberandsage.com">hello@emberandsage.com</a></div></div><div class="copyright">© 2026 Ember &amp; Sage Kitchen. Demo website designed by BAM's Website Builder.</div></div></footer>
 
   <script src="/ember-sage-kitchen/js/restaurant.js" defer></script>
-<script src="/js/demo-menu.js" defer></script><script src="/js/demo-attribution.js?v=20261013-growth-1"></script></body>
+<script src="/js/demo-menu.js" defer></script><script src="/js/demo-attribution.js?v=20261212-template-polish"></script></body>
 </html>

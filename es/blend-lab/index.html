@@ -15,17 +15,20 @@
   <script defer="" src="/es/blend-lab/js/script.js?v=20260725-2">
   </script>
   <meta content="#050505" name="theme-color"/>
- <link rel="stylesheet" href="/css/responsive-fixes.css">
+
+
+<link rel="stylesheet" href="/css/template-polish.css?v=20261212">
+<script src="/js/template-polish.js?v=20261212" defer></script>
 </head>
- <body>
-  <a class="skip-link" href="#main-content">
+ <body data-template-polish="blend-lab" data-template-brand="blend-lab">
+  <a class="skip-link" href="#main-content" data-template-action>
    Skip to content
   </a>
   <!-- =========================
          HEADER
     ========================== -->
   <header class="site-header">
-   <a aria-label="The Blend Lab home" class="logo" href="#home">
+   <a aria-label="The Blend Lab home" class="logo" href="#home" data-template-action>
     <span class="logo-crown">
      ♛
     </span>
@@ -46,7 +49,7 @@
    </button>
    <nav aria-label="Main navigation" class="main-nav" id="mobile-navigation">
     <div class="nav-drawer-top">
-     <a aria-label="The Blend Lab home" class="nav-drawer-logo" href="#home">
+     <a aria-label="The Blend Lab home" class="nav-drawer-logo" href="#home" data-template-action>
       <span class="logo-crown">
        ♛
       </span>
@@ -62,7 +65,7 @@
      </button>
     </div>
     <div class="nav-links">
-     <a aria-current="page" class="active nav-link" href="#home">
+     <a aria-current="page" class="active nav-link" href="#home" data-template-action>
       <span class="nav-icon">
        ⌂
       </span>
@@ -70,7 +73,7 @@
        Home
       </span>
      </a>
-     <a class="nav-link" href="#services">
+     <a class="nav-link" href="#services" data-template-action>
       <span class="nav-icon">
        ✂
       </span>
@@ -78,7 +81,7 @@
        Services
       </span>
      </a>
-     <a class="nav-link" href="#about">
+     <a class="nav-link" href="#about" data-template-action>
       <span class="nav-icon">
        ★
       </span>
@@ -86,7 +89,7 @@
        About
       </span>
      </a>
-     <a class="nav-link" href="#barbers">
+     <a class="nav-link" href="#barbers" data-template-action>
       <span class="nav-icon">
        ♛
       </span>
@@ -94,7 +97,7 @@
        Barber
       </span>
      </a>
-     <a class="nav-link" href="#gallery">
+     <a class="nav-link" href="#gallery" data-template-action>
       <span class="nav-icon">
        ▣
       </span>
@@ -102,7 +105,7 @@
        Gallery
       </span>
      </a>
-     <a class="nav-link" href="#booking">
+     <a class="nav-link" href="#booking" data-template-action>
       <span class="nav-icon">
        ▦
       </span>
@@ -110,7 +113,7 @@
        Booking
       </span>
      </a>
-     <a class="nav-link" href="#contact">
+     <a class="nav-link" href="#contact" data-template-action>
       <span class="nav-icon">
        ✉
       </span>
@@ -124,15 +127,15 @@
       Language
      </p>
      <div class="drawer-language-buttons">
-      <a aria-current="page" class="active-language" href="/es/blend-lab/">
+      <a aria-current="page" class="active-language" href="/es/blend-lab/" data-template-action>
        English
       </a>
-      <a href="/es/blend-lab/es/">
+      <a href="/es/blend-lab/es/" data-template-action>
        Español
       </a>
      </div>
     </div>
-    <a class="drawer-cta" href="#booking">
+    <a class="drawer-cta" href="#booking" data-template-action>
      Book Appointment
     </a>
     <div class="drawer-contact">
@@ -147,17 +150,17 @@
      </span>
     </div>
    </nav>
-   <a class="header-button primary-button" href="#booking">
+   <a class="header-button primary-button" href="#booking" data-template-action>
     Book Appointment
    </a>
    <div aria-label="Language selector" class="language-switcher">
-    <a aria-current="page" class="active-language" href="/es/blend-lab/">
+    <a aria-current="page" class="active-language" href="/es/blend-lab/" data-template-action>
      English
     </a>
     <span aria-hidden="true">
      |
     </span>
-    <a href="/es/blend-lab/es/">
+    <a href="/es/blend-lab/es/" data-template-action>
      Español
     </a>
    </div>
@@ -188,10 +191,10 @@
                     every detail.
      </p>
      <div class="hero-buttons">
-      <a class="primary-button" href="#booking">
+      <a class="primary-button" href="#booking" data-template-action>
        Book Appointment
       </a>
-      <a class="secondary-button" href="#services">
+      <a class="secondary-button" href="#services" data-template-action>
        Our Services
       </a>
      </div>
@@ -260,7 +263,7 @@
         $36
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="adult-haircut" href="#booking">
+      <a class="book-button service-book-button" data-service="adult-haircut" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -284,7 +287,7 @@
         $30
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="teen-haircut" href="#booking">
+      <a class="book-button service-book-button" data-service="teen-haircut" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -308,7 +311,7 @@
         $22.50
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="kids-haircut" href="#booking">
+      <a class="book-button service-book-button" data-service="kids-haircut" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -332,7 +335,7 @@
         $18
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="line-up" href="#booking">
+      <a class="book-button service-book-button" data-service="line-up" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -356,7 +359,7 @@
         $45
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="signature-steam-towel-refresh" href="#booking">
+      <a class="book-button service-book-button" data-service="signature-steam-towel-refresh" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -383,7 +386,7 @@
         $65
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="father-son-package" href="#booking">
+      <a class="book-button service-book-button" data-service="father-son-package" href="#booking" data-template-action>
        Book Package
       </a>
      </article>
@@ -407,7 +410,7 @@
         $18
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="beard-shaping" href="#booking">
+      <a class="book-button service-book-button" data-service="beard-shaping" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -431,7 +434,7 @@
         $9
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="hot-towel" href="#booking">
+      <a class="book-button service-book-button" data-service="hot-towel" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -455,7 +458,7 @@
         $18
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="shampoo" href="#booking">
+      <a class="book-button service-book-button" data-service="shampoo" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -479,7 +482,7 @@
         $18
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="head-shave" href="#booking">
+      <a class="book-button service-book-button" data-service="head-shave" href="#booking" data-template-action>
        Book Service
       </a>
      </article>
@@ -506,7 +509,7 @@
         $40+
        </span>
       </div>
-      <a class="book-button service-book-button" data-service="house-call-haircut" href="#booking">
+      <a class="book-button service-book-button" data-service="house-call-haircut" href="#booking" data-template-action>
        Book Mobile Service
       </a>
      </article>
@@ -559,7 +562,7 @@
        Appointments available throughout the week
       </li>
      </ul>
-     <a class="primary-button" href="#booking">
+     <a class="primary-button" href="#booking" data-template-action>
       Book Your Appointment
      </a>
     </div>
@@ -589,7 +592,7 @@
                             lineups, and modern men's grooming with
                             attention to every detail.
        </p>
-       <a class="primary-button" href="#booking">
+       <a class="primary-button" href="#booking" data-template-action>
         Book With Glenn
        </a>
       </div>
@@ -828,7 +831,7 @@
      <p>
       Book your appointment today and leave with a clean, confident look.
      </p>
-     <a class="primary-button" href="#booking">
+     <a class="primary-button" href="#booking" data-template-action>
       Book Appointment
      </a>
     </div>
@@ -840,7 +843,7 @@
   <footer class="site-footer">
    <div class="footer-grid">
     <div>
-     <a class="logo footer-logo" href="#home">
+     <a class="logo footer-logo" href="#home" data-template-action>
       <span class="logo-crown">
        ♛
       </span>
@@ -860,16 +863,16 @@
      <h3>
       Quick Links
      </h3>
-     <a href="#about">
+     <a href="#about" data-template-action>
       About
      </a>
-     <a href="#services">
+     <a href="#services" data-template-action>
       Services
      </a>
-     <a href="#barbers">
+     <a href="#barbers" data-template-action>
       Barbers
      </a>
-     <a href="#booking">
+     <a href="#booking" data-template-action>
       Booking
      </a>
     </div>
