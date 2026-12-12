@@ -11,9 +11,12 @@
   <link rel="preload" as="image" href="/cedar-grove-church/assets/sanctuary.webp">
   <link rel="stylesheet" href="/cedar-grove-church/styles.css">
   <script src="/cedar-grove-church/app.js" defer></script>
+
+<link rel="stylesheet" href="/css/template-polish.css?v=20261212">
+<script src="/js/template-polish.js?v=20261212" defer></script>
 </head>
-<body id="home">
-  <a class="skip" href="#main">Skip to content</a>
+<body id="home" data-template-polish="cedar-grove-church" data-template-brand="cedar-grove-church">
+  <a class="skip" href="#main" data-template-action>Skip to content</a>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-mark" viewBox="0 0 44 50"><path d="M5 45V23a17 17 0 0 1 34 0v22M10 45V23a12 12 0 0 1 24 0v22M2 45h40M22 13v27m-7-19h14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
@@ -38,25 +41,25 @@
         </ul>
       </div>
       <nav class="utility-actions" aria-label="Quick links">
-        <a href="/cedar-grove-church/give-online/"><svg class="icon"><use href="#i-heart"/></svg> Give Online</a>
-        <a href="/cedar-grove-church/watch-live/"><svg class="icon"><use href="#i-play"/></svg> Watch Live</a>
+        <a href="/cedar-grove-church/give-online/" data-template-action><svg class="icon"><use href="#i-heart"/></svg> Give Online</a>
+        <a href="/cedar-grove-church/watch-live/" data-template-action><svg class="icon"><use href="#i-play"/></svg> Watch Live</a>
       </nav>
     </div>
   </div>
   <header class="site-header">
     <div class="nav-shell wrap">
-      <a class="brand" href="/cedar-grove-church/" aria-label="Cedar Grove Baptist Church home">
+      <a class="brand" href="/cedar-grove-church/" aria-label="Cedar Grove Baptist Church home" data-template-action>
         <svg class="mark"><use href="#i-mark"/></svg>
         <span><strong>Cedar Grove</strong><small>Baptist Church</small></span>
       </a>
       <button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="/cedar-grove-church/" aria-current="page">Home</a>
-        <a href="/cedar-grove-church/about/">About</a>
-        <a href="/cedar-grove-church/ministries/">Ministries</a>
-        <a href="/cedar-grove-church/messages/">Messages</a>
-        <a href="/cedar-grove-church/contact/">Contact</a>
-        <a class="button button-outline nav-visit" href="/cedar-grove-church/plan-a-visit/">Plan a Visit</a>
+        <a href="/cedar-grove-church/" aria-current="page" data-template-action>Home</a>
+        <a href="/cedar-grove-church/about/" data-template-action>About</a>
+        <a href="/cedar-grove-church/ministries/" data-template-action>Ministries</a>
+        <a href="/cedar-grove-church/messages/" data-template-action>Messages</a>
+        <a href="/cedar-grove-church/contact/" data-template-action>Contact</a>
+        <a class="button button-outline nav-visit" href="/cedar-grove-church/plan-a-visit/" data-template-action>Plan a Visit</a>
       </nav>
     </div>
   </header>
@@ -71,12 +74,12 @@
           <h1 id="hero-title">Rooted in Faith.<br><em>Growing in Grace.</em></h1>
           <p class="hero-description">A place to worship, grow in God’s Word, and find a community to walk alongside you.</p>
           <div class="button-row">
-            <a class="button button-gold" href="/cedar-grove-church/plan-a-visit/"><svg class="icon"><use href="#i-calendar"/></svg> Plan Your Visit</a>
-            <a class="button button-ghost" href="/cedar-grove-church/messages/">Browse Messages</a>
+            <a class="button button-gold" href="/cedar-grove-church/plan-a-visit/" data-template-action><svg class="icon"><use href="#i-calendar"/></svg> Plan Your Visit</a>
+            <a class="button button-ghost" href="/cedar-grove-church/messages/" data-template-action>Browse Messages</a>
           </div>
           <div class="hero-visit-info" aria-label="Visit information placeholders">
-            <a href="/cedar-grove-church/plan-a-visit/#worship-time"><svg class="icon"><use href="#i-calendar"/></svg><span><strong>Worship time</strong><small>Schedule pending</small></span></a>
-            <a href="/cedar-grove-church/plan-a-visit/#church-location"><svg class="icon"><use href="#i-pin"/></svg><span><strong>Church location</strong><small>Address pending</small></span></a>
+            <a href="/cedar-grove-church/plan-a-visit/#worship-time" data-template-action><svg class="icon"><use href="#i-calendar"/></svg><span><strong>Worship time</strong><small>Schedule pending</small></span></a>
+            <a href="/cedar-grove-church/plan-a-visit/#church-location" data-template-action><svg class="icon"><use href="#i-pin"/></svg><span><strong>Church location</strong><small>Address pending</small></span></a>
           </div>
         </div>
         <figure class="featured-film" id="watch" aria-labelledby="welcome-film-title" tabindex="-1">
@@ -96,7 +99,7 @@
           <p class="film-status" role="status" hidden></p>
         </figure>
         <div class="hero-bottom">
-          <a class="explore" href="#welcome" aria-label="Scroll to the introduction"><span></span> Explore <svg class="icon"><use href="#i-chevron"/></svg></a>
+          <a class="explore" href="#welcome" aria-label="Scroll to the introduction" data-template-action><span></span> Explore <svg class="icon"><use href="#i-chevron"/></svg></a>
           <button class="motion-toggle icon-button" type="button" aria-label="Play background video" title="Play background video"><svg class="icon"><use href="#i-play"/></svg></button>
         </div>
       </div>
@@ -112,7 +115,7 @@
           <p class="eyebrow line-label">About Cedar Grove</p>
           <h2>A place to <em>belong.</em></h2>
           <p>Whether you’re returning to church or visiting for the first time, there’s room for you to come as you are, hear the Word, and share in fellowship.</p>
-          <a class="button button-dark" href="/cedar-grove-church/about/">About Cedar Grove</a>
+          <a class="button button-dark" href="/cedar-grove-church/about/" data-template-action>About Cedar Grove</a>
         </div>
       </div>
     </section>
@@ -120,9 +123,9 @@
       <div class="wrap">
         <div class="section-heading reveal"><p class="eyebrow">Get Connected</p><h2 id="explore-title">Find your next <em>step.</em></h2></div>
         <div class="card-grid">
-          <a class="ministry-card page-card reveal" href="/cedar-grove-church/ministries/"><img src="/cedar-grove-church/assets/serve.webp" alt="" width="520" height="520" loading="lazy"><div class="card-copy"><h3>Ministries</h3><p>Explore sample ways to worship, study, and serve.</p></div></a>
-          <a class="ministry-card page-card reveal" href="/cedar-grove-church/messages/"><img src="/cedar-grove-church/assets/study.webp" alt="" width="520" height="520" loading="lazy"><div class="card-copy"><h3>Messages</h3><p>Read sample Scripture reflections.</p></div></a>
-          <a class="ministry-card page-card reveal" href="/cedar-grove-church/plan-a-visit/"><img src="/cedar-grove-church/assets/church.webp" alt="" width="960" height="640" loading="lazy"><div class="card-copy"><h3>Plan a Visit</h3><p>See what a first Sunday could look like.</p></div></a>
+          <a class="ministry-card page-card reveal" href="/cedar-grove-church/ministries/" data-template-action><img src="/cedar-grove-church/assets/serve.webp" alt="" width="520" height="520" loading="lazy"><div class="card-copy"><h3>Ministries</h3><p>Explore sample ways to worship, study, and serve.</p></div></a>
+          <a class="ministry-card page-card reveal" href="/cedar-grove-church/messages/" data-template-action><img src="/cedar-grove-church/assets/study.webp" alt="" width="520" height="520" loading="lazy"><div class="card-copy"><h3>Messages</h3><p>Read sample Scripture reflections.</p></div></a>
+          <a class="ministry-card page-card reveal" href="/cedar-grove-church/plan-a-visit/" data-template-action><img src="/cedar-grove-church/assets/church.webp" alt="" width="960" height="640" loading="lazy"><div class="card-copy"><h3>Plan a Visit</h3><p>See what a first Sunday could look like.</p></div></a>
         </div>
       </div>
     </section>
@@ -130,8 +133,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-top">
-      <a class="brand" href="/cedar-grove-church/" aria-label="Cedar Grove Baptist Church home"><svg class="mark"><use href="#i-mark"/></svg><span><strong>Cedar Grove</strong><small>Baptist Church</small></span></a>
-      <nav aria-label="Footer navigation"><a href="/cedar-grove-church/about/">About</a><a href="/cedar-grove-church/ministries/">Ministries</a><a href="/cedar-grove-church/plan-a-visit/">Plan a Visit</a><a href="/cedar-grove-church/contact/">Contact</a><a href="/templates?industry=retail#bt-catalog">Back to Templates</a></nav>
+      <a class="brand" href="/cedar-grove-church/" aria-label="Cedar Grove Baptist Church home" data-template-action><svg class="mark"><use href="#i-mark"/></svg><span><strong>Cedar Grove</strong><small>Baptist Church</small></span></a>
+      <nav aria-label="Footer navigation"><a href="/cedar-grove-church/about/" data-template-action>About</a><a href="/cedar-grove-church/ministries/" data-template-action>Ministries</a><a href="/cedar-grove-church/plan-a-visit/" data-template-action>Plan a Visit</a><a href="/cedar-grove-church/contact/" data-template-action>Contact</a><a href="/templates?industry=retail#bt-catalog">Back to Templates</a></nav>
     </div>
     <div class="wrap footer-bottom"><span>Independent website demo · Illustrative imagery and sample content</span><span>© <span id="copyright-year">2026</span> <strong>Bam’s Website Builder™</strong></span></div>
   </footer>

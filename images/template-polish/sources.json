@@ -1,0 +1,122 @@
+[
+  {
+    "asset": "fitness-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 131360
+  },
+  {
+    "asset": "fitness-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 95616
+  },
+  {
+    "asset": "coffee-shop-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 94548
+  },
+  {
+    "asset": "coffee-shop-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 94148
+  },
+  {
+    "asset": "roofing-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 327432
+  },
+  {
+    "asset": "roofing-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 285552
+  },
+  {
+    "asset": "hvac-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 105960
+  },
+  {
+    "asset": "hvac-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 63752
+  },
+  {
+    "asset": "construction-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 297750
+  },
+  {
+    "asset": "construction-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 182218
+  },
+  {
+    "asset": "medical-office-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 68088
+  },
+  {
+    "asset": "medical-office-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 118004
+  },
+  {
+    "asset": "dentist-office-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 108618
+  },
+  {
+    "asset": "dentist-office-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 89690
+  },
+  {
+    "asset": "auto-repair-starter-hero.webp",
+    "source": "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 90848
+  },
+  {
+    "asset": "auto-repair-premium-hero.webp",
+    "source": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+    "kind": "existing template photograph, optimized",
+    "bytes": 83322
+  },
+  {
+    "asset": "pro-wash-hero.webp",
+    "kind": "AI-generated illustrative photograph; not an actual business or client result"
+  },
+  {
+    "asset": "rainforest-spa-hero.webp",
+    "kind": "AI-generated illustrative photograph; not an actual business or client result"
+  },
+  {
+    "asset": "velocity-rental-hero.webp",
+    "kind": "AI-generated illustrative photograph; not an actual business or client result"
+  },
+  {
+    "asset": "spa-lash-detail.webp",
+    "kind": "AI-generated illustrative photograph; not an actual business or client result"
+  },
+  {
+    "asset": "spa-brow-detail.webp",
+    "kind": "AI-generated illustrative photograph; not an actual business or client result"
+  },
+  {
+    "asset": "spa-care-detail.webp",
+    "kind": "AI-generated illustrative photograph; not an actual business or client result"
+  }
+]

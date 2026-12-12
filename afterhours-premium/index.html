@@ -10,19 +10,22 @@
   <link rel="icon" href="/images/template-icons/afterhours-premium.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/images/template-icons/afterhours-premium-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/images/template-icons/afterhours-premium-touch.png" sizes="180x180">
+
+<link rel="stylesheet" href="/css/template-polish.css?v=20261212">
+<script src="/js/template-polish.js?v=20261212" defer></script>
 </head>
-<body>
+<body data-template-polish="afterhours-premium" data-template-brand="shop">
 <div class="announcement">FREE SHIPPING OVER $100 <span>PREMIUM STORE DEMO</span> SECURE CHECKOUT READY</div>
 <header>
-  <a class="wordmark" href="#top">AFTERHOURS<span>®</span></a>
-  <nav><a href="#shop">Shop</a><a href="#lookbook">Lookbook</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <a class="cart-link" href="#cart">Cart <span id="cart-count">0</span></a>
+  <a class="wordmark" href="#top" data-template-action>AFTERHOURS<span>®</span></a>
+  <nav data-template-nav><a href="#shop" data-template-action>Shop</a><a href="#lookbook" data-template-action>Lookbook</a><a href="#about" data-template-action>About</a><a href="#contact" data-template-action>Contact</a></nav>
+  <a class="cart-link" href="#cart" data-template-action>Cart <span id="cart-count">0</span></a>
 </header>
 <main id="top">
 <section class="hero">
   <img src="/afterhours/campaign.png" alt="AFTERHOURS streetwear campaign">
   <div class="hero-overlay"></div>
-  <div class="hero-copy"><p>COLLECTION 001 / PREMIUM EDITION</p><h1>AFTER DARK.<br>ALL YOURS.</h1><div class="hero-actions"><a class="button" href="#shop">SHOP NOW</a><a class="button ghost" href="#book">BOOK A STYLE CONSULT</a></div></div>
+  <div class="hero-copy"><p>COLLECTION 001 / PREMIUM EDITION</p><h1>AFTER DARK.<br>ALL YOURS.</h1><div class="hero-actions"><a class="button" href="#shop" data-template-action>SHOP NOW</a><a class="button ghost" href="#book" data-template-action>BOOK A STYLE CONSULT</a></div></div>
 </section>
 
 <section class="feature-strip" aria-label="Store features"><span>SECURE CHECKOUT</span><span>MOBILE SHOPPING</span><span>ORDER SUPPORT</span><span>SIZE GUIDE</span><span>BOOKING INTEGRATION</span></section>
@@ -51,20 +54,20 @@
 
 <section id="book" class="split-section">
   <div><p class="eyebrow">BOOKING SYSTEM</p><h2>PRIVATE STYLE CONSULT</h2><p>Customers can request a virtual or in-person style consultation directly from the website.</p></div>
-  <form id="booking-form" class="form-card"><label>Name<input required name="name"></label><label>Email<input required type="email" name="email"></label><label>Preferred date<input required type="date" name="date"></label><label>Consult type<select name="type"><option>Virtual</option><option>In person</option></select></label><button class="button" type="submit">REQUEST APPOINTMENT</button><p class="form-status" id="booking-status"></p></form>
+  <form id="booking-form" class="form-card" data-demo-preview method="dialog"><label>Name<input required name="name"></label><label>Email<input required type="email" name="email"></label><label>Preferred date<input required type="date" name="date"></label><label>Consult type<select name="type"><option>Virtual</option><option>In person</option></select></label><button class="button" type="submit">REQUEST APPOINTMENT</button><p class="form-status" id="booking-status"></p></form>
 </section>
 
 <section id="about" class="story"><p class="eyebrow">BRAND STORY</p><h2>LESS DRESS CODE.<br>MORE <em>YOU.</em></h2><p>AFTERHOURS is a premium streetwear concept designed around oversized silhouettes, clean product presentation, strong storytelling and a complete mobile-first shopping experience.</p></section>
 
 <section id="contact" class="split-section contact-section">
   <div><p class="eyebrow">CUSTOMER SUPPORT</p><h2>NEED HELP?</h2><p>Advanced contact forms can collect order questions, returns, wholesale inquiries and collaboration requests.</p><p><strong>Email:</strong> support@afterhours-demo.com</p></div>
-  <form id="contact-form" class="form-card"><label>Name<input required name="name"></label><label>Email<input required type="email" name="email"></label><label>Topic<select name="topic"><option>Order support</option><option>Returns</option><option>Wholesale</option><option>Collaboration</option></select></label><label>Message<textarea required rows="5" name="message"></textarea></label><button class="button" type="submit">SEND MESSAGE</button><p class="form-status" id="contact-status"></p></form>
+  <form id="contact-form" class="form-card" data-demo-preview method="dialog"><label>Name<input required name="name"></label><label>Email<input required type="email" name="email"></label><label>Topic<select name="topic"><option>Order support</option><option>Returns</option><option>Wholesale</option><option>Collaboration</option></select></label><label>Message<textarea required rows="5" name="message"></textarea></label><button class="button" type="submit">SEND MESSAGE</button><p class="form-status" id="contact-status"></p></form>
 </section>
 
 <section class="premium-features section"><p class="eyebrow">PREMIUM BUILD</p><h2>WHAT IS ACTUALLY APPLIED</h2><div class="feature-grid"><article><h3>Online Store</h3><p>Product cards, pricing, sizes, cart logic and checkout-ready flow.</p></article><article><h3>Advanced Forms</h3><p>Customer support and booking forms built into the experience.</p></article><article><h3>SEO Structure</h3><p>Search-friendly page title, description, semantic sections and product content.</p></article><article><h3>Booking Integration</h3><p>A dedicated appointment workflow for consultations or services.</p></article><article><h3>Content Expansion</h3><p>Shop, cart, lookbook, brand story, support and service sections.</p></article><article><h3>Mobile Experience</h3><p>Responsive storefront layout designed for phone shoppers.</p></article></div></section>
 </main>
-<footer><div><a class="wordmark" href="#top">AFTERHOURS®</a><p>PREMIUM STREETWEAR STORE DEMO</p></div><div><p>© 2026 AFTERHOURS</p><p>Website demo by BAM's Website Builder</p></div></footer>
+<footer><div><a class="wordmark" href="#top" data-template-action>AFTERHOURS®</a><p>PREMIUM STREETWEAR STORE DEMO</p></div><div><p>© 2026 AFTERHOURS</p><p>Website demo by BAM's Website Builder</p></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="/afterhours-premium/app.js"></script>
-<script src="/js/demo-attribution.js?v=20261013-growth-1"></script></body>
+<script src="/js/demo-attribution.js?v=20261212-template-polish"></script></body>
 </html>

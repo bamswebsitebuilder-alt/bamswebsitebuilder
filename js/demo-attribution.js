@@ -31,19 +31,19 @@
   }
 
   document.querySelectorAll('form input, form select, form textarea').forEach((field, index) => {
-    if (field.type === 'hidden' || field.type === 'submit' || field.closest('label')) return;
+    if (field.type === 'hidden' || field.type === 'submit' || field.closest('label') || field.labels?.length) return;
     const text = field.placeholder || field.name || `${spanish ? 'Campo' : 'Field'} ${index + 1}`;
     field.setAttribute('aria-label', field.getAttribute('aria-label') || text);
   });
 
-  document.querySelectorAll('.contact-form').forEach((form) => {
+  document.querySelectorAll('.contact-form:not([data-demo-preview])').forEach((form) => {
     form.action = contactUrl;
     form.method = 'get';
   });
   const quotePattern = /quote|estimate|consultation|free quote|request service|cotizaci[oó]n|presupuesto|estimado|consulta|solicitar servicio/i;
   document.querySelectorAll('a').forEach((link) => {
     const text = `${link.textContent} ${link.getAttribute('aria-label') || ''}`.trim();
-    if (quotePattern.test(text)) link.href = contactUrl;
+    if (quotePattern.test(text) && !link.hasAttribute('data-template-action')) link.href = contactUrl;
   });
   const creditPattern = /(?:portfolio demonstration created by|demo website designed by|demo website by|fictional demo created by|demo concept by|website powered by|website created by|powered by|demo by|sitio web desarrollado por|desarrollado por|sitio web creado por)\s+BAM(?:'|’)?s Website Builder(?:™)?/i;
   let hasFooterCredit = false;
