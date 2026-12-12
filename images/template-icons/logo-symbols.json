@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "ember-sage-kitchen",
+    "symbol": "flame"
+  },
+  {
+    "slug": "blush-bloom",
+    "symbol": "flower"
+  },
+  {
+    "slug": "gulf-coast-pro-wash",
+    "symbol": "drop"
+  },
+  {
+    "slug": "bams-original",
+    "symbol": "window"
+  },
+  {
+    "slug": "fleetflow",
+    "symbol": "logistics"
+  },
+  {
+    "slug": "connectsphere",
+    "symbol": "network"
+  },
+  {
+    "slug": "hype7v7",
+    "symbol": "flame"
+  },
+  {
+    "slug": "titan-athletics",
+    "symbol": "helmet"
+  },
+  {
+    "slug": "fitness-starter",
+    "symbol": "dumbbell"
+  },
+  {
+    "slug": "fitness-premium",
+    "symbol": "bolt"
+  },
+  {
+    "slug": "coffee-shop-starter",
+    "symbol": "cup"
+  },
+  {
+    "slug": "coffee-shop-premium",
+    "symbol": "bean"
+  },
+  {
+    "slug": "blend-lab",
+    "symbol": "shears"
+  },
+  {
+    "slug": "rainforest-glow",
+    "symbol": "leaf"
+  },
+  {
+    "slug": "velvet-strand",
+    "symbol": "shears"
+  },
+  {
+    "slug": "roofing-starter",
+    "symbol": "roof"
+  },
+  {
+    "slug": "roofing-premium",
+    "symbol": "shieldroof"
+  },
+  {
+    "slug": "hvac-starter",
+    "symbol": "fan"
+  },
+  {
+    "slug": "hvac-premium",
+    "symbol": "snow"
+  },
+  {
+    "slug": "construction-starter",
+    "symbol": "building"
+  },
+  {
+    "slug": "construction-premium",
+    "symbol": "hammer"
+  },
+  {
+    "slug": "evergreen-lawn-care",
+    "symbol": "leaf"
+  },
+  {
+    "slug": "medical-office-starter",
+    "symbol": "medical"
+  },
+  {
+    "slug": "medical-office-premium",
+    "symbol": "heart"
+  },
+  {
+    "slug": "dentist-office-starter",
+    "symbol": "tooth"
+  },
+  {
+    "slug": "dentist-office-premium",
+    "symbol": "tooth"
+  },
+  {
+    "slug": "auto-repair-starter",
+    "symbol": "wrench"
+  },
+  {
+    "slug": "auto-repair-premium",
+    "symbol": "gear"
+  },
+  {
+    "slug": "velocity-drive-rentals",
+    "symbol": "car"
+  },
+  {
+    "slug": "afterhours",
+    "symbol": "shirt"
+  },
+  {
+    "slug": "nightshift-car-meet",
+    "symbol": "moonroad"
+  },
+  {
+    "slug": "together-forward",
+    "symbol": "hands"
+  },
+  {
+    "slug": "cedar-grove-church",
+    "symbol": "church"
+  },
+  {
+    "slug": "gather-co",
+    "symbol": "cloche"
+  },
+  {
+    "slug": "afterhours-premium",
+    "symbol": "shirt"
+  },
+  {
+    "slug": "harbor-family-law",
+    "symbol": "scales"
+  },
+  {
+    "slug": "hometown-realty",
+    "symbol": "keyhome"
+  },
+  {
+    "slug": "luxury-coastal-realty",
+    "symbol": "coasthome"
+  },
+  {
+    "slug": "sterling-counsel",
+    "symbol": "scales"
+  },
+  {
+    "slug": "lawn-care-portfolio",
+    "symbol": "drop"
+  },
+  {
+    "slug": "nail-tech-business-bundle",
+    "symbol": "flower"
+  }
+]
