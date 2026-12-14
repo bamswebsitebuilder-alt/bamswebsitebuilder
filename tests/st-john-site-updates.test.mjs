@@ -58,3 +58,21 @@ test('public Facebook feed refreshes on schedule and resume, preserving an engag
   listeners.refresh(); assert.equal(reloads,4);
   now+=60000; refresh(); assert.equal(reloads,5);
 });
+
+test('both demo homepage URLs show the welcome, visit essentials and the same worship player without duplicating dedicated pages', () => {
+  const root = new URL('../st-john-primitive-baptist/', import.meta.url);
+  const home = fs.readFileSync(new URL('index.html',root),'utf8');
+  assert.equal(fs.readFileSync(new URL('home.html',root),'utf8'),home);
+  const main = home.slice(home.indexOf('<main'),home.indexOf('</main>'));
+  assert.deepEqual([...main.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['home','welcome','visit']);
+  assert.equal((main.match(/<iframe /g)||[]).length,1);
+  assert.match(main,/videos%2F1857598361792805/);
+  assert.match(main,/StJohnPrimitiveBaptistChurch\/live/);
+  assert.match(main,/1002 Palmetto Street/);
+  assert.match(home,/data-worship-countdown/);
+  assert.doesNotMatch(home,/preserved from the original church website/i);
+  for (const [,target] of main.matchAll(/data-scroll-target="([^"]+)"/g)) assert(main.includes(`id="${target}"`),target);
+  for (const page of ['about','pastor','ministries','sermons','events','contact','giving']) {
+    assert(home.includes(`href="/st-john-primitive-baptist/${page}"`),page);
+  }
+});
