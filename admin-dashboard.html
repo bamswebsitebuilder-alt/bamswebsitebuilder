@@ -469,7 +469,11 @@
           <h2 id="admin-received-files-title">Received Files</h2>
           <button id="admin-received-files-refresh" type="button" class="admin-secondary-button" disabled>Refresh files</button>
         </div>
-        <p id="admin-received-files-status" class="admin-status" role="status">Choose a client above to see their files.</p>
+        <div class="admin-field">
+          <label for="received-file-client">Choose a client to view received files</label>
+          <select id="received-file-client"><option value="">Choose a client</option></select>
+        </div>
+        <p id="admin-received-files-status" class="admin-status" role="status">Choose a client to see their files.</p>
         <ul id="admin-received-files-list" class="admin-list" style="list-style: none; padding: 0"></ul>
       </article>
     </section>
@@ -586,7 +590,7 @@
 
   <script type="module" src="/js/admin-ucm.js?v=20261120-1"></script>
   <script type="module" src="/js/crm-admin.js?v=20261120-ucm1"></script>
-  <script type="module" src="/js/admin-dashboard.js?v=20261214-client-archive"></script>
+  <script type="module" src="/js/admin-dashboard.js?v=20261214-upload-client-filter"></script>
   <script type="module" src="/js/admin-messages.js?v=1"></script>
   <script type="module" src="/js/profile-picture.js?v=3"></script>
 <script src="/js/animations.js?v=1"></script>

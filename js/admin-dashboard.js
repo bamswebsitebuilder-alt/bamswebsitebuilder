@@ -1,4 +1,5 @@
 import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
+import { canReceiveAdminUpload } from "./admin-file-clients.js?v=1";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=1";
@@ -114,6 +115,8 @@ const fileFormStatus =
 const fileClientSelect =
   document.getElementById("file-client");
 
+const receivedFileClientSelect = document.getElementById("received-file-client");
+
 const fileUploadProgress =
   document.getElementById("admin-upload-progress");
 
@@ -141,7 +144,7 @@ const statBalance = document.getElementById("stat-balance");
 
 let currentAdmin = null;
 const receivedFilesUI = createAdminReceivedFiles({
-  select: fileClientSelect,
+  select: receivedFileClientSelect,
   list: document.getElementById("admin-received-files-list"),
   status: document.getElementById("admin-received-files-status"),
   refresh: document.getElementById("admin-received-files-refresh"),
@@ -150,6 +153,11 @@ const receivedFilesUI = createAdminReceivedFiles({
   getMetadata,
   getDownloadURL,
   spanish
+});
+fileClientSelect?.addEventListener("change", () => {
+  if (!receivedFileClientSelect || !fileClientSelect.value) return;
+  receivedFileClientSelect.value = fileClientSelect.value;
+  receivedFilesUI?.sync();
 });
 const hostingUI = createAdminHosting(() => currentAdmin);
 const hostingLoaded = new Set();
@@ -450,31 +458,30 @@ quickActionButtons.forEach((button) => {
 
 const buildClientOptions = () => {
   agreementUI?.clients(clientRecords);
-  const options = [
-    '<option value="">Choose a client</option>',
-    ...clientRecords.map((client) => {
-      return `
-        <option value="${escapeHtml(client.id)}">
-          ${escapeHtml(getClientLabel(client))}
-        </option>
-      `;
+  const renderOptions = (clients, historical = false) => [
+    spanish ? '<option value="">Elige un cliente</option>' : '<option value="">Choose a client</option>',
+    ...clients.map((client) => {
+      const suffix = historical && !canReceiveAdminUpload(client)
+        ? (spanish ? " (perfil anterior)" : " (old profile)") : "";
+      return `<option value="${escapeHtml(client.id)}">${escapeHtml(getClientLabel(client) + suffix)}</option>`;
     })
   ].join("");
+  const allOptions = renderOptions(clientRecords);
 
-  if (projectClientSelect) {
-    projectClientSelect.innerHTML = options;
-  }
+  if (projectClientSelect) projectClientSelect.innerHTML = allOptions;
+  if (invoiceClientSelect) invoiceClientSelect.innerHTML = allOptions;
 
-  if (invoiceClientSelect) {
-    invoiceClientSelect.innerHTML = options;
-  }
-
+  const uploadClients = clientRecords.filter(canReceiveAdminUpload);
   if (fileClientSelect) {
     const previousClient = fileClientSelect.value;
-    fileClientSelect.innerHTML = options;
-    if (clientRecords.some((client) => client.id === previousClient)) {
-      fileClientSelect.value = previousClient;
-    }
+    fileClientSelect.innerHTML = renderOptions(uploadClients);
+    fileClientSelect.value = uploadClients.some((client) => client.id === previousClient) ? previousClient : "";
+  }
+
+  if (receivedFileClientSelect) {
+    const previousClient = receivedFileClientSelect.value;
+    receivedFileClientSelect.innerHTML = renderOptions(clientRecords, true);
+    receivedFileClientSelect.value = clientRecords.some((client) => client.id === previousClient) ? previousClient : "";
     receivedFilesUI?.sync();
   }
 };
@@ -1784,6 +1791,11 @@ fileForm?.addEventListener(
     }
 
     const userId = fileClientSelect.value;
+    if (userId && !clientRecords.some((client) => client.id === userId && canReceiveAdminUpload(client))) {
+      fileClientSelect.value = "";
+      showStatus(fileFormStatus, spanish ? "Elige un cliente disponible para subir el archivo." : "Choose an available client before uploading.", "error");
+      return;
+    }
 
     const fileInput =
       document.getElementById("admin-file-input");
