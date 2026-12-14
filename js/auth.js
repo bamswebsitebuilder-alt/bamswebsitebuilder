@@ -51,6 +51,7 @@ const spanishLoginErrors = {
   "auth/invalid-credential": "El correo electrónico o la contraseña no son correctos.",
   "auth/invalid-email": "Ingresa un correo electrónico válido.",
   "auth/missing-password": "Ingresa tu contraseña.",
+  "auth/email-already-in-use": "Ya existe una cuenta con ese correo. Inicia sesión en lugar de crear otra.",
   "auth/user-disabled": "Esta cuenta está desactivada.",
   "auth/too-many-requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
   "auth/network-request-failed": "Revisa tu conexión a Internet e inténtalo de nuevo.",
@@ -65,7 +66,7 @@ const friendlyAuthError = (error, spanish = false) => {
     "auth/user-disabled": "This account has been disabled.",
     "auth/too-many-requests": "Too many attempts. Wait a little while and try again.",
     "auth/network-request-failed": "A network error occurred. Check your connection and try again.",
-    "auth/email-already-in-use": "An account already exists for this email address.",
+    "auth/email-already-in-use": "An account already exists for this email. Sign in instead of creating another account.",
     "auth/weak-password": "Use a stronger password with at least 6 characters.",
     "auth/operation-not-allowed": "Email/password sign-in is not enabled in Firebase Authentication.",
     "portal/role-unavailable": "Your account was signed in, but the portal could not load your access level. Please try again."
@@ -75,6 +76,37 @@ const friendlyAuthError = (error, spanish = false) => {
   return spanish
     ? spanishLoginErrors[error?.code] || "No pudimos iniciar sesión. Inténtalo de nuevo."
     : messages[error?.code] || "We could not complete that request. Please try again.";
+};
+
+// A resolved send request does not guarantee delivery to the inbox.
+const requestVerificationAndSignOut = async (user) => {
+  try {
+    await sendEmailVerification(user);
+    return "requested";
+  } catch (error) {
+    const code = error?.code;
+    return code === "auth/too-many-requests" || code === "auth/quota-exceeded"
+      ? "wait"
+      : "failed";
+  } finally {
+    await signOut(auth);
+  }
+};
+
+const verificationMessage = (status, spanish) => {
+  if (status === "requested") {
+    return spanish
+      ? "Solicitamos un enlace de verificación. Revisa tu bandeja de entrada y el correo no deseado. Abre el enlace antes de iniciar sesión."
+      : "We requested a verification email. Check your inbox and spam, then open the link before signing in.";
+  }
+  if (status === "wait") {
+    return spanish
+      ? "No pudimos solicitar otro enlace por el momento. Revisa si ya recibiste uno o espera unos minutos antes de volver a iniciar sesión."
+      : "We couldn’t request another verification email right now. Check for an earlier link or wait a few minutes before signing in again.";
+  }
+  return spanish
+    ? "No pudimos solicitar el correo de verificación. Vuelve a iniciar sesión para intentarlo de nuevo."
+    : "We couldn’t request the verification email. Sign in again to retry.";
 };
 
 const getUserRole = async (user) => {
@@ -141,14 +173,14 @@ if (loginForm) {
     });
   }
 
-  if (pageParams.get("verify") === "1") {
-    setAlert(
-      alert,
-      spanish
-        ? "Revisa tu correo y verifica tu cuenta antes de iniciar sesión."
-        : "Check your email and verify your account before signing in.",
-      true
-    );
+  const verify = pageParams.get("verify");
+  if (verify === "1") {
+    setAlert(alert, spanish
+      ? "Revisa tu correo y verifica tu cuenta antes de iniciar sesión."
+      : "Check your email and verify your account before signing in.");
+  } else if (["requested", "failed", "wait"].includes(verify)) {
+    const accountCreated = spanish ? "Tu cuenta está creada." : "Your account was created.";
+    setAlert(alert, accountCreated + " " + verificationMessage(verify, spanish), verify === "requested");
   }
 
   loginForm.addEventListener("submit", async (event) => {
@@ -177,14 +209,8 @@ if (loginForm) {
       );
 
       if (!credential.user.emailVerified) {
-        await sendEmailVerification(credential.user).catch(() => {});
-        await signOut(auth);
-        setAlert(
-          alert,
-          spanish
-            ? "Verifica tu correo para continuar. Te enviamos un nuevo enlace de verificación."
-            : "Please verify your email before continuing. We sent you a new verification link."
-        );
+        const status = await requestVerificationAndSignOut(credential.user);
+        setAlert(alert, verificationMessage(status, spanish), status === "requested");
         setBusy(submit, false);
         return;
       }
@@ -209,6 +235,11 @@ if (registerForm) {
   const passwordInput = document.getElementById("register-password");
   const alert = document.getElementById("register-alert");
   const submit = document.getElementById("register-submit");
+  const spanish = document.documentElement.lang.toLowerCase().startsWith("es");
+  const loginPath = spanish ? "/es/login" : "/login";
+  const back = checkoutReturn(new URLSearchParams(window.location.search).get("next"), window.location.origin);
+  const savedLogin = registerForm.querySelector('a[href="/login"], a[href="/es/login"]');
+  if (savedLogin && back) savedLogin.href = loginPath + "?next=" + encodeURIComponent(back);
 
   registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -220,11 +251,12 @@ if (registerForm) {
     }
 
     if (passwordInput.value !== confirmPasswordInput?.value) {
-      setAlert(alert, "The passwords do not match.");
+      setAlert(alert, spanish ? "Las contraseñas no coinciden." : "The passwords do not match.");
       return;
     }
 
-    setBusy(submit, true, "Creating Account...");
+    setBusy(submit, true, spanish ? "Creando la cuenta…" : "Creating account…");
+    let accountCreated = false;
 
     try {
       const credential = await createUserWithEmailAndPassword(
@@ -233,6 +265,7 @@ if (registerForm) {
         passwordInput.value
       );
 
+      accountCreated = true;
       const firstName = firstNameInput?.value.trim() || "";
       const lastName = lastNameInput?.value.trim() || "";
       const fullName = `${firstName} ${lastName}`.trim();
@@ -259,19 +292,19 @@ if (registerForm) {
         { merge: true }
       );
 
-      await sendEmailVerification(credential.user);
-      await signOut(auth);
-
-      const loginPath = document.documentElement.lang
-        .toLowerCase()
-        .startsWith("es")
-          ? "/es/login?verify=1"
-          : "/login?verify=1";
-
-      const back = checkoutReturn(new URLSearchParams(window.location.search).get("next"), window.location.origin);
-      window.location.replace(loginPath + (back ? "&next=" + encodeURIComponent(back) : ""));
+      const status = await requestVerificationAndSignOut(credential.user);
+      const params = new URLSearchParams({ verify: status });
+      if (back) params.set("next", back);
+      window.location.replace(loginPath + "?" + params);
     } catch (error) {
-      setAlert(alert, friendlyAuthError(error));
+      if (accountCreated) {
+        if (auth.currentUser) await signOut(auth).catch(() => {});
+        setAlert(alert, spanish
+          ? "Tu cuenta está creada, pero no pudimos terminar la configuración. Inicia sesión con esa cuenta para continuar."
+          : "Your account was created, but we couldn’t finish setup. Sign in with the same account to continue.");
+      } else {
+        setAlert(alert, friendlyAuthError(error, spanish));
+      }
       setBusy(submit, false);
     }
   });
