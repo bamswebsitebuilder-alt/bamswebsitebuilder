@@ -5,7 +5,7 @@
   const configured = typeof id === 'string' && /^G-[A-Z0-9]+$/.test(id);
   const es = document.documentElement.lang.startsWith('es');
   const pathname = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  if (/\/(?:admin-dashboard|client-portal|login|register|forgot-password)(?:\/|$)/.test(pathname)) return;
+  if (/^(?:\/es)?\/admin(?:\/|$)/.test(pathname) || /\/(?:admin-dashboard|client-portal|login|register|forgot-password)(?:\/|$)/.test(pathname)) return;
   const cleanLocation = location.origin + pathname;
   const consent = () => !!window.BAMCookieConsent?.decided && !!window.BAMCookieConsent?.analytics && !navigator.globalPrivacyControl;
   let loaded = false;

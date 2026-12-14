@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
  <head>
-<script src="/js/theme-init.js?v=20261028-1"></script>
+<script src="/js/theme-init.js?v=20261214-clean-admin"></script>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <link rel="icon" href="/images/icon-dark.jpg?v=20260814" type="image/jpeg">
@@ -17,9 +17,9 @@
   <link href="/css/animations.css?v=20260810-1" rel="stylesheet"/>
   <link href="/css/footer-fix.css?v=20260822-1" rel="stylesheet"/>
   <link href="/css/site-upgrades.css?v=20260903-2" rel="stylesheet"/>
-  <link href="https://www.bamswebsitebuilder.com/es/admin-dashboard" rel="canonical"/>
-  <link href="https://www.bamswebsitebuilder.com/admin-dashboard" hreflang="en" rel="alternate"/>
-  <link href="https://www.bamswebsitebuilder.com/es/admin-dashboard" hreflang="es" rel="alternate"/>
+  <link href="https://www.bamswebsitebuilder.com/es/admin" rel="canonical"/>
+  <link href="https://www.bamswebsitebuilder.com/admin" hreflang="en" rel="alternate"/>
+  <link href="https://www.bamswebsitebuilder.com/es/admin" hreflang="es" rel="alternate"/>
   <style id="bam-spanish-consistency">
    /* BAM Spanish consistency fix */
 .site-brand,
@@ -86,7 +86,7 @@
 <link rel="stylesheet" href="/css/hosting.css?v=3"><link rel="stylesheet" href="/css/workspace-refresh.css?v=20261105-1">
 <link rel="stylesheet" href="/css/portal-light.css?v=20261120-1">
 <link rel="stylesheet" href="/css/bam-design.css">
-<link rel="stylesheet" href="/css/admin-monochrome.css?v=1">
+<link rel="stylesheet" href="/css/admin-monochrome.css?v=2">
 </head>
  <body class="admin-dashboard-page"><a class="site-skip-link" href="#main-content">Saltar al contenido</a>
   <header class="admin-header">
@@ -106,7 +106,7 @@
      <button class="admin-photo-button" id="profile-photo-button" type="button">Cambiar foto</button>
      <span class="admin-photo-status" id="profile-photo-status" role="status" hidden=""></span>
     </div>
-    <a class="workspace-language" href="/admin-dashboard">English</a><span id="admin-email">
+    <a class="workspace-language" href="/admin">English</a><span id="admin-email">
      Cargando...
     </span>
     <a class="admin-header-link" href="/es/client-portal">
@@ -123,37 +123,37 @@
      MEN&Uacute; DE ADMINISTRACI&Oacute;N
     </p>
     <nav aria-label="Admin navigation" class="admin-nav">
-     <button class="admin-nav-button active" data-panel="overview" type="button">
+     <a class="admin-nav-button active" data-panel="overview" href="/es/admin">
       Resumen
-     </button>
-     <button class="admin-nav-button" data-panel="clients" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="clients" href="/es/admin/clients">
       Clientes
-     </button>
-     <button class="admin-nav-button" data-panel="projects" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="projects" href="/es/admin/projects">
       Proyectos
-     </button>
-     <button class="admin-nav-button" data-panel="subscriptions" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="subscriptions" href="/es/admin/subscriptions">
       Suscripciones
-     </button>
-     <button class="admin-nav-button" data-panel="invoices" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="invoices" href="/es/admin/invoices">
       Facturas
-     </button>
-     <button class="admin-nav-button" data-panel="files" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="files" href="/es/admin/files">
       Archivos
-     </button>
-     <button class="admin-nav-button" data-panel="messages" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="messages" href="/es/admin/messages">
       Mensajes
       <span class="admin-nav-count" hidden="" id="message-count">
        0
       </span>
-     </button>
-     <button class="admin-nav-button" data-panel="notifications" type="button">
+     </a>
+     <a class="admin-nav-button" data-panel="notifications" href="/es/admin/notifications">
       Notificaciones
       <span class="admin-nav-count" hidden="" id="notification-count">
        0
       </span>
-     </button>
-    <button class="admin-nav-button" type="button" data-panel="hosting">Alojamiento y dominios</button></nav><div class="workspace-sidebar-note"><strong>Un espacio para tu negocio</strong><p>Gestiona proyectos, cotizaciones y conversaciones con tus clientes.</p></div>
+     </a>
+    <a class="admin-nav-button" data-panel="hosting" href="/es/admin/hosting">Alojamiento y dominios</a></nav><div class="workspace-sidebar-note"><strong>Un espacio para tu negocio</strong><p>Gestiona proyectos, cotizaciones y conversaciones con tus clientes.</p></div>
    </aside>
    <button aria-label="Cerrar men&uacute; de administraci&oacute;n" class="admin-sidebar-overlay" hidden="" id="admin-sidebar-overlay" type="button">
    </button>
@@ -739,7 +739,7 @@
     </section>
    </main>
   </div>
-  <script src="/js/admin-dashboard.js?v=20261214-monochrome" type="module">
+  <script src="/js/admin-dashboard.js?v=20261214-clean-admin" type="module">
   </script>
   <script src="/js/admin-messages.js?v=1" type="module">
   </script>

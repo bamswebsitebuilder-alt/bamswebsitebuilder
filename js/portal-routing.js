@@ -1,8 +1,9 @@
-const adminPaths = new Set(['/admin-dashboard', '/admin-dashboard.html', '/es/admin-dashboard', '/es/admin-dashboard.html']);
+import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 const clientPaths = new Set(['/client-portal', '/client-portal.html', '/es/client-portal', '/es/client-portal.html']);
 
 export function portalLoginUrl(location) {
-  const next = `${location.pathname}${location.search}${location.hash}`;
+  const admin = adminRoute(location);
+  const next = admin ? `${admin.path}${location.search}` : `${location.pathname}${location.search}${location.hash}`;
   const login = location.pathname.startsWith('/es/') ? '/es/login' : '/login';
   return `${login}?next=${encodeURIComponent(next)}`;
 }
@@ -31,10 +32,12 @@ export function loginDestination({ origin, requestedPage, role, spanish }) {
   if (requestedPage) {
     try {
       const requested = new URL(requestedPage, origin);
-      if (requested.origin === origin && (clientPaths.has(requested.pathname) || (role === 'admin' && adminPaths.has(requested.pathname)))) {
-        return `${requested.pathname}${requested.search}${requested.hash}`;
+      if (requested.origin === origin) {
+        if (clientPaths.has(requested.pathname)) return `${requested.pathname}${requested.search}${requested.hash}`;
+        const admin = role === 'admin' && adminRoute(requested);
+        if (admin) return `${admin.path}${requested.search}`;
       }
     } catch {}
   }
-  return `${spanish ? '/es' : ''}/${role === 'admin' ? 'admin-dashboard' : 'client-portal'}`;
+  return role === 'admin' ? adminPanelPath('overview', spanish) : `${spanish ? '/es' : ''}/client-portal`;
 }

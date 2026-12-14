@@ -1,4 +1,4 @@
-import { loginDestination, checkoutReturn } from "./portal-routing.js?v=20261211-quote";
+import { loginDestination, checkoutReturn } from "./portal-routing.js?v=20261214-clean-admin";
 import { auth, db } from "./firebase-config.js";
 
 import {

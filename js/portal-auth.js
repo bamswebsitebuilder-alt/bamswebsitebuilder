@@ -237,7 +237,7 @@ const loadProfile = async (user) => {
     const link = document.createElement("a");
     link.id = "portal-admin-link";
     const spanish = document.documentElement.lang.startsWith("es");
-    link.href = spanish ? "/es/admin-dashboard" : "/admin-dashboard";
+    link.href = spanish ? "/es/admin" : "/admin";
     link.textContent = spanish ? "Administración" : "Admin dashboard";
     document.querySelector(".workspace-header-links")?.prepend(link);
   }
