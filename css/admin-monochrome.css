@@ -1,0 +1,189 @@
+/* Admin-only finish, using the same palette and type as BAM's public site. */
+html:root body.admin-dashboard-page {
+  --admin-bg: var(--design-canvas);
+  --admin-panel: var(--design-panel);
+  --admin-panel-soft: var(--design-raised);
+  --admin-text: var(--design-ink);
+  --admin-muted: var(--design-muted);
+  --admin-border: var(--design-line);
+  --admin-edge: #363636;
+  --admin-gold: var(--bam-brand-action);
+  --admin-gold-light: var(--admin-text);
+  --workspace-bg: var(--admin-bg);
+  --workspace-panel: var(--admin-panel);
+  --workspace-surface: var(--admin-panel);
+  --workspace-soft: var(--admin-panel-soft);
+  --workspace-text: var(--admin-text);
+  --workspace-muted: var(--admin-muted);
+  --workspace-border: var(--admin-edge);
+  --workspace-gold: var(--admin-gold);
+  --bam-ucm-bg: var(--admin-bg);
+  --bam-ucm-surface: var(--admin-panel);
+  --bam-ucm-border: var(--admin-edge);
+  --bam-ucm-ink: var(--admin-text);
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: var(--bam-body-font);
+  accent-color: var(--admin-gold);
+  color-scheme: dark;
+}
+
+html:root[data-theme="light"] body.admin-dashboard-page {
+  --admin-edge: #d6d6d6;
+  color-scheme: light;
+}
+
+html:root body.admin-dashboard-page .admin-header {
+  background: var(--admin-bg) !important;
+  border-color: var(--admin-edge) !important;
+  box-shadow: none;
+}
+html:root body.admin-dashboard-page .admin-header-actions {
+  background: transparent;
+  border-color: transparent;
+}
+html:root body.admin-dashboard-page .admin-brand .brand-text :is(strong, small) {
+  color: var(--admin-text) !important;
+}
+html:root body.admin-dashboard-page .admin-brand .brand-text strong {
+  font-family: var(--bam-heading-font) !important;
+  letter-spacing: -.035em !important;
+}
+html:root body.admin-dashboard-page .admin-brand .brand-text small {
+  font-family: var(--bam-body-font) !important;
+}
+html:root body.admin-dashboard-page :is(.admin-sidebar, .admin-access-status) {
+  background: var(--admin-panel) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-edge) !important;
+  box-shadow: none;
+}
+html:root body.admin-dashboard-page .admin-content {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+.admin-dashboard-page .admin-content::before { display: none; }
+.admin-dashboard-page .admin-page-heading::before { background: var(--admin-gold); }
+
+html:root body.admin-dashboard-page .admin-nav-button {
+  color: var(--admin-muted) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html:root body.admin-dashboard-page .admin-nav-button:is(.active, :hover, :focus-visible) {
+  background: var(--admin-panel-soft) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-edge) !important;
+}
+.admin-dashboard-page .admin-nav-button::before { color: inherit; }
+.admin-dashboard-page .admin-nav-button.active { box-shadow: inset 3px 0 var(--admin-gold); }
+
+html:root body.admin-dashboard-page :is(.admin-card, .admin-stat-card, .bam-ucm-module, .crm-lead-card, .bam-crm-toolbar) {
+  color: var(--admin-text) !important;
+  background: var(--admin-panel) !important;
+  border: 1px solid var(--admin-edge) !important;
+  box-shadow: none;
+}
+.admin-dashboard-page .admin-stat-card::after { content: none; }
+
+html:root body.admin-dashboard-page .bam-ucm-stats .bam-metric {
+  color: var(--admin-text) !important;
+  background: var(--admin-panel) !important;
+  border: 1px solid var(--admin-edge) !important;
+}
+html:root body.admin-dashboard-page .bam-ucm-stats .bam-metric:is(:hover, :focus-visible) {
+  background: var(--admin-panel-soft) !important;
+  border-color: var(--admin-border) !important;
+  filter: none;
+}
+html:root body.admin-dashboard-page :is(.admin-stat-card strong, .admin-kicker, .admin-sidebar-label) {
+  color: var(--admin-text) !important;
+}
+html:root body.admin-dashboard-page .bam-ucm-stats .bam-metric > span { color: var(--admin-muted) !important; }
+html:root body.admin-dashboard-page .bam-ucm-stats .bam-metric small {
+  background: var(--admin-panel-soft) !important;
+  color: var(--admin-text) !important;
+  border-top: 1px solid var(--admin-edge);
+}
+html:root body.admin-dashboard-page :is(.bam-ucm-submetrics strong, .bam-ucm-text-action, .bam-ucm-alert-mark,
+    .bam-ucm-table td strong, .bam-ucm-module-head h2, .bam-crm-toolbar label) {
+  color: var(--admin-text);
+}
+html:root body.admin-dashboard-page :is(.bam-ucm-alert p, .bam-ucm-alert-empty, .bam-ucm-table th,
+    .bam-ucm-table td small, .bam-ucm-submetrics > div, .bam-ucm-empty, .bam-crm-filter-count, .crm-lead-card > p) {
+  color: var(--admin-muted);
+}
+html:root body.admin-dashboard-page :is(.bam-ucm-alert, .bam-ucm-quick-grid button, .bam-ucm-quick-grid button span,
+    .bam-ucm-stage, .bam-ucm-stage[data-stage], .admin-list-item, .workflow-alert) {
+  background: var(--admin-panel-soft);
+  color: var(--admin-text);
+  border-color: var(--admin-edge);
+}
+html:root body.admin-dashboard-page :is(.bam-ucm-quick-grid button, .admin-list-item):is(:hover, :focus-visible) {
+  border-color: var(--admin-border);
+}
+html:root body.admin-dashboard-page .bam-ucm-table :is(th, td) { border-color: var(--admin-edge); }
+
+html:root body.admin-dashboard-page :is(.admin-primary-button, #admin-logout, .admin-nav-count, .message-unread-badge) {
+  background: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
+  border-color: var(--bam-brand-action) !important;
+}
+html:root body.admin-dashboard-page :is(.admin-primary-button, #admin-logout):is(:hover, :focus-visible) {
+  background: var(--bam-brand-action-hover) !important;
+}
+html:root body.admin-dashboard-page :is(.admin-secondary-button, .admin-small-button, .admin-header-link,
+    .admin-photo-button, .admin-menu-toggle) {
+  background: var(--admin-panel) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-border) !important;
+}
+html:root body.admin-dashboard-page :is(.admin-secondary-button, .admin-small-button, .admin-header-link,
+    .admin-photo-button, .admin-menu-toggle):is(:hover, :focus-visible):not(:disabled) {
+  background: var(--admin-panel-soft) !important;
+}
+html:root body.admin-dashboard-page :is(.workspace-language, #admin-received-files-list a) {
+  color: var(--admin-text);
+  text-underline-offset: .2em;
+}
+html:root body.admin-dashboard-page :is(.admin-profile-photo, .message-client-avatar, .admin-client-avatar) {
+  background-color: var(--admin-panel-soft);
+  color: var(--admin-text);
+  border-color: var(--admin-border);
+}
+html:root body.admin-dashboard-page .admin-menu-toggle span { background: var(--admin-text); }
+
+html:root body.admin-dashboard-page main :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+  background: var(--admin-panel) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-border) !important;
+}
+.admin-dashboard-page .workflow-editor input[type="checkbox"] { accent-color: var(--admin-gold); }
+html:root body.admin-dashboard-page :is(.admin-header, main) :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--admin-gold) !important;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+html:root body.admin-dashboard-page :is(.message-sidebar, .message-chat, .message-thread, .message-from-client .message-bubble,
+    .message-client-button:is(:hover, .active)) {
+  background: var(--admin-panel);
+  color: var(--admin-text);
+  border-color: var(--admin-edge);
+}
+html:root body.admin-dashboard-page .message-from-admin .message-bubble {
+  background: var(--admin-panel-soft);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+}
+html:root body.admin-dashboard-page .message-bubble p { color: inherit !important; }
+html:root body.admin-dashboard-page .hosting-workspace {
+  --hosting-bg: var(--admin-bg);
+  --hosting-card: var(--admin-panel);
+  --hosting-muted: var(--admin-muted);
+  --hosting-text: var(--admin-text);
+  --hosting-border: var(--admin-edge);
+  --hosting-accent: var(--admin-gold);
+}
+.admin-dashboard-page .bam-ucm-stats .bam-metric small span { display: inline; }
+.admin-dashboard-page .bam-ucm-quick-grid button span { font-variant-emoji: text; }

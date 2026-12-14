@@ -402,7 +402,10 @@ const setActivePanel = (panelId) => {
     markNotificationsSeen();
   }
 
-  history.replaceState(null, "", `#${panelId}`);
+  // Overview is the default, so it does not need a fragment. Keep
+  // deep links to real panels and any existing query string intact.
+  const hash = panelId === "overview" ? "" : `#${panelId}`;
+  history.replaceState(history.state, "", `${location.pathname}${location.search}${hash}`);
   window.scrollTo({ top: 0, behavior: "instant" });
 };
 
