@@ -175,6 +175,6 @@ test("both dashboard locales keep the upload form separate from the received lis
     const files = html.slice(html.indexOf('id="files"'), html.indexOf('id="messages"'));
     assert.match(files, /id="admin-file-form"/);
     assert.match(files, new RegExp(`</form>[\\s\\S]*id="admin-received-files-title">${title}`));
-    assert.match(html, /\/js\/admin-dashboard\.js\?v=20261214-client-archive/);
+    assert.match(html, /\/js\/admin-dashboard\.js\?v=20261214-upload-client-filter/);
   }
 });
