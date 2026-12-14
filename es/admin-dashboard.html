@@ -297,10 +297,19 @@
      <article class="admin-card">
       <div class="admin-card-heading">
        <h2>
-        Registered Clientes
+        Clientes registrados
        </h2>
       </div>
-      <div class="admin-list" id="client-list">
+      <div class="admin-field">
+  <label for="client-list-view">Mostrar clientes</label>
+  <select id="client-list-view" aria-describedby="client-archive-help">
+    <option value="active">Clientes activos</option>
+    <option value="archived">Clientes archivados</option>
+  </select>
+  <p id="client-archive-help">Archivar solo oculta al cliente de la lista activa. Su acceso, archivos y facturas no cambian.</p>
+</div>
+<p class="admin-status" id="client-archive-status" role="status" hidden></p>
+<div class="admin-list" id="client-list">
        <p class="admin-status">
         Cargando clientes...
        </p>
@@ -739,7 +748,7 @@
     </section>
    </main>
   </div>
-  <script src="/js/admin-dashboard.js?v=20261214-clean-admin" type="module">
+  <script src="/js/admin-dashboard.js?v=20261214-client-archive" type="module">
   </script>
   <script src="/js/admin-messages.js?v=1" type="module">
   </script>
