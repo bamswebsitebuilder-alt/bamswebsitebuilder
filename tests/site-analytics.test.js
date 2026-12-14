@@ -22,7 +22,7 @@ test('revoking consent stops later click measurement',()=>{
   assert.equal(r.window['ga-disable-G-TEST123'],true);assert.equal(r.window.dataLayer.length,count+1);
 });
 test('private portal and admin pages never load the analytics provider',()=>{
-  for(const path of ['/admin-dashboard','/es/client-portal','/login'])assert.equal(run({path}).nodes.length,0);
+  for(const path of ['/admin-dashboard','/admin','/admin/files','/es/admin/messages','/es/client-portal','/login'])assert.equal(run({path}).nodes.length,0);
 });
 test('a direct thank-you visit never counts as a submitted inquiry',()=>{
   let r=run({path:'/thank-you'});assert.ok(!JSON.stringify(r.window.dataLayer).includes('inquiry_provider_return'));

@@ -187,3 +187,5 @@ html:root body.admin-dashboard-page .hosting-workspace {
 }
 .admin-dashboard-page .bam-ucm-stats .bam-metric small span { display: inline; }
 .admin-dashboard-page .bam-ucm-quick-grid button span { font-variant-emoji: text; }
+
+.admin-dashboard-page a.admin-nav-button { text-decoration: none; }

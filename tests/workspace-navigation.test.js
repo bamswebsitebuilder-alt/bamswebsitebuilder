@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { adminPanelPath } from '../js/admin-routing.js';
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
@@ -44,23 +45,25 @@ for (const prefix of ['', 'es/']) {
 }
 
 test('admin navigation preserves section links and ignores invalid targets', () => {
-  const dom = new JSDOM(read('admin-dashboard.html'), { url: 'https://example.test/admin-dashboard', runScripts: 'outside-only' });
+  const dom = new JSDOM(read('admin-dashboard.html'), { url: 'https://example.test/admin', runScripts: 'outside-only' });
   const { window } = dom;
   window.scrollTo = () => {};
+  window.adminPanelPath = adminPanelPath;
   const source = read('js/admin-dashboard.js').replace(/\r\n/g, '\n');
   const navigation = source.slice(source.indexOf('const setActivePanel ='), source.indexOf('navigationButtons.forEach((button) => {\n  button.addEventListener'));
   window.eval(`const panels = [...document.querySelectorAll('.admin-panel')];
     const navigationButtons = [...document.querySelectorAll('.admin-nav-button')];
     const markNotificationsSeen = () => {};
+    const spanish = false;
     ${navigation}
     window.selectPanel = setActivePanel;`);
   window.selectPanel('projects');
-  assert.equal(window.location.hash, '#projects');
+  assert.equal(window.location.pathname, '/admin/projects');
   assert.equal(window.document.querySelector('.admin-nav-button.active').getAttribute('aria-current'), 'page');
   assert.equal(window.document.querySelector('.admin-panel.active').id, 'projects');
   window.selectPanel('missing');
   assert.equal(window.document.querySelector('.admin-panel.active').id, 'projects');
   window.selectPanel('notifications');
-  assert.equal(window.location.hash, '#notifications');
+  assert.equal(window.location.pathname, '/admin/notifications');
   dom.window.close();
 });

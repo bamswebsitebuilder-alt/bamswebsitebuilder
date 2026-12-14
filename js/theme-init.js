@@ -24,6 +24,7 @@
 
 /* Metricool website analytics: load once without blocking page rendering. */
 (() => {
+  if (/^(?:\/es)?\/(?:admin(?:\/|$)|admin-dashboard(?:\.html)?(?:\/|$))/.test(location.pathname)) return;
   if (window.__bamMetricoolLoaded) return;
   window.__bamMetricoolLoaded = true;
   const tracker = document.createElement('script');

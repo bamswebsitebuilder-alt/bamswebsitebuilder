@@ -1,4 +1,5 @@
-import { portalLoginUrl } from "./portal-routing.js?v=2";
+import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
+import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=1";
 import { createInvoicePriceEditor } from "./invoice-price-editor.js?v=1";
 
@@ -383,7 +384,7 @@ if (sidebar) {
    PANEL NAVIGATION
 ========================================================= */
 
-const setActivePanel = (panelId) => {
+const setActivePanel = (panelId, { replace = false, preserveAnchor = false } = {}) => {
   if (!panels.some(panel => panel.id === panelId)) return;
   panels.forEach((panel) => {
     panel.classList.toggle(
@@ -395,22 +396,27 @@ const setActivePanel = (panelId) => {
   navigationButtons.forEach((button) => {
     const active = button.dataset.panel === panelId;
     button.classList.toggle("active", active);
-    button.setAttribute("aria-current", active ? "page" : "false");
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   });
 
   if (panelId === "notifications") {
     markNotificationsSeen();
   }
 
-  // Overview is the default, so it does not need a fragment. Keep
-  // deep links to real panels and any existing query string intact.
-  const hash = panelId === "overview" ? "" : `#${panelId}`;
-  history.replaceState(history.state, "", `${location.pathname}${location.search}${hash}`);
-  window.scrollTo({ top: 0, behavior: "instant" });
+  const target = `${adminPanelPath(panelId, spanish)}${location.search}${preserveAnchor ? "#main-content" : ""}`;
+  if (target !== location.pathname + location.search + location.hash) {
+    if (replace) history.replaceState(history.state, "", target);
+    else history.pushState(history.state, "", target);
+  }
+  document.querySelector(".admin-header .workspace-language")?.setAttribute("href", adminPanelPath(panelId, !spanish));
+  if (!preserveAnchor) window.scrollTo({ top: 0, behavior: "instant" });
 };
 
 navigationButtons.forEach((button) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     const panelId = button.dataset.panel;
 
     if (panelId) {
@@ -1850,7 +1856,7 @@ logoutButton?.addEventListener(
   async () => {
     try {
       await signOut(auth);
-      window.location.replace("login.html");
+      window.location.replace(spanish ? "/es/login" : "/login");
     } catch (error) {
       console.error("Logout failed:", error);
     }
@@ -1878,7 +1884,7 @@ onAuthStateChanged(
 
     if (!user.emailVerified) {
       await signOut(auth);
-      window.location.replace("login.html?verify=1");
+      window.location.replace(spanish ? "/es/login?verify=1" : "/login?verify=1");
       return;
     }
 
@@ -1897,7 +1903,7 @@ onAuthStateChanged(
 
       if (role !== "admin") {
         window.location.replace(
-          "client-portal.html"
+          spanish ? "/es/client-portal" : "/client-portal"
         );
 
         return;
@@ -1915,7 +1921,7 @@ onAuthStateChanged(
       document.body.classList.remove("admin-auth-pending");
       accessStatus.remove();
 
-      setActivePanel(location.hash.slice(1) || "overview");
+      syncPanelFromLocation();
       watchClients();
     } catch (error) {
       console.error(
@@ -1942,7 +1948,14 @@ onAuthStateChanged(
   }
 );
 
-// Keep direct section links and browser hash navigation in sync with the menu.
-window.addEventListener("hashchange", () => {
-  setActivePanel(location.hash.slice(1) || "overview");
-});
+// Direct links, old bookmarks, and Back/Forward all use the same panel resolver.
+function syncPanelFromLocation() {
+  if (!currentAdmin) return;
+  const route = adminRoute(location);
+  setActivePanel(route?.panel || "overview", {
+    replace: true,
+    preserveAnchor: location.hash === "#main-content"
+  });
+}
+window.addEventListener("popstate", syncPanelFromLocation);
+window.addEventListener("hashchange", syncPanelFromLocation);

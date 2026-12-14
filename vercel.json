@@ -104,7 +104,21 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin-dashboard" },
+    { "source": "/admin/:panel(overview|crm|clients|projects|subscriptions|invoices|files|messages|notifications|hosting)", "destination": "/admin-dashboard" },
+    { "source": "/es/admin", "destination": "/es/admin-dashboard" },
+    { "source": "/es/admin/:panel(overview|clients|projects|subscriptions|invoices|files|messages|notifications|hosting)", "destination": "/es/admin-dashboard" }
+  ],
   "headers": [
+    {
+      "source": "/admin/:panel*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/es/admin/:panel*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
     {
       "source": "/checkout",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
