@@ -124,7 +124,7 @@ test("opens only requested files and offers a focused link when a popup is block
   f.select.value = "client";
   await f.ui.sync();
   assert.equal(reads, 0);
-  const [button, feedback] = f.list.children[0].children[1].children;
+  const [button, , feedback] = f.list.children[0].children[1].children;
   await button.listeners.click();
   assert.equal(reads, 1);
   assert.equal(feedback.children[0].href, "https://firebasestorage.googleapis.com/example");
@@ -175,6 +175,63 @@ test("both dashboard locales keep the upload form separate from the received lis
     const files = html.slice(html.indexOf('id="files"'), html.indexOf('id="messages"'));
     assert.match(files, /id="admin-file-form"/);
     assert.match(files, new RegExp(`</form>[\\s\\S]*id="admin-received-files-title">${title}`));
-    assert.match(html, /\/js\/admin-dashboard\.js\?v=20261214-upload-client-filter/);
+    assert.match(html, /\/js\/admin-dashboard\.js\?v=20261214-received-download/);
   }
+});
+
+test("downloads only the clicked file by its original name without opening a new tab", async () => {
+  const requests = [];
+  const file = stored("Church photo.jpg", "client", "14");
+  const blob = new Blob([new Uint8Array(2048)], { type: "image/jpeg" });
+  const f = fixture({
+    listPage: async () => ({ items: [file, stored("Other.jpg", "client", "13")] }),
+    getDownloadURL: () => assert.fail("download does not use a shareable URL"),
+    getFileBlob: async (item, max) => { requests.push([item, max]); return blob; },
+    saveDownload: (data, name) => requests.push([data, name])
+  });
+  window.open = () => assert.fail("download does not need a new tab");
+  f.select.value = "client";
+  await f.ui.sync();
+  assert.deepEqual(requests, []);
+  const [, download] = f.list.children[0].children[1].children;
+  assert.equal(download.attributes["aria-label"], "Download: Church photo.jpg");
+  await download.listeners.click();
+  assert.deepEqual(requests, [[file, 64 * 1024 * 1024], [blob, "Church photo.jpg"]]);
+  assert.equal(download.disabled, false);
+});
+
+test("does not save a file if the selected client changes while it loads", async () => {
+  let finish;
+  const f = fixture({
+    listPage: async (id) => ({ items: [stored("Sample.pdf", id, "14")] }),
+    getFileBlob: () => new Promise(resolve => { finish = resolve; }),
+    saveDownload: () => assert.fail("must not save a stale download")
+  });
+  f.select.value = "old";
+  await f.ui.sync();
+  const [, download] = f.list.children[0].children[1].children;
+  const pending = download.listeners.click();
+  f.select.value = "new";
+  await f.ui.sync();
+  finish(new Blob([new Uint8Array(2048)]));
+  await pending;
+});
+
+test("retains Open and reports large or denied downloads without saving", async () => {
+  const large = stored("Large.zip", "client", "14");
+  large.metadata.size = 65 * 1024 * 1024;
+  const f = fixture({
+    spanish: true, listPage: async () => ({ items: [large, stored("Denied.pdf", "client", "13")] }),
+    getFileBlob: async item => { assert.equal(item.name, "Denied.pdf"); throw Object.assign(new Error("denied"), {code:"storage/unauthorized"}); },
+    saveDownload: () => assert.fail("must not save large or denied downloads")
+  });
+  f.select.value = "client";
+  await f.ui.sync();
+  const [open, download, feedback] = f.list.children[0].children[1].children;
+  assert.equal(open.textContent, "Abrir");
+  await download.listeners.click();
+  assert.match(feedback.textContent, /64 MB/);
+  const [, denied, deniedFeedback] = f.list.children[1].children[1].children;
+  await denied.listeners.click();
+  assert.match(deniedFeedback.textContent, /No tienes permiso/);
 });

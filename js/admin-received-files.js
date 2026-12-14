@@ -1,5 +1,24 @@
+const MAX_DIRECT_DOWNLOAD = 64 * 1024 * 1024;
+
+function saveFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  // Prevent filename metadata from being treated as a path or control sequence.
+  link.download = filename.replace(/[\x00-\x1f\x7f/\\]/g, "_").trim() || "download";
+  link.hidden = true;
+  try {
+    document.body.append(link);
+    link.click();
+  } finally {
+    link.remove();
+    // Mobile Safari may consume the object URL after the click returns.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
+}
+
 // The dashboard supplies its verified admin and existing Firebase Storage instance.
-export function createAdminReceivedFiles({ select, list, status, refresh, getAdmin, listPage, getMetadata, getDownloadURL, spanish }) {
+export function createAdminReceivedFiles({ select, list, status, refresh, getAdmin, listPage, getMetadata, getDownloadURL, getFileBlob, saveDownload = saveFile, spanish }) {
   if (!select || !list || !status || !refresh) return;
   const copy = spanish ? {
     choose: "Elige un cliente arriba para ver sus archivos.",
@@ -8,7 +27,12 @@ export function createAdminReceivedFiles({ select, list, status, refresh, getAdm
     failed: "No se pudieron cargar los archivos. Vuelve a intentarlo.",
     denied: "Firebase no permitió leer los archivos de este cliente.",
     partial: "No se pudieron comprobar algunos archivos.",
-    open: "Abrir o descargar",
+    open: "Abrir",
+    download: "Descargar",
+    downloading: "Preparando descarga…",
+    downloadFailed: "No se pudo descargar. Inténtalo de nuevo o usa Abrir.",
+    downloadDenied: "No tienes permiso para descargar este archivo.",
+    downloadLarge: "Este archivo supera 64 MB. Usa Abrir y guárdalo desde tu navegador.",
     opening: "Preparando archivo…",
     ready: "Abrir archivo en otra pestaña",
     openFailed: "No se pudo abrir el archivo. Vuelve a intentarlo.",
@@ -20,7 +44,12 @@ export function createAdminReceivedFiles({ select, list, status, refresh, getAdm
     failed: "Couldn’t load the files. Try again.",
     denied: "Firebase denied access to this client’s files.",
     partial: "Some files couldn’t be checked.",
-    open: "Open or download",
+    open: "Open",
+    download: "Download",
+    downloading: "Preparing download…",
+    downloadFailed: "Couldn’t download. Try again or use Open.",
+    downloadDenied: "You don’t have permission to download this file.",
+    downloadLarge: "This file is over 64 MB. Use Open and save it from your browser.",
     opening: "Preparing file…",
     ready: "Open file in a new tab",
     openFailed: "Couldn’t open the file. Try again.",
@@ -102,7 +131,35 @@ export function createAdminReceivedFiles({ select, list, status, refresh, getAdm
         }
       }
     });
-    actions.append(button, feedback);
+    const download = document.createElement("button");
+    download.type = "button";
+    download.className = "admin-secondary-button";
+    download.textContent = copy.download;
+    download.setAttribute("aria-label", `${copy.download}: ${fileName}`);
+    download.addEventListener("click", async () => {
+      if (!isCurrent() || download.disabled) return;
+      if (metadata.size > MAX_DIRECT_DOWNLOAD) {
+        feedback.textContent = copy.downloadLarge;
+        return;
+      }
+      feedback.replaceChildren();
+      download.disabled = true;
+      download.textContent = copy.downloading;
+      try {
+        const blob = await getFileBlob(item, MAX_DIRECT_DOWNLOAD);
+        if (!isCurrent()) return;
+        if (Number.isFinite(metadata.size) && blob.size !== metadata.size) throw new Error("File size changed");
+        saveDownload(blob, fileName);
+      } catch (error) {
+        if (isCurrent()) feedback.textContent = error?.code === "storage/unauthorized" ? copy.downloadDenied : copy.downloadFailed;
+      } finally {
+        if (isCurrent()) {
+          download.disabled = false;
+          download.textContent = copy.download;
+        }
+      }
+    });
+    actions.append(button, download, feedback);
     row.append(info, actions);
     return row;
   }
