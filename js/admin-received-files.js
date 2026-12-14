@@ -1,0 +1,172 @@
+// The dashboard supplies its verified admin and existing Firebase Storage instance.
+export function createAdminReceivedFiles({ select, list, status, refresh, getAdmin, listPage, getMetadata, getDownloadURL, spanish }) {
+  if (!select || !list || !status || !refresh) return;
+  const copy = spanish ? {
+    choose: "Elige un cliente arriba para ver sus archivos.",
+    loading: "Cargando archivos recibidos…",
+    empty: "Este cliente aún no ha subido archivos.",
+    failed: "No se pudieron cargar los archivos. Vuelve a intentarlo.",
+    denied: "Firebase no permitió leer los archivos de este cliente.",
+    partial: "No se pudieron comprobar algunos archivos.",
+    open: "Abrir o descargar",
+    opening: "Preparando archivo…",
+    ready: "Abrir archivo en otra pestaña",
+    openFailed: "No se pudo abrir el archivo. Vuelve a intentarlo.",
+    count: (n) => n === 1 ? "1 archivo recibido." : `${n} archivos recibidos.`
+  } : {
+    choose: "Choose a client above to see their files.",
+    loading: "Loading received files…",
+    empty: "This client hasn’t uploaded any files yet.",
+    failed: "Couldn’t load the files. Try again.",
+    denied: "Firebase denied access to this client’s files.",
+    partial: "Some files couldn’t be checked.",
+    open: "Open or download",
+    opening: "Preparing file…",
+    ready: "Open file in a new tab",
+    openFailed: "Couldn’t open the file. Try again.",
+    count: (n) => n === 1 ? "1 received file." : `${n} received files.`
+  };
+  const locale = spanish ? "es-US" : "en-US";
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const size = (bytes) => {
+    if (!Number.isFinite(bytes) || bytes < 0) return "";
+    if (bytes < 1024) return `${number.format(bytes)} B`;
+    if (bytes < 1024 ** 2) return `${number.format(bytes / 1024)} KB`;
+    return `${number.format(bytes / 1024 ** 2)} MB`;
+  };
+  let sequence = 0;
+  let selectedKey = "";
+  const validAdmin = () => {
+    const admin = getAdmin();
+    return admin?.emailVerified ? admin.uid : "";
+  };
+
+  function renderFile(item, metadata, isCurrent) {
+    const fileName = metadata.customMetadata.originalName || item.name;
+    const row = document.createElement("li");
+    row.className = "admin-list-item";
+    const info = document.createElement("div");
+    info.className = "admin-list-info";
+    const name = document.createElement("strong");
+    name.style.overflowWrap = "anywhere";
+    name.textContent = fileName;
+    const details = document.createElement("span");
+    details.className = "admin-list-meta";
+    const timestamp = Date.parse(metadata.timeCreated);
+    details.textContent = [Number.isFinite(timestamp) ? date.format(timestamp) : "", size(metadata.size)].filter(Boolean).join(" · ");
+    info.append(name, details);
+    const actions = document.createElement("div");
+    actions.className = "admin-list-actions";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "admin-secondary-button";
+    button.textContent = copy.open;
+    button.setAttribute("aria-label", `${copy.open}: ${fileName}`);
+    const feedback = document.createElement("span");
+    feedback.className = "admin-status";
+    feedback.setAttribute("role", "status");
+    button.addEventListener("click", async () => {
+      if (!isCurrent()) return;
+      // Reserve the tab on the user gesture (particularly important on iOS).
+      const tab = window.open("about:blank", "_blank");
+      if (tab) tab.opener = null;
+      feedback.replaceChildren();
+      button.disabled = true;
+      button.textContent = copy.opening;
+      try {
+        const url = new URL(await getDownloadURL(item));
+        if (!isCurrent()) {
+          tab?.close();
+          return;
+        }
+        if (url.protocol !== "https:") throw new Error("File URL is not HTTPS");
+        if (tab && !tab.closed) {
+          tab.location.replace(url.href);
+        } else {
+          const link = document.createElement("a");
+          link.href = url.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = copy.ready;
+          feedback.append(link);
+          link.focus();
+        }
+      } catch {
+        tab?.close();
+        if (isCurrent()) feedback.textContent = copy.openFailed;
+      } finally {
+        if (isCurrent()) {
+          button.disabled = false;
+          button.textContent = copy.open;
+        }
+      }
+    });
+    actions.append(button, feedback);
+    row.append(info, actions);
+    return row;
+  }
+
+  async function sync(force = false) {
+    const adminId = validAdmin();
+    const clientId = select.value;
+    const scoped = Boolean(adminId && clientId && !clientId.includes("/"));
+    const key = scoped ? `${adminId}/${clientId}` : "";
+    if (!force && key === selectedKey) return;
+    selectedKey = key;
+    const request = ++sequence;
+    const isCurrent = () => sequence === request && select.value === clientId && validAdmin() === adminId;
+    list.replaceChildren();
+    refresh.disabled = !scoped;
+    if (!scoped) {
+      status.textContent = copy.choose;
+      list.removeAttribute("aria-busy");
+      return;
+    }
+
+    status.textContent = copy.loading;
+    list.setAttribute("aria-busy", "true");
+    try {
+      const files = [];
+      let partial = false;
+      let pageToken;
+      do {
+        const page = await listPage(clientId, pageToken);
+        if (!isCurrent()) return;
+        for (let i = 0; i < page.items.length; i += 8) {
+          const results = await Promise.allSettled(page.items.slice(i, i + 8).map(async (item) => ({
+            item, metadata: await getMetadata(item)
+          })));
+          if (!isCurrent()) return;
+          for (const result of results) {
+            if (result.status === "rejected") {
+              partial = true;
+              continue;
+            }
+            const { metadata } = result.value;
+            const custom = metadata.customMetadata;
+            // Both upload directions share a folder. Count only the client portal's
+            // own uploads, not admin deliveries, profile pictures or unknown senders.
+            if (custom?.uploadedBy === clientId && !custom.uploadedFor && custom.purpose !== "profile-picture") {
+              files.push(result.value);
+            }
+          }
+        }
+        pageToken = page.nextPageToken;
+      } while (pageToken);
+      files.sort((a, b) => (Date.parse(b.metadata.timeCreated) || 0) - (Date.parse(a.metadata.timeCreated) || 0));
+      list.replaceChildren(...files.map(({ item, metadata }) => renderFile(item, metadata, isCurrent)));
+      status.textContent = partial
+        ? `${files.length ? `${copy.count(files.length)} ` : ""}${copy.partial}`
+        : files.length ? copy.count(files.length) : copy.empty;
+    } catch (error) {
+      if (isCurrent()) status.textContent = error?.code === "storage/unauthorized" ? copy.denied : copy.failed;
+    } finally {
+      if (isCurrent()) list.removeAttribute("aria-busy");
+    }
+  }
+
+  select.addEventListener("change", () => sync());
+  refresh.addEventListener("click", () => sync(true));
+  return { sync };
+}
