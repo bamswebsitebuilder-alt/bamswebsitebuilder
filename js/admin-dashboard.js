@@ -1,3 +1,4 @@
+import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=1";
@@ -78,6 +79,9 @@ const clientForm = document.getElementById("client-form");
 const clientFormStatus =
   document.getElementById("client-form-status");
 const clientList = document.getElementById("client-list");
+const clientListView = document.getElementById("client-list-view");
+const clientArchiveStatus = document.getElementById("client-archive-status");
+const clientArchivePending = new Set();
 
 const projectForm = document.getElementById("project-form");
 const workflowEditor = createWorkflowEditor(projectForm);
@@ -480,6 +484,42 @@ const buildClientOptions = () => {
    CLIENT LIST
 ========================================================= */
 
+const changeClientArchive = async (client, button) => {
+  const administrator = currentAdmin;
+  if (!administrator || auth.currentUser?.uid !== administrator.uid || clientArchivePending.has(client.id)) return;
+  const archive = !isArchivedClient(client);
+  const name = getClientLabel(client);
+  if (archive && !window.confirm(spanish
+    ? `¿Archivar a ${name}? Su acceso, archivos y facturas no cambiarán.`
+    : `Archive ${name}? Their login, files, and invoices will stay unchanged.`)) return;
+
+  hideStatus(clientArchiveStatus);
+  clientArchivePending.add(client.id);
+  button.disabled = true;
+
+  try {
+    await setClientArchived({
+      transact: (operation) => runTransaction(db, operation),
+      profileRef: doc(db, "users", client.id),
+      archived: archive,
+      administratorUid: administrator.uid
+    });
+    showStatus(clientArchiveStatus, archive
+      ? (spanish ? "Cliente archivado. Puedes restaurarlo desde Archivados." : "Client archived. You can restore them from Archived clients.")
+      : (spanish ? "Cliente restaurado a la lista activa." : "Client restored to the active list."), "success");
+    if (document.activeElement === button || document.activeElement === document.body) {
+      clientListView?.focus();
+    }
+  } catch {
+    showStatus(clientArchiveStatus, spanish
+      ? "No se pudo cambiar el estado del cliente. Inténtalo de nuevo."
+      : "We couldn’t change the client’s archive status. Try again.", "error");
+  } finally {
+    clientArchivePending.delete(client.id);
+    renderClients();
+  }
+};
+
 const renderClients = () => {
   if (!clientList) {
     return;
@@ -487,17 +527,23 @@ const renderClients = () => {
 
   clientList.replaceChildren();
 
-  if (clientRecords.length === 0) {
-    clientList.innerHTML = `
-      <p class="admin-status">
-        No client accounts were found.
-      </p>
-    `;
-
+  if (!firstClientSnapshotLoaded && clientRecords.length === 0) {
+    clientList.textContent = spanish ? "Cargando clientes…" : "Loading clients…";
+    return;
+  }
+  const archived = clientListView?.value === "archived";
+  const visibleClients = clientsInArchiveView(clientRecords, archived);
+  if (!visibleClients.length) {
+    const empty = document.createElement("p");
+    empty.className = "admin-status";
+    empty.textContent = archived
+      ? (spanish ? "No hay clientes archivados." : "No archived clients.")
+      : (spanish ? "No hay clientes activos." : "No active clients.");
+    clientList.append(empty);
     return;
   }
 
-  clientRecords.forEach((client) => {
+  visibleClients.forEach((client) => {
     const item = document.createElement("div");
     item.className = "admin-list-item";
 
@@ -537,18 +583,32 @@ const renderClients = () => {
       .filter(Boolean)
       .join(" • ");
 
-    const badge = document.createElement("span");
-    badge.className = "admin-badge";
-    badge.textContent = "client";
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "admin-secondary-button";
+    action.textContent = archived
+      ? (spanish ? "Restaurar" : "Restore")
+      : (spanish ? "Archivar" : "Archive");
+    action.setAttribute("aria-label", archived
+      ? (spanish ? `Restaurar a ${getClientLabel(client)}` : `Restore ${getClientLabel(client)}`)
+      : (spanish ? `Archivar a ${getClientLabel(client)}` : `Archive ${getClientLabel(client)}`));
+    action.disabled = clientArchivePending.has(client.id);
+    action.addEventListener("click", () => changeClientArchive(client, action));
 
     information.append(title, details);
     identity.append(clientAvatar, information);
-    item.append(identity, badge);
+    item.append(identity, action);
 
     clientList.appendChild(item);
   });
 };
 
+
+clientListView?.addEventListener("change", () => {
+  if (!firstClientSnapshotLoaded) return;
+  hideStatus(clientArchiveStatus);
+  renderClients();
+});
 
 /* =========================================================
    PROJECT LIST
@@ -1268,7 +1328,6 @@ const watchClients = () => {
             );
         });
 
-      renderClients();
       buildClientOptions();
       updateStats();
 
@@ -1287,6 +1346,7 @@ const watchClients = () => {
       }
 
       firstClientSnapshotLoaded = true;
+      renderClients();
       syncHosting();
 
       renderNotifications();

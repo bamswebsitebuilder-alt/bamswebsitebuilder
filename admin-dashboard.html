@@ -215,7 +215,16 @@
             <h2>Registered Clients</h2>
           </div>
 
-          <div class="admin-list" id="client-list">
+          <div class="admin-field">
+  <label for="client-list-view">Show clients</label>
+  <select id="client-list-view" aria-describedby="client-archive-help">
+    <option value="active">Active clients</option>
+    <option value="archived">Archived clients</option>
+  </select>
+  <p id="client-archive-help">Archiving only hides a client from the active list. Their login, files, and invoices stay unchanged.</p>
+</div>
+<p class="admin-status" id="client-archive-status" role="status" hidden></p>
+<div class="admin-list" id="client-list">
             <p class="admin-status">Loading clients...</p>
           </div>
         </article>
@@ -577,7 +586,7 @@
 
   <script type="module" src="/js/admin-ucm.js?v=20261120-1"></script>
   <script type="module" src="/js/crm-admin.js?v=20261120-ucm1"></script>
-  <script type="module" src="/js/admin-dashboard.js?v=20261214-clean-admin"></script>
+  <script type="module" src="/js/admin-dashboard.js?v=20261214-client-archive"></script>
   <script type="module" src="/js/admin-messages.js?v=1"></script>
   <script type="module" src="/js/profile-picture.js?v=3"></script>
 <script src="/js/animations.js?v=1"></script>
