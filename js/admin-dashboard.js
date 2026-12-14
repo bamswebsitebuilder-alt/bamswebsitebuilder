@@ -1,4 +1,5 @@
 import { portalLoginUrl } from "./portal-routing.js?v=2";
+import { createAdminReceivedFiles } from "./admin-received-files.js?v=1";
 import { createInvoicePriceEditor } from "./invoice-price-editor.js?v=1";
 
 // Keep a visible access status while protected workspace panels are loading.
@@ -40,6 +41,9 @@ import {
 
 import {
   ref,
+  list,
+  getMetadata,
+  getDownloadURL,
   uploadBytesResumable
 } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-storage.js";
 
@@ -131,6 +135,17 @@ const statBalance = document.getElementById("stat-balance");
 ========================================================= */
 
 let currentAdmin = null;
+const receivedFilesUI = createAdminReceivedFiles({
+  select: fileClientSelect,
+  list: document.getElementById("admin-received-files-list"),
+  status: document.getElementById("admin-received-files-status"),
+  refresh: document.getElementById("admin-received-files-refresh"),
+  getAdmin: () => auth.currentUser?.uid === currentAdmin?.uid ? currentAdmin : null,
+  listPage: (userId, pageToken) => list(ref(storage, `users/${userId}/uploads`), { maxResults: 50, ...(pageToken ? { pageToken } : {}) }),
+  getMetadata,
+  getDownloadURL,
+  spanish
+});
 const hostingUI = createAdminHosting(() => currentAdmin);
 const hostingLoaded = new Set();
 const hostingErrors = new Set();
@@ -442,7 +457,12 @@ const buildClientOptions = () => {
   }
 
   if (fileClientSelect) {
+    const previousClient = fileClientSelect.value;
     fileClientSelect.innerHTML = options;
+    if (clientRecords.some((client) => client.id === previousClient)) {
+      fileClientSelect.value = previousClient;
+    }
+    receivedFilesUI?.sync();
   }
 };
 
@@ -1795,6 +1815,7 @@ fileForm?.addEventListener(
 
       () => {
         fileForm.reset();
+        receivedFilesUI?.sync();
 
         if (fileUploadProgress) {
           fileUploadProgress.hidden = true;
@@ -1841,8 +1862,9 @@ logoutButton?.addEventListener(
 onAuthStateChanged(
   auth,
   async (user) => {
+    currentAdmin = null;
+    receivedFilesUI?.sync();
     if (!user) {
-      currentAdmin = null;
       hostingUI?.reset();
       window.location.replace(
         portalLoginUrl(window.location)
@@ -1878,7 +1900,9 @@ onAuthStateChanged(
         return;
       }
 
+      if (auth.currentUser?.uid !== user.uid) return;
       currentAdmin = user;
+      receivedFilesUI?.sync();
 
       if (adminEmail) {
         adminEmail.textContent =

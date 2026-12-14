@@ -454,7 +454,15 @@
             </div>
           </form>
         </article>
-      </section>
+      <article class="admin-card" aria-labelledby="admin-received-files-title">
+        <div class="admin-card-heading">
+          <h2 id="admin-received-files-title">Received Files</h2>
+          <button id="admin-received-files-refresh" type="button" class="admin-secondary-button" disabled>Refresh files</button>
+        </div>
+        <p id="admin-received-files-status" class="admin-status" role="status">Choose a client above to see their files.</p>
+        <ul id="admin-received-files-list" class="admin-list" style="list-style: none; padding: 0"></ul>
+      </article>
+    </section>
 
 
       <section class="admin-panel" id="messages">
@@ -568,7 +576,7 @@
 
   <script type="module" src="/js/admin-ucm.js?v=20261120-1"></script>
   <script type="module" src="/js/crm-admin.js?v=20261120-ucm1"></script>
-  <script type="module" src="/js/admin-dashboard.js?v=20261203-retire-signing"></script>
+  <script type="module" src="/js/admin-dashboard.js?v=20261214-received-files"></script>
   <script type="module" src="/js/admin-messages.js?v=1"></script>
   <script type="module" src="/js/profile-picture.js?v=3"></script>
 <script src="/js/animations.js?v=1"></script>
