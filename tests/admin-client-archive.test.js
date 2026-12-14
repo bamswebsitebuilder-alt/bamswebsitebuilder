@@ -65,7 +65,7 @@ test('both admin pages wire the selector and status to the updated asset', () =>
     assert.match(html, /<option value="active">/);
     assert.match(html, /<option value="archived">/);
     assert.match(html, /id="client-archive-status" role="status"/);
-    assert.match(html, /admin-dashboard\.js\?v=20261214-upload-client-filter/);
+    assert.match(html, /admin-dashboard\.js\?v=20261214-received-download/);
   }
 });
 
