@@ -1,5 +1,56 @@
 const MAX_DIRECT_DOWNLOAD = 64 * 1024 * 1024;
 
+export async function fetchReceivedFile({ item, getDownloadURL, isCurrent, fetchFile = fetch, timeoutMs = 15_000 }) {
+  const controller = new AbortController();
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error("Download timed out"));
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([deadline, (async () => {
+      const url = new URL(await getDownloadURL(item));
+      if (controller.signal.aborted || !isCurrent()) return null;
+      if (url.origin !== "https://firebasestorage.googleapis.com" || url.username || url.password) {
+        throw new Error("Unexpected file host");
+      }
+      const response = await fetchFile(url.href, {
+        signal: controller.signal, credentials: "omit", cache: "no-store",
+        redirect: "error", referrerPolicy: "no-referrer"
+      });
+      if (!response.ok) {
+        throw Object.assign(new Error("File request failed"), {
+          code: [401, 403].includes(response.status) ? "storage/unauthorized" : "storage/download-failed"
+        });
+      }
+      if (Number(response.headers.get("Content-Length")) > MAX_DIRECT_DOWNLOAD) throw new Error("File is too large");
+      const reader = response.body.getReader();
+      const chunks = [];
+      let size = 0;
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          size += value.byteLength;
+          if (size > MAX_DIRECT_DOWNLOAD || !isCurrent()) {
+            await reader.cancel();
+            if (!isCurrent()) return null;
+            throw new Error("File is too large");
+          }
+          chunks.push(value);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      return new Blob(chunks, { type: response.headers.get("Content-Type") || "application/octet-stream" });
+    })()]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function saveFile(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -18,7 +69,7 @@ function saveFile(blob, filename) {
 }
 
 // The dashboard supplies its verified admin and existing Firebase Storage instance.
-export function createAdminReceivedFiles({ select, list, status, refresh, getAdmin, listPage, getMetadata, getDownloadURL, getFileBlob, saveDownload = saveFile, spanish }) {
+export function createAdminReceivedFiles({ select, list, status, refresh, getAdmin, listPage, getMetadata, getDownloadURL, getFileBlob = (item, _limit, isCurrent) => fetchReceivedFile({ item, getDownloadURL, isCurrent }), saveDownload = saveFile, spanish }) {
   if (!select || !list || !status || !refresh) return;
   const copy = spanish ? {
     choose: "Elige un cliente arriba para ver sus archivos.",
@@ -146,8 +197,8 @@ export function createAdminReceivedFiles({ select, list, status, refresh, getAdm
       download.disabled = true;
       download.textContent = copy.downloading;
       try {
-        const blob = await getFileBlob(item, MAX_DIRECT_DOWNLOAD);
-        if (!isCurrent()) return;
+        const blob = await getFileBlob(item, MAX_DIRECT_DOWNLOAD, isCurrent);
+        if (!blob || !isCurrent()) return;
         if (Number.isFinite(metadata.size) && blob.size !== metadata.size) throw new Error("File size changed");
         saveDownload(blob, fileName);
       } catch (error) {

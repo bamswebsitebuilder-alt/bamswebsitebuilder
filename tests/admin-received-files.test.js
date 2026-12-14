@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createAdminReceivedFiles } from "../js/admin-received-files.js";
+import { createAdminReceivedFiles, fetchReceivedFile } from "../js/admin-received-files.js";
 
 class Element {
   constructor(tag = "") {
@@ -175,7 +175,7 @@ test("both dashboard locales keep the upload form separate from the received lis
     const files = html.slice(html.indexOf('id="files"'), html.indexOf('id="messages"'));
     assert.match(files, /id="admin-file-form"/);
     assert.match(files, new RegExp(`</form>[\\s\\S]*id="admin-received-files-title">${title}`));
-    assert.match(html, /\/js\/admin-dashboard\.js\?v=20261214-received-download/);
+    assert.match(html, /\/js\/admin-dashboard\.js\?v=20261214-download-retry/);
   }
 });
 
@@ -234,4 +234,41 @@ test("retains Open and reports large or denied downloads without saving", async 
   const [, denied, deniedFeedback] = f.list.children[1].children[1].children;
   await denied.listeners.click();
   assert.match(deniedFeedback.textContent, /No tienes permiso/);
+});
+
+test("download fetch uses the existing Firebase link privately, without adding a Range header", async () => {
+  const isCurrent = () => true;
+  const blob = await fetchReceivedFile({ item: "file", isCurrent,
+    getDownloadURL: async item => {
+      assert.equal(item, "file");
+      return "https://firebasestorage.googleapis.com/v0/b/example/o/test?alt=media&token=synthetic";
+    },
+    fetchFile: async (url, init) => {
+      assert.equal(new URL(url).searchParams.get("token"), "synthetic");
+      assert.equal(init.headers, undefined);
+      assert.equal(init.credentials, "omit");
+      assert.equal(init.cache, "no-store");
+      assert.equal(init.redirect, "error");
+      return new Response("synthetic photo bytes", { headers: {"Content-Type": "image/jpeg"} });
+    }
+  });
+  assert.equal(blob.type, "image/jpeg");
+  assert.equal(await blob.text(), "synthetic photo bytes");
+});
+
+test("stalled Firebase responses abort and do not leave the download pending", async () => {
+  let signal;
+  await assert.rejects(fetchReceivedFile({ item: "file", isCurrent: () => true, timeoutMs: 25,
+    getDownloadURL: async () => "https://firebasestorage.googleapis.com/example",
+    fetchFile: async (_, init) => { signal = init.signal; return new Promise(() => {}); }
+  }), /timed out/);
+  assert.equal(signal.aborted, true);
+});
+
+test("a slow URL lookup that becomes stale never starts reading file bytes", async () => {
+  const result = await fetchReceivedFile({item:"file", isCurrent:()=>false,
+    getDownloadURL: async () => "https://firebasestorage.googleapis.com/example",
+    fetchFile: () => assert.fail("must not fetch after client changed")
+  });
+  assert.equal(result,null);
 });
