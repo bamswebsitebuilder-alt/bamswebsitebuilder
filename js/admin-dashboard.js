@@ -2,7 +2,7 @@ import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./adm
 import { canReceiveAdminUpload } from "./admin-file-clients.js?v=1";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
-import { createAdminReceivedFiles } from "./admin-received-files.js?v=2";
+import { createAdminReceivedFiles } from "./admin-received-files.js?v=3";
 import { createInvoicePriceEditor } from "./invoice-price-editor.js?v=1";
 
 // Keep a visible access status while protected workspace panels are loading.
@@ -46,7 +46,6 @@ import {
   ref,
   list,
   getMetadata,
-  getBlob,
   getDownloadURL,
   uploadBytesResumable
 } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-storage.js";
@@ -153,7 +152,6 @@ const receivedFilesUI = createAdminReceivedFiles({
   listPage: (userId, pageToken) => list(ref(storage, `users/${userId}/uploads`), { maxResults: 50, ...(pageToken ? { pageToken } : {}) }),
   getMetadata,
   getDownloadURL,
-  getFileBlob: getBlob,
   spanish
 });
 fileClientSelect?.addEventListener("change", () => {
