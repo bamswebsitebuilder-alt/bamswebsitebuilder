@@ -1,12 +1,12 @@
-/* St. John exterior behind page introductions. */
+/* Keep each page title readable below the full church artwork. */
 .about-page .page-hero,
 .ministries-page .ministries-hero,
 .events-page .church-page-hero,
 .contact-page .church-page-hero,
 .messages-page .messages-hero,
 #pastor .pastor-story > h1::before {
-  /* Override the Mothers page's inline background as well. */
-  background: linear-gradient(90deg, rgba(40,7,19,.93), rgba(61,16,30,.81) 46%, rgba(40,7,19,.46)), url('../image/church-exterior.jpg') center 39% / cover no-repeat var(--primary-dark) !important;
+  /* Override the inline landing hero styling as well. */
+  background: linear-gradient(115deg,#310b15,#651c32) !important;
   color: white;
 }
 .about-page .hero-decoration,
@@ -29,14 +29,6 @@
   inset:0 calc(50% - 50vw);
   z-index:-1;
 }
-@media (max-width:780px) {
-  .about-page .page-hero,
-  .ministries-page .ministries-hero,
-  .events-page .church-page-hero,
-  .contact-page .church-page-hero,
-  .messages-page .messages-hero,
-  #pastor .pastor-story > h1::before {
-    background-image:linear-gradient(90deg,rgba(40,7,19,.87),rgba(61,16,30,.72)),url('../image/church-exterior.jpg') !important;
-    background-position:40% 39% !important;
-  }
-}
+
+.church-brand-banner { background:#300b0a; }
+.church-brand-banner img { display:block; width:min(100%,760px); height:auto; margin-inline:auto; }
