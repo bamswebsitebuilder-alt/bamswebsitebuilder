@@ -57,7 +57,7 @@
 <main id="main">
 <section class="giving-hero" aria-labelledby="page-title"><div class="container giving-hero-inner">
   <nav class="giving-breadcrumbs" aria-label="Breadcrumb"><a href="/st-john-primitive-baptist">Home</a><span aria-hidden="true">/</span><span aria-current="page">Giving</span></nav>
-  <div class="giving-hero-grid"><div><p class="eyebrow light">GENEROSITY IN ACTION</p><h1 id="page-title">Give with faith.<br><em>Serve with love.</em></h1><p class="giving-intro">Support the ministry of Saint John through tithes and offerings. Thank you for sharing in the life and work of our church family.</p><div class="giving-actions"><a class="button gold" href="/st-john-primitive-baptist/giving" data-scroll-target="ways-to-give">Give Online</a><a class="button outline" href="/st-john-primitive-baptist/giving" data-scroll-target="r-squared">R-Squared Project</a></div><small class="giving-note">Choose Givelify or request Zelle instructions from the church office.</small></div>
+  <div class="giving-hero-grid"><div><p class="eyebrow light">GENEROSITY IN ACTION</p><h1 id="page-title">Give with faith.<br><em>Serve with love.</em></h1><p class="giving-intro">Support the ministry of Saint John through tithes and offerings. Thank you for sharing in the life and work of our church family.</p><div class="giving-actions"><a class="button gold" href="/st-john-primitive-baptist/giving" data-scroll-target="ways-to-give">Give Online</a><a class="button outline" href="/st-john-primitive-baptist/giving" data-scroll-target="r-squared">R-Squared Project</a></div><small class="giving-note">Choose Givelify or Zelle for tithes and offerings.</small></div>
   <figure class="giving-emblem"><img src="image/icon%20logo.jpg" alt="Saint John Primitive Baptist Church seal featuring a cross, Bible and The Place of Grace banner" width="940" height="788"><figcaption>The Place of Grace</figcaption></figure></div>
 </div></section>
 <section class="section giving-purpose"><div class="container giving-purpose-grid reveal"><div><p class="eyebrow">SHARING IN THE MISSION</p><h2>A generous heart.<br><em>A shared purpose.</em></h2></div><div class="giving-purpose-copy"><p>Generosity is one way we participate in church life. Your giving supports the ministry of Saint John and our shared commitment to worship, biblical teaching and service.</p><p>We are grateful for the time, gifts and care shared by our church family.</p></div></div></section>
@@ -73,9 +73,13 @@
     </div>
     <div id="giving-details" aria-live="polite">
     <div id="give-givelify"><p>Choose your gift amount and complete your donation on Saint John’s Givelify page.</p><a class="button gold" href="https://www.givelify.com/givenow/1.0/?token=eyJvcmdfaWQiOiJNelEyTkF-fiIsImJhZGdlX2ltYWdlIjoiYjMucG5nIn0~" target="_blank" rel="noopener">Continue to Givelify</a><small>Payment details are entered on Givelify. This website does not collect card information.</small></div>
-    <div id="give-zelle"><p>Call the church office to confirm Saint John’s Zelle recipient name and contact details before sending your gift.</p>
-      <a class="button gold" href="tel:+17274431861">Call the church office</a>
-      <small>(727) 443-1861 is the church office phone number. Confirm the payment destination separately.</small>
+    <div id="give-zelle">
+      <label for="zelle-tag">Saint John’s Zelle® tag</label>
+      <input id="zelle-tag" type="text" readonly value="stjohnpbchurch-clw" style="display:block;width:100%;min-width:0;padding:.75rem;margin:.5rem 0 1rem;font:600 1rem monospace;color:var(--primary);background:white;border:1px solid var(--primary)">
+      <button type="button" class="button gold" id="copy-tag">Copy Zelle tag</button>
+      <span role="status" id="tag-status" style="display:block;margin:.6rem 0"></span>
+      <p>Open Zelle® in your banking app, choose Send and paste the tag into the recipient field. Confirm the recipient is St. John Primitive Baptist Church before sending your gift.</p>
+      <small>If the name looks different, stop and call the church office at <a href="tel:+17274431861">(727) 443-1861</a>.</small>
     </div></div></article>
     <article class="giving-option"><span class="card-kicker">GIVE IN PERSON</span><h3>Join us at Saint John.</h3><p>Worship with us on Sunday at 9:30 AM. Contact the church to ask about in-person giving or other available giving methods.</p><address>Saint John Primitive Baptist Church<br>1002 Palmetto Street<br>Clearwater, FL 33755</address><a class="text-link" href="/st-john-primitive-baptist/contact">Contact the church</a></article>
   </div>
@@ -83,7 +87,7 @@
 <section id="r-squared" class="section restored-rsquared" aria-labelledby="r-squared-title"><div class="container church-project-grid"><div><p class="eyebrow">BUILDING FOR THE FUTURE</p><h2 id="r-squared-title">R-Squared.<br><em>Renovations &amp; Rebuilding.</em></h2><p>Support the renovations and rebuilding of The Place of Grace, Saint John Primitive Baptist Church.</p></div><article class="church-project-card"><h3>Give to R-Squared</h3><p>You can give using a credit or debit card. Select the Donate button to make a donation or pledge to R-Squared through the church’s existing Authorize.Net checkout.</p><form name="PrePage" method="post" action="https://Simplecheckout.authorize.net/payment/CatalogPayment.aspx" target="_blank" rel="noopener"><input type="hidden" name="LinkId" value="85062810-d9a2-4c2c-96c2-4c65678c2582"><button class="button gold" type="submit">Donate to R-Squared</button></form><p class="church-checkout-note">Opens Authorize.Net in a new tab. Enter payment information on the checkout page.</p><p>Thank you for your donation or pledge to the renovations and rebuilding of The Place of Grace.</p></article></div></section><section class="section giving-questions" aria-labelledby="giving-questions-title"><div class="container giving-questions-grid reveal">
   <div class="giving-question-copy"><p class="eyebrow">HERE TO HELP</p><h2 id="giving-questions-title">Questions about<br><em>your giving?</em></h2><p>Reach out to the church for questions about giving options, designated gifts or donation records.</p><a class="text-link" href="tel:+17274431861">Call (727) 443-1861</a></div>
   <div class="giving-faq">
-    <details open><summary>How do I give online?</summary><div class="giving-answer"><p>Select “Give Online,” then choose Givelify or Zelle. Givelify opens in a new tab. For Zelle, contact the church office to confirm the recipient before sending your gift.</p></div></details>
+    <details open><summary>How do I give online?</summary><div class="giving-answer"><p>Select “Give Online,” then choose Givelify or Zelle. Givelify opens in a new tab. For Zelle, copy the church’s tag into your banking app and check the recipient before sending.</p></div></details>
     <details><summary>Can I give toward a particular purpose?</summary><div class="giving-answer"><p>For renovations and rebuilding, use the dedicated R-Squared donation option above. For other designated gifts, review the options on Givelify or contact the church before giving.</p><a class="text-link" href="/st-john-primitive-baptist/contact">Ask the church</a></div></details>
     <details><summary>Who can help with a giving record or receipt?</summary><div class="giving-answer"><p>Contact the church about giving records or receipts. For a gift made through Givelify, you can also review the information provided by that service.</p></div></details>
     <details><summary>Can I support Saint John in other ways?</summary><div class="giving-answer"><p>Yes. Explore the Ministries page and contact the church to learn about opportunities to share your time and gifts.</p><a class="text-link" href="/st-john-primitive-baptist/ministries">Explore ministries</a></div></details>
@@ -100,8 +104,22 @@
   </footer>
 <script>
 (() => {
+  const tag = document.getElementById('zelle-tag');
+  const status = document.getElementById('tag-status');
+  tag.addEventListener('click', () => tag.select());
+  document.getElementById('copy-tag').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(tag.value);
+      status.textContent = 'Zelle tag copied.';
+    } catch {
+      tag.focus();
+      tag.select();
+      status.textContent = 'Use Copy on the selected tag.';
+    }
+  });
   const picker = document.getElementById('giving-method');
   function showMethod() {
+    status.textContent = "";
     document.getElementById('give-givelify').hidden = picker.value !== 'givelify';
     document.getElementById('give-zelle').hidden = picker.value !== 'zelle';
   }
