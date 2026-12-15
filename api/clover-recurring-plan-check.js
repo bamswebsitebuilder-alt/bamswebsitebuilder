@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   const actual = Buffer.from(supplied);
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return res.status(404).end();
   const merchant = process.env.CLOVER_MERCHANT_ID;
-  const token = process.env.CLOVER_PRIVATE_TOKEN;
+  const token = process.env.CLOVER_RECURRING_API_TOKEN;
   if (!merchant || !token) return res.status(503).json({error:'Clover credentials unavailable'});
   const production = process.env.VERCEL_ENV === 'production';
   const host = production ? 'https://api.clover.com' : 'https://apisandbox.dev.clover.com';
