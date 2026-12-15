@@ -207,8 +207,16 @@ summary:focus-visible {
   color: var(--gold-light);
 }
 
-.site-header nav .active {
-  border-bottom: 1px solid var(--gold);
+.site-header #main-nav > a.active:not(.nav-give),
+.site-header #main-nav > .nav-dropdown > a.active {
+  text-decoration: underline solid var(--gold) 2px;
+  text-underline-offset: .36em;
+  text-decoration-skip-ink: none;
+}
+.site-header #main-nav > .nav-give.active {
+  background: var(--gold-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--gold-light);
 }
 
 .site-header nav .nav-give {
