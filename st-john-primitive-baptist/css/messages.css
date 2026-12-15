@@ -1,3 +1,4 @@
+@import url("./page-backgrounds.css");
 .messages-hero{background:radial-gradient(ellipse at 90% 15%,#842d4570,transparent 65%),linear-gradient(115deg,var(--primary-dark),var(--primary));color:white}
 .messages-hero-inner{padding-block:28px 70px}
 .messages-breadcrumbs{display:flex;gap:12px;margin-bottom:45px;color:#ead6dd;font-size:.8rem}
