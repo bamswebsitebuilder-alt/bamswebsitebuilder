@@ -1,3 +1,4 @@
+import {adminClientPickerLabel,canSelectAdminClient} from './admin-file-clients.js?v=3';
 import {hostingStore} from './hosting-store.js?v=3';
 import {HOSTING_FIELDS,HOSTING_STATES,BILLING_STATES,hostingValues,hostingDue,domainDue,hostingInput} from './hosting-model.js?v=3';
 import {hostingLabels,node} from './hosting-view.js?v=3';
@@ -66,12 +67,12 @@ export function createAdminHosting(getAdmin,store=hostingStore){
     for(const [title,count]of [[tr('Active hosting','Alojamientos activos'),records.filter(r=>r.hosting?.status==='active').length],[tr('Renewals to review','Renovaciones para revisar'),records.filter(r=>hostingDue(r.hosting)||domainDue(r.hosting)).length],[tr('Needs attention','Requiere atención'),records.filter(r=>attention(r.hosting)).length]]){const card=node('article',null,'hosting-summary-card');card.append(node('span',title),node('strong',loaded?String(count):'—'));summary.append(card);}
     list.replaceChildren();
     const shown=records.filter(({client,hosting:h})=>(label(client)+' '+(h?.siteUrl||'')+' '+(h?.domainName||'')).toLowerCase().includes(search)&&(filter==='all'||filter==='renewal'&&(hostingDue(h)||domainDue(h))||filter==='attention'&&attention(h)||filter==='missing'&&!h));
-    for(const {client,hosting:h}of shown){const item=node('article',null,'hosting-account');const details=node('div');details.append(node('h3',label(client)),node('p',h?`${h.plan} · ${t[h.status]||h.status}`:tr('No hosting record','Sin datos de alojamiento')));if(h?.domainName)details.append(node('p',tr('Domain: ','Dominio: ')+h.domainName));if(h?.domainRenewal)details.append(node('p',tr('Domain renewal: ','Renovación del dominio: ')+h.domainRenewal));if(h?.nextRenewal)details.append(node('p',tr('Renewal: ','Renovación: ')+h.nextRenewal));if(h?.issues)details.append(node('p',h.issues,'hosting-prewrap'));const open=node('button',tr('Manage hosting','Administrar alojamiento'),'admin-small-button');open.type='button';open.disabled=busy;open.addEventListener('click',()=>{clientSelect.value=client.id;loadForm();clientSelect.focus();form.scrollIntoView({behavior:'smooth',block:'start'});});item.append(details,open);list.append(item);}
+    for(const {client,hosting:h}of shown){const item=node('article',null,'hosting-account');const details=node('div');details.append(node('h3',label(client)),node('p',h?`${h.plan} · ${t[h.status]||h.status}`:tr('No hosting record','Sin datos de alojamiento')));if(h?.domainName)details.append(node('p',tr('Domain: ','Dominio: ')+h.domainName));if(h?.domainRenewal)details.append(node('p',tr('Domain renewal: ','Renovación del dominio: ')+h.domainRenewal));if(h?.nextRenewal)details.append(node('p',tr('Renewal: ','Renovación: ')+h.nextRenewal));if(h?.issues)details.append(node('p',h.issues,'hosting-prewrap'));const open=node('button',tr('Manage hosting','Administrar alojamiento'),'admin-small-button');open.type='button';open.disabled=busy;open.hidden=!canSelectAdminClient(client);open.addEventListener('click',()=>{clientSelect.value=client.id;loadForm();clientSelect.focus();form.scrollIntoView({behavior:'smooth',block:'start'});});item.append(details,open);list.append(item);}
     if(!shown.length)list.append(node('p',tr('No clients match this view.','No hay clientes que coincidan.')));
   }
   document.getElementById('hosting-search').addEventListener('input',renderList);document.getElementById('hosting-filter').addEventListener('change',renderList);
   form.addEventListener('submit',async event=>{
-    event.preventDefault();if(busy||!clientSelect.value||!getAdmin())return;
+    event.preventDefault();if(busy||!clients.some(c=>c.id===clientSelect.value&&canSelectAdminClient(c))||!getAdmin()||!currentDraft())return;
     const uid=clientSelect.value,draft=currentDraft(),admin=getAdmin();draft.values=values();
     try{hostingInput(draft.values);}catch(error){status.textContent=tr('Check the required fields, domain name (without https://), dates, HTTPS URLs, fee, and PayPal/accepted agreement details.','Revisa los campos obligatorios, dominio (sin https://), fechas, URL HTTPS, tarifa y datos de PayPal/acuerdo aceptado.');return;}
     busy=true;fieldset.disabled=true;clientSelect.disabled=true;renderList();status.textContent=tr('Saving…','Guardando…');
@@ -88,8 +89,9 @@ export function createAdminHosting(getAdmin,store=hostingStore){
     update(nextClients,nextProjects,{loading=false,error=false}={}){
       clients=nextClients;projects=nextProjects;loaded=!loading;
       const selected=clientSelect.value;clientSelect.replaceChildren();const empty=node('option',tr('Choose a client','Elige un cliente'));empty.value='';clientSelect.append(empty);
-      for(const client of clients){const option=node('option',label(client));option.value=client.id;clientSelect.append(option);}
-      clientSelect.value=clients.some(c=>c.id===selected)?selected:'';
+      const activeClients=clients.filter(canSelectAdminClient);
+      for(const client of activeClients){const option=node('option',adminClientPickerLabel(client));option.value=client.id;clientSelect.append(option);}
+      clientSelect.value=activeClients.some(c=>c.id===selected)?selected:'';
       for(const uid of drafts.keys())if(!clients.some(c=>c.id===uid))drafts.delete(uid);
       if(!clientSelect.value)fieldset.disabled=true;
       document.getElementById('hosting-load-status').textContent=error?tr('Some records could not be loaded. Refresh before relying on these totals.','No se pudieron cargar algunos datos. Recarga antes de usar estos totales.'):loading?tr('Loading hosting records…','Cargando alojamiento…'):'';

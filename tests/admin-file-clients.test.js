@@ -2,38 +2,52 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
-import { canReceiveAdminUpload } from "../js/admin-file-clients.js";
+import { adminClientPickerLabel, canSelectAdminClient } from "../js/admin-file-clients.js";
 const source = await readFile(new URL("../js/admin-dashboard.js", import.meta.url), "utf8");
-const picker = source.slice(source.indexOf("const buildClientOptions"), source.indexOf("/* =========================================================\n   CLIENT LIST"));
-for (const spanish of [false, true]) {
-  test(`${spanish ? "Spanish" : "English"}: old profiles are excluded only from new uploads`, () => {
+const picker = source.slice(source.indexOf("const renderClientOptions"), source.indexOf("/* =========================================================\n   CLIENT LIST"));
+for (const spanish of [false,true]) {
+  test((spanish?"Spanish":"English")+": pickers keep only active targets and retain lookup history", () => {
     const clientRecords = [
-      {id:"old-id", name: "Same name", adminHideFileUpload:true},
-      {id:"current-id", name: "Same name", adminListArchived:true},
-      {id:"new-id", name: "New client"}
+      {id:"legacy-id", fullName:"Same name", adminHideFileUpload:true},
+      {id:"archived-id", fullName:"Archived", adminListArchived:true},
+      {id:"current-id", fullName:"Same name", businessName:"Community Group", adminListArchived:false},
+      {id:"new-id", fullName:"Another client"}
     ];
-    const select = (value = "") => ({value, innerHTML:""});
-    const fileClientSelect=select("current-id"), receivedFileClientSelect=select("old-id");
-    const projectClientSelect=select(), invoiceClientSelect=select();
-    let reads=0;
-    vm.runInNewContext(picker+"\nbuildClientOptions();", {
-      clientRecords, canReceiveAdminUpload, spanish, escapeHtml:String,
-      getClientLabel:client=>client.name, fileClientSelect, receivedFileClientSelect,
-      receivedFilesUI:{sync:()=>reads++}, projectClientSelect, invoiceClientSelect, agreementUI:null
+    const make = (value="")=>({value, innerHTML:""});
+    const projectClientSelect=make("current-id"), invoiceClientSelect=make("legacy-id"),
+      fileClientSelect=make("current-id"), receivedFileClientSelect=make("legacy-id");
+    let callbacks, quoteIds, refreshes=0;
+    const receivedFileHistory={checked:false,addEventListener:(event,handler)=>{callbacks=handler;}};
+    vm.runInNewContext(picker+"\nbuildClientOptions();",{
+      clientRecords, canSelectAdminClient, spanish, escapeHtml:String, adminClientPickerLabel,
+      projectClientSelect,invoiceClientSelect,fileClientSelect,receivedFileClientSelect,receivedFileHistory,
+      receivedFilesUI:{sync:()=>refreshes++}, agreementUI:{clients:records=>{quoteIds=records.map(c=>c.id);}}
     });
-    assert.doesNotMatch(fileClientSelect.innerHTML,/old-id/);
-    assert.match(fileClientSelect.innerHTML,/current-id/);
-    assert.match(fileClientSelect.innerHTML,/new-id/);
-    assert.equal(fileClientSelect.value,"current-id");
-    assert.equal(receivedFileClientSelect.value,"old-id");
-    assert.match(receivedFileClientSelect.innerHTML,spanish?/perfil anterior/:/old profile/);
-    for(const select of [projectClientSelect,invoiceClientSelect])assert.match(select.innerHTML,/old-id/);
-    assert.equal(reads,1);
-    assert.equal(clientRecords.length,3);
+    for(const select of [projectClientSelect,invoiceClientSelect,fileClientSelect,receivedFileClientSelect]){
+      assert.match(select.innerHTML,/current-id/);
+      assert.match(select.innerHTML,/Community Group — Same name/);
+      assert.match(select.innerHTML,/new-id/);
+      assert.doesNotMatch(select.innerHTML,/legacy-id|archived-id/);
+    }
+    assert.equal(quoteIds.join(","),"current-id,new-id");
+    assert.equal(projectClientSelect.value,"current-id");
+    assert.equal(invoiceClientSelect.value,"");
+    assert.equal(receivedFileClientSelect.value,"");
+    receivedFileHistory.checked=true;
+    callbacks();
+    assert.match(receivedFileClientSelect.innerHTML,/legacy-id/);
+    assert.match(receivedFileClientSelect.innerHTML,/archived-id/);
+    assert.doesNotMatch(fileClientSelect.innerHTML,/legacy-id|archived-id/);
+    receivedFileClientSelect.value="legacy-id";
+    receivedFileHistory.checked=false;
+    callbacks();
+    assert.equal(receivedFileClientSelect.value,"");
+    assert.equal(refreshes,3);
   });
 }
-test("updates the live guard before starting storage uploads", () => {
-  const start=source.indexOf('const userId = fileClientSelect.value;');
-  const submit=source.slice(start,source.indexOf('const uploadTask',start));
-  assert.match(submit,/some\(\(client\) => client.id === userId && canReceiveAdminUpload\(client\)\)/);
+test("missing and inactive accounts cannot be chosen for new operations",()=>{
+  assert.equal(canSelectAdminClient(null),false);
+  assert.equal(canSelectAdminClient({id:"a",adminHideFileUpload:true}),false);
+  assert.equal(canSelectAdminClient({id:"a",adminListArchived:true}),false);
+  assert.equal(canSelectAdminClient({id:"a",adminListArchived:false}),true);
 });
