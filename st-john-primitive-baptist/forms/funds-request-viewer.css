@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#e9e4e2;color:#292127;font:16px/1.45 system-ui,sans-serif}
+header{background:#651c32;color:white;padding:.8rem max(1rem,env(safe-area-inset-right)) .85rem max(1rem,env(safe-area-inset-left))}
+.toolbar{max-width:50rem;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+h1{margin:0;font-size:clamp(1rem,4vw,1.35rem);line-height:1.2}
+#help{max-width:50rem;margin:.45rem auto 0;font-size:.85rem;color:#fff5ed}
+button{font:inherit;cursor:pointer}
+#save,#apply{padding:.55rem .75rem;min-height:44px;border-radius:.45rem;border:0;background:#edcb82;color:#3c1520;font-weight:700}
+#save{flex:none;font-size:.85rem}
+button:disabled{opacity:.55}
+main{max-width:50rem;margin:0 auto;padding:.65rem clamp(.4rem,2vw,1rem) 1rem}
+#status:empty{display:none}
+#paper{position:relative;width:100%;aspect-ratio:612/792;background:white;box-shadow:0 2px 12px #0002}
+canvas,#fields{display:block;position:absolute;inset:0;width:100%;height:100%}
+#fields{container-type:inline-size}
+.field{position:absolute;min-height:0;padding:0 .25em;display:flex;align-items:center;overflow:hidden;text-align:left;white-space:pre-wrap;line-height:1.1;font-size:clamp(6px,1.63cqw,13px);border:1px solid #925330;border-radius:2px;background:#fff4d8;color:#292127;touch-action:manipulation}
+.field[data-multiline]{align-items:flex-start;padding-top:.2em}
+.field:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #185ebe;outline-offset:2px;z-index:1}
+.fallback{text-align:center;font-size:.9rem}
+a{color:#651c32}
+dialog{width:min(28rem,calc(100% - 1.5rem));border:0;padding:1rem;border-radius:.7rem;color:#292127}
+dialog::backdrop{background:#21131bd1}
+dialog h2{font-size:1.1rem;margin:0 0 .6rem}
+dialog input,dialog textarea{width:100%;max-width:100%;padding:.65rem;font:16px/1.35 system-ui,sans-serif;border:1px solid #866570;border-radius:.35rem}
+.actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:.75rem}
+#cancel{min-height:44px;border:1px solid #866570;background:white;border-radius:.45rem;padding:.5rem .75rem}
