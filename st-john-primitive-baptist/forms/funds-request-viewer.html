@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' blob:; img-src 'self' blob: data:; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#651c32">
+<title>Fill Church Funds Request | St. John</title>
+<link rel="stylesheet" href="./funds-request-viewer.css">
+<script type="module" src="./funds-request-viewer.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="toolbar"><h1>Church Funds Request</h1><button id="save" type="button" disabled>Save filled PDF</button></div>
+  <p id="help">Tap a highlighted field to type. Nothing is submitted online.</p>
+</header>
+<main>
+  <p id="status" role="status">Opening the fillable PDF…</p>
+  <div id="paper" aria-label="Church Funds Request PDF" hidden><canvas aria-hidden="true"></canvas><div id="fields"></div></div>
+  <p class="fallback"><a href="./st-john-church-funds-request-fillable.pdf?v=church-logo">Open the original PDF in another viewer</a></p>
+  <noscript><p>Use the original PDF link to fill the form in your PDF app.</p></noscript>
+</main>
+<dialog aria-labelledby="label">
+  <h2 id="label"></h2>
+  <div id="entry"></div>
+  <div class="actions"><button id="cancel" type="button">Cancel</button><button id="apply" type="button">Done</button></div>
+</dialog>
+</body>
+</html>
