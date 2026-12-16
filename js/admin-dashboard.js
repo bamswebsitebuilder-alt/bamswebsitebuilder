@@ -1,5 +1,5 @@
 import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
-import { canReceiveAdminUpload } from "./admin-file-clients.js?v=1";
+import { canSelectAdminClient } from "./admin-file-clients.js?v=2";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=3";
@@ -18,7 +18,7 @@ document.querySelector(".admin-header")?.after(accessStatus);
    FIREBASE IMPORTS
 ========================================================= */
 
-import { createAdminHosting } from "./hosting-admin.js?v=20261203-billing-links";
+import { createAdminHosting } from "./hosting-admin.js?v=20261216-active-clients";
 import { auth, db, storage } from "./firebase-config.js";
 import { onboardingProject, projectAlerts } from "./project-workflow.js?v=1";
 import { createAdminAgreements } from "./agreements-admin.js?v=20261211-quote";
@@ -116,6 +116,7 @@ const fileClientSelect =
   document.getElementById("file-client");
 
 const receivedFileClientSelect = document.getElementById("received-file-client");
+const receivedFileHistory = document.getElementById("received-file-history");
 
 const fileUploadProgress =
   document.getElementById("admin-upload-progress");
@@ -456,36 +457,39 @@ quickActionButtons.forEach((button) => {
    CLIENT DROPDOWN OPTIONS
 ========================================================= */
 
-const buildClientOptions = () => {
-  agreementUI?.clients(clientRecords);
-  const renderOptions = (clients, historical = false) => [
-    spanish ? '<option value="">Elige un cliente</option>' : '<option value="">Choose a client</option>',
-    ...clients.map((client) => {
-      const suffix = historical && !canReceiveAdminUpload(client)
-        ? (spanish ? " (perfil anterior)" : " (old profile)") : "";
-      return `<option value="${escapeHtml(client.id)}">${escapeHtml(getClientLabel(client) + suffix)}</option>`;
-    })
-  ].join("");
-  const allOptions = renderOptions(clientRecords);
+const renderClientOptions = (clients, historical = false) => [
+  spanish ? '<option value="">Elige un cliente</option>' : '<option value="">Choose a client</option>',
+  ...clients.map(client => {
+    const suffix = historical && !canSelectAdminClient(client)
+      ? (spanish ? " (perfil anterior)" : " (historical profile)") : "";
+    return `<option value="${escapeHtml(client.id)}">${escapeHtml(getClientLabel(client) + suffix)}</option>`;
+  })
+].join("");
 
-  if (projectClientSelect) projectClientSelect.innerHTML = allOptions;
-  if (invoiceClientSelect) invoiceClientSelect.innerHTML = allOptions;
-
-  const uploadClients = clientRecords.filter(canReceiveAdminUpload);
-  if (fileClientSelect) {
-    const previousClient = fileClientSelect.value;
-    fileClientSelect.innerHTML = renderOptions(uploadClients);
-    fileClientSelect.value = uploadClients.some((client) => client.id === previousClient) ? previousClient : "";
-  }
-
-  if (receivedFileClientSelect) {
-    const previousClient = receivedFileClientSelect.value;
-    receivedFileClientSelect.innerHTML = renderOptions(clientRecords, true);
-    receivedFileClientSelect.value = clientRecords.some((client) => client.id === previousClient) ? previousClient : "";
-    receivedFilesUI?.sync();
-  }
+const setClientPicker = (select, clients, historical = false) => {
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = renderClientOptions(clients, historical);
+  select.value = clients.some(client => client.id === previous) ? previous : "";
 };
 
+const updateReceivedClientPicker = () => {
+  const historical = Boolean(receivedFileHistory?.checked);
+  setClientPicker(receivedFileClientSelect, historical ? clientRecords : clientRecords.filter(canSelectAdminClient), historical);
+  receivedFilesUI?.sync();
+};
+receivedFileHistory?.addEventListener("change", updateReceivedClientPicker);
+
+const isSelectableClientId = id => clientRecords.some(client => client.id === id && canSelectAdminClient(client));
+
+const buildClientOptions = () => {
+  const activeClients = clientRecords.filter(canSelectAdminClient);
+  agreementUI?.clients(activeClients);
+  setClientPicker(projectClientSelect, activeClients);
+  setClientPicker(invoiceClientSelect, activeClients);
+  setClientPicker(fileClientSelect, activeClients);
+  updateReceivedClientPicker();
+};
 
 /* =========================================================
    CLIENT LIST
@@ -706,6 +710,7 @@ const renderProjects = () => {
     editButton.type = "button";
     editButton.className = "admin-small-button";
     editButton.textContent = "Edit Project";
+    editButton.hidden = !isSelectableClientId(project.userId);
 
     editButton.addEventListener("click", () => {
       setActivePanel("projects");
@@ -1581,7 +1586,7 @@ projectForm?.addEventListener(
       document.getElementById("project-live-url")
         .value.trim();
 
-    if (!userId || !title) {
+    if (!isSelectableClientId(userId) || !title) {
       showStatus(
         projectFormStatus,
         "Choose a client and enter the project name.",
@@ -1708,7 +1713,7 @@ invoiceForm?.addEventListener(
         .value.trim();
 
     if (
-      !userId ||
+      !isSelectableClientId(userId) ||
       !invoiceNumber ||
       !amount ||
       !dueDateValue
@@ -1791,7 +1796,7 @@ fileForm?.addEventListener(
     }
 
     const userId = fileClientSelect.value;
-    if (userId && !clientRecords.some((client) => client.id === userId && canReceiveAdminUpload(client))) {
+    if (userId && !isSelectableClientId(userId)) {
       fileClientSelect.value = "";
       showStatus(fileFormStatus, spanish ? "Elige un cliente disponible para subir el archivo." : "Choose an available client before uploading.", "error");
       return;
