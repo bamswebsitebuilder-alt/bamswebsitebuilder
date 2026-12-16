@@ -1,0 +1,16 @@
+.request-main {padding:clamp(2rem,6vw,4.5rem) 0;line-height:1.55}
+.request-main .container {max-width:52rem}
+.request-kicker {font-size:.95rem;font-weight:600}
+.request-main h1 {font-size:clamp(2.25rem,7vw,3.6rem);margin:.25em 0 .45em}
+.request-main h2 {font-size:clamp(1.25rem,4vw,1.7rem);margin-top:1.2em}
+.request-main ul {list-style:disc;padding-inline-start:1.4rem}
+.request-note {background:#f5eee9;padding:1rem;border-left:3px solid #8b6b2c}
+.request-panel {min-width:0;margin:1.35rem 0;padding:clamp(.85rem,3vw,1.5rem);border:1px solid #dbcacb;border-radius:.45rem}
+.request-panel legend {color:#651c32;font-weight:700;padding:0 .4rem}
+.request-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.request-fields label {display:flex;flex-direction:column;gap:.4rem;font-weight:600;min-width:0}
+.request-fields input,.request-fields textarea {box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:.65rem;border:1px solid #8a777a;border-radius:.25rem;color:#1f1720;background:#fff;font:inherit;font-weight:400}
+.request-fields :focus-visible {outline:2px solid #651c32;outline-offset:2px}
+.request-wide {grid-column:1/-1}
+.request-actions button[hidden] {display:none}
+@media(max-width:600px){.request-fields{grid-template-columns:minmax(0,1fr)}}
