@@ -79,6 +79,22 @@ html[data-theme="light"] body :is(.personal-preview-intro,.preview-editor) label
 html[data-theme="light"] body .password-toggle { color: var(--bam-gold) !important; background: transparent !important; }
 html[data-theme="light"] body .case-study-kicker { color: var(--bam-gold) !important; }
 html[data-theme="light"] body .client-case-study figcaption { color: var(--bam-muted) !important; }
+/* Pair the homepage showcase copy with its light surfaces. */
+html[data-theme="light"] body.polished-home .hero.hero-conversion .hero-content h1 {
+  color: var(--bam-text) !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] body.polished-home .hero .bam-browser-url {
+  color: var(--bam-muted);
+}
+html[data-theme="light"] body.polished-home .hero .bam-showcase-tag {
+  background: var(--bam-panel) !important;
+  color: var(--bam-text) !important;
+  border-color: var(--bam-border);
+}
+html[data-theme="light"] body.polished-home main .hero .bam-showcase-tag :is(strong, small, span) {
+  color: var(--bam-text) !important;
+}
 html[data-theme="light"] body.polished-home .hero .hero-content>p.home-eyebrow { color: var(--bam-gold) !important; }
 html[data-theme="light"] body.polished-home .hero .hero-content>p:not(.home-eyebrow) { color: var(--bam-muted) !important; }
 html[data-theme="light"] body .contact-form button[type="submit"] { background: var(--bam-gold) !important; color: #fff !important; }
@@ -181,4 +197,14 @@ html[data-theme="light"] body.recovery-page .secondary { background: var(--bam-p
 @media (max-width: 650px) {
   html[data-theme="light"] body .personal-preview-dialog .preview-controls>* { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   html[data-theme="light"] body .personal-preview-intro .preview-url-row input { min-width: 0; }
+}
+
+/* Domain search, service cards, and calls to action share the light palette. */
+html[data-theme="light"] .domain-page-main {
+ --domain-panel:var(--bam-panel);
+ --domain-ink:var(--bam-text);
+ --domain-muted:var(--bam-muted);
+ --domain-rule:var(--bam-border);
+ --domain-action:var(--bam-text);
+ --domain-on-action:#fff;
 }

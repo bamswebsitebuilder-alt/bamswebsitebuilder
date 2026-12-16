@@ -107,26 +107,9 @@
 
     const menuStyles = document.createElement('link');
     menuStyles.rel = 'stylesheet';
-    menuStyles.href = '/css/mobile-navigation.css?v=7';
+    menuStyles.href = '/css/mobile-navigation.css?v=6';
     document.head.append(menuStyles);
 
-    const spanishMenu = document.documentElement.lang.toLowerCase().startsWith('es');
-    if (header && desktopNav) {
-      const quote = menu.querySelector('.mobile-menu-cta a:not([data-page="booking"])');
-      if (quote) {
-        const headerQuote = document.createElement('a');
-        headerQuote.className = 'desktop-header-quote';
-        headerQuote.href = quote.href;
-        headerQuote.textContent = spanishMenu ? 'Obtén una cotización gratis' : 'Get a Free Quote';
-        desktopNav.after(headerQuote);
-      }
-      toggle.dataset.menuLabel = spanishMenu ? 'Menú' : 'Menu';
-      header.classList.add('has-shared-drawer');
-    }
-
-    const navigationLabel = spanishMenu ? 'Navegación principal' : 'Main navigation';
-    menu.setAttribute('aria-label', navigationLabel);
-    menu.querySelector('nav')?.setAttribute('aria-label', navigationLabel);
     menu.inert = true;
     menu.setAttribute('role', 'dialog');
     menu.setAttribute('aria-modal', 'true');
@@ -134,10 +117,11 @@
     if (!document.getElementById('bam-mobile-menu-reliability-style')) {
       const style = document.createElement('style');
       style.id = 'bam-mobile-menu-reliability-style';
-      style.textContent = `
+      style.textContent = `@media (width < 1280px){
         body .menu-overlay.active,body .menu-overlay.open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
         body .mobile-menu.active,body .mobile-menu.open{display:flex!important;visibility:visible!important;opacity:1!important;transform:translate3d(0,0,0)!important;pointer-events:auto!important;z-index:6000!important}
         body .header-container>.menu-toggle{pointer-events:auto!important;cursor:pointer!important}
+      }
       @media (hover:none) and (pointer:coarse){
         body .mobile-navigation a:hover:not(.active):not([aria-current]){color:var(--drawer-ink,#fff)!important;background:transparent!important;border-bottom-color:var(--drawer-rule,#626262)!important}
         body .mobile-navigation a:hover:not(.active):not([aria-current]) .mobile-link-icon{background:transparent!important;border-color:var(--drawer-control-border,#828282)!important}
