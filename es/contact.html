@@ -423,8 +423,8 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
 </optgroup>
 </select></div>
      <fieldset class="bc-group"><legend>Servicios adicionales <span class="bc-required">(opcional)</span></legend><div class="bc-chips"><label class="bc-choice "><input type="checkbox" name="addons[]" value="Extra pages"><span>Páginas adicionales</span></label>
-<label class="bc-choice "><input type="checkbox" name="addons[]" value="Hosting"><span>Alojamiento web</span></label>
-<label class="bc-choice "><input type="checkbox" name="addons[]" value="Maintenance"><span>Mantenimiento</span></label>
+<label class="bc-choice "><input type="checkbox" name="addons[]" value="Hosting"><span>Alojamiento web ($39/mes)</span></label>
+<label class="bc-choice "><input type="checkbox" name="addons[]" value="Hosting &amp; Maintenance"><span>Alojamiento y mantenimiento ($49/mes)</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Business email"><span>Correo empresarial</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Domain setup"><span>Configuración de dominio</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Google Business Profile"><span>Perfil de Empresa en Google</span></label>
@@ -845,7 +845,7 @@ html[data-theme="light"] .contact-form textarea::placeholder{color:var(--bam-mut
     if (step === 4) renderSummary();
     saveDraft();
   });
-  form.addEventListener('change', () => { refreshConditional(); if (step === 4) renderSummary(); saveDraft(); });
+  form.addEventListener('change', event => { const el = event.target; if (el.name === 'addons[]' && el.checked && ['Hosting', 'Hosting & Maintenance'].includes(el.value)) fields('addons[]').forEach(other => { if (other !== el && ['Hosting', 'Hosting & Maintenance'].includes(other.value)) other.checked = false; }); refreshConditional(); if (step === 4) renderSummary(); saveDraft(); });
   const notice = message => { if (submitStatus) submitStatus.textContent = message; };
   const updateBusy = busy => {
     pending = busy;

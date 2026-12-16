@@ -652,9 +652,10 @@ html[data-theme="light"] .checkout-surface .ck-summary {
     <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Online store" data-price="300"><span>Online store setup</span><strong>$300</strong></label>
   </fieldset>
   <fieldset class="ck-addon-group" data-cadence="monthly"><legend>Monthly care</legend>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting" data-price="39"><span>Managed hosting</span><strong>$39/mo</strong></label>
-    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Maintenance" data-price="50"><span>Website maintenance</span><strong>$50/mo</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting" data-price="39"><span>Website Hosting</span><strong>$39/mo</strong></label>
+    <label class="ck-addon"><input type="checkbox" name="ck-addon" value="Hosting &amp; Maintenance" data-price="49"><span>Hosting &amp; Maintenance</span><strong>$49/mo</strong></label>
   </fieldset>
+  <p class="ck-note">Choose one monthly hosting plan. Hosting subscriptions are quoted separately and are not activated at this checkout.</p>
   <p class="ck-note">Domain purchase is separate. Live sports-data features are quoted separately.</p>
   <p class="ck-note">A full website rebuild uses a package, not an add-on. <a href="/prices#bam-existing-sites">See rebuild and refresh options</a>.</p>
 </section>
@@ -1076,7 +1077,10 @@ function update(){
  $('ck-pay-status').textContent=ready?'Confirm the amount and terms in PayPal before authorizing.':'';
  if(ready)renderMonthly(key);
 }
-document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],input[name="ck-addon"]').forEach(el=>el.addEventListener('change',update));
+document.querySelectorAll('input[name="ck-package"],input[name="ck-method"],input[name="ck-addon"]').forEach(el=>el.addEventListener('change',()=>{
+ if(el.checked && el.closest('[data-cadence="monthly"]')) el.closest('fieldset').querySelectorAll('input[name="ck-addon"]').forEach(other=>{if(other!==el)other.checked=false;});
+ update();
+}));
 $('terms-acknowledged').addEventListener('input', () => {
  update();
  const cardEntry = $('ck-clover-open');

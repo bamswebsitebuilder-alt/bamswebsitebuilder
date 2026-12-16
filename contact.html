@@ -311,8 +311,8 @@
 </optgroup>
 </select></div>
      <fieldset class="bc-group"><legend>Add-ons <span class="bc-required">(optional)</span></legend><div class="bc-chips"><label class="bc-choice "><input type="checkbox" name="addons[]" value="Extra pages"><span>Extra pages</span></label>
-<label class="bc-choice "><input type="checkbox" name="addons[]" value="Hosting"><span>Hosting</span></label>
-<label class="bc-choice "><input type="checkbox" name="addons[]" value="Maintenance"><span>Maintenance</span></label>
+<label class="bc-choice "><input type="checkbox" name="addons[]" value="Hosting"><span>Website Hosting ($39/mo)</span></label>
+<label class="bc-choice "><input type="checkbox" name="addons[]" value="Hosting &amp; Maintenance"><span>Hosting &amp; Maintenance ($49/mo)</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Business email"><span>Business email</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Domain setup"><span>Domain setup</span></label>
 <label class="bc-choice "><input type="checkbox" name="addons[]" value="Google Business Profile"><span>Google Business Profile</span></label>
@@ -731,7 +731,7 @@
     if (step === 4) renderSummary();
     saveDraft();
   });
-  form.addEventListener('change', () => { refreshConditional(); if (step === 4) renderSummary(); saveDraft(); });
+  form.addEventListener('change', event => { const el = event.target; if (el.name === 'addons[]' && el.checked && ['Hosting', 'Hosting & Maintenance'].includes(el.value)) fields('addons[]').forEach(other => { if (other !== el && ['Hosting', 'Hosting & Maintenance'].includes(other.value)) other.checked = false; }); refreshConditional(); if (step === 4) renderSummary(); saveDraft(); });
   const notice = message => { if (submitStatus) submitStatus.textContent = message; };
   const updateBusy = busy => {
     pending = busy;
