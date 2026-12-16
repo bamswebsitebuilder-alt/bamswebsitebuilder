@@ -1,5 +1,5 @@
 import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
-import { canSelectAdminClient } from "./admin-file-clients.js?v=2";
+import { adminClientPickerLabel, canSelectAdminClient } from "./admin-file-clients.js?v=3";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=3";
@@ -21,7 +21,7 @@ document.querySelector(".admin-header")?.after(accessStatus);
 import { createAdminHosting } from "./hosting-admin.js?v=20261216-active-clients";
 import { auth, db, storage } from "./firebase-config.js";
 import { onboardingProject, projectAlerts } from "./project-workflow.js?v=1";
-import { createAdminAgreements } from "./agreements-admin.js?v=20261211-quote";
+import { createAdminAgreements } from "./agreements-admin.js?v=20261216-active-clients";
 import { createWorkflowEditor } from "./project-workflow-editor.js?v=1";
 
 import {
@@ -462,7 +462,7 @@ const renderClientOptions = (clients, historical = false) => [
   ...clients.map(client => {
     const suffix = historical && !canSelectAdminClient(client)
       ? (spanish ? " (perfil anterior)" : " (historical profile)") : "";
-    return `<option value="${escapeHtml(client.id)}">${escapeHtml(getClientLabel(client) + suffix)}</option>`;
+    return `<option value="${escapeHtml(client.id)}">${escapeHtml(adminClientPickerLabel(client) + suffix)}</option>`;
   })
 ].join("");
 

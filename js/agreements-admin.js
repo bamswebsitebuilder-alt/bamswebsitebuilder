@@ -1,3 +1,4 @@
+import {adminClientPickerLabel} from './admin-file-clients.js?v=3';
 import {db} from './firebase-config.js';
 import {oneTimeSchedule} from './approved-quote-payment.js';
 import {collection,doc,onSnapshot,runTransaction,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
@@ -135,7 +136,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   select.addEventListener('change',()=>{prepare();watch();});
   issueButton.disabled=true;
   return {
-    clients(records){restore();clients=records;const selected=select.value;select.replaceChildren(new Option(t('Choose a client','Elige un cliente'),''),...records.map(client=>new Option(client.fullName||client.email,client.id)));select.value=selected;if(!selected)host.textContent=t('Choose a client to prepare and review their agreements.','Elige un cliente para preparar y revisar sus acuerdos.');},
+    clients(records){restore();clients=records;const selected=select.value;select.replaceChildren(new Option(t('Choose a client','Elige un cliente'),''),...records.map(client=>new Option(adminClientPickerLabel(client),client.id)));select.value=selected;if(!selected)host.textContent=t('Choose a client to prepare and review their agreements.','Elige un cliente para preparar y revisar sus acuerdos.');},
     project:updateProject,
     prepareFor(userId,project){if(!clients.some(client=>client.id===userId))return;if(activeClient!==userId){select.value=userId;prepare();watch();}updateProject({...project,userId});}
   };

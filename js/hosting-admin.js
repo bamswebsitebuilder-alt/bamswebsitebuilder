@@ -1,4 +1,4 @@
-import {canSelectAdminClient} from './admin-file-clients.js?v=2';
+import {adminClientPickerLabel,canSelectAdminClient} from './admin-file-clients.js?v=3';
 import {hostingStore} from './hosting-store.js?v=3';
 import {HOSTING_FIELDS,HOSTING_STATES,BILLING_STATES,hostingValues,hostingDue,domainDue,hostingInput} from './hosting-model.js?v=3';
 import {hostingLabels,node} from './hosting-view.js?v=3';
@@ -90,7 +90,7 @@ export function createAdminHosting(getAdmin,store=hostingStore){
       clients=nextClients;projects=nextProjects;loaded=!loading;
       const selected=clientSelect.value;clientSelect.replaceChildren();const empty=node('option',tr('Choose a client','Elige un cliente'));empty.value='';clientSelect.append(empty);
       const activeClients=clients.filter(canSelectAdminClient);
-      for(const client of activeClients){const option=node('option',label(client));option.value=client.id;clientSelect.append(option);}
+      for(const client of activeClients){const option=node('option',adminClientPickerLabel(client));option.value=client.id;clientSelect.append(option);}
       clientSelect.value=activeClients.some(c=>c.id===selected)?selected:'';
       for(const uid of drafts.keys())if(!clients.some(c=>c.id===uid))drafts.delete(uid);
       if(!clientSelect.value)fieldset.disabled=true;
