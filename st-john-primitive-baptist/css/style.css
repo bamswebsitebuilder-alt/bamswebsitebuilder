@@ -1048,75 +1048,114 @@ dd {
 
 .site-footer {
   background: var(--primary);
-  color: #eddee3;
-  padding-top: 60px;
+  color: var(--white);
+  padding-top: clamp(30px, 4vw, 48px);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr .7fr;
-  gap: 60px;
-  padding-bottom: 45px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.25fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding-bottom: 28px;
 }
 
 .footer-grid p {
-  font-size: .8rem;
-  line-height: 1.9;
-  margin-block: 20px;
+  font-size: .875rem;
+  line-height: 1.6;
+  margin: 0 0 10px;
 }
+
+.footer-grid .brand + p { margin-block: 12px 14px; }
 
 .footer-grid h2 {
   font-family: var(--body-font);
   color: var(--gold-light);
-  font-size: .75rem;
-  letter-spacing: .06em;
-  margin: 6px 0 22px;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  margin: 0 0 12px;
 }
 
-.footer-grid > div > a:not(.brand) {
+.footer-grid > div > a:not(.brand),
+.footer-page-links a {
   display: block;
-  font-size: .8rem;
-  margin-bottom: 8px;
+  width: fit-content;
+  padding-block: 3px;
+  font-size: .875rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-.footer-grid a:hover { color: var(--gold-light); }
-
-.site-footer .church-logo {
-  width: 66px;
-  height: 64px;
+.footer-page-links {
+  columns: 2 8rem;
+  column-gap: 20px;
 }
 
-.site-footer .church-logo img { height: 64px; }
+.footer-page-links a { break-inside: avoid; }
 
-.social-links {
+.site-footer a:is(:hover, :focus-visible) { color: var(--gold-light); }
+
+.site-footer :is(.footer-page-links a, .footer-bottom a, .footer-grid > div > a:not(.brand)):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--gold-light);
+  outline-offset: 3px;
+}
+
+.site-footer .brand { gap: 10px; }
+.site-footer .brand strong { font-size: 1.75rem; }
+.site-footer .brand small { padding-top: 4px; }
+.site-footer .church-logo { width: 52px; height: 52px; }
+
+.site-footer .social-links {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.social-links a {
+.site-footer .social-links a {
   display: grid;
   place-items: center;
-  border: 1px solid #ffffff30;
+  border: 1px solid #ffffff60;
   color: var(--gold-light);
-  font-size: 18px;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  font-weight: 700;
 }
 
+.site-footer .social-links a:hover { background: #ffffff14; }
+
 .footer-bottom {
-  border-top: 1px solid #ffffff25;
-  padding-block: 20px;
+  border-top: 1px solid #ffffff40;
+  padding-block: 14px;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  font-size: .67rem;
-  color: #dfcbd2;
+  gap: 6px 20px;
+  font-size: .8125rem;
+  color: #eddee3;
 }
 
 .footer-bottom p { margin: 0; }
+.footer-bottom a { padding-block: 4px; }
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+
+  .footer-grid > :not(:first-child) {
+    border-top: 1px solid #ffffff40;
+    padding-top: 18px;
+  }
+}
 
 /* FILM DIALOG */
 
@@ -1369,13 +1408,6 @@ dialog > p {
   .giving-inner .button { margin-top: 27px; }
   .giving-inner h2 { font-size: 2rem; }
 
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-  }
-
-  .footer-grid > div:first-child { grid-column: 1 / -1; }
-  .footer-bottom { flex-wrap: wrap; }
   .center-heading { text-align: left; }
   .center-heading .eyebrow { justify-content: start; }
 }
@@ -1400,8 +1432,6 @@ dialog > p {
   .hero-details { grid-template-columns: 1fr; }
   .hero-details a:last-child { display: none; }
   .button-row .button { width: 100%; }
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-grid > div:first-child { grid-column: auto; }
   .strip-inner p { font-size: .61rem; }
   .brand { gap: 9px; }
   .brand small { letter-spacing: .1em; }
@@ -1427,8 +1457,6 @@ dialog > p {
 /* Shared page navigation. Future pages currently use existing homepage sections. */
 html{scroll-padding-top:115px}
 .site-header nav{gap:19px;font-size:.82rem}
-.footer-page-links{display:flex;flex-direction:column;align-items:start;gap:8px}
-.footer-page-links a{font-size:.8rem}
 summary:focus-visible{outline:3px solid var(--gold-dark);outline-offset:5px}
 @media(max-width:1100px){
   .header-inner{min-height:88px;height:auto;padding-block:12px;flex-wrap:wrap}
