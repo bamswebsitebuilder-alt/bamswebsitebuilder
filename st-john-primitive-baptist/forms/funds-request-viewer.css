@@ -18,6 +18,7 @@ canvas,#fields{display:block;position:absolute;inset:0;width:100%;height:100%}
 .field[data-multiline]{align-items:flex-start;padding-top:.2em}
 .field:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #185ebe;outline-offset:2px;z-index:1}
 .fallback{text-align:center;font-size:.9rem}
+#paper:not([hidden]) + .fallback{display:none}
 a{color:#651c32}
 dialog{width:min(28rem,calc(100% - 1.5rem));border:0;padding:1rem;border-radius:.7rem;color:#292127}
 dialog::backdrop{background:#21131bd1}
