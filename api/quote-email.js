@@ -1,3 +1,5 @@
+import {bamServerFirestore} from '../lib/bam-server-firestore.js';
+import {createGmailQuoteSender, createGmailQuoteReservations} from '../lib/quote-gmail.js';
 import {getAuth} from 'firebase-admin/auth';
 import {getApps, initializeApp} from 'firebase-admin/app';
 import {createQuoteEmailHandler} from '../lib/quote-email-delivery.js';
@@ -18,4 +20,5 @@ async function read(token, path) {
   ]));
 }
 
-export default createQuoteEmailHandler({verify:token => getAuth(app()).verifyIdToken(token),read});
+const deliver=createGmailQuoteSender({reservations:createGmailQuoteReservations(bamServerFirestore)});
+export default createQuoteEmailHandler({verify:token => getAuth(app()).verifyIdToken(token),read,deliver});

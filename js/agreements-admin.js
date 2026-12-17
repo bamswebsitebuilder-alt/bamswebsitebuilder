@@ -1,5 +1,5 @@
 import {createSyncedQuoteDrafts, draftFields, DraftConflict, sameDraftFields} from './quote-draft-sync.mjs?v=1';
-import {quoteEmail, quoteEmailAddress, quoteEmailDraftUrl} from './quote-email.js?v=1';
+import {quoteEmail, quoteEmailAddress, quoteEmailDraftUrl} from './quote-email.js?v=gmail';
 import {adminClientPickerLabel} from './admin-file-clients.js?v=3';
 import {db} from './firebase-config.js';
 import {oneTimeSchedule} from './approved-quote-payment.js';
@@ -249,9 +249,9 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
           headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
           body:JSON.stringify({clientId,quoteId:quote.id,recipient:email.to})});
         const {result}=await response.json();
-        if(response.ok&&result==='accepted'){
+        if(response.ok&&(result==='accepted'||result==='already_sent')){
           acceptedEmails.add(key);
-          feedback.textContent=t('Email accepted for delivery.','Correo aceptado para su entrega.');
+          feedback.textContent=result==='already_sent'?t('A sign-in email was already sent for this quote.','Ya se envió un correo de inicio de sesión para esta cotización.'):t('Gmail accepted the email for delivery.','Gmail aceptó el correo para su entrega.');
         }else if(result==='email_unavailable'){
           feedback.textContent=t('The site could not send this email. Open the draft to review and send it from your email app.','El sitio no pudo enviar el correo. Abre el borrador para revisarlo y enviarlo desde tu aplicación de correo.');
           fallback.hidden=false;

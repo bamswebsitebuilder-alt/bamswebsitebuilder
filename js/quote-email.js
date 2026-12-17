@@ -7,7 +7,7 @@ export function quoteEmail(quote) {
   if (!to || typeof number !== 'string' || !/^\d{1,20}$/.test(number)) return null;
   const es = quote.language === 'es';
   const link = 'https://www.bamswebsitebuilder.com' + (es ? '/es' : '') + '/client-portal#billing';
-  const subject = es ? `Tu cotización de BAM’s Website Builder (#${number})` : `Your BAM’s Website Builder quote (#${number})`;
+  const subject = es ? `Inicia sesión para ver tu cotización de BAM’s Website Builder (#${number})` : `Sign in to view your BAM’s Website Builder quote (#${number})`;
   const text = es
     ? `Hola,\n\nTu cotización #${number} está lista. Inicia sesión y abre «Cotizaciones y comprobantes» en Facturación para revisarla.\n\n${link}\n\nGracias,\nBAM’s Website Builder`
     : `Hello,\n\nYour quote #${number} is ready. Sign in and open “Existing quotes and receipts” under Billing to review it.\n\n${link}\n\nThank you,\nBAM’s Website Builder`;

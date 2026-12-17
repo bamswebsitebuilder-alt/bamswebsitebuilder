@@ -1,56 +1,63 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createQuoteEmailHandler} from '../lib/quote-email-delivery.js';
+import {createGmailQuoteSender,GMAIL_SENDER} from '../lib/quote-gmail.js';
 import {quoteEmail,quoteEmailDraftUrl} from '../js/quote-email.js';
-
-const quote = {quoteNumber:'1234567890',clientEmail:'test@example.com',state:'issued',expiresAt:'2040-01-01',language:'en',amount:750};
-const req = {method:'POST', headers:{origin:'https://www.bamswebsitebuilder.com',authorization:'Bearer '+'a'.repeat(120),'content-type':'application/json'},
+const quote={quoteNumber:'1234567890',clientEmail:'test@example.com',state:'issued',expiresAt:'2040-01-01',language:'en'};
+const req={method:'POST',headers:{origin:'https://www.bamswebsitebuilder.com',authorization:'Bearer '+'a'.repeat(120),'content-type':'application/json'},
   body:{clientId:'client',quoteId:'a'.repeat(64),recipient:quote.clientEmail}};
 function fixture({identity={uid:'admin',email_verified:true},role='admin',saved=quote,accepted=null,profile={role:'client',email:quote.clientEmail},
-  production=true,senderStatus=200,deliveryStatus=201,deliveryCode,failSend=false}={}){
-  const calls=[];
-  const handler=createQuoteEmailHandler({env:{BREVO_API_KEY:'synthetic',VERCEL_ENV:production?'production':'preview'},verify:async()=>identity,
-    read:async(token,path)=>{assert.equal(token,'a'.repeat(120));return path.at(-1)==='admin'?{role}:path.at(-1)==='client'?(path.length===2?profile:accepted):saved;},
+  production=true,credentials=true,tokenStatus=200,deliveryStatus=200,scope='https://www.googleapis.com/auth/gmail.send',failSend=false}={}){
+  const calls=[],records=new Map();
+  const deliver=createGmailQuoteSender({env:credentials?{GMAIL_QUOTE_CLIENT_ID:'fixture',GMAIL_QUOTE_CLIENT_SECRET:'fixture',GMAIL_QUOTE_REFRESH_TOKEN:'fixture'}:{},
+    reservations:{reserve:async key=>{const old=records.get(key);if(!old)records.set(key,'pending');return old;},
+      accept:async key=>records.set(key,'accepted'),release:async key=>records.delete(key)},
     fetchFn:async(url,options)=>{
       calls.push({url,options});
-      if(url.endsWith('/senders'))return Response.json({senders:[{active:true,id:15,email:'team@bamswebsitebuilder.com'}]},{status:senderStatus});
+      if(url.endsWith('/token'))return Response.json({access_token:'fixture-token',scope},{status:tokenStatus});
       if(failSend)throw Error('timeout');
-      return Response.json(deliveryStatus===201?{messageId:'fake'}:{code:deliveryCode},{status:deliveryStatus});
+      return Response.json(deliveryStatus===200?{id:'accepted-id'}:{error:{}},{status:deliveryStatus});
     }});
-  return {calls,run:async(request=req)=>{
+  const handler=createQuoteEmailHandler({env:{VERCEL_ENV:production?'production':'preview'},verify:async()=>identity,
+    read:async(token,path)=>{assert.equal(token,'a'.repeat(120));return path.at(-1)==='admin'?{role}:path.at(-1)==='client'?(path.length===2?profile:accepted):saved;},deliver});
+  return {calls,records,run:async(request=req)=>{
     const res={setHeader(){},status(n){this.statusCode=n;return this;},json(body){this.body=body;return this;}};
     await handler(request,res);return [res.statusCode,res.body.result];
   }};
 }
-test('uses the stored recipient and sends only a portal link, not contract or payment details',async()=>{
-  const f=fixture();assert.deepEqual(await f.run(),[200,'accepted']);assert.deepEqual(await f.run(),[200,'accepted']);
-  const sent=JSON.parse(f.calls[1].options.body);
-  assert.equal(sent.to[0].email,quote.clientEmail);
-  assert.equal(sent.sender.id,15);
-  assert.match(sent.textContent,/https:\/\/www\.bamswebsitebuilder\.com\/client-portal#billing/);
-  assert.ok(sent.htmlContent.includes('<a href="https://www.bamswebsitebuilder.com/client-portal#billing">'));
-  assert.doesNotMatch(sent.textContent,/750|checkout/);
-  assert.equal(sent.headers.IdempotencyKey,JSON.parse(f.calls[3].options.body).headers.IdempotencyKey);
+test('sends only from BAM Gmail, to the stored recipient, with a sign-in link and no private quote terms',async()=>{
+  const f=fixture();assert.deepEqual(await f.run(),[200,'accepted']);
+  const request=f.calls[1];assert.match(request.url,/users\/bamswebsitebuilder%40gmail.com\/messages\/send$/);
+  const headers=Buffer.from(JSON.parse(request.options.body).raw,'base64url').toString();
+  assert.ok(headers.includes('<'+GMAIL_SENDER+'>\r\nTo: test@example.com\r\n'));
+  const text=Buffer.from(headers.split('\r\n\r\n')[1],'base64').toString();
+  assert.match(text,/Sign in/);assert.match(text,/https:\/\/www\.bamswebsitebuilder\.com\/client-portal#billing/);
+  assert.doesNotMatch(text,/checkout|payment/);
+  assert.deepEqual(await f.run(),[200,'already_sent']);
+  assert.equal(f.calls.filter(m=>m.url.endsWith('/send')).length,1);
 });
 test('blocks non-admins, unverified users and preview sends',async()=>{
   for(const [options,expected] of [[{role:'client'},[403,'forbidden']],[{identity:{uid:'admin'}},[403,'forbidden']],[{production:false},[503,'preview']]]){
     const f=fixture(options);assert.deepEqual(await f.run(),expected);assert.equal(f.calls.length,0);
   }
 });
-test('blocks changed recipients, archived profiles, accepted, expired or withdrawn quotes',async()=>{
+test('blocks recipient changes, archived profiles and accepted, expired or withdrawn quotes',async()=>{
   const f=fixture();assert.deepEqual(await f.run({...req,body:{...req.body,recipient:'other@example.com'}}),[409,'quote_changed']);assert.equal(f.calls.length,0);
   for(const options of [{saved:{...quote,state:'withdrawn'}},{saved:{...quote,expiresAt:'2000-01-01'}},{accepted:{ok:true}},{profile:{role:'client',email:quote.clientEmail,adminListArchived:true}},{profile:{role:'client',email:'changed@example.com'}}]){
     const unit=fixture(options);assert.deepEqual(await unit.run(),[409,'quote_changed']);assert.equal(unit.calls.length,0);
   }
 });
-test('distinguishes a rejected connection from unconfirmed or duplicate submissions',async()=>{
-  for(const [options,expected] of [[{senderStatus:401},[503,'email_unavailable']],[{failSend:true},[502,'uncertain']],[{deliveryStatus:400,deliveryCode:'duplicate_parameter'},[409,'duplicate']]]){
-    const f=fixture(options);assert.deepEqual(await f.run(),expected);
+test('missing authorization or a rejected request allows fallback; an ambiguous send cannot be retried',async()=>{
+  for(const opts of [{credentials:false},{tokenStatus:400},{scope:'https://mail.google.com/'},{deliveryStatus:403}]){
+    const f=fixture(opts);assert.deepEqual(await f.run(),[503,'email_unavailable']);assert.equal(f.records.size,0);
   }
+  const f=fixture({failSend:true});
+  assert.deepEqual(await f.run(),[502,'uncertain']);assert.deepEqual(await f.run(),[502,'uncertain']);
+  assert.equal(f.calls.filter(m=>m.url.endsWith('/send')).length,1);
 });
-test('Spanish draft uses the localized portal; mailto escapes address and body',()=>{
-  const mail=quoteEmail({...quote,language:'es',clientEmail:'test+hello@example.com'});
-  assert.match(mail.text,/\/es\/client-portal#billing/);
-  assert.match(quoteEmailDraftUrl(mail),/^mailto:test%2Bhello@example.com\?subject=/);
+test('Spanish email uses the Spanish portal and no recipient header injection',()=>{
+  const email=quoteEmail({...quote,language:'es',clientEmail:'test+hello@example.com'});
+  assert.match(email.text,/\/es\/client-portal#billing/);
+  assert.match(quoteEmailDraftUrl(email),/^mailto:test%2Bhello@example.com\?subject=/);
   assert.equal(quoteEmail({...quote,clientEmail:'x@example.com\nBcc:y@example.com'}),null);
 });
