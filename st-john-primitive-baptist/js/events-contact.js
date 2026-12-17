@@ -57,6 +57,22 @@
     });
   }
 
+  // Prayer Line signup uses a visitor-reviewed draft, not the visitor signup API.
+  const prayerForm = document.querySelector('#prayer-signup-form');
+  const prayerStatus = document.querySelector('#prayer-signup-status');
+  if (prayerForm && prayerStatus) {
+    prayerForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!prayerForm.reportValidity()) return;
+      const name = String(new FormData(prayerForm).get('name') || '').trim();
+      if (!name) { prayerStatus.textContent = 'Please enter your name.'; return; }
+      const body = `Hello St. John,\r\n\r\nI’d like to sign up for the Prayer Line. Please send me the details on how to join.\r\n\r\nName: ${name}`;
+      prayerStatus.textContent = 'Nothing has been sent yet. Review and send the draft in your email app.';
+      window.location.href = `mailto:sjPBc@tampabay.rr.com?subject=Prayer%20Line%20Signup&body=${encodeURIComponent(body)}`;
+    });
+    prayerForm.hidden = false;
+  }
+
   // Load Google Maps only when requested; the directions link is always available.
   const mapButton = document.querySelector('#load-church-map');
   const map = document.querySelector('#church-map');
