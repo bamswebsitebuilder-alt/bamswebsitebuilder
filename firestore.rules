@@ -114,6 +114,39 @@ service cloud.firestore {
       allow delete: if isAdmin();
 
 
+      // Unissued quote drafts are private to the verified admin who saved them.
+      match /privateQuoteDrafts/{clientId} {
+        function ownDraft() {
+          return crmAdmin() && request.auth.uid == userId;
+        }
+        function validDraft(data) {
+          let f = data.fields;
+          let keys = ["number", "provider", "project", "language", "amount", "payments", "delivery", "revisions", "scope", "costs", "variations", "plan", "payment"];
+          return data.keys().hasAll(["version", "revision", "fields", "updatedAt"])
+            && data.keys().hasOnly(["version", "revision", "fields", "updatedAt"])
+            && data.version == 1 && data.updatedAt == request.time
+            && data.revision is string && data.revision.matches("^[a-f0-9-]{36}$")
+            && f is map && f.keys().hasAll(keys) && f.keys().hasOnly(keys)
+            && f.number is string && f.number.size() <= 32
+            && f.provider is string && f.provider.size() <= 300
+            && f.project is string && f.project.size() <= 300
+            && f.language is string && f.language.size() <= 32
+            && f.amount is string && f.amount.size() <= 32
+            && f.payments is string && f.payments.size() <= 12000
+            && f.delivery is string && f.delivery.size() <= 12000
+            && f.revisions is string && f.revisions.size() <= 32
+            && f.scope is string && f.scope.size() <= 12000
+            && f.costs is string && f.costs.size() <= 12000
+            && f.variations is string && f.variations.size() <= 12000
+            && f.plan is string && f.plan.size() <= 32
+            && f.payment is string && f.payment.size() <= 32;
+        }
+        allow get, delete: if ownDraft();
+        allow create, update: if ownDraft()
+          && get(/databases/$(database)/documents/users/$(clientId)).data.role == "client"
+          && validDraft(request.resource.data);
+      }
+
       // Client service agreements: immutable assignment text and recipient link;
       // status/evidence maintained by staff. PDFs are separate protected byte records.
       // Required assignment fields are enumerated below; no arbitrary fields are accepted.

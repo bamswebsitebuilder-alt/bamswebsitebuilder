@@ -1,8 +1,9 @@
+import {createSyncedQuoteDrafts, draftFields, DraftConflict, sameDraftFields} from './quote-draft-sync.mjs?v=1';
 import {quoteEmail, quoteEmailAddress, quoteEmailDraftUrl} from './quote-email.js?v=1';
 import {adminClientPickerLabel} from './admin-file-clients.js?v=3';
 import {db} from './firebase-config.js';
 import {oneTimeSchedule} from './approved-quote-payment.js';
-import {collection,doc,onSnapshot,runTransaction,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
+import {collection,doc,getDocFromServer,onSnapshot,runTransaction,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 import {TERMS_VERSION,validateQuote,downloadAgreement} from './agreement-model.js?v=1';
 import {renderAgreement} from './agreement-view.js?v=1';
 import {prepareAgreementDraft,quoteMatches} from './agreement-draft.js?v=1';
@@ -18,7 +19,12 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   const projectTitles=new Map();
   const acceptedEmails=new Set();
   let draftOwner='';
-  const fields=['number','provider','project','language','amount','payments','delivery','revisions','scope','costs','variations','plan','payment'];
+  const fields=draftFields;
+  const knownRevisions=new Map();
+  const liveSync=['www.bamswebsitebuilder.com','bamswebsitebuilder.com'].includes(location.hostname);
+  let workingDraft=false;
+  const synced=createSyncedQuoteDrafts({ref:(owner,client)=>doc(db,'users',owner,'privateQuoteDrafts',client),
+    get:getDocFromServer,transact:callback=>runTransaction(db,callback),timestamp:serverTimestamp});
   const field=id=>document.getElementById('agreement-'+id);
   const issueButton=form.querySelector('button[type=submit]');
   const saveDraftButton=document.getElementById('agreement-save-draft');
@@ -28,8 +34,8 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   function canUseDraft(){return Boolean(draftOwner && getAdmin()?.uid===draftOwner && activeClient && select.value===activeClient);}
   function readSaved(){try{return canUseDraft()?savedStore.load(draftOwner,activeClient):null;}catch{return null;}}
   function syncDraftButtons(){
-    saveDraftButton.disabled=!canUseDraft()||issueButton.dataset.issued==='true';
-    loadDraftButton.disabled=!readSaved();
+    saveDraftButton.disabled=workingDraft||!canUseDraft()||issueButton.dataset.issued==='true';
+    loadDraftButton.disabled=workingDraft||!canUseDraft()||(!liveSync&&!readSaved());
   }
   const fullOption=document.createElement('option');
   fullOption.value='full';
@@ -54,7 +60,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   function persist(){try{if(draftOwner)sessionStorage.setItem('bam-agreement-drafts-'+draftOwner,JSON.stringify([...drafts]));}catch{}}
   function remember(){if(activeClient){drafts.set(activeClient,{...capture(),issued:issueButton.dataset.issued==='true'});persist();}}
   function restore(){
-    const owner=getAdmin()?.uid||'';if(owner===draftOwner)return;draftOwner=owner;drafts.clear();acceptedEmails.clear();
+    const owner=getAdmin()?.uid||'';if(owner===draftOwner)return;draftOwner=owner;drafts.clear();acceptedEmails.clear();knownRevisions.clear();
     if(activeClient){
       activeClient='';select.value='';projectTitles.clear();preview.hidden=true;previewVersion++;clearTimeout(previewTimer);stop();
       issueButton.dataset.issued='false';issueButton.disabled=true;draftStatus.textContent='';fill({});
@@ -102,26 +108,67 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   [field('payment'),field('language')].forEach(control=>control.addEventListener('change',()=>field('plan').value?applyPlan():automaticPreview()));
   form.addEventListener('input',automaticPreview);
   document.getElementById('agreement-new-draft').addEventListener('click',()=>prepare(true));
-  saveDraftButton.addEventListener('click',()=>{
-    if(!canUseDraft()||issueButton.dataset.issued==='true')return;
-    const draft=capture(), previous=readSaved();
+  saveDraftButton.addEventListener('click',async()=>{
+    if(workingDraft||!canUseDraft()||issueButton.dataset.issued==='true')return;
+    const owner=draftOwner,client=activeClient,draft=capture(),previous=readSaved();
+    const stillHere=()=>canUseDraft()&&draftOwner===owner&&activeClient===client;
     if(previous && previous.fields.number.trim()!==draft.number.trim() &&
-      !window.confirm(t('Replace the saved draft for this client with this one?','¿Reemplazar el borrador guardado de este cliente con este?')))return;
+      !window.confirm(t('Replace the saved draft on this device with this one?','¿Reemplazar el borrador guardado en este dispositivo?')))return;
+    workingDraft=true;syncDraftButtons();
+    draftStatus.textContent=t('Saving draft…','Guardando borrador…');
+    let savedHere=false;
+    const keepLocal=()=>{try{savedStore.save(owner,client,draft);savedHere=true;}catch{}};
     try{
-      savedStore.save(draftOwner,activeClient,draft);remember();syncDraftButtons();
-      draftStatus.textContent=t('Draft saved in this browser. Nothing was issued to the client.','Borrador guardado en este navegador. No se emitió nada al cliente.');
-    }catch{
-      draftStatus.textContent=t('This browser couldn’t save the draft. Keep this tab open so you don’t lose your changes.','Este navegador no pudo guardar el borrador. Mantén esta pestaña abierta para no perder tus cambios.');
-    }
+      if(!liveSync){keepLocal();throw new Error('Preview is local only');}
+      const remote=await synced.load(owner,client);
+      if(!stillHere())return;
+      if(remote && remote.revision!==knownRevisions.get(client) && !sameDraftFields(remote.fields,draft) &&
+        !window.confirm(t('A different synced draft exists. Replace it with this version?','Hay otro borrador sincronizado. ¿Reemplazarlo por esta versión?'))){
+        draftStatus.textContent=t('The synced draft was not changed.','No se cambió el borrador sincronizado.');return;
+      }
+      const saved=await synced.save(owner,client,draft,remote?.revision??null);
+      keepLocal();
+      if(stillHere()){
+        knownRevisions.set(client,saved.revision);
+        draftStatus.textContent=t('Draft synced. Open it on any device with this admin account. Nothing was sent.','Borrador sincronizado. Ábrelo en otro dispositivo con esta cuenta de administrador. No se envió nada.');
+      }
+    }catch(error){
+      keepLocal();
+      if(stillHere())draftStatus.textContent=error instanceof DraftConflict
+        ? (savedHere?t('Another device saved first. Your edits were kept on this device.','Otro dispositivo guardó primero. Tus cambios quedaron en este dispositivo.'):t('Another device saved first. Your edits are still on screen.','Otro dispositivo guardó primero. Tus cambios siguen en pantalla.'))
+        : (savedHere?t('Saved on this device only. Sync is unavailable right now.','Guardado solo en este dispositivo. La sincronización no está disponible.'):t('Could not save. Keep this page open to preserve your edits.','No se pudo guardar. Mantén esta página abierta para conservar los cambios.'));
+    }finally{workingDraft=false;syncDraftButtons();}
   });
-  loadDraftButton.addEventListener('click',()=>{
-    const saved=readSaved();if(!saved){syncDraftButtons();return;}
-    const current=capture();
-    if(issueButton.dataset.issued!=='true' && fields.some(key=>current[key]!==saved.fields[key]) &&
-      !window.confirm(t('Open the saved draft and replace the unsaved edits on screen?','¿Abrir el borrador guardado y reemplazar los cambios sin guardar?')))return;
-    fill(saved.fields);projectTitles.delete(activeClient);issueButton.dataset.issued='false';issueButton.disabled=false;
-    syncDraftButtons();automaticPreview();
-    draftStatus.textContent=t('Saved draft opened. Edit it and save again when you’re done.','Borrador guardado abierto. Edítalo y guárdalo de nuevo al terminar.');
+  loadDraftButton.addEventListener('click',async()=>{
+    if(workingDraft||!canUseDraft())return;
+    const owner=draftOwner,client=activeClient,local=readSaved();
+    const stillHere=()=>canUseDraft()&&draftOwner===owner&&activeClient===client;
+    workingDraft=true;syncDraftButtons();
+    draftStatus.textContent=t('Looking for a saved draft…','Buscando un borrador guardado…');
+    try{
+      let remote=null,unavailable=false;
+      if(liveSync)try{remote=await synced.load(owner,client);}catch{unavailable=true;}
+      if(!stillHere())return;
+      let useRemote=Boolean(remote);
+      if(remote&&local&&!sameDraftFields(remote.fields,local.fields)){
+        useRemote=window.confirm(t('There are two versions. Open the synced draft? Cancel opens the copy saved on this device.','Hay dos versiones. ¿Abrir el borrador sincronizado? Cancelar abre la copia de este dispositivo.'));
+      }
+      const saved=useRemote?remote:local;
+      if(!saved){
+        draftStatus.textContent=unavailable?t('Sync is unavailable and there is no draft saved on this device.','La sincronización no está disponible y no hay borrador en este dispositivo.'):t('No saved draft for this client yet.','Todavía no hay un borrador guardado para este cliente.');return;
+      }
+      if(issueButton.dataset.issued!=='true' && !sameDraftFields(capture(),saved.fields) &&
+         !window.confirm(t('Open the saved draft and replace the edits on screen?','¿Abrir el borrador guardado y reemplazar los cambios en pantalla?'))){
+        draftStatus.textContent=t('The edits on screen were kept.','Se conservaron los cambios en pantalla.');return;
+      }
+      if(useRemote){
+        knownRevisions.set(client,remote.revision);
+        try{savedStore.save(owner,client,remote.fields);}catch{}
+      }else{knownRevisions.delete(client);}
+      fill(saved.fields);projectTitles.delete(client);issueButton.dataset.issued='false';issueButton.disabled=false;
+      automaticPreview();
+      draftStatus.textContent=useRemote?t('Synced draft opened.','Borrador sincronizado abierto.'):t('Device copy opened. Save quote draft to sync it.','Copia del dispositivo abierta. Guarda el borrador para sincronizarlo.');
+    }finally{workingDraft=false;syncDraftButtons();}
   });
   window.addEventListener('storage',event=>{if(!event.key||event.key.startsWith('bam-quote-saved-v1:'))syncDraftButtons();});
   function updateProject(project){
@@ -143,7 +190,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     try{const quote=await readQuote();if(version!==previewVersion)return;renderAgreement(preview,quote,null,{es,download:()=>downloadAgreement(quote,null)});preview.hidden=false;status.textContent=t('Preview only. Approve and issue when all details are correct.','Solo vista previa. Aprueba y emite cuando los datos sean correctos.');}catch(error){if(version===previewVersion)status.textContent=error.message;}
   });
   form.addEventListener('submit',async event=>{
-    event.preventDefault();if(issueButton.disabled)return;remember();previewVersion++;clearTimeout(previewTimer);
+    event.preventDefault();if(issueButton.disabled||workingDraft)return;remember();previewVersion++;clearTimeout(previewTimer);
     const controls=[...form.querySelectorAll('input,select,textarea,button')];const previous=controls.map(control=>control.disabled);controls.forEach(control=>control.disabled=true);
     let issued=false;
     try{
@@ -155,6 +202,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
       await runTransaction(db,async transaction=>{const existing=await transaction.get(reference);if(existing.exists()){if(existing.data().state==='issued'&&quoteMatches(existing.data(),quote))return;throw new Error(t('This quote number is already used. Start a new draft for changed terms.','El número ya está usado. Crea otro borrador para cambiar términos.'));}transaction.set(reference,{...quote,state:'issued',issuedAt:serverTimestamp(),issuedBy:admin.uid,expiresAt});});
       issued=true;drafts.set(activeClient,{...capture(),issued:true});persist();
       try{savedStore.clearIssued(admin.uid,activeClient,quote.quoteNumber);}catch{}
+      if(liveSync)void synced.clearIssued(admin.uid,select.value,capture()).catch(()=>{});
       draftStatus.textContent='';
       status.textContent=t('Approved and issued automatically to the client portal. The client must accept before payment. Use Email quote below if you want to notify the client.','Aprobado y emitido automáticamente en el portal. El cliente debe aceptar antes de pagar. Crea otro borrador para otra cotización.');preview.hidden=true;
     }catch(error){status.textContent=error.message||t('Quote could not be issued.','No se pudo emitir.');}finally{controls.forEach((control,index)=>control.disabled=previous[index]);if(issued){issueButton.dataset.issued='true';issueButton.disabled=true;}syncDraftButtons();}
