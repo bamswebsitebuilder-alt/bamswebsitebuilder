@@ -14,7 +14,7 @@ if (download && statusLine) {
       const lines = Array.from(panel.querySelectorAll("[data-request-field]"), field => field.dataset.requestField + ": " + (field.value.trim() || "____________________"));
       return [label, ...lines].join("\r\n");
     });
-    const contents = ["Saint John Primitive Baptist Church", "Cash/Check Request", "", groups.join("\r\n\r\n"), "", "Obtain the required approvals before submitting to the Finance Office at least 7 days before funds are needed. Keep receipts and submit them within 14 days of the purchase."].join("\r\n");
+    const contents = ["St. John Primitive Baptist Church", "Cash/Check Request", "", groups.join("\r\n\r\n"), "", "Obtain the required approvals before submitting to the Finance Office at least 7 days before funds are needed. Keep receipts and submit them within 14 days of the purchase."].join("\r\n");
     const url = URL.createObjectURL(new Blob([contents], { type:"text/plain;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
