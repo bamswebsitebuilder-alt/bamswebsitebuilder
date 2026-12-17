@@ -5,6 +5,7 @@ import {collection,doc,onSnapshot,runTransaction,serverTimestamp,Timestamp} from
 import {TERMS_VERSION,validateQuote,downloadAgreement} from './agreement-model.js?v=1';
 import {renderAgreement} from './agreement-view.js?v=1';
 import {prepareAgreementDraft,quoteMatches} from './agreement-draft.js?v=1';
+import {createQuoteDraftStore} from './quote-draft-storage.mjs?v=1';
 
 export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   const form=document.getElementById('agreement-form');if(!form)return null;
@@ -18,6 +19,16 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   const fields=['number','provider','project','language','amount','payments','delivery','revisions','scope','costs','variations','plan','payment'];
   const field=id=>document.getElementById('agreement-'+id);
   const issueButton=form.querySelector('button[type=submit]');
+  const saveDraftButton=document.getElementById('agreement-save-draft');
+  const loadDraftButton=document.getElementById('agreement-load-draft');
+  const draftStatus=document.getElementById('agreement-draft-status');
+  const savedStore=createQuoteDraftStore(()=>window.localStorage,fields);
+  function canUseDraft(){return Boolean(draftOwner && getAdmin()?.uid===draftOwner && activeClient && select.value===activeClient);}
+  function readSaved(){try{return canUseDraft()?savedStore.load(draftOwner,activeClient):null;}catch{return null;}}
+  function syncDraftButtons(){
+    saveDraftButton.disabled=!canUseDraft()||issueButton.dataset.issued==='true';
+    loadDraftButton.disabled=!readSaved();
+  }
   const fullOption=document.createElement('option');
   fullOption.value='full';
   fullOption.textContent=t('One-time: pay in full','Pago único: pagar el total');
@@ -42,6 +53,10 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   function remember(){if(activeClient){drafts.set(activeClient,{...capture(),issued:issueButton.dataset.issued==='true'});persist();}}
   function restore(){
     const owner=getAdmin()?.uid||'';if(owner===draftOwner)return;draftOwner=owner;drafts.clear();
+    if(activeClient){
+      activeClient='';select.value='';projectTitles.clear();preview.hidden=true;previewVersion++;clearTimeout(previewTimer);stop();
+      issueButton.dataset.issued='false';issueButton.disabled=true;draftStatus.textContent='';fill({});
+    }
     try{const saved=JSON.parse(sessionStorage.getItem('bam-agreement-drafts-'+owner)||'[]');for(const [id,draft] of saved){if(typeof id==='string'&&draft&&fields.every(key=>typeof draft[key]==='string'))drafts.set(id,draft);}}catch{}
   }
   function fill(draft){fields.forEach(id=>{field(id).value=draft[id] ?? '';});}
@@ -50,11 +65,16 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     previewVersion++;clearTimeout(previewTimer);preview.hidden=true;
     if(activeClient && !fresh)remember();
     activeClient=select.value;
-    const draft=!fresh&&drafts.get(activeClient);
+    const saved=readSaved();
+    const sessionDraft=!fresh&&drafts.get(activeClient);
+    const draft=!fresh&&(sessionDraft?.issued===true && saved && sessionDraft.number!==saved.fields.number ? saved.fields : sessionDraft||saved?.fields);
     fill(draft||prepareAgreementDraft({project:getProject(activeClient),language:es?'es':'en',quoteNumber:activeClient?number():''}));
     if(!draft)projectTitles.set(activeClient,field('project').value);
+    else if(saved?.fields.number===draft.number)projectTitles.delete(activeClient);
     issueButton.dataset.issued=String(draft?.issued===true);issueButton.disabled=!activeClient||draft?.issued===true;
     remember();
+    syncDraftButtons();
+    draftStatus.textContent=saved?t('Saved draft available in this browser.','Hay un borrador guardado en este navegador.'):'';
     status.textContent=draft?.issued?t('This draft has been issued. Start a new draft to change the quote.','Este borrador ya se emitió. Crea otro para cambiar la cotización.'):activeClient?t('Draft prepared. Choose a package or enter a custom quote, then confirm the exact scope and outside costs. Approve to place it in the client portal.','Borrador preparado. Elige un paquete o una cotización personalizada y confirma el alcance y los costos externos. Aprueba para publicarlo en el portal.') : t('Choose a client to prepare an agreement.','Elige un cliente para preparar un acuerdo.');
   }
   function applyPlan(){
@@ -80,6 +100,28 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   [field('payment'),field('language')].forEach(control=>control.addEventListener('change',()=>field('plan').value?applyPlan():automaticPreview()));
   form.addEventListener('input',automaticPreview);
   document.getElementById('agreement-new-draft').addEventListener('click',()=>prepare(true));
+  saveDraftButton.addEventListener('click',()=>{
+    if(!canUseDraft()||issueButton.dataset.issued==='true')return;
+    const draft=capture(), previous=readSaved();
+    if(previous && previous.fields.number.trim()!==draft.number.trim() &&
+      !window.confirm(t('Replace the saved draft for this client with this one?','¿Reemplazar el borrador guardado de este cliente con este?')))return;
+    try{
+      savedStore.save(draftOwner,activeClient,draft);remember();syncDraftButtons();
+      draftStatus.textContent=t('Draft saved in this browser. Nothing was issued to the client.','Borrador guardado en este navegador. No se emitió nada al cliente.');
+    }catch{
+      draftStatus.textContent=t('This browser couldn’t save the draft. Keep this tab open so you don’t lose your changes.','Este navegador no pudo guardar el borrador. Mantén esta pestaña abierta para no perder tus cambios.');
+    }
+  });
+  loadDraftButton.addEventListener('click',()=>{
+    const saved=readSaved();if(!saved){syncDraftButtons();return;}
+    const current=capture();
+    if(issueButton.dataset.issued!=='true' && fields.some(key=>current[key]!==saved.fields[key]) &&
+      !window.confirm(t('Open the saved draft and replace the unsaved edits on screen?','¿Abrir el borrador guardado y reemplazar los cambios sin guardar?')))return;
+    fill(saved.fields);projectTitles.delete(activeClient);issueButton.dataset.issued='false';issueButton.disabled=false;
+    syncDraftButtons();automaticPreview();
+    draftStatus.textContent=t('Saved draft opened. Edit it and save again when you’re done.','Borrador guardado abierto. Edítalo y guárdalo de nuevo al terminar.');
+  });
+  window.addEventListener('storage',event=>{if(!event.key||event.key.startsWith('bam-quote-saved-v1:'))syncDraftButtons();});
   function updateProject(project){
     if(project?.userId!==activeClient||issueButton.dataset.issued==='true')return;
     if(!field('project').value||field('project').value===projectTitles.get(activeClient)){
@@ -110,8 +152,10 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
       const expiresAt=Timestamp.fromDate(new Date(Date.now()+14*86400000));
       await runTransaction(db,async transaction=>{const existing=await transaction.get(reference);if(existing.exists()){if(existing.data().state==='issued'&&quoteMatches(existing.data(),quote))return;throw new Error(t('This quote number is already used. Start a new draft for changed terms.','El número ya está usado. Crea otro borrador para cambiar términos.'));}transaction.set(reference,{...quote,state:'issued',issuedAt:serverTimestamp(),issuedBy:admin.uid,expiresAt});});
       issued=true;drafts.set(activeClient,{...capture(),issued:true});persist();
+      try{savedStore.clearIssued(admin.uid,activeClient,quote.quoteNumber);}catch{}
+      draftStatus.textContent='';
       status.textContent=t('Approved and issued automatically to the client portal. The client must accept before payment. Start a new draft for another quote.','Aprobado y emitido automáticamente en el portal. El cliente debe aceptar antes de pagar. Crea otro borrador para otra cotización.');preview.hidden=true;
-    }catch(error){status.textContent=error.message||t('Quote could not be issued.','No se pudo emitir.');}finally{controls.forEach((control,index)=>control.disabled=previous[index]);if(issued){issueButton.dataset.issued='true';issueButton.disabled=true;}}
+    }catch(error){status.textContent=error.message||t('Quote could not be issued.','No se pudo emitir.');}finally{controls.forEach((control,index)=>control.disabled=previous[index]);if(issued){issueButton.dataset.issued='true';issueButton.disabled=true;}syncDraftButtons();}
   });
   function watch(){
     stop();host.replaceChildren();preview.hidden=true;
@@ -136,7 +180,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   select.addEventListener('change',()=>{prepare();watch();});
   issueButton.disabled=true;
   return {
-    clients(records){restore();clients=records;const selected=select.value;select.replaceChildren(new Option(t('Choose a client','Elige un cliente'),''),...records.map(client=>new Option(adminClientPickerLabel(client),client.id)));select.value=selected;if(!selected)host.textContent=t('Choose a client to prepare and review their agreements.','Elige un cliente para preparar y revisar sus acuerdos.');},
+    clients(records){restore();clients=records;const selected=select.value;select.replaceChildren(new Option(t('Choose a client','Elige un cliente'),''),...records.map(client=>new Option(adminClientPickerLabel(client),client.id)));select.value=selected;if(selected&&!select.value){prepare();watch();}syncDraftButtons();if(!select.value)host.textContent=t('Choose a client to prepare and review their agreements.','Elige un cliente para preparar y revisar sus acuerdos.');},
     project:updateProject,
     prepareFor(userId,project){if(!clients.some(client=>client.id===userId))return;if(activeClient!==userId){select.value=userId;prepare();watch();}updateProject({...project,userId});}
   };
