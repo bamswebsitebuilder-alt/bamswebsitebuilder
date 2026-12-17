@@ -28,6 +28,7 @@ test('uses the stored recipient and sends only a portal link, not contract or pa
   assert.equal(sent.to[0].email,quote.clientEmail);
   assert.equal(sent.sender.id,15);
   assert.match(sent.textContent,/https:\/\/www\.bamswebsitebuilder\.com\/client-portal#billing/);
+  assert.ok(sent.htmlContent.includes('<a href="https://www.bamswebsitebuilder.com/client-portal#billing">'));
   assert.doesNotMatch(sent.textContent,/750|checkout/);
   assert.equal(sent.headers.IdempotencyKey,JSON.parse(f.calls[3].options.body).headers.IdempotencyKey);
 });
