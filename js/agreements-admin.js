@@ -1,3 +1,4 @@
+import {quoteEmail, quoteEmailAddress, quoteEmailDraftUrl} from './quote-email.js?v=1';
 import {adminClientPickerLabel} from './admin-file-clients.js?v=3';
 import {db} from './firebase-config.js';
 import {oneTimeSchedule} from './approved-quote-payment.js';
@@ -15,6 +16,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   let clients=[],stop=()=>{},terms,activeClient='',previewTimer,previewVersion=0;
   const drafts=new Map();
   const projectTitles=new Map();
+  const acceptedEmails=new Set();
   let draftOwner='';
   const fields=['number','provider','project','language','amount','payments','delivery','revisions','scope','costs','variations','plan','payment'];
   const field=id=>document.getElementById('agreement-'+id);
@@ -52,7 +54,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   function persist(){try{if(draftOwner)sessionStorage.setItem('bam-agreement-drafts-'+draftOwner,JSON.stringify([...drafts]));}catch{}}
   function remember(){if(activeClient){drafts.set(activeClient,{...capture(),issued:issueButton.dataset.issued==='true'});persist();}}
   function restore(){
-    const owner=getAdmin()?.uid||'';if(owner===draftOwner)return;draftOwner=owner;drafts.clear();
+    const owner=getAdmin()?.uid||'';if(owner===draftOwner)return;draftOwner=owner;drafts.clear();acceptedEmails.clear();
     if(activeClient){
       activeClient='';select.value='';projectTitles.clear();preview.hidden=true;previewVersion++;clearTimeout(previewTimer);stop();
       issueButton.dataset.issued='false';issueButton.disabled=true;draftStatus.textContent='';fill({});
@@ -154,13 +156,77 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
       issued=true;drafts.set(activeClient,{...capture(),issued:true});persist();
       try{savedStore.clearIssued(admin.uid,activeClient,quote.quoteNumber);}catch{}
       draftStatus.textContent='';
-      status.textContent=t('Approved and issued automatically to the client portal. The client must accept before payment. Start a new draft for another quote.','Aprobado y emitido automáticamente en el portal. El cliente debe aceptar antes de pagar. Crea otro borrador para otra cotización.');preview.hidden=true;
+      status.textContent=t('Approved and issued automatically to the client portal. The client must accept before payment. Use Email quote below if you want to notify the client.','Aprobado y emitido automáticamente en el portal. El cliente debe aceptar antes de pagar. Crea otro borrador para otra cotización.');preview.hidden=true;
     }catch(error){status.textContent=error.message||t('Quote could not be issued.','No se pudo emitir.');}finally{controls.forEach((control,index)=>control.disabled=previous[index]);if(issued){issueButton.dataset.issued='true';issueButton.disabled=true;}syncDraftButtons();}
   });
+  function addEmailControls(card,quote,clientId){
+    const email=quoteEmail(quote);
+    const profile=clients.find(client=>client.id===clientId);
+    if(!email || quoteEmailAddress(profile?.email).toLowerCase()!==email.to.toLowerCase() ||
+      !(quote.expiresAt?.toMillis?.()>Date.now()))return;
+    const group=document.createElement('div');
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='admin-small-button';
+    button.textContent=t('Email quote','Enviar cotización por correo');
+    const feedback=document.createElement('p');
+    feedback.setAttribute('role','status');
+    const fallback=document.createElement('a');
+    fallback.className='admin-small-button';
+    fallback.textContent=t('Open email draft','Abrir borrador de correo');
+    fallback.href=quoteEmailDraftUrl(email);
+    fallback.hidden=true;
+    const key=clientId+':'+quote.id;
+    if(acceptedEmails.has(key)){
+      button.disabled=true;
+      feedback.textContent=t('Email accepted for delivery.','Correo aceptado para su entrega.');
+    }
+    button.addEventListener('click',async()=>{
+      const admin=getAdmin();
+      if(button.disabled||!admin||select.value!==clientId||!card.isConnected)return;
+      const confirmed=window.confirm(t('Send this email?','¿Enviar este correo?')+'\n\n'+
+        t('To: ','Para: ')+email.to+'\n'+t('Subject: ','Asunto: ')+email.subject+'\n\n'+email.text);
+      if(!confirmed)return;
+      button.disabled=true;
+      fallback.hidden=true;
+      feedback.textContent=t('Sending email…','Enviando correo…');
+      try{
+        const token=await admin.getIdToken();
+        if(getAdmin()?.uid!==admin.uid||select.value!==clientId||!card.isConnected){
+          feedback.textContent=t('The selected client changed. Nothing was sent.','Cambió el cliente seleccionado. No se envió nada.');
+          button.disabled=false;
+          return;
+        }
+        const response=await fetch('/api/quote-email',{method:'POST',
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+          body:JSON.stringify({clientId,quoteId:quote.id,recipient:email.to})});
+        const {result}=await response.json();
+        if(response.ok&&result==='accepted'){
+          acceptedEmails.add(key);
+          feedback.textContent=t('Email accepted for delivery.','Correo aceptado para su entrega.');
+        }else if(result==='email_unavailable'){
+          feedback.textContent=t('The site could not send this email. Open the draft to review and send it from your email app.','El sitio no pudo enviar el correo. Abre el borrador para revisarlo y enviarlo desde tu aplicación de correo.');
+          fallback.hidden=false;
+          button.disabled=false;
+        }else if(result==='quote_changed'){
+          feedback.textContent=t('The quote or client email changed. Refresh and review before sending.','La cotización o el correo cambió. Actualiza y revisa antes de enviar.');
+        }else if(result==='preview'||result==='sign_in'||result==='forbidden'||result==='quote_unavailable'){
+          feedback.textContent=t('Email was not sent. Use the live site and sign in again if needed.','No se envió el correo. Usa el sitio en producción e inicia sesión de nuevo si es necesario.');
+        }else{
+          feedback.textContent=t('Delivery could not be confirmed. Check before sending another copy.','No se pudo confirmar la entrega. Verifica antes de enviar otra copia.');
+        }
+      }catch{
+        feedback.textContent=t('Delivery could not be confirmed. Check before sending another copy.','No se pudo confirmar la entrega. Verifica antes de enviar otra copia.');
+      }
+    });
+    group.append(button, fallback, feedback);
+    card.append(group);
+  }
   function watch(){
     stop();host.replaceChildren();preview.hidden=true;
     if(!select.value)return;
-    const receipts=[];const unwatch=onSnapshot(collection(db,'users',select.value,'agreements'),snapshot=>{
+    const clientId=select.value;
+    const receipts=[];const unwatch=onSnapshot(collection(db,'users',clientId,'agreements'),snapshot=>{
       receipts.splice(0).forEach(fn=>fn());host.replaceChildren();
       if(snapshot.empty){host.textContent=t('No quotes issued to this client.','Este cliente no tiene cotizaciones.');return;}
       snapshot.docs.sort((a,b)=>(b.data().issuedAt?.seconds||0)-(a.data().issuedAt?.seconds||0)).forEach(item=>{
@@ -169,6 +235,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
         receipts.push(onSnapshot(receipt,accepted=>{
           const acceptance=accepted.exists()?accepted.data():null;renderAgreement(card,quote,acceptance,{es,download:()=>downloadAgreement(quote,acceptance)});
           if(!acceptance&&quote.state==='issued'){
+            addEmailControls(card,quote,clientId);
             const withdraw=document.createElement('button');withdraw.type='button';withdraw.className='admin-small-button';withdraw.textContent=t('Withdraw this quote','Retirar esta cotización');card.append(withdraw);
             withdraw.addEventListener('click',async()=>{withdraw.disabled=true;try{await runTransaction(db,async transaction=>{const q=await transaction.get(reference),r=await transaction.get(receipt);if(r.exists())throw new Error(t('Accepted quotes cannot be withdrawn.','No se pueden retirar cotizaciones aceptadas.'));if(q.data()?.state!=='issued')throw new Error('Quote already withdrawn.');transaction.update(reference,{state:'withdrawn',withdrawnAt:serverTimestamp()});});}catch(error){status.textContent=error.message;withdraw.disabled=false;}});
           }
