@@ -63,7 +63,7 @@
       const response = await fetch('/api/st-john-visitors', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({name: fields.get('name'), email: fields.get('email'), phone: fields.get('phone'),
-          visitType: fields.get('visitType'), visitDate: fields.get('visitDate'), guests: fields.get('guests'),
+          visitType: fields.get('visitType'), visitDate: fields.get('visitDate'), guests: fields.get('guests'), visitNotes: fields.get('visitNotes'),
           consent: fields.get('consent') === 'yes', companyWebsite: fields.get('companyWebsite'), token}),
         signal: AbortSignal.timeout(35000)
       });
