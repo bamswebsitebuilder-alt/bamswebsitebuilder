@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import {createQuoteEmailHandler} from '../lib/quote-email-delivery.js';
 import {createGmailQuoteSender,GMAIL_SENDER} from '../lib/quote-gmail.js';
 import {quoteEmail,quoteEmailDraftUrl} from '../js/quote-email.js';
-const quote={quoteNumber:'1234567890',clientEmail:'test@example.com',state:'issued',expiresAt:'2040-01-01',language:'en'};
+import {makeQuoteAttachment} from '../lib/quote-attachment-pdf.js';
+import {TERMS_VERSION} from '../js/agreement-model.js';
+const quote={quoteNumber:'1234567890',clientEmail:'test@example.com',state:'issued',issuedAt:'2026-12-17T15:00:00Z',expiresAt:'2040-01-01',language:'en',providerName:'BAM Website Builder',clientName:'Sample Client',projectName:'Website redesign',amount:750,paymentSchedule:'$375 to begin. $375 before launch.',scope:'Responsive website redesign. Church review before launch.',revisions:1,delivery:'After design approval.',ongoingCosts:'Hosting $49/month.',termsVersion:TERMS_VERSION,termsText:'Synthetic project terms. No real client information.'};
 const req={method:'POST',headers:{origin:'https://www.bamswebsitebuilder.com',authorization:'Bearer '+'a'.repeat(120),'content-type':'application/json'},
   body:{clientId:'client',quoteId:'a'.repeat(64),recipient:quote.clientEmail}};
 function fixture({identity={uid:'admin',email_verified:true},role='admin',saved=quote,accepted=null,profile={role:'client',email:quote.clientEmail},
-  production=true,credentials=true,tokenStatus=200,deliveryStatus=200,scope='https://www.googleapis.com/auth/gmail.send',failSend=false}={}){
+  production=true,credentials=true,tokenStatus=200,deliveryStatus=200,scope='https://www.googleapis.com/auth/gmail.send',failSend=false,attach=makeQuoteAttachment}={}){
   const calls=[],records=new Map();
-  const deliver=createGmailQuoteSender({env:credentials?{GMAIL_QUOTE_CLIENT_ID:'fixture',GMAIL_QUOTE_CLIENT_SECRET:'fixture',GMAIL_QUOTE_REFRESH_TOKEN:'fixture'}:{},
+  const deliver=createGmailQuoteSender({attach,env:credentials?{GMAIL_QUOTE_CLIENT_ID:'fixture',GMAIL_QUOTE_CLIENT_SECRET:'fixture',GMAIL_QUOTE_REFRESH_TOKEN:'fixture'}:{},
     reservations:{reserve:async key=>{const old=records.get(key);if(!old)records.set(key,'pending');return old;},
       accept:async key=>records.set(key,'accepted'),release:async key=>records.delete(key)},
     fetchFn:async(url,options)=>{
@@ -25,14 +27,19 @@ function fixture({identity={uid:'admin',email_verified:true},role='admin',saved=
     await handler(request,res);return [res.statusCode,res.body.result];
   }};
 }
-test('sends only from BAM Gmail, to the stored recipient, with a sign-in link and no private quote terms',async()=>{
+test('sends only from BAM Gmail, to the stored recipient, with a sign-in link and a separate issued PDF',async()=>{
   const f=fixture();assert.deepEqual(await f.run(),[200,'accepted']);
   const request=f.calls[1];assert.match(request.url,/users\/bamswebsitebuilder%40gmail.com\/messages\/send$/);
   const headers=Buffer.from(JSON.parse(request.options.body).raw,'base64url').toString();
   assert.ok(headers.includes('<'+GMAIL_SENDER+'>\r\nTo: test@example.com\r\n'));
-  const text=Buffer.from(headers.split('\r\n\r\n')[1],'base64').toString();
+  const bodyParts=headers.split('\r\n\r\n');
+  const text=Buffer.from(bodyParts[2].split('\r\n\r\n')[0].split('\r\n--')[0],'base64').toString();
   assert.match(text,/Sign in/);assert.match(text,/https:\/\/www\.bamswebsitebuilder\.com\/client-portal#billing/);
   assert.doesNotMatch(text,/checkout|payment/);
+  assert.match(text,/attached as a PDF/);
+  assert.match(headers,/Content-Disposition: attachment; filename="BAM-Quote-1234567890.pdf"/);
+  const pdf=Buffer.from(headers.split('Content-Disposition: attachment; filename="BAM-Quote-1234567890.pdf"\r\nContent-Transfer-Encoding: base64\r\n\r\n')[1].split('\r\n--')[0],'base64');
+  assert.ok(pdf.subarray(0,5).equals(Buffer.from('%PDF-')));
   assert.deepEqual(await f.run(),[200,'already_sent']);
   assert.equal(f.calls.filter(m=>m.url.endsWith('/send')).length,1);
 });
@@ -60,4 +67,11 @@ test('Spanish email uses the Spanish portal and no recipient header injection',(
   assert.match(email.text,/\/es\/client-portal#billing/);
   assert.match(quoteEmailDraftUrl(email),/^mailto:test%2Bhello@example.com\?subject=/);
   assert.equal(quoteEmail({...quote,clientEmail:'x@example.com\nBcc:y@example.com'}),null);
+});
+
+test('failed PDF generation never sends a message',async()=>{
+  const f=fixture({attach:async()=>{throw Error('attachment failed');}});
+  assert.deepEqual(await f.run(),[503,'attachment_unavailable']);
+  assert.equal(f.records.size,0);
+  assert.equal(f.calls.filter(m=>m.url.endsWith('/send')).length,0);
 });

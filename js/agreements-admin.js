@@ -208,7 +208,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     }catch(error){status.textContent=error.message||t('Quote could not be issued.','No se pudo emitir.');}finally{controls.forEach((control,index)=>control.disabled=previous[index]);if(issued){issueButton.dataset.issued='true';issueButton.disabled=true;}syncDraftButtons();}
   });
   function addEmailControls(card,quote,clientId){
-    const email=quoteEmail(quote);
+    const email=quoteEmail(quote,{attachment:true});
     const profile=clients.find(client=>client.id===clientId);
     if(!email || quoteEmailAddress(profile?.email).toLowerCase()!==email.to.toLowerCase() ||
       !(quote.expiresAt?.toMillis?.()>Date.now()))return;
@@ -222,7 +222,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     const fallback=document.createElement('a');
     fallback.className='admin-small-button';
     fallback.textContent=t('Open email draft','Abrir borrador de correo');
-    fallback.href=quoteEmailDraftUrl(email);
+    fallback.href=quoteEmailDraftUrl(quoteEmail(quote));
     fallback.hidden=true;
     const key=clientId+':'+quote.id;
     if(acceptedEmails.has(key)){
@@ -232,7 +232,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     button.addEventListener('click',async()=>{
       const admin=getAdmin();
       if(button.disabled||!admin||select.value!==clientId||!card.isConnected)return;
-      const confirmed=window.confirm(t('Send this email?','¿Enviar este correo?')+'\n\n'+
+      const confirmed=window.confirm(t('Send this email with the issued quote and terms attached as a PDF?','¿Enviar este correo con la cotización y los términos adjuntos en PDF?')+'\n\n'+
         t('To: ','Para: ')+email.to+'\n'+t('Subject: ','Asunto: ')+email.subject+'\n\n'+email.text);
       if(!confirmed)return;
       button.disabled=true;
@@ -252,6 +252,9 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
         if(response.ok&&(result==='accepted'||result==='already_sent')){
           acceptedEmails.add(key);
           feedback.textContent=result==='already_sent'?t('A sign-in email was already sent for this quote.','Ya se envió un correo de inicio de sesión para esta cotización.'):t('Gmail accepted the email for delivery.','Gmail aceptó el correo para su entrega.');
+        }else if(result==='attachment_unavailable'){
+          feedback.textContent=t('The PDF could not be attached. Nothing was sent. Download the quote and terms if you need a copy now.','No se pudo adjuntar el PDF. No se envió nada. Descarga la cotización y los términos si necesitas una copia.');
+          button.disabled=false;
         }else if(result==='email_unavailable'){
           feedback.textContent=t('The site could not send this email. Open the draft to review and send it from your email app.','El sitio no pudo enviar el correo. Abre el borrador para revisarlo y enviarlo desde tu aplicación de correo.');
           fallback.hidden=false;

@@ -1,6 +1,6 @@
 # Connect the quote sign-in reminder to BAM Gmail
 
-Quote notifications use the Gmail API from bamswebsitebuilder@gmail.com only. They are triggered by a verified administrator reviewing the email for a specific issued quote and confirming Send. They do not fire at issue, during preview testing, or when a draft is saved. Messages contain a sign-in link, not the project terms or checkout details.
+Quote notifications use the Gmail API from bamswebsitebuilder@gmail.com only. They are triggered by a verified administrator reviewing the email for a specific issued quote and confirming Send. They do not fire at issue, during preview testing, or when a draft is saved. The message body contains the sign-in link. The PDF attachment contains the issued quote and its terms, and is addressed only to the verified quote recipient. Acceptance still takes place in the portal.
 
 ## Production setup
 

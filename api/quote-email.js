@@ -1,3 +1,4 @@
+import {makeQuoteAttachment} from '../lib/quote-attachment-pdf.js';
 import {bamServerFirestore} from '../lib/bam-server-firestore.js';
 import {createGmailQuoteSender, createGmailQuoteReservations} from '../lib/quote-gmail.js';
 import {getAuth} from 'firebase-admin/auth';
@@ -16,9 +17,10 @@ async function read(token, path) {
   if (!result.ok) throw new Error('Quote lookup unavailable');
   const {fields = {}} = await result.json();
   return Object.fromEntries(Object.entries(fields).map(([key,value]) => [
-    key, value.stringValue ?? value.booleanValue ?? value.timestampValue
+    key, value.stringValue ?? value.booleanValue ?? value.timestampValue ?? value.doubleValue ??
+      (value.integerValue === undefined ? undefined : Number(value.integerValue))
   ]));
 }
 
-const deliver=createGmailQuoteSender({reservations:createGmailQuoteReservations(bamServerFirestore)});
+const deliver=createGmailQuoteSender({reservations:createGmailQuoteReservations(bamServerFirestore),attach:makeQuoteAttachment});
 export default createQuoteEmailHandler({verify:token => getAuth(app()).verifyIdToken(token),read,deliver});
