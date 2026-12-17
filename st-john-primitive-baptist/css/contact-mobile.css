@@ -1,0 +1,39 @@
+/* Keep Contact content within its grid tracks without disabling browser zoom. */
+.contact-page .contact-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.contact-page .contact-layout > * {
+  min-inline-size: 0;
+}
+.contact-page .membership-pathways dd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.contact-page .contact-form .form-note {
+  overflow-wrap: anywhere;
+}
+.contact-page .visitor-fields-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.contact-page .visitor-fields-row > div {
+  min-inline-size: 0;
+}
+.contact-page .contact-form input[type="date"] {
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 3rem;
+}
+.contact-page .contact-form input[type="date"]::-webkit-date-and-time-value {
+  min-inline-size: 0;
+  min-block-size: 1.5em;
+  text-align: start;
+}
+@media (max-width: 780px) {
+  .contact-page .contact-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 450px) {
+  .contact-page .visitor-fields-row { grid-template-columns: minmax(0, 1fr); }
+}
