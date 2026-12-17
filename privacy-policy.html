@@ -96,6 +96,11 @@
 <h2>Third-party services</h2>
 <p>Some features may rely on third-party providers, such as live chat, booking, payment, hosting, or account services. Those providers may process information according to their own privacy terms when you use those features.</p>
 
+<h2 id="quote-email">Quote emails through Gmail</h2>
+<p>When a BAM administrator chooses to email an issued quote, BAM uses the Gmail API to send the client a sign-in link and a PDF copy of the quote and project terms. Google receives the recipient’s email address, message, and attachment to deliver the email. Clients do not connect a Google Account or grant BAM access to their mailbox.</p>
+<p>The integration requests send-only permission for BAM’s business Gmail account. It cannot read messages or contacts. The authorization credential is stored in protected server settings. BAM keeps a limited send record to prevent duplicate reminders; that record does not contain the recipient address, message, or attachment. Sent messages may remain in BAM’s Gmail Sent folder.</p>
+<p>BAM does not sell Google user data or use it for advertising. BAM’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace API User Data and Developer Policy</a>, including its Limited Use requirements. The BAM mailbox owner can revoke access in their Google Account. For questions or data requests, use the contact address below.</p>
+
 <h2>Your choices</h2>
 <p>You can accept all optional technologies, decline them, or choose individual categories. You can reopen the privacy settings at any time using the button below.</p>
 <div class="privacy-actions"><button type="button" onclick="window.BAMOpenCookieSettings?.()">Cookie Settings</button></div>
