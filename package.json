@@ -7,6 +7,7 @@
     "@vercel/oidc": "^5.1.0",
     "firebase-admin": "^13.0.0",
     "google-auth-library": "^11.4.0",
-    "googleapis": "^144.0.0"
+    "googleapis": "^144.0.0",
+    "pdfkit": "0.21.0"
   }
 }
