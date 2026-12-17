@@ -20,7 +20,7 @@ export function renderAgreement(host,quote,acceptance,actions={}) {
   ];
   values.forEach(([label,value])=>{const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=value;details.append(dt,dd);});host.append(details);
   const terms=document.createElement('details');const summary=document.createElement('summary');summary.textContent=t('Read the attached project terms','Leer los términos adjuntos');const text=document.createElement('div');text.className='agreement-terms';text.textContent=quote.termsText;terms.append(summary,text);host.append(terms);
-  const download=document.createElement('button');download.type='button';download.className='portal-secondary-button admin-small-button';download.textContent=t('Download quote and terms','Descargar cotización y términos');download.addEventListener('click',actions.download);host.append(download);
+  const download=document.createElement('button');download.type='button';download.className='portal-secondary-button admin-small-button';download.textContent=actions.downloadLabel??t('Download quote and terms','Descargar cotización y términos');download.addEventListener('click',actions.download);host.append(download);
   if(acceptance){const receipt=document.createElement('p');receipt.textContent=t('Accepted by ','Aceptado por ')+`${acceptance.name} (${acceptance.email}) · ${acceptance.acceptedAt?.toDate?.().toLocaleString()||t('Saving timestamp…','Guardando fecha…')}`;host.append(receipt);return;}
   if(state!=='awaiting'||!actions.accept)return;
   const form=document.createElement('form');form.className='agreement-acceptance';
