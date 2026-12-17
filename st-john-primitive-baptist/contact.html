@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/events-contact.css">
 <script src="js/script.js" defer></script>
 <script src="js/events-contact.js" defer></script>
-<script src="js/visitor-signup.js" defer></script>
+<script src="js/visitor-signup.js?v=20261217-visit-notes" defer></script>
 <link rel="icon" type="image/png" sizes="64x64" href="image/place-of-grace-icon.png">
 <link rel="stylesheet" href="css/page-backgrounds.css?v=place-of-grace-20261215">
 <link rel="stylesheet" href="css/church-content.css">
@@ -66,8 +66,11 @@
       <label for="visitor-name">Your name</label><input id="visitor-name" name="name" autocomplete="name" maxlength="100" required>
       <label for="visitor-email">Email address</label><input id="visitor-email" name="email" type="email" autocomplete="email" maxlength="254" required>
       <label for="visitor-phone">Phone number <span>(optional)</span></label><input id="visitor-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
-      <label for="visitor-type">Tell us about your visit</label><select id="visitor-type" name="visitType" required><option value="planning">I’m planning my first visit</option><option value="visited">I’ve just visited for the first time</option></select>
+      <label for="visitor-type">Are you planning a visit or have you already visited?</label><select id="visitor-type" name="visitType" required><option value="planning">I’m planning my first visit</option><option value="visited">I’ve just visited for the first time</option></select>
       <div class="visitor-fields-row"><div><label for="visitor-date">Visit date <span>(optional)</span></label><input id="visitor-date" name="visitDate" type="date"></div><div><label for="visitor-guests">Number attending</label><select id="visitor-guests" name="guests" required><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7+">7 or more people</option></select></div></div>
+      <label for="visitor-notes">Tell us about your visit <span>(optional)</span></label>
+      <textarea id="visitor-notes" name="visitNotes" rows="4" maxlength="500" aria-describedby="visitor-notes-hint"></textarea>
+      <p id="visitor-notes-hint" class="form-note">Share what stood out, or what you’d like us to know before you arrive. Please leave out sensitive personal details.</p>
       <div class="visitor-honeypot" aria-hidden="true"><label for="visitor-company">Leave this field blank</label><input id="visitor-company" name="companyWebsite" tabindex="-1" autocomplete="off"></div>
       <label class="visitor-consent" for="visitor-consent"><input id="visitor-consent" name="consent" type="checkbox" value="yes" required><span>I agree that St. John may contact me about my visit using the details I provide.</span></label>
       <p id="visitor-privacy-note" class="form-note">Your signup is emailed to the church at <a href="mailto:sjPBc@tampabay.rr.com">sjPBc@tampabay.rr.com</a>. This does not subscribe you to marketing emails.</p>
