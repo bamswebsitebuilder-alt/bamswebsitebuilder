@@ -186,12 +186,31 @@ function renderCards() {
   });
   renderTrail();
 }
+const practiceContent = {
+  early: ["Practice charts", "Explore numbers to 100 or practice your kindergarten words."],
+  four: ["Fourth Grade Reading Practice", "Try a short passage and use clues from the text to check your thinking."],
+  five: ["Fifth Grade Math Practice", "Review fractions, decimal place value, and volume with worked examples."]
+};
+function updatePractice() {
+  const key = grade === "four" || grade === "five" ? grade : "early";
+  for (const name of Object.keys(practiceContent)) {
+    id("practice-" + name).hidden = name !== key;
+  }
+  if (key !== "early") {
+    id("wordPractice").open = false;
+    id("numberPractice").open = false;
+  }
+  const [heading, description] = practiceContent[key];
+  id("practiceTitle").textContent = heading;
+  id("practiceIntro").textContent = description;
+  id("practiceLink").textContent = ({early:"Practice charts",four:"Reading practice",five:"Math practice"})[key];
+}
 levelButtons.forEach(button => button.addEventListener("click", () => {
   const newGrade = button.dataset.grade;
   if (newGrade === grade) return;
   grade = newGrade;
   levelButtons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-  renderCards(); id("levelNote").textContent = gradeNames[grade] + " games";
+  renderCards(); updatePractice(); id("levelNote").textContent = gradeNames[grade] + " games";
 }));
 
 const speechAvailable = () => Boolean(window.speechSynthesis && typeof SpeechSynthesisUtterance === "function");

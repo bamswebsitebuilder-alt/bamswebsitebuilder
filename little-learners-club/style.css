@@ -113,3 +113,10 @@
 #listenPassage{margin-top:.4rem}
 #answers.reading-answers{grid-template-columns:minmax(0,1fr);max-width:65ch;margin-inline:auto}
 .reading-answers .answer{text-align:left;font-size:clamp(1rem,2.6vw,1.16rem);padding:.7rem 1rem;min-height:52px}
+
+.older-practice p,.older-practice ul{margin:.75rem 0;line-height:1.6}
+.practice-example{padding:.65rem .8rem;border-radius:.75rem;background:#f8f4ff;color:var(--ink)}
+.answer-reveal{max-width:65ch;border:1px solid var(--border);border-radius:.75rem;background:#f6f1ff}
+.answer-reveal summary{min-height:44px;font-weight:750;color:var(--plum)}
+.answer-reveal > p{padding:0 .8rem;margin:.25rem 0 .8rem}
+.practice-panel .answer-reveal:not([open]) > summary::after{content:"+"}
