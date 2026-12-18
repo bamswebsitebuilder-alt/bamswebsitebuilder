@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
-import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients } from "../js/admin-file-clients.js";
+import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients, countOpenAdminProjects } from "../js/admin-file-clients.js";
 const source = await readFile(new URL("../js/admin-dashboard.js", import.meta.url), "utf8");
 const picker = source.slice(source.indexOf("const renderClientOptions"), source.indexOf("/* =========================================================\n   CLIENT LIST"));
 for (const spanish of [false,true]) {
@@ -63,4 +63,30 @@ test("overview counts new, archived, restored and hidden clients like recipient 
   assert.equal(countActiveAdminClients(clients), 1);
   clients[2].adminListArchived = false;
   assert.equal(countActiveAdminClients(clients), 2);
+});
+
+test("overview counts only open projects owned by selectable active clients", () => {
+  const clients = [{id:"working"},{id:"closed"},{id:"archived",adminListArchived:true},
+    {id:"hidden",adminHideFileUpload:true},{id:"empty"}];
+  const projects = new Map([["working",{status:"In Progress",userId:"hidden"}],
+    ["closed",{status:" Completed "}],["archived",{status:"In Progress"}],["hidden",{status:"On Hold"}]]);
+  const loaded = new Set(["working","closed"]);
+  const errors = new Set();
+  const count = () => countOpenAdminProjects(clients,projects,loaded,errors);
+  assert.equal(count(),null);
+  loaded.add("empty");
+  assert.equal(count(),1);
+  projects.set("empty",{status:"Not Started"});
+  assert.equal(count(),2);
+  projects.set("working",{status:"Cancelled"});
+  assert.equal(count(),1);
+  clients[4].adminListArchived=true;
+  assert.equal(count(),0);
+  clients[4].adminListArchived=false;
+  assert.equal(count(),1);
+  errors.add("hidden");
+  assert.equal(count(),1);
+  errors.add("working");
+  assert.equal(count(),null);
+  assert.equal(countOpenAdminProjects([],new Map(),new Set(),new Set()),0);
 });

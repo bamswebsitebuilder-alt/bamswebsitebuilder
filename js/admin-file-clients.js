@@ -6,6 +6,19 @@ export const canReceiveAdminUpload = canSelectAdminClient;
 // Match the active clients available when creating a project, quote, or invoice.
 export const countActiveAdminClients = (clients) => clients.filter(canSelectAdminClient).length;
 
+const closedProjectStatuses = new Set(["completed", "complete", "finished", "cancelled", "canceled", "archived", "closed"]);
+
+// Use the document owner's ID, not editable project fields, to join the two lists.
+export function countOpenAdminProjects(clients, projectsByClient, loaded, errors) {
+  const active = clients.filter(canSelectAdminClient);
+  if (errors.has("clients") || active.some(({id}) => !loaded.has(id) || errors.has(id))) return null;
+  return active.filter(({id}) => {
+    const project = projectsByClient.get(id);
+    return project && !closedProjectStatuses.has(String(project.status || "").trim().toLowerCase());
+  }).length;
+}
+
+
 // Make clients identifiable by both organization and contact in compact native pickers.
 export function adminClientPickerLabel(client) {
   const company = String(client?.businessName || "").trim();
