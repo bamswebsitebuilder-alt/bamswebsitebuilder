@@ -1,7 +1,7 @@
 import { getDocument, GlobalWorkerOptions, AnnotationMode } from './pdfjs/pdf.min.mjs';
 
 GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.mjs', import.meta.url).href;
-const file = new URL('./st-john-church-funds-request-fillable.pdf?v=church-logo', import.meta.url);
+const file = new URL('./st-john-church-funds-request-fillable.pdf?v=st-john-name', import.meta.url);
 const canvas = document.querySelector('canvas');
 const fields = document.querySelector('#fields');
 const paper = document.querySelector('#paper');
