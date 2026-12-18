@@ -5,7 +5,7 @@ import {db} from './firebase-config.js';
 import {oneTimeSchedule} from './approved-quote-payment.js';
 import {collection,doc,getDocFromServer,onSnapshot,runTransaction,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
 import {TERMS_VERSION,validateQuote,downloadAgreement} from './agreement-model.js?v=1';
-import {renderAgreement} from './agreement-view.js?v=1';
+import {renderAgreement} from './agreement-view.js?v=quote-pdf';
 import {prepareAgreementDraft,quoteMatches} from './agreement-draft.js?v=1';
 import {createQuoteDraftStore} from './quote-draft-storage.mjs?v=1';
 
@@ -273,6 +273,39 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     group.append(button, fallback, feedback);
     card.append(group);
   }
+  async function downloadIssuedPdf(event, quote, clientId, card, feedback, fallback){
+    const button=event.currentTarget;
+    const admin=getAdmin();
+    const stillSelected=()=>Boolean(admin && getAdmin()?.uid===admin.uid && select.value===clientId && card.isConnected && button.isConnected);
+    if(button.disabled || !stillSelected())return;
+    button.disabled=true;
+    fallback.hidden=true;
+    feedback.textContent=t('Preparing your PDF…','Preparando el PDF…');
+    try{
+      const token=await admin.getIdToken();
+      if(!stillSelected())return;
+      const response=await fetch('/api/quote-pdf',{
+        method:'POST', cache:'no-store',
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+        body:JSON.stringify({clientId,quoteId:quote.id})
+      });
+      if(!response.ok || !/^application\/pdf(?:;|$)/i.test(response.headers.get('Content-Type')||''))throw Error('PDF unavailable');
+      const blob=await response.blob();
+      if(!blob.size)throw Error('Empty PDF');
+      if(!stillSelected())return;
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url;
+      link.download=`BAM-Quote-${String(quote.quoteNumber).replace(/[^a-z0-9_-]/gi,'-')}.pdf`;
+      document.body.append(link);
+      try{link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      feedback.textContent=t('PDF ready. Check your downloads.','PDF listo. Revisa tus descargas.');
+    }catch{
+      if(!stillSelected())return;
+      feedback.textContent=t('Could not download the PDF. Try again or use the printable copy.','No se pudo descargar el PDF. Inténtalo de nuevo o usa la copia imprimible.');
+      fallback.hidden=false;
+    }finally{button.disabled=false;}
+  }
   function watch(){
     stop();host.replaceChildren();preview.hidden=true;
     if(!select.value)return;
@@ -284,7 +317,14 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
         const quote={id:item.id,...item.data()};const card=document.createElement('article');card.className='agreement-card';host.append(card);
         const reference=item.ref,receipt=doc(reference,'acceptances','client');
         receipts.push(onSnapshot(receipt,accepted=>{
-          const acceptance=accepted.exists()?accepted.data():null;renderAgreement(card,quote,acceptance,{es,download:()=>downloadAgreement(quote,acceptance)});
+          const acceptance=accepted.exists()?accepted.data():null;
+          const pdfStatus=document.createElement('p');pdfStatus.setAttribute('role','status');
+          const printable=document.createElement('button');printable.type='button';printable.className='admin-small-button';
+          printable.textContent=t('Download printable copy (HTML)','Descargar copia imprimible (HTML)');printable.hidden=true;
+          printable.addEventListener('click',()=>downloadAgreement(quote,acceptance));
+          renderAgreement(card,quote,acceptance,{es,downloadLabel:t('Download quote and terms (PDF)','Descargar cotización y términos (PDF)'),
+            download:event=>downloadIssuedPdf(event,quote,clientId,card,pdfStatus,printable)});
+          card.append(pdfStatus,printable);
           if(!acceptance&&quote.state==='issued'){
             addEmailControls(card,quote,clientId);
             const withdraw=document.createElement('button');withdraw.type='button';withdraw.className='admin-small-button';withdraw.textContent=t('Withdraw this quote','Retirar esta cotización');card.append(withdraw);

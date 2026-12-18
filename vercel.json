@@ -3,6 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/little-learners-club", "destination": "/taletally", "permanent": true },
+    { "source": "/little-learners-club/index", "destination": "/taletally", "permanent": true },
     {
       "source": "/studio",
       "destination": "/templates",

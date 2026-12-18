@@ -63,13 +63,13 @@
       const response = await fetch('/api/st-john-visitors', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({name: fields.get('name'), email: fields.get('email'), phone: fields.get('phone'),
-          visitType: fields.get('visitType'), visitDate: fields.get('visitDate'), guests: fields.get('guests'),
+          visitType: fields.get('visitType'), visitDate: fields.get('visitDate'), guests: fields.get('guests'), visitNotes: fields.get('visitNotes'),
           consent: fields.get('consent') === 'yes', companyWebsite: fields.get('companyWebsite'), token}),
         signal: AbortSignal.timeout(35000)
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error('Signup not accepted');
       form.reset();
-      status.textContent = 'Thank you! Your first-time visitor signup has been sent to Saint John. We look forward to welcoming you.';
+      status.textContent = 'Thank you! Your first-time visitor signup has been sent to St. John. We look forward to welcoming you.';
       status.dataset.state = 'success';
       status.focus();
     } catch {

@@ -107,3 +107,27 @@ test('an unconfigured service stays unavailable', async () => {
   const handler = createVisitorHandler({env: {}, fetchFn: async () => {throw new Error('Should not request');}});
   assert.equal((await request(handler)).code, 503);
 });
+
+test('optional visit notes preserve line breaks, are escaped in HTML and go only to the existing church inbox', async () => {
+  const {handler, calls} = setup();
+  const result = await request(handler, {...signup(), visitNotes: '  The welcome was warm.\r\nA question about <parking> & seating.  '});
+  assert.equal(result.code, 201);
+  const mail = JSON.parse(calls[2].options.body);
+  assert.equal(mail.to[0].email, 'sjPBc@tampabay.rr.com');
+  assert.match(mail.textContent, /Tell us about your visit:\nThe welcome was warm.\nA question about <parking> & seating\./);
+  assert.match(mail.htmlContent, /&lt;parking&gt; &amp; seating/);
+  assert.doesNotMatch(mail.subject, /parking/);
+});
+
+test('missing or whitespace-only visit notes are fine; invalid or overlong input is rejected', async () => {
+  for (const visitNotes of [undefined, ' \n\t ']) {
+    const {handler, calls} = setup();
+    assert.equal((await request(handler, {...signup(), visitNotes})).code, 201);
+    assert.doesNotMatch(JSON.parse(calls[2].options.body).textContent, /Tell us about your visit/);
+  }
+  for (const visitNotes of [null, {}, 'x'.repeat(501), 'bad\u0000note']) {
+    const {handler, calls} = setup();
+    assert.equal((await request(handler, {...signup(), visitNotes})).code, 400);
+    assert.equal(calls.length, 0);
+  }
+});

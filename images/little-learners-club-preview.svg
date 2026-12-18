@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#f8f7ff"/>
+<rect x="24" y="24" width="912" height="492" rx="34" fill="#efe9ff"/>
+<text x="76" y="124" fill="#513b88" font-family="system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="4">LEARN THROUGH PLAY</text>
+<g fill="#262044" font-family="system-ui,sans-serif" font-size="78" font-weight="800"><text x="73" y="296" textLength="383" lengthAdjust="spacingAndGlyphs">TaleTally</text></g>
+<rect x="76" y="427" width="301" height="49" rx="24" fill="#fff9ee"/><text x="226" y="459" fill="#3d2b75" font-family="system-ui,sans-serif" font-size="23" font-weight="700" text-anchor="middle">Reading + Math Games</text>
+<svg x="466" y="74" width="490" height="335" viewBox="0 0 410 280">
+  <defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#4e368d" opacity=".22"/></pattern></defs>
+  <rect x="58" y="28" width="304" height="225" rx="112" fill="#bdacf2"/><rect x="58" y="28" width="304" height="225" rx="112" fill="url(#dots)"/>
+  <path d="M21 201c52 50 247 66 351-57" fill="none" stroke="#533ba3" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round"/>
+  <g transform="rotate(13 215 139)" stroke="#262044" stroke-width="5" stroke-linejoin="round">
+   <path d="M195 193q11 51 26 58 16-16 18-58" fill="#ffc15c"/><path d="M213 197q3 32 10 36 8-8 9-36" stroke="none" fill="#f67757"/>
+   <path d="m194 153-30 14-11 32 45-14m38-32 30 14 11 32-45-14" fill="#fc8d7f"/>
+   <path d="M192 190c-16-58-12-115 25-151 37 36 41 93 25 151z" fill="#fff9ee"/>
+   <path d="M187 88q30 11 60 0c-7-20-17-37-30-49-13 12-23 29-30 49z" fill="#fc8d7f"/>
+   <circle cx="217" cy="127" r="19" fill="#86ded2"/><path d="M206 128c0-7 5-12 11-12" stroke="#fff9ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M195 181h44" stroke="#262044"/>
+  </g>
+  <g stroke="#262044" stroke-width="3"><circle cx="306" cy="57" r="12" fill="#ffd676"/><circle cx="93" cy="137" r="8" fill="#85dbbf"/><circle cx="329" cy="188" r="6" fill="#ffa481"/><path d="M108 63l7 14 16 2-12 11 3 16-14-8-15 8 3-16-12-11 17-2z" fill="#ffd676" stroke-linejoin="round"/></g>
+  <g transform="translate(288 210) rotate(8)"><rect width="78" height="34" rx="17" fill="#fff9ee" stroke="#262044" stroke-width="2"/><text x="39" y="23" text-anchor="middle" fill="#262044" style="font: bold 17px system-ui">A B C</text></g>
+  </svg></svg>
