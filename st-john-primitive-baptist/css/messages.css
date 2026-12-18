@@ -13,10 +13,10 @@
 .messages-photo figcaption span{display:block;color:var(--gold-light);font-size:.62rem;letter-spacing:.13em}
 .messages-photo figcaption strong{display:block;font-family:var(--heading-font);font-size:1.6rem;font-weight:400}
 .messages-schedule{background:var(--cream);border-bottom:1px solid var(--border)}
-.schedule-items{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:30px;padding-block:25px}
-.schedule-items p{margin:0}.schedule-items span{display:block;color:var(--gold-dark);font-size:.65rem;letter-spacing:.1em;font-weight:700}
+.schedule-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:16px;padding-block:25px}
+.schedule-items p{margin:0}.schedule-items p:not(.schedule-note){background:white;border:1px solid var(--border);border-top:3px solid var(--gold);padding:14px}.schedule-items span{display:block;text-transform:uppercase;color:var(--gold-dark);font-size:.65rem;letter-spacing:.1em;font-weight:700}
 .schedule-items strong{display:block;color:var(--primary);font-family:var(--heading-font);font-size:1.6rem;font-weight:400}
-.schedule-items .schedule-note{color:var(--muted);font-size:.75rem;text-align:right}
+.schedule-items .schedule-note{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;color:var(--muted);font-size:.8rem}
 .messages-section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:35px}
 .messages-section-heading h2{margin-bottom:0}.messages-section-heading>p{margin:0;color:var(--muted);font-size:.9rem}
 .platform-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}.platform-controls[hidden]{display:none}

@@ -48,3 +48,8 @@
 @media(max-width:420px){.page-actions .button{width:100%}.event-filters button{padding:10px 16px}.contact-form{padding:20px}}
 
 .events-page [hidden],.contact-page [hidden]{display:none!important}
+
+/* Annual events are shown in two equal cards above announcements. */
+.annual-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#annual-events{scroll-margin-top:130px}
+@media(max-width:780px){.annual-event-grid{grid-template-columns:1fr}}
