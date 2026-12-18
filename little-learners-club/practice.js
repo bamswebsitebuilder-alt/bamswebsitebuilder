@@ -31,6 +31,20 @@ if (typeof document !== "undefined") {
  const finder = node("findNumber"), tens = node("showTens"), sayNumber = node("sayNumber");
  const wordModule = node("wordModule"), chips = node("wordChips"), face = node("wordFace"), pos = node("wordPosition"), sayWord = node("sayWord");
  const voicesAvailable = !!(window.speechSynthesis && typeof SpeechSynthesisUtterance === "function");
+ const wordClips = window.littleLearnersWordAudio || {};
+ const wordAudio = typeof Audio === "function" && Object.keys(wordClips).length ? new Audio() : null;
+ const wordAudioAvailable = Boolean(wordAudio || voicesAvailable);
+ function playWord(word, onError) {
+  stopWordAudio();
+  const version = utteranceVersion;
+  const fail = () => { if (version === utteranceVersion) onError(); };
+  if (!wordAudio || !Object.hasOwn(wordClips, word)) { speak(word, fail); return; }
+  try {
+   wordAudio.onerror = fail;
+   wordAudio.src = "data:audio/mpeg;base64," + wordClips[word];
+   wordAudio.play()?.catch(error => { if (error?.name !== "AbortError") fail(); });
+  } catch { fail(); }
+ }
  let selected = 0, target = 0, hunt = false, found = false, showTens = false, currentWord = 0;
  const speak = (text, onError) => {
   if (!voicesAvailable) { onError(); return; }
@@ -103,6 +117,7 @@ if (typeof document !== "undefined") {
  });
  const getWords = () => wordModules[wordModule.value];
  function pickWord(i) {
+  stopWordAudio();
   const list = getWords();
   currentWord = (i+list.length)%list.length;
   face.textContent = list[currentWord];
@@ -119,7 +134,11 @@ if (typeof document !== "undefined") {
  const huntTitle=node("huntTitle"), huntProgress=node("huntProgress"), huntChoices=node("huntChoices");
  const huntFeedback=node("huntFeedback"), huntClue=node("huntClue");
  let round=[], roundIndex=0, huntAnswered=false, huntFinished=false, utteranceVersion=0;
- function stopWordAudio(){utteranceVersion++;window.speechSynthesis?.cancel();}
+ function stopWordAudio(){
+  utteranceVersion++;
+  if (wordAudio) {wordAudio.onerror=null;wordAudio.pause();}
+  window.speechSynthesis?.cancel();
+ }
  function showHuntClue(){
   if(huntFinished || !round[roundIndex])return;
   huntClue.hidden=false;huntClue.textContent="Find this word: " + round[roundIndex].word;
@@ -128,7 +147,7 @@ if (typeof document !== "undefined") {
   stopWordAudio();huntAnswered=false;huntFinished=false;
   huntTitle.textContent="Listen, then tap the word";
   huntProgress.textContent="Word " + (roundIndex+1) + " of " + round.length;
-  node("huntHelp").hidden=false;huntHear.hidden=!voicesAvailable;huntHear.disabled=false;huntReveal.disabled=false;
+  node("huntHelp").hidden=false;huntHear.hidden=!wordAudioAvailable;huntHear.disabled=false;huntReveal.disabled=false;
   huntClue.hidden=true;huntClue.textContent="";huntFeedback.textContent="";delete huntFeedback.dataset.mood;
   huntNext.hidden=true;
   const entry=round[roundIndex];
@@ -138,9 +157,9 @@ if (typeof document !== "undefined") {
     for(const choice of huntChoices.children)choice.classList.remove("retry");
     if(word!==entry.word){
       b.classList.add("retry");huntFeedback.dataset.mood="hint";
-      huntFeedback.textContent=voicesAvailable?"Good try. Listen again or show the word.":"Good try. Look at the word and try again.";return;
+      huntFeedback.textContent=wordAudioAvailable?"Good try. Listen again or show the word.":"Good try. Look at the word and try again.";return;
     }
-    huntAnswered=true;stopWordAudio();huntHear.disabled=true;huntReveal.disabled=true;
+    huntAnswered=true;stopWordAudio();huntReveal.disabled=true;
     b.classList.add("good");
     for(const choice of huntChoices.children)choice.setAttribute("aria-disabled","true");
     huntFeedback.dataset.mood="good";huntFeedback.textContent="You found it! The word is “"+entry.word+"”.";
@@ -150,7 +169,7 @@ if (typeof document !== "undefined") {
    b.className="answer";
    return b;
   }));
-  if(!voicesAvailable)showHuntClue();
+  if(!wordAudioAvailable)showHuntClue();
   if(focus)huntTitle.focus({preventScroll:true});
  }
  function beginHunt(focus=false){
@@ -167,10 +186,9 @@ if (typeof document !== "undefined") {
  huntMode.addEventListener("click",()=>changeWordMode(true));
  huntReveal.addEventListener("click",showHuntClue);
  huntHear.addEventListener("click",()=>{
-  if(huntFinished||huntAnswered)return;
-  const version=++utteranceVersion;
-  speak(round[roundIndex].word,()=>{
-   if(version!==utteranceVersion||huntView.hidden)return;
+  if(huntFinished||!round[roundIndex])return;
+  playWord(round[roundIndex].word,()=>{
+   if(huntView.hidden||huntAnswered)return;
    huntFeedback.dataset.mood="hint";huntFeedback.textContent="Audio isn’t available. Match the word you see instead.";
    showHuntClue();
   });
@@ -191,6 +209,9 @@ if (typeof document !== "undefined") {
  node("wordPractice").addEventListener("toggle",()=>{if(!node("wordPractice").open)stopWordAudio();});
  node("prevWord").addEventListener("click", () => pickWord(currentWord-1));
  node("nextWord").addEventListener("click", () => pickWord(currentWord+1));
- sayWord.addEventListener("click", () => speak(getWords()[currentWord], () => {voiceStatus.textContent = "Audio is unavailable on this device. You can still read the word on the card.";}));
+ sayWord.addEventListener("click", () => {
+  voiceStatus.textContent = "";
+  playWord(getWords()[currentWord], () => {voiceStatus.textContent = "Audio couldn’t play. You can still read the word on the card.";});
+ });
  renderWords();
 }
