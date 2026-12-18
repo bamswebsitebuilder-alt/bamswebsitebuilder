@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f7ff"><meta name="description" content="Play reading and math games for kindergarten and first grade, plus fourth-grade reading and fifth-grade math.">
-<title>Little Learners Club | Play &amp; Learn</title><link rel="canonical" href="https://www.bamswebsitebuilder.com/little-learners-club"><link rel="icon" type="image/svg+xml" href="/little-learners-club/icon.svg"><link rel="stylesheet" href="/little-learners-club/style.css?v=2"><script src="/little-learners-club/play.js?v=3" defer></script><script src="/little-learners-club/word-audio.js?v=1" defer></script><script src="/little-learners-club/practice.js?v=2" defer></script>
+<title>Little Learners Club | Play &amp; Learn</title><link rel="canonical" href="https://www.bamswebsitebuilder.com/little-learners-club"><link rel="icon" type="image/svg+xml" href="/little-learners-club/icon.svg"><link rel="stylesheet" href="/little-learners-club/style.css?v=3"><script src="/little-learners-club/play.js?v=4" defer></script><script src="/little-learners-club/word-audio.js?v=1" defer></script><script src="/little-learners-club/practice.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#games">Skip to activities</a>
@@ -13,7 +13,7 @@
 </header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-  <div class="intro"><p class="tag">LEARN AT YOUR OWN PACE</p><h1 id="title">Hi, little<br>learner!</h1><p>Play with letters, numbers, and shapes, or try fourth-grade reading and fifth-grade math. Take your time and earn stars as you go.</p><div class="home-actions"><a class="primary" href="#games">Let’s play</a><a class="secondary" href="#practice">Practice charts</a></div></div>
+  <div class="intro"><p class="tag">LEARN AT YOUR OWN PACE</p><h1 id="title">Hi, little<br>learner!</h1><p>Play with letters, numbers, and shapes, or try fourth-grade reading and fifth-grade math. Take your time and earn stars as you go.</p><div class="home-actions"><a class="primary" href="#games">Let’s play</a><a class="secondary" href="#practice" id="practiceLink">Practice charts</a></div></div>
   <svg class="art" viewBox="0 0 410 280" aria-hidden="true" focusable="false">
   <defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#4e368d" opacity=".22"/></pattern></defs>
   <rect x="58" y="28" width="304" height="225" rx="112" fill="#bdacf2"/><rect x="58" y="28" width="304" height="225" rx="112" fill="url(#dots)"/>
@@ -60,7 +60,8 @@
 <section id="practice" class="practice" aria-labelledby="practiceTitle">
  <p class="kicker">AT YOUR OWN PACE</p>
  <h2 id="practiceTitle">Practice charts</h2>
- <p>Explore numbers to 100 or practice your kindergarten words.</p>
+ <p id="practiceIntro">Explore numbers to 100 or practice your kindergarten words.</p>
+ <div id="practice-early">
  <details id="numberPractice" class="practice-panel">
   <summary><span class="practice-icon number-icon" aria-hidden="true">100</span><span><strong>Hundred Chart</strong><small>Tap and count from 1 to 100.</small></span></summary>
   <div class="practice-body">
@@ -109,6 +110,31 @@
    <p id="voiceStatus" class="practice-voice-note" role="status"></p>
   </div>
  </details>
+ </div>
+ <div id="practice-four" hidden>
+  <details class="practice-panel">
+   <summary><span class="practice-icon word-icon" aria-hidden="true">📖</span><span><strong>Main Idea &amp; Supporting Details</strong><small>Find what the whole passage is mostly about.</small></span></summary>
+   <div class="practice-body older-practice"><p><strong>Look for the main idea:</strong> Ask what the sentences are mostly about together. Then find a detail that helps explain or prove that idea.</p><p class="practice-example">Lena added a shallow dish of water to her garden. A robin stopped to drink. Later, two sparrows splashed on the rim.</p><p class="practice-check"><strong>Try it:</strong> What is the main idea, and which detail supports it?</p><details class="answer-reveal"><summary>Show the answer</summary><p>The dish of water attracted birds to Lena’s garden. One supporting detail is that a robin stopped to drink.</p></details></div>
+  </details>
+  <details class="practice-panel">
+   <summary><span class="practice-icon number-icon" aria-hidden="true">🔎</span><span><strong>Context Clues &amp; Inference</strong><small>Use details in the text to figure out what isn’t stated.</small></span></summary>
+   <div class="practice-body older-practice"><p><strong>Context clues</strong> help you figure out an unfamiliar word. An <strong>inference</strong> combines clues from the text with what you already know.</p><p class="practice-example">Malik hesitated at the diving board. He gripped the railing, took a deep breath, and stepped back instead of jumping.</p><p class="practice-check"><strong>Try it:</strong> What does <em>hesitated</em> mean here? How might Malik feel?</p><details class="answer-reveal"><summary>Show the answer</summary><p>He paused because he wasn’t sure what to do. He might feel nervous: he gripped the railing and stepped back instead of jumping.</p></details></div>
+  </details>
+ </div>
+ <div id="practice-five" hidden>
+  <details class="practice-panel">
+   <summary><span class="practice-icon word-icon" aria-hidden="true">½</span><span><strong>Fraction Reference</strong><small>Use equivalent fractions to add or subtract.</small></span></summary>
+   <div class="practice-body older-practice"><p>Multiply the top and bottom of a fraction by the same number to make an equivalent fraction.</p><ul><li>1/2 = 2/4 = 4/8</li><li>1/3 = 2/6 = 4/12</li><li>3/4 = 6/8 = 9/12</li></ul><p class="practice-check"><strong>Try it:</strong> What is 1/2 + 1/4?</p><details class="answer-reveal"><summary>Show the answer</summary><p>Rewrite 1/2 as 2/4. Then 2/4 + 1/4 = 3/4.</p></details></div>
+  </details>
+  <details class="practice-panel">
+   <summary><span class="practice-icon number-icon" aria-hidden="true">0.1</span><span><strong>Decimal Place Value</strong><small>Compare tenths and hundredths.</small></span></summary>
+   <div class="practice-body older-practice"><p>In <strong>2.47</strong>, the 2 means <strong>2 ones</strong>, the 4 means <strong>4 tenths</strong>, and the 7 means <strong>7 hundredths</strong>.</p><p class="practice-check"><strong>Try it:</strong> Which is greater, 0.7 or 0.67?</p><details class="answer-reveal"><summary>Show the answer</summary><p>0.7 is greater. Write 0.7 as 0.70. Seventy hundredths is more than sixty-seven hundredths.</p></details></div>
+  </details>
+  <details class="practice-panel">
+   <summary><span class="practice-icon word-icon" aria-hidden="true">▣</span><span><strong>Volume Reference</strong><small>Count unit cubes by multiplying length, width, and height.</small></span></summary>
+   <div class="practice-body older-practice"><p><strong>Volume = length × width × height.</strong> Use cubic units, such as cubic centimeters.</p><p class="practice-check"><strong>Try it:</strong> A box is 4 cm long, 3 cm wide, and 2 cm high. What is its volume?</p><details class="answer-reveal"><summary>Show the answer</summary><p>4 × 3 × 2 = 24 cubic centimeters. That’s two layers of 12 unit cubes.</p></details></div>
+  </details>
+ </div>
 </section>
 <noscript><p>Turn on JavaScript in your browser to play these activities.</p></noscript>
 </main>
