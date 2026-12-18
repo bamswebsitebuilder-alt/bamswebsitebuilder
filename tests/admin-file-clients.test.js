@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
-import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients, countOpenAdminProjects } from "../js/admin-file-clients.js";
+import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients, countOpenAdminProjects, projectsForAdminView } from "../js/admin-file-clients.js";
 const source = await readFile(new URL("../js/admin-dashboard.js", import.meta.url), "utf8");
 const picker = source.slice(source.indexOf("const renderClientOptions"), source.indexOf("/* =========================================================\n   CLIENT LIST"));
 for (const spanish of [false,true]) {
@@ -89,4 +89,20 @@ test("overview counts only open projects owned by selectable active clients", ()
   errors.add("working");
   assert.equal(count(),null);
   assert.equal(countOpenAdminProjects([],new Map(),new Set(),new Set()),0);
+});
+
+test("project list defaults to dropdown matches and preserves inactive history", () => {
+  const clients = [{id:"current-M"},{id:"older-M",adminHideFileUpload:true},{id:"old",adminListArchived:true},{id:"another"}];
+  const projects = [
+    {userId:"older-M",title:"Website Project — Onboarding"},
+    {userId:"another",title:"Website Project — Onboarding"},
+    {userId:"current-M",title:"Website Project — Onboarding"},
+    {userId:"old",title:"Old project"},
+    {userId:"unmatched",title:"Unmatched"}
+  ];
+  assert.deepEqual(projectsForAdminView(projects,clients).map(x=>x.userId),["another","current-M"]);
+  assert.deepEqual(projectsForAdminView(projects,clients,true).map(x=>x.userId),["older-M","old","unmatched"]);
+  clients[2].adminListArchived=false;
+  assert.deepEqual(projectsForAdminView(projects,clients).map(x=>x.userId),["another","current-M","old"]);
+  assert.equal(projects.length,5);
 });

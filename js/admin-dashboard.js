@@ -1,5 +1,5 @@
 import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
-import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients, countOpenAdminProjects } from "./admin-file-clients.js?v=5";
+import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients, countOpenAdminProjects, projectsForAdminView } from "./admin-file-clients.js?v=6";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=3";
@@ -90,6 +90,8 @@ workflowEditor?.load();
 const projectFormStatus =
   document.getElementById("project-form-status");
 const projectList = document.getElementById("project-list");
+const projectListView = document.getElementById("project-list-view");
+const projectEditButtons = new Map();
 
 const projectClientSelect =
   document.getElementById("project-client");
@@ -631,18 +633,22 @@ const renderProjects = () => {
   }
 
   projectList.replaceChildren();
+  projectEditButtons.clear();
 
-  if (projectRecords.length === 0) {
-    projectList.innerHTML = `
-      <p class="admin-status">
-        No projects have been assigned yet.
-      </p>
-    `;
+  const inactiveHistory = projectListView?.value === "inactive";
+  const visibleProjects = projectsForAdminView(projectRecords, clientRecords, inactiveHistory);
 
+  if (visibleProjects.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "admin-status";
+    empty.textContent = inactiveHistory
+      ? (spanish ? "No hay proyectos de clientes inactivos." : "No projects for inactive clients.")
+      : (spanish ? "No hay proyectos para clientes activos." : "No projects for active clients yet.");
+    projectList.appendChild(empty);
     return;
   }
 
-  projectRecords.forEach((project) => {
+  visibleProjects.forEach((project) => {
     const client = clientRecords.find(
       (record) => record.id === project.userId
     );
@@ -709,10 +715,12 @@ const renderProjects = () => {
     const editButton = document.createElement("button");
     editButton.type = "button";
     editButton.className = "admin-small-button";
-    editButton.textContent = "Edit Project";
-    editButton.hidden = !isSelectableClientId(project.userId);
+    editButton.textContent = spanish ? "Editar proyecto" : "Edit Project";
+    editButton.hidden = inactiveHistory || !isSelectableClientId(project.userId);
+    if (!editButton.hidden) projectEditButtons.set(project.userId, editButton);
 
     editButton.addEventListener("click", () => {
+      if (editButton.hidden || !isSelectableClientId(project.userId)) return;
       setActivePanel("projects");
 
       projectClientSelect.value = project.userId || "";
@@ -763,6 +771,8 @@ const renderProjects = () => {
     projectList.appendChild(item);
   });
 };
+
+projectListView?.addEventListener("change", renderProjects);
 
 
 /* =========================================================
@@ -1194,9 +1204,9 @@ const watchProjects = () => {
         hostingErrors.delete(client.id);
         if (snapshot.exists()) {
           projectsByClient.set(client.id, {
+            ...snapshot.data(),
             id: snapshot.id,
-            userId: client.id,
-            ...snapshot.data()
+            userId: client.id
           });
         } else {
           projectsByClient.delete(client.id);
@@ -1510,9 +1520,10 @@ async function ensureOnboardingProject(userId) {
 
 projectClientSelect?.addEventListener("change", () => {
   const project = projectsByClient.get(projectClientSelect.value);
-  if (project) {
-    const index = projectRecords.findIndex(value => value.userId === projectClientSelect.value);
-    projectList.children[index]?.querySelector("button")?.click();
+  if (project && isSelectableClientId(projectClientSelect.value)) {
+    if (projectListView?.value === "inactive") projectListView.value = "active";
+    renderProjects();
+    projectEditButtons.get(projectClientSelect.value)?.click();
     return;
   }
   ["project-title", "project-start-date", "project-due-date", "project-update", "project-completed", "project-upcoming", "project-live-url"].forEach(id => { document.getElementById(id).value = ""; });
