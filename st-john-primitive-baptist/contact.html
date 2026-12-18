@@ -104,17 +104,47 @@
       <p>To talk about membership and next steps, contact the church office at <strong>(727) 443-1861</strong>.</p>
       <a class="button maroon" href="tel:+17274431861">Call the Church Office</a>
     </div>
-    <div class="contact-form">
-      <h3>Three ways to join</h3>
-      <dl class="membership-pathways">
-        <dt><strong>Candidate for Baptism</strong></dt>
-        <dd><p>Are you giving your life to Christ for the first time?</p></dd>
-        <dt><strong>Letter from Another Church or Pastor</strong></dt>
-        <dd><p>Are you transferring your membership from another church to ours?</p></dd>
-        <dt><strong>Christian Experience</strong></dt>
-        <dd><p>Have you been baptized and are you looking for a new church home to reconnect with Christ?</p></dd>
-      </dl>
-    </div>
+    <form id="membership-preview-form" class="contact-form visitor-signup-form" method="post" autocomplete="off" aria-labelledby="membership-fields-title" aria-describedby="membership-preview-note">
+      <h3 id="membership-fields-title">Membership interest</h3>
+      <p id="membership-preview-note" class="form-note"><strong>Preview only.</strong> Use sample information. Nothing you enter is sent or saved.</p>
+      <label for="membership-name">Your name</label>
+      <input id="membership-name" maxlength="100" autocomplete="off" required>
+      <label for="membership-phone">Phone number</label>
+      <input id="membership-phone" type="tel" maxlength="40" autocomplete="off" required>
+      <label for="membership-email">Email address <span>(optional)</span></label>
+      <input id="membership-email" type="email" maxlength="254" autocomplete="off">
+      <label for="membership-address">Mailing address <span>(optional)</span></label>
+      <input id="membership-address" maxlength="200" autocomplete="off">
+      <fieldset style="min-inline-size:0;border:0;margin:0;padding:0">
+        <legend style="margin-bottom:.75rem"><strong>Join as</strong> (check at least one)</legend>
+        <label class="visitor-consent" for="membership-baptism"><input id="membership-baptism" type="checkbox"><span><strong>Candidate for Baptism</strong><br>Are you giving your life to Christ for the first time?</span></label>
+        <label class="visitor-consent" for="membership-transfer"><input id="membership-transfer" type="checkbox"><span><strong>Letter from Another Church or Pastor</strong><br>Are you transferring your membership from another church to ours?</span></label>
+        <label class="visitor-consent" for="membership-experience"><input id="membership-experience" type="checkbox"><span><strong>Christian Experience</strong><br>Have you been baptized and are you looking for a new church home to reconnect with Christ?</span></label>
+      </fieldset>
+      <button type="submit" class="button maroon" disabled>Try the form</button>
+      <p id="membership-preview-status" class="form-status" role="status"></p>
+    </form>
+    <script>
+      (() => {
+        const form = document.getElementById('membership-preview-form');
+        const options = [...form.querySelectorAll('input[type="checkbox"]')];
+        const status = document.getElementById('membership-preview-status');
+        form.addEventListener('input', () => {
+          options[0].setCustomValidity('');
+          status.textContent = '';
+        });
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!options.some((option) => option.checked)) {
+            options[0].setCustomValidity('Choose at least one way to join.');
+            options[0].reportValidity();
+            return;
+          }
+          status.textContent = 'Preview complete. Nothing was sent or saved.';
+        });
+        form.querySelector('button[type="submit"]').disabled = false;
+      })();
+    </script>
   </div>
 </section>
 <section id="get-in-touch" class="section"><div class="container">
