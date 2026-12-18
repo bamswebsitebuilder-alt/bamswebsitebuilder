@@ -3,6 +3,9 @@ export const canSelectAdminClient = (client) =>
   Boolean(client?.id) && client.adminHideFileUpload !== true && client.adminListArchived !== true;
 export const canReceiveAdminUpload = canSelectAdminClient;
 
+// Match the active clients available when creating a project, quote, or invoice.
+export const countActiveAdminClients = (clients) => clients.filter(canSelectAdminClient).length;
+
 // Make clients identifiable by both organization and contact in compact native pickers.
 export function adminClientPickerLabel(client) {
   const company = String(client?.businessName || "").trim();

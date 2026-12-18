@@ -1,5 +1,5 @@
 import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
-import { adminClientPickerLabel, canSelectAdminClient } from "./admin-file-clients.js?v=3";
+import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients } from "./admin-file-clients.js?v=4";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=3";
@@ -906,10 +906,6 @@ const updateStats = () => {
     0
   );
 
-  if (statClients) {
-    statClients.textContent = String(clientRecords.length);
-  }
-
   if (statUnpaid) {
     statUnpaid.textContent = String(unpaidInvoices.length);
   }
@@ -1341,6 +1337,7 @@ const watchClients = () => {
         });
 
       buildClientOptions();
+      if (statClients) statClients.textContent = String(countActiveAdminClients(clientRecords));
       updateStats();
 
       watchProjects();
@@ -1371,6 +1368,7 @@ const watchClients = () => {
       );
 
       hostingErrors.add("clients");
+      if (statClients) statClients.textContent = "—";
       syncHosting();
       if (clientList) {
         clientList.innerHTML = `

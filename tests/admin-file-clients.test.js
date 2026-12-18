@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
-import { adminClientPickerLabel, canSelectAdminClient } from "../js/admin-file-clients.js";
+import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients } from "../js/admin-file-clients.js";
 const source = await readFile(new URL("../js/admin-dashboard.js", import.meta.url), "utf8");
 const picker = source.slice(source.indexOf("const renderClientOptions"), source.indexOf("/* =========================================================\n   CLIENT LIST"));
 for (const spanish of [false,true]) {
@@ -50,4 +50,17 @@ test("missing and inactive accounts cannot be chosen for new operations",()=>{
   assert.equal(canSelectAdminClient({id:"a",adminHideFileUpload:true}),false);
   assert.equal(canSelectAdminClient({id:"a",adminListArchived:true}),false);
   assert.equal(canSelectAdminClient({id:"a",adminListArchived:false}),true);
+});
+
+test("overview counts new, archived, restored and hidden clients like recipient pickers", () => {
+  const clients = [];
+  assert.equal(countActiveAdminClients(clients), 0);
+  clients.push({id:"regular"}, {id:"hidden", adminHideFileUpload:true});
+  assert.equal(countActiveAdminClients(clients), 1);
+  clients.push({id:"new"});
+  assert.equal(countActiveAdminClients(clients), 2);
+  clients[2].adminListArchived = true;
+  assert.equal(countActiveAdminClients(clients), 1);
+  clients[2].adminListArchived = false;
+  assert.equal(countActiveAdminClients(clients), 2);
 });
