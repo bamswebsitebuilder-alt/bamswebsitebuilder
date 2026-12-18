@@ -103,3 +103,13 @@
 .hunt-feedback[data-mood="hint"]{color:#63401b}.hunt-feedback[data-mood="good"]{color:#235b43}
 
 .foot a{color:inherit;text-underline-offset:3px}.foot a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-inline-size:0}
+.levels button{min-inline-size:0;line-height:1.2}
+.levels .grade-icon{flex-shrink:0}
+.reading-panel{margin:.85rem auto 1rem;max-width:65ch;text-align:left;padding:clamp(.85rem,3vw,1.6rem);border:1px solid var(--border);border-radius:1rem;background:#f8f4ff}
+.reading-panel h3{margin:0 0 .65rem;font-size:clamp(1.15rem,3vw,1.45rem)}
+.reading-panel p{margin:.65rem 0;line-height:1.65}
+#listenPassage{margin-top:.4rem}
+#answers.reading-answers{grid-template-columns:minmax(0,1fr);max-width:65ch;margin-inline:auto}
+.reading-answers .answer{text-align:left;font-size:clamp(1rem,2.6vw,1.16rem);padding:.7rem 1rem;min-height:52px}
