@@ -66,7 +66,14 @@ const gradeNames = {k:"Kindergarten", one:"First Grade"};
 const main = document.querySelector("main"), footer = document.querySelector("footer"), view = id("gameView");
 const answerArea = id("answers"), title = id("gameTitle"), next = id("next"), listen = id("listen"), hint = id("hint"), feedback = id("feedback");
 const cards = id("cards"), levelButtons = [...document.querySelectorAll("[data-grade]")];
-let grade = "k", played = 0, index = 0, current, locked = false, finished = false, cardIndex = 0;
+const starsKey = "bam.little-learners-club.stars.v1";
+function loadStars() {
+  try {
+    const value = Number(localStorage.getItem(starsKey));
+    return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+  } catch { return 0; }
+}
+let grade = "k", played = loadStars(), index = 0, current, locked = false, finished = false, cardIndex = 0;
 const completed = {k: new Set(), one: new Set()};
 const continueTrail = id("continueTrail");
 function recommended() {
@@ -97,6 +104,17 @@ function renderTrail() {
 id("trailPlay").addEventListener("click", () => choose(Math.max(0,recommended())));
 continueTrail.addEventListener("click", () => { const n = recommended(); if (finished && n >= 0) choose(n); });
 const updateStars = () => { id("starCount").textContent = played + (played === 1 ? " star" : " stars"); };
+function earnStar() {
+  played = Math.min(Number.MAX_SAFE_INTEGER, Math.max(played, loadStars()) + 1);
+  try { localStorage.setItem(starsKey, String(played)); } catch { /* Keep playing if storage is unavailable. */ }
+  updateStars();
+}
+window.addEventListener("storage", (event) => {
+  if (event.key !== starsKey && event.key !== null) return;
+  played = loadStars();
+  updateStars();
+});
+updateStars();
 const cancelSpeech = () => window.speechSynthesis?.cancel();
 
 function closeGame(focus = true) {
@@ -162,7 +180,7 @@ function showQuestion() {
       if (locked) return;
       for (const el of answerArea.children) el.classList.remove("retry");
       if (option !== item.correct) { b.classList.add("retry"); feedback.dataset.mood = "hint"; feedback.textContent = "That’s okay. Try again! " + item.hint; return; }
-      b.classList.add("good"); locked = true; played += 1; updateStars();
+      b.classList.add("good"); locked = true; earnStar();
       for (const el of answerArea.children) el.setAttribute("aria-disabled","true");
       id("progress").value = index + 1; hint.disabled = true; feedback.dataset.mood = "good"; feedback.textContent = "You got it! You earned a star.";
       next.textContent = index + 1 === current.questions.length ? "See my stars" : "Next question";
