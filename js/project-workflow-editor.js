@@ -31,7 +31,7 @@ export function createWorkflowEditor(form, { saveTask = null, hasClient = () => 
     enabled.disabled = pending;
     add.disabled = pending;
     list.querySelectorAll('input, select, button').forEach(control => {
-      control.disabled = pending || (control.type === 'checkbox' && !hasClient());
+      control.disabled = pending || control.dataset.taskComplete === 'true' || (control.type === 'checkbox' && !hasClient());
     });
   }
   const controls = ['project-progress', 'project-stage', 'project-completed', 'project-upcoming'].map(id => document.getElementById(id));
@@ -63,12 +63,22 @@ export function createWorkflowEditor(form, { saveTask = null, hasClient = () => 
       title.setAttribute('aria-label', text('Task name', 'Nombre de tarea'));
       const stage = document.createElement('select'); stage.setAttribute('aria-label', text('Task stage', 'Etapa de tarea'));
       STAGES.forEach(value => { const option = document.createElement('option'); option.value = option.textContent = value; stage.append(option); });
-      stage.value = task.stage;
+      // Completion is a display state, not a workflow stage saved in Firestore.
+      const completeOption = document.createElement('option');
+      completeOption.value = '__complete__';
+      completeOption.textContent = text('Complete', 'Completada');
+      completeOption.hidden = completeOption.disabled = true;
+      stage.append(completeOption);
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'admin-small-button';
       remove.textContent = text('Remove', 'Eliminar'); remove.setAttribute('aria-label', text(`Remove: ${task.title}`, `Eliminar: ${task.title}`));
       const taskDetails = document.createElement('div');
       const taskState = document.createElement('small');
-      const describe = () => { taskState.textContent = task.done ? text('Complete', 'Completada') : text('To do', 'Pendiente'); };
+      const describe = () => {
+        taskState.textContent = task.done ? text('Complete', 'Completada') : text('To do', 'Pendiente');
+        stage.dataset.taskComplete = String(task.done);
+        stage.value = task.done ? completeOption.value : task.stage;
+        stage.disabled = pending || task.done;
+      };
       describe();
       taskDetails.append(title, taskState);
       done.addEventListener('change', async () => {
@@ -97,7 +107,7 @@ export function createWorkflowEditor(form, { saveTask = null, hasClient = () => 
         }
       });
       title.addEventListener('input', () => { task.title = title.value; done.setAttribute('aria-label', text(`Completed: ${task.title}`, `Completada: ${task.title}`)); sync(); });
-      stage.addEventListener('change', () => { task.stage = stage.value; sync(); });
+      stage.addEventListener('change', () => { if (STAGES.includes(stage.value)) { task.stage = stage.value; sync(); } });
       remove.addEventListener('click', () => { tasks = tasks.filter(value => value !== task); render(); });
       row.append(done, taskDetails, stage, remove); list.append(row);
     });
