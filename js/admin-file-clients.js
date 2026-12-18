@@ -6,6 +6,12 @@ export const canReceiveAdminUpload = canSelectAdminClient;
 // Match the active clients available when creating a project, quote, or invoice.
 export const countActiveAdminClients = (clients) => clients.filter(canSelectAdminClient).length;
 
+export function projectsForAdminView(projects, clients, inactiveHistory = false) {
+  const activeClientIds = new Set(clients.filter(canSelectAdminClient).map(({id}) => id));
+  return projects.filter(({userId}) => activeClientIds.has(userId) !== inactiveHistory);
+}
+
+
 const closedProjectStatuses = new Set(["completed", "complete", "finished", "cancelled", "canceled", "archived", "closed"]);
 
 // Use the document owner's ID, not editable project fields, to join the two lists.

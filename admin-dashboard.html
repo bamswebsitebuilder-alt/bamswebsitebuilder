@@ -329,8 +329,15 @@
             <h2>Current Projects</h2>
           </div>
 
+          <div class="admin-field">
+            <label for="project-list-view">Show projects</label>
+            <select id="project-list-view" aria-controls="project-list">
+              <option value="active" selected>Active client projects</option>
+              <option value="inactive">Inactive client history</option>
+            </select>
+          </div>
           <div class="admin-list" id="project-list">
-            <p class="admin-status">Loading projects...</p>
+            <p class="admin-status">Loading projects…</p>
           </div>
         </article>
       </section>
@@ -591,7 +598,7 @@
 
   <script type="module" src="/js/admin-ucm.js?v=20261120-1"></script>
   <script type="module" src="/js/crm-admin.js?v=20261120-ucm1"></script>
-  <script type="module" src="/js/admin-dashboard.js?v=20261218-active-project-count"></script>
+  <script type="module" src="/js/admin-dashboard.js?v=20261218-project-list-filter"></script>
   <script type="module" src="/js/admin-messages.js?v=1"></script>
   <script type="module" src="/js/profile-picture.js?v=3"></script>
 <script src="/js/animations.js?v=1"></script>

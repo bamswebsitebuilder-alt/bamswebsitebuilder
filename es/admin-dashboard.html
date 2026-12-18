@@ -459,14 +459,19 @@
      <article class="admin-card">
       <div class="admin-card-heading">
        <h2>
-        Current Proyectos
+        Proyectos actuales
        </h2>
       </div>
-      <div class="admin-list" id="project-list">
-       <p class="admin-status">
-        Loading projects...
-       </p>
-      </div>
+      <div class="admin-field">
+            <label for="project-list-view">Mostrar proyectos</label>
+            <select id="project-list-view" aria-controls="project-list">
+              <option value="active" selected>Proyectos de clientes activos</option>
+              <option value="inactive">Historial de clientes inactivos</option>
+            </select>
+          </div>
+          <div class="admin-list" id="project-list">
+            <p class="admin-status">Cargando proyectos…</p>
+          </div>
      </article>
     </section>
     <section class="admin-panel" id="subscriptions">
@@ -755,7 +760,7 @@
     </section>
    </main>
   </div>
-  <script src="/js/admin-dashboard.js?v=20261218-active-project-count" type="module">
+  <script src="/js/admin-dashboard.js?v=20261218-project-list-filter" type="module">
   </script>
   <script src="/js/admin-messages.js?v=1" type="module">
   </script>
