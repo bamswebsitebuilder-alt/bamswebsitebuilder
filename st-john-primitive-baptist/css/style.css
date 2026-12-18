@@ -1142,6 +1142,7 @@ dd {
 
 .footer-bottom p { margin: 0; }
 .footer-bottom a { padding-block: 4px; }
+.footer-bottom .footer-site-credit a { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 900px) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
