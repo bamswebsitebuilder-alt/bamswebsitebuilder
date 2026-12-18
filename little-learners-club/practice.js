@@ -1,14 +1,18 @@
 "use strict";
 
 const wordModules = {
- A: ["the","I","and","can","like"],
- B: ["a","is","as","said"],
- C: ["to","do","of","see"],
- D: ["he","be","me","from","look","book","are","was"],
- E: ["you","what","have"],
- F: ["your","want","go","no","so","goes","says","she","we","they","their","were","talk","walk"],
- G: ["could","would","should","or","for","there","where","who","by","my","one","once"],
- H: ["two","does","many","any","been","into","friend","because"]
+ A: ["I","you","we","he","she","they"],
+ B: ["a","the","this","that","these","those"],
+ C: ["am","is","are","was","were","be"],
+ D: ["go","play","look","help","see","stop"],
+ E: ["in","on","at","by","up","out"],
+ F: ["who","what","when","where","why","how"],
+ G: ["and","but","or","so","then","because"],
+ H: ["can","do","did","not","will","have"]
+};
+const wordGroupNames = {
+ A:"People", B:"Pointing words", C:"Being words", D:"Actions",
+ E:"Position words", F:"Question words", G:"Joining words", H:"Helper words"
 };
 function shuffleWords(words, random = Math.random) {
  const copy=[...words];
@@ -112,7 +116,7 @@ if (typeof document !== "undefined") {
   });
  });
  Object.keys(wordModules).forEach(letter => {
-  const o = document.createElement("option"); o.value = letter; o.textContent = "Module " + letter;
+  const o = document.createElement("option"); o.value = letter; o.textContent = letter + " · " + wordGroupNames[letter];
   wordModule.appendChild(o);
  });
  const getWords = () => wordModules[wordModule.value];
