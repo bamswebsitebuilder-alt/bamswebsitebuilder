@@ -133,8 +133,8 @@ function renderTrail() {
   const list = curriculum[grade], total = completed[grade].size, nextGame = recommended();
   id("trailTitle").textContent = nextGame < 0 ? "You finished the trail!" :
     (total ? "Try " : "Start with ") + list[nextGame].title;
-  id("trailText").textContent = nextGame < 0 ? "Pip is cheering for you. Play any game again, or try another grade." :
-    "Follow Pip one game at a time, or choose any game below.";
+  id("trailText").textContent = nextGame < 0 ? "You finished this path! Revisit any game or try another grade." :
+    "Play the suggested game next, or start anywhere.";
   id("trailCount").textContent = total + " of " + list.length + " games finished";
   const dots = id("trailDots"); dots.replaceChildren();
   list.forEach((_, n) => {
