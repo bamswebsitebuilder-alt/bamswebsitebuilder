@@ -1,5 +1,5 @@
 import { clientsInArchiveView, isArchivedClient, setClientArchived } from "./admin-client-archive.js?v=1";
-import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients } from "./admin-file-clients.js?v=4";
+import { adminClientPickerLabel, canSelectAdminClient, countActiveAdminClients, countOpenAdminProjects } from "./admin-file-clients.js?v=5";
 import { portalLoginUrl } from "./portal-routing.js?v=20261214-clean-admin";
 import { adminPanelPath, adminRoute } from "./admin-routing.js?v=1";
 import { createAdminReceivedFiles } from "./admin-received-files.js?v=3";
@@ -1142,6 +1142,13 @@ const stopProjectListeners = () => {
   hostingErrors.clear();
 };
 
+const updateOpenProjectCount = () => {
+  const openProjects = document.getElementById("stat-projects");
+  if (!openProjects) return;
+  const count = countOpenAdminProjects(clientRecords, projectsByClient, hostingLoaded, hostingErrors);
+  openProjects.textContent = count === null ? "—" : String(count);
+};
+
 const publishProjects = () => {
   projectRecords = [
     ...projectsByClient.values()
@@ -1154,13 +1161,7 @@ const publishProjects = () => {
       );
     });
 
-  const openProjects = document.getElementById("stat-projects");
-  if (openProjects) {
-    openProjects.textContent = String(projectRecords.filter(project => {
-      const status = String(project.status || "").trim().toLowerCase();
-      return !["completed", "complete", "finished", "cancelled", "canceled", "archived"].includes(status);
-    }).length);
-  }
+  updateOpenProjectCount();
   renderProjects();
   syncHosting();
   projectRecords.forEach(project => agreementUI?.project(project));
@@ -1169,6 +1170,7 @@ const publishProjects = () => {
 
 const watchProjects = () => {
   stopProjectListeners();
+  updateOpenProjectCount();
 
   if (clientRecords.length === 0) {
     projectRecords = [];
@@ -1369,6 +1371,7 @@ const watchClients = () => {
 
       hostingErrors.add("clients");
       if (statClients) statClients.textContent = "—";
+      updateOpenProjectCount();
       syncHosting();
       if (clientList) {
         clientList.innerHTML = `
