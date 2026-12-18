@@ -1,6 +1,6 @@
-import { STAGES, adoptTasks, summarizeTasks } from './project-workflow.js?v=1';
+import { STAGES, adoptTasks, summarizeTasks } from './project-workflow.js?v=2';
 
-export function createWorkflowEditor(form) {
+export function createWorkflowEditor(form, { saveTask = null, hasClient = () => true } = {}) {
   if (!form) return null;
   const es = document.documentElement.lang.startsWith('es');
   const text = (en, spanish) => es ? spanish : en;
@@ -13,16 +13,27 @@ export function createWorkflowEditor(form) {
   enabled.type = 'checkbox'; enabled.id = 'project-automation';
   label.append(enabled, document.createTextNode(text(' Calculate progress and stages from tasks', ' Calcular progreso y etapas según las tareas')));
   const hint = document.createElement('p');
-  hint.textContent = text('Check off completed work, then Save Project. Dates and pricing remain yours to set. A live website link is required to finish.', 'Marca el trabajo terminado y guarda el proyecto. Tú defines fechas y precios. Se requiere un enlace al sitio publicado para finalizar.');
+  hint.textContent = text('Check off a saved task to save it automatically. Use Save Project for new tasks and other edits. All tasks and a live website link are required to finish.', 'Marca una tarea guardada para actualizarla automáticamente. Usa Guardar proyecto para tareas nuevas y otros cambios. Se requieren todas las tareas y un enlace al sitio publicado para finalizar.');
   const list = document.createElement('div');
   const add = document.createElement('button');
   add.type = 'button'; add.className = 'admin-small-button';
   add.textContent = text('Add task', 'Agregar tarea');
   const summary = document.createElement('p'); summary.setAttribute('aria-live', 'polite');
-  panel.append(legend, label, hint, list, add, summary);
+  const saveStatus = document.createElement('p'); saveStatus.setAttribute('role', 'status');
+  panel.append(legend, label, hint, list, add, summary, saveStatus);
   panel.classList.add('admin-field-full');
   document.getElementById('project-stage').closest('.admin-field').before(panel);
   let tasks = [];
+  let pending = false;
+  let version = 0;
+
+  function syncCheckboxes() {
+    enabled.disabled = pending;
+    add.disabled = pending;
+    list.querySelectorAll('input, select, button').forEach(control => {
+      control.disabled = pending || (control.type === 'checkbox' && !hasClient());
+    });
+  }
   const controls = ['project-progress', 'project-stage', 'project-completed', 'project-upcoming'].map(id => document.getElementById(id));
 
   function sync() {
@@ -55,13 +66,42 @@ export function createWorkflowEditor(form) {
       stage.value = task.stage;
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'admin-small-button';
       remove.textContent = text('Remove', 'Eliminar'); remove.setAttribute('aria-label', text(`Remove: ${task.title}`, `Eliminar: ${task.title}`));
-      done.addEventListener('change', () => { task.done = done.checked; sync(); });
+      const taskDetails = document.createElement('div');
+      const taskState = document.createElement('small');
+      const describe = () => { taskState.textContent = task.done ? text('Complete', 'Completada') : text('To do', 'Pendiente'); };
+      describe();
+      taskDetails.append(title, taskState);
+      done.addEventListener('change', async () => {
+        const currentVersion = version;
+        const before = task.done;
+        if (pending || !hasClient()) { done.checked = before; return; }
+        const next = done.checked;
+        task.done = next;
+        describe(); sync();
+        if (!saveTask) return;
+        pending = true;
+        syncCheckboxes();
+        saveStatus.textContent = text('Saving task…', 'Guardando tarea…');
+        try {
+          const saved = await saveTask({ id: task.id, title: task.title, stage: task.stage, done: next });
+          if (currentVersion !== version) return;
+          saveStatus.textContent = saved
+            ? (next ? text('Task marked complete and saved.', 'Tarea completada y guardada.') : text('Task reopened and saved.', 'Tarea reabierta y guardada.'))
+            : text('This checklist has unsaved edits. Use Save Project to save them.', 'Hay cambios sin guardar. Usa Guardar proyecto para guardarlos.');
+        } catch {
+          if (currentVersion !== version) return;
+          task.done = before; done.checked = before; describe(); sync();
+          saveStatus.textContent = text('Task was not saved. Try again.', 'No se guardó la tarea. Inténtalo de nuevo.');
+        } finally {
+          if (currentVersion === version) { pending = false; syncCheckboxes(); }
+        }
+      });
       title.addEventListener('input', () => { task.title = title.value; done.setAttribute('aria-label', text(`Completed: ${task.title}`, `Completada: ${task.title}`)); sync(); });
       stage.addEventListener('change', () => { task.stage = stage.value; sync(); });
       remove.addEventListener('click', () => { tasks = tasks.filter(value => value !== task); render(); });
-      row.append(done, title, stage, remove); list.append(row);
+      row.append(done, taskDetails, stage, remove); list.append(row);
     });
-    sync();
+    sync(); syncCheckboxes();
   }
   enabled.addEventListener('change', () => {
     const completedTasks = document.getElementById('project-completed').value.split('\n').map(value => value.trim()).filter(Boolean);
@@ -77,7 +117,12 @@ export function createWorkflowEditor(form) {
   add.addEventListener('click', () => { tasks.push({ id: crypto.randomUUID(), title: '', stage: 'Planning', done: false }); render(); list.lastElementChild.querySelector('input[type=text]').focus(); });
   ['project-status', 'project-live-url'].forEach(id => document.getElementById(id)?.addEventListener('input', sync));
   return {
-    load(project = {}) { tasks = project.automationEnabled ? adoptTasks(project) : []; enabled.checked = project.automationEnabled === true; render(); },
+    load(project = {}) {
+      version += 1; pending = false; saveStatus.textContent = '';
+      tasks = project.automationEnabled ? adoptTasks(project) : [];
+      enabled.checked = project.automationEnabled === true; render();
+    },
+    isSaving: () => pending,
     data(status, liveUrl) {
       if (!enabled.checked) return { automationEnabled: false };
       if (tasks.some(task => !task.title.trim())) throw new Error(text('Give every task a name or remove the empty task.', 'Nombra cada tarea o elimina la tarea vacía.'));

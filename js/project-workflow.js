@@ -51,6 +51,17 @@ export function summarizeTasks(tasks, previousStatus = '', liveUrl = '') {
   };
 }
 
+// Build a narrow patch from the saved checklist, not unrelated draft form fields.
+export function completeProjectTaskPatch(project, { id, title, stage, done }) {
+  if (typeof id !== 'string' || !id || typeof done !== 'boolean' ||
+      project?.automationEnabled !== true || !Array.isArray(project.workflowTasks)) return null;
+  const matches = project.workflowTasks.filter(task => task.id === id);
+  if (matches.length !== 1 || matches[0].title !== title || matches[0].stage !== stage) return null;
+  if (matches[0].done === done) return {};
+  const workflowTasks = project.workflowTasks.map(task => task.id === id ? { ...task, done } : task);
+  return { workflowTasks, ...summarizeTasks(workflowTasks, project.status, project.liveUrl || '') };
+}
+
 export function projectAlerts(project, now = new Date()) {
   if (project.status === 'Completed') return [];
   const alerts = [];

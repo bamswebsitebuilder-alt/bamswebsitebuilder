@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createTasks, adoptTasks, summarizeTasks, onboardingProject, projectAlerts } from '../js/project-workflow.js';
+import { createTasks, adoptTasks, summarizeTasks, onboardingProject, projectAlerts, completeProjectTaskPatch } from '../js/project-workflow.js';
 
 test('a project moves through required stages and waits for the actual live link', () => {
   const tasks = createTasks();
@@ -57,4 +57,33 @@ test('alerts use the end of the due date and exclude completed projects', () => 
 
 test('empty checklists cannot silently complete projects', () => {
   assert.throws(() => summarizeTasks([]), /at least one task/);
+});
+
+test('checkbox saves only one existing task and derived workflow fields', () => {
+  const p = {...onboardingProject(), liveUrl:'https://example.com', title:'Keep me', price:500,
+    startDate:'KEEP', estimatedCompletion:'KEEP'};
+  const target = p.workflowTasks[0];
+  const patch = completeProjectTaskPatch(p, {...target, done:true});
+  assert.equal(p.workflowTasks[0].done,false);
+  assert.equal(patch.workflowTasks.filter(task => task.done).length,1);
+  assert.equal(patch.status,'In Progress');
+  assert.ok(patch.completedTasks.includes(target.title));
+  for(const key of ['title','startDate','estimatedCompletion','price','liveUrl','automationEnabled'])assert.ok(!Object.hasOwn(patch,key));
+  assert.deepEqual(completeProjectTaskPatch({...p,...patch},{...target,done:true}),{});
+  assert.equal(completeProjectTaskPatch(p,{...target,title:'local draft',done:true}),null);
+  assert.equal(completeProjectTaskPatch(p,{...target,id:'not-saved',done:true}),null);
+  assert.equal(completeProjectTaskPatch({...p,automationEnabled:false},{...target,done:true}),null);
+});
+
+test('last checked task needs a saved live link to complete the project, and can be reopened', () => {
+  const project = onboardingProject();
+  project.workflowTasks.forEach((t,i)=>{t.done=i>0;});
+  const last = {...project.workflowTasks[0],done:true};
+  assert.equal(completeProjectTaskPatch(project,last).status,'In Progress');
+  const live = {...project,liveUrl:'https://example.com'};
+  const done = completeProjectTaskPatch(live,last);
+  assert.equal(done.status,'Completed');
+  assert.equal(done.stage,'Maintenance');
+  assert.equal(completeProjectTaskPatch({...live,...done},{...last,done:false}).status,'In Progress');
+  assert.equal(completeProjectTaskPatch({...live,status:'On Hold'},last).status,'On Hold');
 });

@@ -20,9 +20,9 @@ document.querySelector(".admin-header")?.after(accessStatus);
 
 import { createAdminHosting } from "./hosting-admin.js?v=20261216-active-clients";
 import { auth, db, storage } from "./firebase-config.js";
-import { onboardingProject, projectAlerts } from "./project-workflow.js?v=1";
+import { onboardingProject, projectAlerts, completeProjectTaskPatch } from "./project-workflow.js?v=2";
 import { createAdminAgreements } from "./agreements-admin.js?v=20261217-quote-pdf-gmail";
-import { createWorkflowEditor } from "./project-workflow-editor.js?v=1";
+import { createWorkflowEditor } from "./project-workflow-editor.js?v=2";
 
 import {
   onAuthStateChanged,
@@ -85,8 +85,12 @@ const clientArchiveStatus = document.getElementById("client-archive-status");
 const clientArchivePending = new Set();
 
 const projectForm = document.getElementById("project-form");
-const workflowEditor = createWorkflowEditor(projectForm);
-workflowEditor?.load();
+let savingProjectForm = false;
+const pendingProjectTasks = new Set();
+const workflowEditor = createWorkflowEditor(projectForm, {
+  saveTask: saveSelectedProjectTask,
+  hasClient: () => Boolean(projectClientSelect?.value)
+});
 const projectFormStatus =
   document.getElementById("project-form-status");
 const projectList = document.getElementById("project-list");
@@ -95,6 +99,7 @@ const projectEditButtons = new Map();
 
 const projectClientSelect =
   document.getElementById("project-client");
+workflowEditor?.load();
 
 const projectProgress =
   document.getElementById("project-progress");
@@ -1518,6 +1523,34 @@ async function ensureOnboardingProject(userId) {
   });
 }
 
+async function saveSelectedProjectTask(task) {
+  const userId = projectClientSelect.value;
+  const administrator = currentAdmin;
+  if (!administrator || auth.currentUser?.uid !== administrator.uid || !isSelectableClientId(userId) ||
+      savingProjectForm || pendingProjectTasks.has(userId)) throw new Error("Project save is not available.");
+  const clientRef = doc(db, "users", userId);
+  const projectRef = doc(db, "users", userId, "projects", "current");
+  pendingProjectTasks.add(userId);
+  try {
+    return await runTransaction(db, async transaction => {
+      const client = await transaction.get(clientRef);
+      const project = await transaction.get(projectRef);
+      if (auth.currentUser?.uid !== administrator.uid || !client.exists() ||
+          String(client.data().role || "").trim().toLowerCase() !== "client" ||
+          !canSelectAdminClient({ ...client.data(), id: userId })) throw new Error("This client is not active.");
+      if (!project.exists()) return false;
+      const patch = completeProjectTaskPatch(project.data(), task);
+      if (patch === null) return false;
+      if (Object.keys(patch).length) {
+        transaction.update(projectRef, { ...patch, updatedAt: serverTimestamp(), updatedBy: administrator.uid });
+      }
+      return true;
+    });
+  } finally {
+    pendingProjectTasks.delete(userId);
+  }
+}
+
 projectClientSelect?.addEventListener("change", () => {
   const project = projectsByClient.get(projectClientSelect.value);
   if (project && isSelectableClientId(projectClientSelect.value)) {
@@ -1548,6 +1581,10 @@ projectForm?.addEventListener(
     hideStatus(projectFormStatus);
 
     const userId = projectClientSelect.value;
+    if (savingProjectForm || workflowEditor?.isSaving() || pendingProjectTasks.has(userId)) {
+      showStatus(projectFormStatus, spanish ? "Espera a que termine el guardado." : "Wait for the current save to finish.", "error");
+      return;
+    }
 
     const title =
       document.getElementById("project-title")
@@ -1616,6 +1653,7 @@ projectForm?.addEventListener(
       "current"
     );
 
+    savingProjectForm = true;
     try {
       const existingProject =
         await getDoc(projectReference);
@@ -1685,6 +1723,8 @@ projectForm?.addEventListener(
           "The project could not be saved.",
         "error"
       );
+    } finally {
+      savingProjectForm = false;
     }
   }
 );
