@@ -53,3 +53,82 @@
 .banner-countdown-values b{font-variant-numeric:tabular-nums;color:var(--gold-light);font-weight:600;display:inline-block;min-width:2ch}
 .countdown-assistive{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:600px){.banner-countdown{gap:3px 10px;font-size:.68rem;padding-top:5px}.banner-countdown-values{gap:9px}.service-strip .strip-inner{gap:5px}}
+
+/* Consistent navigation spacing and dropdown alignment across church pages. */
+@media (min-width:1101px) {
+  .site-header .header-inner {
+    height:96px;
+    gap:24px;
+    flex-wrap:nowrap;
+  }
+  .site-header #main-nav {
+    display:flex;
+    width:auto;
+    flex-wrap:nowrap;
+    align-items:center;
+    gap:clamp(16px, 1.9vw, 26px);
+    padding:0;
+  }
+  .site-header #main-nav > a,
+  .site-header #main-nav > .nav-dropdown > a {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding-block:10px;
+    line-height:1.4;
+  }
+  .site-header #main-nav > .nav-dropdown {
+    flex:0 0 auto;
+    gap:0;
+  }
+  .site-header #main-nav > .nav-dropdown > .dropdown-toggle {
+    display:grid;
+    place-items:center;
+    min-width:24px;
+    min-height:44px;
+    padding:0 5px;
+    line-height:1;
+  }
+  .site-header #main-nav > .nav-give {
+    margin:0;
+    padding-inline:16px;
+  }
+  .site-header .nav-submenu {
+    min-width:236px;
+    padding:8px;
+  }
+  .site-header #contact-submenu {
+    left:auto;
+    right:0;
+  }
+}
+.site-header .nav-submenu a {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  padding:10px 14px;
+}
+@media (max-width:1100px) {
+  .nav-ready .site-header #main-nav {
+    gap:2px;
+  }
+  .site-header #main-nav > a,
+  .site-header #main-nav > .nav-dropdown > a {
+    min-height:44px;
+    padding:10px 12px;
+  }
+  .site-header #main-nav > .nav-dropdown {
+    gap:0;
+  }
+  .site-header #main-nav > .nav-dropdown > .dropdown-toggle {
+    min-height:44px;
+    min-width:44px;
+    padding:10px 14px;
+  }
+  .site-header .nav-submenu {
+    padding:4px 8px;
+  }
+  .site-header #main-nav > .nav-give {
+    margin-top:6px;
+  }
+}
