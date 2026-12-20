@@ -28,7 +28,9 @@
     .upcoming-stream-card h3 { font-family: var(--heading-font); font-weight: 500; color: var(--primary); font-size: clamp(1.55rem, 2.6vw, 2rem); margin: 0; }
     .upcoming-stream-card time { display: block; color: var(--primary); font-weight: 600; }
     .upcoming-stream-card p { margin: 0; }
-    .upcoming-stream-countdown { color: var(--primary); font-variant-numeric: tabular-nums; font-weight: 700; min-height: 2.8em; }
+    .upcoming-stream-countdown { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: .75rem 1rem; background: var(--primary-dark); color: var(--gold-light); font-size: .75rem; line-height: 1.5; }
+    .upcoming-stream-countdown .banner-countdown-values { flex-wrap: wrap; }
+    .upcoming-stream-countdown .banner-countdown-values[hidden] { display: none; }
     .upcoming-stream-card .button { margin-top: auto; }
     .upcoming-stream-player { width: 100%; aspect-ratio: 16/9; background: var(--primary-dark); border: 1px solid var(--border); }
     .upcoming-stream-player[hidden] { display: none !important; }
@@ -96,20 +98,20 @@
         <h2 id="upcoming-livestreams-title">Upcoming <em>livestreams</em></h2>
         <p>Join us on Facebook Live. All service times are Eastern.</p>
         <div class="upcoming-stream-grid">
-          <article class="upcoming-stream-card" data-event-start="2026-12-27T09:30:00-05:00" data-event-expires="2026-12-28T06:00:00-05:00">
+          <article class="upcoming-stream-card" data-event-countdown-name="Sunday worship" data-event-start="2026-12-27T09:30:00-05:00" data-event-expires="2026-12-28T06:00:00-05:00">
             <h3>Sunday Morning Worship</h3>
             <time datetime="2026-12-27T09:30:00-05:00">Sunday, December 27, 2026 · 9:30 AM EST</time>
             <p>Join us for our final Sunday worship service of 2026.</p>
-            <p class="upcoming-stream-countdown" data-event-countdown>Scheduled livestream</p>
+            <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
             <div class="upcoming-stream-player" data-event-player hidden></div>
             <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
             <a class="text-link" data-event-link href="https://www.facebook.com/events/1739601267724121/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
-          <article class="upcoming-stream-card" data-event-start="2026-12-31T18:30:00-05:00" data-event-expires="2027-01-01T06:00:00-05:00">
+          <article class="upcoming-stream-card" data-event-countdown-name="New Year’s Eve worship" data-event-start="2026-12-31T18:30:00-05:00" data-event-expires="2027-01-01T06:00:00-05:00">
             <h3>New Year’s Eve Worship Service</h3>
             <time datetime="2026-12-31T18:30:00-05:00">Thursday, December 31, 2026 · 6:30 PM EST</time>
             <p>Close out the year with prayer, praise and worship.</p>
-            <p class="upcoming-stream-countdown" data-event-countdown>Scheduled livestream</p>
+            <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
             <div class="upcoming-stream-player" data-event-player hidden></div>
             <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
             <a class="text-link" data-event-link href="https://www.facebook.com/events/1471474951828902/" target="_blank" rel="noopener">View Facebook event</a>
@@ -117,45 +119,6 @@
         </div>
       </div>
     </section>
-    <script>
-      (() => {
-        const section = document.getElementById('upcoming-livestreams');
-        if (!section) return;
-        const cards = Array.from(section.querySelectorAll('[data-event-start]'));
-        let timer;
-        function update() {
-          const now = Date.now();
-          let visible = 0;
-          for (const card of cards) {
-            const start = Date.parse(card.dataset.eventStart);
-            const expires = Date.parse(card.dataset.eventExpires);
-            card.hidden = now >= expires;
-            if (card.hidden) continue;
-            visible++;
-            const countdown = card.querySelector('[data-event-countdown]');
-            const link = card.querySelector('[data-event-link]');
-            if (now >= start) {
-              countdown.textContent = 'Scheduled start time reached. Check Facebook for the livestream.';
-              link.textContent = 'Watch on Facebook';
-            } else {
-              const seconds = Math.ceil((start - now) / 1000);
-              const days = Math.floor(seconds / 86400);
-              const hours = Math.floor(seconds / 3600) % 24;
-              const minutes = Math.floor(seconds / 60) % 60;
-              const remainder = seconds % 60;
-              countdown.textContent = 'Starts in ' + days + 'd ' + hours + 'h ' + minutes + 'm ' + remainder + 's';
-              link.textContent = 'View Facebook event';
-            }
-          }
-          section.hidden = visible === 0;
-          clearTimeout(timer);
-          if (visible) timer = setTimeout(update, 1000);
-        }
-        update();
-        window.addEventListener('pageshow', update);
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
-      })();
-    </script>
 
     <section id="facebook-streams" class="section facebook-sermons"><div class="container"><p class="eyebrow">FACEBOOK LIVE SERMONS</p><h2>Recent <em>Sunday services</em></h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.5rem;margin:2rem 0"><figure style="margin:0;min-width:0">
