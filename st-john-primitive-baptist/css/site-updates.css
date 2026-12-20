@@ -80,6 +80,8 @@
   .site-header #main-nav > .nav-dropdown {
     flex:0 0 auto;
     gap:0;
+    /* Compensate for the arrow button's trailing space. */
+    margin-inline-end:-9px;
   }
   .site-header #main-nav > .nav-dropdown > .dropdown-toggle {
     display:grid;
