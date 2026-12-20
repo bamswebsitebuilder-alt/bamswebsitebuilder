@@ -30,7 +30,13 @@
     .upcoming-stream-card p { margin: 0; }
     .upcoming-stream-countdown { color: var(--primary); font-variant-numeric: tabular-nums; font-weight: 700; min-height: 2.8em; }
     .upcoming-stream-card .button { margin-top: auto; }
+    .upcoming-stream-player { width: 100%; aspect-ratio: 16/9; background: var(--primary-dark); border: 1px solid var(--border); }
+    .upcoming-stream-player[hidden] { display: none !important; }
+    .upcoming-stream-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .upcoming-stream-note { font-size: .85rem; color: var(--muted); }
+    .upcoming-stream-card .text-link { margin-top: .2rem; }
   </style>
+<script src="js/scheduled-livestream-player.js?v=20261220" defer></script>
 </head>
 <body class="messages-page">
   <a class="skip-link" href="/st-john-primitive-baptist/sermons" data-scroll-target="main">Skip to content</a>
@@ -95,14 +101,18 @@
             <time datetime="2026-12-27T09:30:00-05:00">Sunday, December 27, 2026 · 9:30 AM EST</time>
             <p>Join us for our final Sunday worship service of 2026.</p>
             <p class="upcoming-stream-countdown" data-event-countdown>Scheduled livestream</p>
-            <a class="button maroon" data-event-link href="https://www.facebook.com/events/1739601267724121/" target="_blank" rel="noopener">View Facebook event</a>
+            <div class="upcoming-stream-player" data-event-player hidden></div>
+            <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
+            <a class="text-link" data-event-link href="https://www.facebook.com/events/1739601267724121/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
           <article class="upcoming-stream-card" data-event-start="2026-12-31T18:30:00-05:00" data-event-expires="2027-01-01T06:00:00-05:00">
             <h3>New Year’s Eve Worship Service</h3>
             <time datetime="2026-12-31T18:30:00-05:00">Thursday, December 31, 2026 · 6:30 PM EST</time>
             <p>Close out the year with prayer, praise and worship.</p>
             <p class="upcoming-stream-countdown" data-event-countdown>Scheduled livestream</p>
-            <a class="button maroon" data-event-link href="https://www.facebook.com/events/1471474951828902/" target="_blank" rel="noopener">View Facebook event</a>
+            <div class="upcoming-stream-player" data-event-player hidden></div>
+            <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
+            <a class="text-link" data-event-link href="https://www.facebook.com/events/1471474951828902/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
         </div>
       </div>
