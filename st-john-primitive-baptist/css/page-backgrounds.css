@@ -31,4 +31,4 @@
 }
 
 .church-brand-banner { background:#300b0a; }
-.church-brand-banner img { display:block; width:min(100%,760px); height:auto; margin-inline:auto; }
+.church-brand-banner img { display:block; width:100%; height:auto; margin:0; }
