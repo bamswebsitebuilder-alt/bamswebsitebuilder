@@ -54,7 +54,7 @@
   // Refresh the public timeline without interrupting a visitor's video playback.
   function refreshUnattendedFeeds() {
     if (document.hidden) return;
-    const serviceWindow = window.StJohnWorshipSchedule?.nextSundayService(new Date()).scheduledWindow;
+    const serviceWindow = window.StJohnWorshipSchedule?.nextWorshipService(new Date()).scheduledWindow;
     const interval = serviceWindow ? 60000 : 300000;
     feeds.forEach(feed => {
       if (!feed.engaged && Date.now() - feed.refreshedAt >= interval) refreshFeed(feed);
@@ -62,26 +62,56 @@
   }
   setInterval(refreshUnattendedFeeds, 60000);
   const countdowns = [...document.querySelectorAll('[data-worship-countdown]')];
+  const upcomingSections = [...document.querySelectorAll('#upcoming-livestreams')];
+  function writeDigits(container, values) {
+    for (const [key, value] of Object.entries(values)) {
+      const digit = container.querySelector(`[data-countdown-${key}]`);
+      if (digit) digit.textContent = String(value).padStart(2, '0');
+    }
+  }
   function update() {
     const now = new Date();
     document.querySelectorAll('#year, [data-current-year]').forEach(element => { element.textContent = String(now.getFullYear()); });
-    if (!countdowns.length || !window.StJohnWorshipSchedule) return;
-    const {start, scheduledWindow} = window.StJohnWorshipSchedule.nextSundayService(now);
-    const total = Math.max(0, Math.floor((start - now.getTime()) / 1000));
-    const values = {days:Math.floor(total / 86400), hours:Math.floor(total % 86400 / 3600), minutes:Math.floor(total % 3600 / 60), seconds:total % 60};
+    const schedule = window.StJohnWorshipSchedule;
+    if (!schedule) return;
+    const {start, scheduledWindow, label:serviceLabel} = schedule.nextWorshipService(now);
+    const values = schedule.countdownValues(start, now);
     countdowns.forEach(container => {
       const label = container.querySelector('[data-countdown-label]');
-      if (label) label.textContent = scheduledWindow ? 'Sunday worship · scheduled now' : 'Sunday worship in';
+      if (label) label.textContent = scheduledWindow ? serviceLabel + ' · scheduled now' : serviceLabel + ' in';
       const digits = container.querySelector('[data-countdown-values]');
       if (digits) digits.hidden = scheduledWindow;
-      for (const [key, value] of Object.entries(values)) container.querySelector(`[data-countdown-${key}]`).textContent = String(value).padStart(2, '0');
-      container.querySelector('[data-countdown-date]').textContent = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'}).format(new Date(start));
+      writeDigits(container, values);
+      const date = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'}).format(new Date(start));
+      container.setAttribute('aria-label', (scheduledWindow ? 'Scheduled worship: ' : 'Countdown to ') + serviceLabel + ', ' + date);
+      const dateNode = container.querySelector('[data-countdown-date]');
+      if (dateNode) dateNode.textContent = date;
       const status = container.querySelector('[data-countdown-status]');
-      const message = scheduledWindow ? 'Sunday worship is scheduled now. Check Facebook for the current broadcast.' : 'Counting down to the next scheduled Sunday service.';
-      if (status.textContent !== message) status.textContent = message;
+      const message = scheduledWindow ? serviceLabel + ' is scheduled now. Check livestream availability.' : 'Counting down to the next scheduled worship service.';
+      if (status && status.textContent !== message) status.textContent = message;
     });
+    // Render the event cards from the same clock sample and digit calculation as the banner.
+    for (const section of upcomingSections) {
+      let visible = 0;
+      for (const card of section.querySelectorAll('[data-event-start]')) {
+        const eventStart = Date.parse(card.dataset.eventStart);
+        card.hidden = now.getTime() >= Date.parse(card.dataset.eventExpires);
+        if (card.hidden) continue;
+        visible++;
+        const label = card.querySelector('[data-event-countdown-label]');
+        const digits = card.querySelector('[data-event-countdown-values]');
+        const link = card.querySelector('[data-event-link]');
+        const started = now.getTime() >= eventStart;
+        label.textContent = started ? 'Scheduled start time reached' : card.dataset.eventCountdownName + ' in';
+        digits.hidden = started;
+        writeDigits(card, schedule.countdownValues(eventStart, now));
+        link.textContent = started ? 'Watch on Facebook' : 'View Facebook event';
+      }
+      section.hidden = visible === 0;
+    }
   }
   update();
-  setInterval(update, countdowns.length ? 1000 : 60000);
+  setInterval(update, countdowns.length || upcomingSections.length ? 1000 : 60000);
+  window.addEventListener('pageshow', update);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { update(); refreshUnattendedFeeds(); } });
 })();
