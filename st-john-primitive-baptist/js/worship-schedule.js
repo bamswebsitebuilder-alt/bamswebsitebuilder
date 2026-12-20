@@ -25,5 +25,23 @@
     }
     return {start, scheduledWindow};
   }
-  window.StJohnWorshipSchedule = {nextSundayService};
+  // The next banner target is the earliest scheduled worship service, including special services.
+  // The three-hour scheduled window is for countdown display, not a claim that a stream is live.
+  const specialServices = [
+    {start: easternInstant(2026, 12, 31, 18, 30), label: 'New Year’s Eve worship'}
+  ];
+  function nextWorshipService(now = new Date()) {
+    const sunday = nextSundayService(now);
+    const candidates = [{...sunday, label:'Sunday worship'}];
+    for (const service of specialServices) {
+      if (now.getTime() >= service.start + 3 * 3600000) continue;
+      candidates.push({...service, scheduledWindow:now.getTime() >= service.start});
+    }
+    return candidates.sort((a, b) => a.start - b.start)[0];
+  }
+  function countdownValues(start, now = new Date()) {
+    const total = Math.max(0, Math.floor((start - now.getTime()) / 1000));
+    return {days:Math.floor(total / 86400), hours:Math.floor(total % 86400 / 3600), minutes:Math.floor(total % 3600 / 60), seconds:total % 60};
+  }
+  window.StJohnWorshipSchedule = {nextSundayService, nextWorshipService, countdownValues};
 })();
