@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <base href="/st-john-primitive-baptist/">
+<script>if (location.protocol === "file:") document.currentScript.previousElementSibling.remove();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Welcome to St. John Primitive Baptist Church, the Place of Grace in Clearwater, Florida. Join us for Sunday worship at 9:30 AM.">
@@ -135,9 +136,18 @@
       </div>
 
       <div class="container hero-bottom">
-        <a class="explore" href="/st-john-primitive-baptist/#welcome" data-scroll-target="welcome">
+        <a id="discover-st-john" class="explore" href="#welcome" data-scroll-target="welcome">
           DISCOVER ST. JOHN <span aria-hidden="true">⌄</span>
         </a>
+        <script>
+          (() => {
+            const link = document.getElementById("discover-st-john");
+            const target = new URL(location.href);
+            target.hash = "welcome";
+            link.href = target.href;
+            if (location.protocol === "file:") link.removeAttribute("data-scroll-target");
+          })();
+        </script>
 
         <button
           id="video-toggle"
