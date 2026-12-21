@@ -105,9 +105,11 @@
         label.textContent = started ? 'Scheduled start time reached' : card.dataset.eventCountdownName + ' in';
         digits.hidden = started;
         writeDigits(card, schedule.countdownValues(eventStart, now));
-        link.textContent = started ? 'Watch on Facebook' : 'View Facebook event';
+        if (link && !card.querySelector('[data-event-player]')?.dataset.video) {
+          link.textContent = started ? 'Watch on Facebook' : 'View Facebook event';
+        }
       }
-      section.hidden = visible === 0;
+      section.hidden = visible === 0 && !section.querySelector('[data-weekly-live]:not([hidden])');
     }
   }
   update();
