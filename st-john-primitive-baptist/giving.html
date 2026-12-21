@@ -26,6 +26,16 @@
 .giving-picker select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #giving-details p{color:var(--muted);font-size:.95rem}
 #giving-details [hidden]{display:none}
+.zelle-method{border:1px solid var(--border);padding:1rem;margin-bottom:1rem;min-width:0}
+.zelle-method h4{margin:0 0 .5rem;color:var(--primary);font-size:1.05rem}
+.zelle-method label{display:block;font-weight:600;color:var(--primary)}
+#zelle-tag{box-sizing:border-box;display:block;width:100%;min-width:0;padding:.75rem;margin:.4rem 0 .8rem;font:600 1rem monospace;color:var(--primary);background:#fff;border:1px solid var(--primary)}
+#tag-status{display:block;margin-top:.5rem}
+#tag-status:empty{display:none}
+.zelle-qr{display:block;width:240px;max-width:100%;height:auto;background:#fff}
+.zelle-help{margin-top:.9rem}
+.zelle-help summary{cursor:pointer;font-weight:600;color:var(--primary)}
+.zelle-help p{margin:.45rem 0 0}
 </style></head>
 <body class="giving-page">
 <a class="skip-link" href="/st-john-primitive-baptist/giving" data-scroll-target="main">Skip to content</a>
@@ -71,16 +81,26 @@
       </select>
     </div>
     <div id="giving-details" aria-live="polite">
-    <div id="give-givelify"><p>Choose your gift amount and complete your donation on St. John’s Givelify page.</p><a class="button gold" href="https://www.givelify.com/givenow/1.0/?token=eyJvcmdfaWQiOiJNelEyTkF-fiIsImJhZGdlX2ltYWdlIjoiYjMucG5nIn0~" target="_blank" rel="noopener">Continue to Givelify</a><small>Payment details are entered on Givelify. This website does not collect card information.</small></div>
+    <div id="give-givelify"><p>Choose your gift amount and complete your donation on St. John’s Givelify page.</p><a class="button gold" href="https://www.givelify.com/givenow/1.0/?token=eyJvcmdfaWQiOiJNelEyTkF-fiIsImJhZGdlX2ltYWdlIjoiYjMucG5nIn0~" target="_blank" rel="noopener">Give with Givelify</a><small>Payment details are entered on Givelify. This website does not collect card information.</small></div>
     <div id="give-zelle">
-      <p>Copy the church’s tag, then open your banking app and choose <strong>Zelle® → Send</strong>. Paste the tag to find the church.</p>
-      <label for="zelle-tag">St. John’s Zelle® tag</label>
-      <input id="zelle-tag" type="text" readonly value="stjohnpbchurch-clw" style="display:block;width:100%;min-width:0;padding:.75rem;margin:.5rem 0 1rem;font:600 1rem monospace;color:var(--primary);background:white;border:1px solid var(--primary)">
-      <button type="button" class="button gold" id="copy-tag">Copy Zelle tag</button>
-      <span role="status" id="tag-status" style="display:block;margin:.6rem 0"></span>
-      <p><a class="text-link" href="https://enroll.zellepay.com/qr-codes?data=ewogICAgInRva2VuIjogInN0am9obnBiY2h1cmNoLWNsdyIsCiAgICAibmFtZSI6ICJTdCBKb2huIFByaW1pdGl2ZSBCYXB0aXN0IENodXJjaCIsCiAgICAiYWN0aW9uIjogInBheW1lbnQiCn0=" target="_blank" rel="noopener">Find your bank<span class="sr-only"> (opens in a new tab)</span></a>. This link helps you find your bank; it doesn’t start a payment. You may need to open your banking app yourself.</p>
-      <p>Before sending, confirm that the recipient shown is <strong>St. John Primitive Baptist Church</strong>. If your bank doesn’t accept the tag, choose Givelify instead.</p>
-      <small>If the name looks different, stop and call the church office at <a href="tel:+17274431861">(727) 443-1861</a>.</small>
+      <div class="zelle-method">
+        <h4>Giving from your phone?</h4>
+        <p>Copy the tag. Open your bank app and choose <strong>Zelle® → Send</strong>, then paste it as the recipient.</p>
+        <label for="zelle-tag">St. John’s Zelle® tag</label>
+        <input id="zelle-tag" type="text" readonly value="stjohnpbchurch-clw">
+        <button type="button" class="button gold" id="copy-tag">Copy Zelle tag</button>
+        <span role="status" id="tag-status"></span>
+      </div>
+      <div class="zelle-method">
+        <h4>Viewing on a computer?</h4>
+        <p>On your phone, open Zelle in your bank app. In <strong>Send</strong>, tap the QR icon and scan this code on your screen.</p>
+        <img class="zelle-qr" src="image/zelle-giving-qr.png" width="520" height="520" alt="St. John Primitive Baptist Church Zelle QR code" loading="lazy">
+      </div>
+      <p>Confirm the recipient is <strong>St. John Primitive Baptist Church</strong> before sending. If the name doesn’t match, stop and call <a href="tel:+17274431861">(727) 443-1861</a>.</p>
+      <details class="zelle-help">
+        <summary>Need help with Zelle?</summary>
+        <p><a class="text-link" href="https://enroll.zellepay.com/qr-codes?data=ewogICAgInRva2VuIjogInN0am9obnBiY2h1cmNoLWNsdyIsCiAgICAibmFtZSI6ICJTdCBKb2huIFByaW1pdGl2ZSBCYXB0aXN0IENodXJjaCIsCiAgICAiYWN0aW9uIjogInBheW1lbnQiCn0=" target="_blank" rel="noopener">Find your bank<span class="sr-only"> (opens in a new tab)</span></a>. This link doesn’t start a payment. If your bank doesn’t accept the tag or QR code, select Givelify above.</p>
+      </details>
     </div></div></article>
     <article class="giving-option"><span class="card-kicker">GIVE IN PERSON</span><h3>Join us at St. John.</h3><p>Worship with us on Sunday at 9:30 AM. Contact the church to ask about in-person giving or other available giving methods.</p><address>St. John Primitive Baptist Church<br>1002 Palmetto Street<br>Clearwater, FL 33755</address></article>
     <article class="giving-option" id="give-by-check" aria-labelledby="give-by-check-title" style="grid-column:1/-1">
@@ -106,7 +126,14 @@
       <div><h2>Join us</h2><p>1002 Palmetto Street<br>Clearwater, FL 33755</p><a href="tel:+17274431861">(727) 443-1861</a><a href="mailto:sjPBc@tampabay.rr.com">sjPBc@tampabay.rr.com</a></div>
       <div><h2>Explore</h2><div class="footer-page-links"><a href="/st-john-primitive-baptist">Home</a><a href="/st-john-primitive-baptist/about">About</a><a href="/st-john-primitive-baptist/ministries">Ministries</a><a href="/st-john-primitive-baptist/sermons">Sermons</a><a href="/st-john-primitive-baptist/events">Events</a><a href="/st-john-primitive-baptist/contact">Contact</a><a href="/st-john-primitive-baptist/visitors-membership#first-time-visitor">First-Time Visitor Signup</a><a href="/st-john-primitive-baptist/visitors-membership#join-our-church-family">Join Our Church Family</a><a href="/st-john-primitive-baptist/giving">Online giving</a><a href="/st-john-primitive-baptist/mothers">Mothers</a><a href="/st-john-primitive-baptist/deacons">Deacons</a><a href="/st-john-primitive-baptist/articles-of-faith">Articles of Faith</a><a href="/st-john-primitive-baptist/pastor">Our Pastor</a></div></div>
     </div>
-    <div class="container footer-bottom"><p>© <span id="year" data-current-year>2026</span> St. John Primitive Baptist Church.</p><p class="footer-site-credit">Website by <a href="https://www.bamswebsitebuilder.com/">BAM’s Website Builder™</a></p><a href="/st-john-primitive-baptist/giving" data-scroll-target="main">Back to top</a></div>
+    <div class="container footer-bottom"><p>© <span id="year" data-current-year>2026</span><script>(() => {
+  if (location.protocol !== 'file:') return;
+  const year = document.currentScript.previousElementSibling;
+  const refresh = () => { year.textContent = String(new Date().getFullYear()); };
+  refresh();
+  setInterval(refresh, 60000);
+  window.addEventListener('pageshow', refresh);
+})();</script> St. John Primitive Baptist Church.</p><p class="footer-site-credit">Website by <a href="https://www.bamswebsitebuilder.com/">BAM’s Website Builder™</a></p><a href="/st-john-primitive-baptist/giving" data-scroll-target="main">Back to top</a></div>
   </footer>
 <script>
 (() => {

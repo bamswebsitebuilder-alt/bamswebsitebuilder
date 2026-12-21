@@ -1,7 +1,10 @@
 // Updates display text only. Existing notices, owners, and range start dates stay intact.
 (() => {
+  let rolloverTimer;
+
   function refreshCopyright() {
-    const year = String(new Date().getFullYear());
+    const now = new Date();
+    const year = String(now.getFullYear());
     for (const field of document.querySelectorAll('[data-current-year], [data-copyright-year], .current-year')) {
       field.textContent = year;
     }
@@ -37,12 +40,22 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', refreshCopyright, { once: true });
-  } else {
+  function checkYear() {
+    clearTimeout(rolloverTimer);
     refreshCopyright();
+    const now = new Date();
+    const nextYear = new Date(now.getFullYear() + 1, 0, 1);
+    // Recheck daily if the page stays open, and right after local midnight at New Year.
+    rolloverTimer = setTimeout(checkYear, Math.max(250, Math.min(86400000, nextYear - now + 100)));
   }
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) refreshCopyright();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkYear, { once: true });
+  } else {
+    checkYear();
+  }
+  window.addEventListener('pageshow', checkYear);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) checkYear();
   });
 })();
