@@ -37,8 +37,9 @@
     .upcoming-stream-player iframe { display: block; width: 100%; height: 100%; border: 0; }
     .upcoming-stream-note { font-size: .85rem; color: var(--muted); }
     .upcoming-stream-card .text-link { margin-top: .2rem; }
+  .upcoming-stream-card[hidden] { display: none; }
   </style>
-<script src="js/scheduled-livestream-player.js?v=20261220" defer></script>
+<script src="js/scheduled-livestream-player.js?v=20261221" defer></script>
 </head>
 <body class="messages-page">
   <a class="skip-link" href="/st-john-primitive-baptist/sermons" data-scroll-target="main">Skip to content</a>
@@ -97,6 +98,12 @@
         <p class="eyebrow">WORSHIP ONLINE</p>
         <h2 id="upcoming-livestreams-title">Upcoming <em>livestreams</em></h2>
         <p>Join us on Facebook Live. All service times are Eastern.</p>
+        <article class="upcoming-stream-card" data-weekly-live hidden aria-label="Sunday livestream">
+          <h3>Sunday Morning Worship</h3>
+          <div class="upcoming-stream-player" data-event-player hidden></div>
+          <p class="upcoming-stream-note" data-player-note>Facebook controls playback and may require sign-in.</p>
+          <a class="text-link" data-event-link href="https://www.facebook.com/StJohnPrimitiveBaptistChurch/live" target="_blank" rel="noopener">Watch on Facebook</a>
+        </article>
         <div class="upcoming-stream-grid">
           <article class="upcoming-stream-card" data-event-countdown-name="Sunday worship" data-event-start="2026-12-27T09:30:00-05:00" data-event-expires="2026-12-28T06:00:00-05:00">
             <h3>Sunday Morning Worship</h3>
@@ -104,7 +111,7 @@
             <p>Join us for our final Sunday worship service of 2026.</p>
             <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
             <div class="upcoming-stream-player" data-event-player hidden></div>
-            <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
+            <p class="upcoming-stream-note" data-player-note>Open the Facebook event to watch once the church starts streaming. The player here appears when the public video is available.</p>
             <a class="text-link" data-event-link href="https://www.facebook.com/events/1739601267724121/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
           <article class="upcoming-stream-card" data-event-countdown-name="New Year’s Eve worship" data-event-start="2026-12-31T18:30:00-05:00" data-event-expires="2027-01-01T06:00:00-05:00">
@@ -113,7 +120,7 @@
             <p>Close out the year with prayer, praise and worship.</p>
             <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
             <div class="upcoming-stream-player" data-event-player hidden></div>
-            <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
+            <p class="upcoming-stream-note" data-player-note>Open the Facebook event to watch once the church starts streaming. The player here appears when the public video is available.</p>
             <a class="text-link" data-event-link href="https://www.facebook.com/events/1471474951828902/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
           <article class="upcoming-stream-card" data-event-countdown-name="Sunday worship" data-event-start="2027-01-03T09:30:00-05:00" data-event-expires="2027-01-04T06:00:00-05:00">
@@ -122,7 +129,7 @@
             <p>Join us for our first Sunday worship service of 2027 as we begin the new year with prayer, praise, worship, and the Word. All are welcome!</p>
             <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
             <div class="upcoming-stream-player" data-event-player hidden></div>
-            <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
+            <p class="upcoming-stream-note" data-player-note>Open the Facebook event to watch once the church starts streaming. The player here appears when the public video is available.</p>
             <a class="text-link" data-event-link href="https://www.facebook.com/events/1749744793229435/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
           <article class="upcoming-stream-card" data-event-countdown-name="Sunday worship" data-event-start="2027-01-10T09:30:00-05:00" data-event-expires="2027-01-11T06:00:00-05:00">
@@ -131,7 +138,7 @@
             <p>Join us for Sunday Morning Worship as we gather in faith, prayer, praise, and fellowship at St. John – The Place of Grace. All are welcome!</p>
             <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
             <div class="upcoming-stream-player" data-event-player hidden></div>
-            <p class="upcoming-stream-note" data-player-note>The video player will appear here when an embeddable public livestream is available.</p>
+            <p class="upcoming-stream-note" data-player-note>Open the Facebook event to watch once the church starts streaming. The player here appears when the public video is available.</p>
             <a class="text-link" data-event-link href="https://www.facebook.com/events/1158183803481683/" target="_blank" rel="noopener">View Facebook event</a>
           </article>
         </div>
