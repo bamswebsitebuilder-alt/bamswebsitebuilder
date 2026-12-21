@@ -12,7 +12,8 @@
   const scheduled = [
     { id: '1739601267724121', start: Date.parse('2026-12-27T09:30:00-05:00'), label: 'Sunday Morning Worship' },
     { id: '1471474951828902', start: Date.parse('2026-12-31T18:30:00-05:00'), label: 'New Year’s Eve Worship Service' },
-    { id: '1749744793229435', start: Date.parse('2027-01-03T09:30:00-05:00'), label: 'First Sunday Worship of 2027' }
+    { id: '1749744793229435', start: Date.parse('2027-01-03T09:30:00-05:00'), label: 'First Sunday Worship of 2027' },
+    { id: '1158183803481683', start: Date.parse('2027-01-10T09:30:00-05:00'), label: 'Sunday Morning Worship' }
   ];
   function dateKey(ms) {
     const p = Object.fromEntries(tz.formatToParts(new Date(ms)).map(part => [part.type, part.value]));
