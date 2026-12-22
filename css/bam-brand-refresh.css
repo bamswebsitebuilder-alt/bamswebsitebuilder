@@ -582,3 +582,6 @@ html body.recovery-page :is(header .brand strong, main .code) {
 html body.recovery-page :is(a,button):focus-visible {
   outline-color: var(--bam-brand-accent);
 }
+html body main#main-content :is(.cancellation-policy-note a, .client-resource-links a, .client-comparison a:not([class])) {
+  color: var(--bam-brand-ink) !important;
+}
