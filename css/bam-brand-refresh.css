@@ -410,3 +410,175 @@ html[data-theme] body main#main-content .bam-portfolio blockquote footer {
   background: transparent !important;
   color: var(--bam-brand-muted) !important;
 }
+
+/* Reviews, in both languages, use the same neutral palette as the rest of BAM. */
+html body main#main-content.reviews-page {
+  background: var(--bam-brand-canvas) !important;
+  color: var(--bam-brand-ink);
+}
+html body main#main-content.reviews-page .reviews-header {
+  background: transparent !important;
+  border-color: var(--bam-brand-rule) !important;
+}
+html body main#main-content.reviews-page :is(.reviews-header h1, .reviews-header h1 span,
+  .review-summary-card strong, .google-reviews-section h2, .review-cta h2) {
+  color: var(--bam-brand-ink) !important;
+  text-shadow: none !important;
+}
+html body main#main-content.reviews-page :is(.reviews-header p, .reviews-header .section-label,
+  .review-summary-card span, .review-cta p, .review-widget-fallback) {
+  color: var(--bam-brand-muted) !important;
+}
+html body main#main-content.reviews-page :is(.review-summary-card, .google-reviews-section, .review-cta) {
+  background: var(--bam-brand-panel) !important;
+  border-color: var(--bam-brand-rule) !important;
+  box-shadow: none !important;
+}
+html body main#main-content.reviews-page .review-cta .secondary-button {
+  background: transparent !important;
+  border-color: var(--bam-brand-rule) !important;
+  color: var(--bam-brand-ink) !important;
+}
+html body main#main-content.reviews-page .review-cta .secondary-button:hover {
+  background: var(--bam-brand-raised) !important;
+  border-color: var(--bam-brand-ink) !important;
+}
+html body main#main-content.reviews-page .review-widget-fallback a {
+  color: var(--bam-brand-ink) !important;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+/* Legacy first-party accents left behind on resource and utility pages. */
+html body main:is(#main-content,#main,main) :is(.growth-button, .about-button:not(.about-button-secondary),
+  .hosting-button, .updates-button.primary, .bam-email-updates-fields button),
+html body main#main-content.bam-info-wrap .cta,
+html body main#main-content.privacy-page .privacy-actions button,
+html body.recovery-page main :is(#retry.button, .card button, button) {
+  background: var(--bam-brand-action) !important;
+  border-color: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
+}
+html body main:is(#main-content,#main,main) :is(.growth-button, .about-button:not(.about-button-secondary),
+  .hosting-button, .updates-button.primary, .bam-email-updates-fields button):hover,
+html body main#main-content.bam-info-wrap .cta:hover,
+html body main#main-content.privacy-page .privacy-actions button:hover,
+html body.recovery-page main button:hover {
+  background: var(--bam-brand-action-hover) !important;
+  border-color: var(--bam-brand-action-hover) !important;
+}
+html body main:is(#main-content,#main,main) :is(.growth-back, .growth-kicker, .updates-kicker, .updates-number,
+  .updates-hero h1 span, .hosting-page th, .pricing-heading h1 span, .auth-badge),
+html body main:is(#main-content,#main,main):is(.client-guide, .hosting-page, .auth-page) a:not([class]),
+html body.recovery-page main :is(.eyebrow, .mark, h1, a) {
+  color: var(--bam-brand-ink) !important;
+}
+html body main:is(#main-content,#main,main) :is(.growth-cta, .client-guide-card, .client-guide-cta, .client-resource-links,
+  .client-guide details, .client-table-scroll, .story-card, .story-details, .stories-cta,
+  .story-card img, .story-card a, .updates-placeholder, .updates-button, .auth-badge, .about-value, .about-portrait img,
+  .about-button-secondary, .hosting-lead-card, .bam-marquee, .bam-marquee__button, .google-reviews-widget),
+html body main#main-content.growth-page :is(input,textarea,select),
+html body.recovery-page main :is(.mark, .button.secondary) {
+  border-color: var(--bam-brand-rule) !important;
+}
+html body main:is(#main-content,#main,main) :is(.growth-cta, .client-guide-card, .client-guide-cta, .client-resource-links,
+  .stories-cta, .updates-placeholder, .about-value, .bam-marquee, .bam-marquee__button) {
+  background: var(--bam-brand-panel) !important;
+}
+html body main:is(#main-content,#main,main) :is(.about-value > span, .about-process-step > span, .auth-badge) {
+  background: var(--bam-brand-raised) !important;
+}
+html body main:is(#main-content,#main,main) :is(.about-value > span, .about-button-secondary, .bam-marquee__button) {
+  color: var(--bam-brand-ink) !important;
+}
+html body main:is(#main-content,#main,main) .bam-marquee__list li::before {
+  background: var(--bam-brand-accent);
+}
+html body main#main-content .bam-email-updates {
+  color: var(--bam-brand-ink);
+  background: var(--bam-brand-panel);
+  border-top-color: var(--bam-brand-rule);
+}
+html body main#main-content .bam-email-updates :is(p, small) {
+  color: var(--bam-brand-muted);
+}
+html body main#main-content .bam-email-updates-fields input {
+  background: var(--bam-brand-canvas);
+  color: var(--bam-brand-ink);
+  border-color: var(--bam-brand-rule);
+}
+html body main#main-content .bam-email-updates-fields input::placeholder {
+  color: var(--bam-brand-muted);
+}
+html body .site-header .desktop-navigation .nav-more-links,
+html body .mobile-menu .mobile-navigation .mobile-link-icon {
+  background: var(--bam-brand-raised) !important;
+  border-color: var(--bam-brand-rule) !important;
+  color: var(--bam-brand-ink) !important;
+}
+html body .mobile-menu .mobile-navigation a:is(:hover, :focus-visible, .active, [aria-current]) .mobile-link-icon {
+  background: var(--bam-brand-action) !important;
+  border-color: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
+}
+
+/* Style only the first-party checkout shell; the hosted payment UI is unmodified. */
+html[data-theme="light"] body.bam-review-checkout .checkout-surface {
+  --ck-canvas: var(--bam-brand-canvas);
+  --ck-ink: var(--bam-brand-ink);
+  --ck-muted: var(--bam-brand-muted);
+  --ck-panel: var(--bam-brand-panel);
+  --ck-control: var(--bam-brand-canvas);
+  --ck-border: var(--bam-brand-rule);
+  --ck-selected: var(--bam-brand-raised);
+  --ck-action: var(--bam-brand-action);
+  --ck-on-action: var(--bam-brand-on-action);
+  --ck-action-hover: var(--bam-brand-action-hover);
+}
+
+html body main#main-content.privacy-page > p:first-of-type {
+  color: var(--bam-brand-muted) !important;
+}
+html body main#main-content.privacy-page .privacy-card {
+  background: var(--bam-brand-panel);
+  border-color: var(--bam-brand-rule);
+}
+html body main#main-content.auth-page .password-toggle {
+  color: var(--bam-brand-ink) !important;
+}
+
+html body main#main-content.policy-page a:not([class]),
+html body main#main-content :is(.client-comparison th, .additional-services strong, .additional-services th,
+  .additional-services a:not([class]), .updates-followup h2 span) {
+  color: var(--bam-brand-ink) !important;
+}
+html body main#main-content :is(.portfolio-quote-band, .client-case-study, .client-case-study img,
+  .additional-services, .additional-services :is(th,td), .client-comparison :is(th,td), .bc-choice,
+  .bam-email-updates-fields #bam-newsletter-email, .bam-gallery :is(input,select), #preview-website) {
+  border-color: var(--bam-brand-rule) !important;
+}
+html body main#main-content :is(.portfolio-quote-band, .client-case-study, .additional-services) {
+  background: var(--bam-brand-panel) !important;
+}
+html body main#main-content .bam-gallery button:not(.bg-action):not(.preview-close) {
+  background: var(--bam-brand-raised);
+  border-color: var(--bam-brand-rule);
+  color: var(--bam-brand-ink);
+}
+html body main#main-content .bam-gallery button:is(.bg-action, .preview-update) {
+  background: var(--bam-brand-action) !important;
+  color: var(--bam-brand-on-action) !important;
+  border-color: var(--bam-brand-action) !important;
+}
+html:is([data-theme], :root) body.updates-page {
+  --updates-ink: var(--bam-brand-ink);
+  --updates-muted: var(--bam-brand-muted);
+  --updates-gold: var(--bam-brand-accent);
+  --updates-line: var(--bam-brand-rule);
+}
+html body.recovery-page :is(header .brand strong, main .code) {
+  color: var(--bam-brand-ink) !important;
+}
+html body.recovery-page :is(a,button):focus-visible {
+  outline-color: var(--bam-brand-accent);
+}
