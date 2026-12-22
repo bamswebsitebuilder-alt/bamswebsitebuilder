@@ -46,7 +46,7 @@ html[data-theme] body .checkout-surface > main#main-content.checkout-main {
 .checkout-surface .ck-top h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
 .checkout-surface .ck-panel, .checkout-surface .ck-summary { border-radius: 14px; }
 .checkout-surface .ck-summary .ck-cost { background: transparent; border: 0; padding: 6px 0 0; }
-.checkout-surface .ck-clover-email, .checkout-surface .ck-clover-field { border-color: var(--border); }
+.checkout-surface :is(.ck-clover-email,.ck-clover-business), .checkout-surface .ck-clover-field { border-color: var(--border); }
 .checkout-surface .ck-payment-panel #ck-clover-open,
 .checkout-surface .ck-payment-panel #ck-clover-form button { min-height: 52px; }
 .checkout-main [hidden] { display: none !important; }
@@ -259,7 +259,7 @@ html[data-theme] body .checkout-surface > main#main-content.checkout-main {
 .ck-clover-form h3 { margin: 0; font-size: 1.1rem; }
 .ck-clover-group { display: grid; gap: 6px; min-width: 0; font-size: .9rem; font-weight: 650; }
 .ck-clover-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ck-clover-email, .ck-clover-field {
+:is(.ck-clover-email,.ck-clover-business), .ck-clover-field {
   box-sizing: border-box;
   width: 100%;
   height: 48px;
@@ -269,10 +269,10 @@ html[data-theme] body .checkout-surface > main#main-content.checkout-main {
   border: 1px solid #777;
   border-radius: 8px;
 }
-.ck-clover-email { padding: 0 12px; font: inherit; font-size: 16px; }
+:is(.ck-clover-email,.ck-clover-business) { padding: 0 12px; font: inherit; font-size: 16px; }
 .ck-clover-field { position: relative; }
 .ck-clover-field iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
-.ck-clover-email:focus-visible, .ck-clover-field:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+:is(.ck-clover-email,.ck-clover-business):focus-visible, .ck-clover-field:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
 .ck-quote-secondary { background: transparent; color: inherit !important; border-color: var(--border); }
 @media (max-width: 480px) {
   .ck-clover-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -393,7 +393,7 @@ html[data-theme] body.bam-review-checkout .ck-payment-panel :is(h1,h2,h3,h4,p,la
 html[data-theme] body.bam-review-checkout .ck-project-editor :is(h2,p,label,summary,legend,strong) { color: var(--ck-ink) !important; }
 html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-method-price,
 html[data-theme] body.bam-review-checkout .ck-payment-panel .ck-next-step { color: var(--ck-muted) !important; }
-html[data-theme] body.bam-review-checkout .ck-payment-panel :is(.ck-clover-email,#ck-accept-name) {
+html[data-theme] body.bam-review-checkout .ck-payment-panel :is(.ck-clover-email,.ck-clover-business,#ck-accept-name) {
   color: var(--ck-ink) !important; background: var(--ck-control) !important;
   border: 1px solid var(--ck-border) !important; border-radius: 8px;
   box-sizing: border-box; padding: 10px 12px; max-width: 100%;
@@ -761,6 +761,9 @@ html[data-theme="light"] .checkout-surface .ck-summary {
     <label class="ck-clover-group">Receipt email (your verified account)
       <input class="ck-clover-email" type="email" autocomplete="email" maxlength="254" readonly>
     </label>
+    <label class="ck-clover-group" for="ck-clover-business">Business name (optional)
+      <input id="ck-clover-business" class="ck-clover-business" name="businessName" type="text" autocomplete="organization" maxlength="120">
+    </label>
     <div class="ck-clover-group">Card number
       <div class="ck-clover-field" id="ck-card-number" data-clover-field="CARD_NUMBER"></div>
     </div>
@@ -860,7 +863,7 @@ html[data-theme="light"] .checkout-surface .ck-summary {
 <script src="/js/cookie-consent.js?v=20260928-3"></script>
 <script src="/js/navigation.js?v=20261120-menu-icons-6"></script><script src="/js/analytics-config.js?v=20261013-growth-2" defer></script><script src="/js/site-analytics.js?v=20261013-growth-2" defer></script><script src="/animations.js" defer></script>
 <script src="/js/growth-leads.js?v=20261120-1" defer></script>
-<script type="module" src="/js/checkout-quote-verify.js?v=20261211-account"></script><script type="module" src="/js/clover-checkout.js?v=20261211-payment-action"></script><script id="checkout-ui-v3">
+<script type="module" src="/js/checkout-quote-verify.js?v=20261211-account"></script><script type="module" src="/js/clover-checkout.js?v=20261222-business-name"></script><script id="checkout-ui-v3">
 (() => {
 'use strict';
 const p={starter:{name:'Starter',price:250,pages:3,deposit:125,monthly:20.83},business:{name:'Business',price:500,pages:6,deposit:250,monthly:41.67},premium:{name:'Premium',price:850,pages:10,deposit:425,monthly:70.83}};
