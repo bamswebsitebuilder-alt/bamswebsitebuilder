@@ -34,34 +34,11 @@ if (typeof document !== "undefined") {
  const grid = node("hundredGrid"), numberStatus = node("numberStatus");
  const finder = node("findNumber"), tens = node("showTens"), sayNumber = node("sayNumber");
  const wordModule = node("wordModule"), chips = node("wordChips"), face = node("wordFace"), pos = node("wordPosition"), sayWord = node("sayWord");
- const voicesAvailable = !!(window.speechSynthesis && typeof SpeechSynthesisUtterance === "function");
+ const hear = window.taleTallyHear;
  const wordClips = window.littleLearnersWordAudio || {};
- const wordAudio = typeof Audio === "function" && Object.keys(wordClips).length ? new Audio() : null;
- const wordAudioAvailable = Boolean(wordAudio || voicesAvailable);
- function playWord(word, onError) {
-  stopWordAudio();
-  const version = utteranceVersion;
-  const fail = () => { if (version === utteranceVersion) onError(); };
-  if (!wordAudio || !Object.hasOwn(wordClips, word)) { speak(word, fail); return; }
-  try {
-   wordAudio.onerror = fail;
-   wordAudio.src = "data:audio/mpeg;base64," + wordClips[word];
-   wordAudio.play()?.catch(error => { if (error?.name !== "AbortError") fail(); });
-  } catch { fail(); }
- }
+ const wordAudioAvailable = Object.keys(wordClips).some(word => hear?.has(word, wordClips));
+ function playWord(word, onError) { if (hear) hear.play(word, onError, wordClips); else onError(); }
  let selected = 0, target = 0, hunt = false, found = false, showTens = false, currentWord = 0;
- const speak = (text, onError) => {
-  if (!voicesAvailable) { onError(); return; }
-  const engine = window.speechSynthesis;
-  engine.cancel();
-  const phrase = new SpeechSynthesisUtterance(text);
-  phrase.lang = "en-US"; phrase.rate = .66; phrase.pitch = .92; phrase.volume = .72;
-  const options = engine.getVoices().filter(v => v.localService && /^en[-_]us$/i.test(v.lang));
-  const voice = options.find(v => /enhanced|premium|natural/i.test(v.name)) || options.find(v => v.default) || options[0];
-  if (voice) phrase.voice = voice;
-  phrase.onerror = e => { if (!["canceled","interrupted"].includes(e.error)) onError(); };
-  engine.speak(phrase);
- };
  const pill = (label, fn) => {
   const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", fn); return b;
  };
@@ -110,7 +87,7 @@ if (typeof document !== "undefined") {
  });
  sayNumber.addEventListener("click", () => {
   const n = hunt ? target : selected;
-  if (n) speak(String(n), () => {
+  if (n) hear?.play(String(n), () => {
    const message = hunt ? "Find " + n + "." : "You picked " + n + ".";
    showPrompt(message + " Audio is unavailable on this device.");
   });
@@ -137,12 +114,8 @@ if (typeof document !== "undefined") {
  const huntHear=node("huntHear"), huntReveal=node("huntReveal"), huntNext=node("huntNext");
  const huntTitle=node("huntTitle"), huntProgress=node("huntProgress"), huntChoices=node("huntChoices");
  const huntFeedback=node("huntFeedback"), huntClue=node("huntClue");
- let round=[], roundIndex=0, huntAnswered=false, huntFinished=false, utteranceVersion=0;
- function stopWordAudio(){
-  utteranceVersion++;
-  if (wordAudio) {wordAudio.onerror=null;wordAudio.pause();}
-  window.speechSynthesis?.cancel();
- }
+ let round=[], roundIndex=0, huntAnswered=false, huntFinished=false;
+ function stopWordAudio(){ hear?.stop(); }
  function showHuntClue(){
   if(huntFinished || !round[roundIndex])return;
   huntClue.hidden=false;huntClue.textContent="Find this word: " + round[roundIndex].word;
@@ -210,7 +183,9 @@ if (typeof document !== "undefined") {
  wordModule.addEventListener("change",()=>{
   stopWordAudio();renderWords();if(!huntView.hidden)beginHunt();
  });
- node("wordPractice").addEventListener("toggle",()=>{if(!node("wordPractice").open)stopWordAudio();});
+ for (const panel of ["wordPractice", "numberPractice"]) {
+  node(panel).addEventListener("toggle", () => { if (!node(panel).open) stopWordAudio(); });
+ }
  node("prevWord").addEventListener("click", () => pickWord(currentWord-1));
  node("nextWord").addEventListener("click", () => pickWord(currentWord+1));
  sayWord.addEventListener("click", () => {

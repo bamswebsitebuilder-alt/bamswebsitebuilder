@@ -44,3 +44,5 @@ https://github.com/festvox/flite/blob/master/lang/cmu_us_slt/cmu_us_slt.c
 /*  A clustergen voice defintion			                 */
 /*                                                                       */
 /*************************************************************************/
+
+The Hear question, Hear passage, and number chart clips are generated from TaleTally content using the same Flite SLT voice.
