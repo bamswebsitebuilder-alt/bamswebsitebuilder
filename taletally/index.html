@@ -13,7 +13,7 @@
 </header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-  <div class="intro"><p class="tag">LEARN AT YOUR OWN PACE</p><h1 id="title">Hi, little<br>learner!</h1><p>Play with letters, numbers, and shapes, or try fourth-grade reading and fifth-grade math. Take your time and earn stars as you go.</p><div class="home-actions"><a class="primary" href="#games">Let’s play</a><a class="secondary" href="#practice" id="practiceLink">Practice charts</a></div></div>
+  <div class="intro"><p class="tag">LEARN AT YOUR OWN PACE</p><h1 id="title">Hi, little<br>learner!</h1><p>Play with letters, numbers, and shapes, or try fourth-grade reading and fifth-grade math. Take your time and earn stars as you go.</p><div class="home-actions"><a class="primary" href="/taletally/games">Let’s play</a><a class="secondary" href="#practice" id="practiceLink">Practice charts</a></div></div>
   <svg class="art" viewBox="0 0 410 280" aria-hidden="true" focusable="false">
   <defs><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#4e368d" opacity=".22"/></pattern></defs>
   <rect x="58" y="28" width="304" height="225" rx="112" fill="#bdacf2"/><rect x="58" y="28" width="304" height="225" rx="112" fill="url(#dots)"/>
@@ -30,7 +30,7 @@
   <g transform="translate(288 210) rotate(8)"><rect width="78" height="34" rx="17" fill="#fff9ee" stroke="#262044" stroke-width="2"/><text x="39" y="23" text-anchor="middle" fill="#262044" style="font: bold 17px system-ui">A B C</text></g>
   </svg>
 </section>
-<section id="games" class="game-section" aria-labelledby="games-title">
+<section id="games" class="game-section" aria-labelledby="games-title" tabindex="-1">
  <div class="section-head"><div><p class="kicker">GET STARTED</p><h2 id="games-title">Pick your grade</h2></div>
  <div class="levels" role="group" aria-label="Grade level">
    <button type="button" data-grade="k" aria-pressed="true"><span class="grade-icon" aria-hidden="true">K</span> Kindergarten</button>
@@ -152,4 +152,13 @@
  <div class="controls"><button type="button" id="next" class="primary" hidden>Next question</button><button type="button" id="continueTrail" class="primary" hidden>Try the next game</button></div>
  </div></div>
 </section>
+<script>
+if (location.pathname.replace(/\/$/, '') === '/taletally/games' && !location.hash) {
+  window.addEventListener('load', () => {
+    const games = document.getElementById('games');
+    games.focus({ preventScroll: true });
+    games.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, { once: true });
+}
+</script>
 </body></html>

@@ -107,6 +107,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/taletally/games", "destination": "/taletally" },
     { "source": "/admin", "destination": "/admin-dashboard" },
     { "source": "/admin/:panel(overview|crm|clients|projects|subscriptions|invoices|files|messages|notifications|hosting)", "destination": "/admin-dashboard" },
     { "source": "/es/admin", "destination": "/es/admin-dashboard" },
