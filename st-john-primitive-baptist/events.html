@@ -20,6 +20,13 @@
 <script src="js/worship-schedule.js" defer></script>
 <script src="js/site-updates.js" defer></script>
 <link rel="stylesheet" href="css/site-updates.css">
+<style>
+  .events-page .announcement-feed { min-width: 0; align-self: start; }
+  .events-page .announcement-feed h3 { margin: 0 0 .5rem; }
+  .events-page .announcement-feed [data-facebook-feed] { width: 100%; max-width: 500px; margin-top: 1rem; }
+  .events-page .announcement-feed iframe { display: block; width: 100%; height: 540px; border: 0; background: #fff; }
+  .events-page .announcement-feed .feed-note { margin: .65rem 0 0; color: var(--muted); font-size: .88rem; }
+</style>
 </head>
 <body class="events-page">
 <a class="skip-link" href="/st-john-primitive-baptist/events" data-scroll-target="main">Skip to content</a>
@@ -78,7 +85,14 @@
 
 <section id="announcements" class="section"><div class="container announcements-grid reveal">
   <div class="announcement-copy"><p class="eyebrow">STAY IN THE KNOW</p><h2>Keep up with<br><em>life at St. John.</em></h2><p>Find current church announcements, special gatherings and event notices on our official Facebook page.</p><p>For details about an event or ministry meeting, contact the church directly.</p><a class="text-link" href="/st-john-primitive-baptist/contact">Get in touch</a></div>
-  <div class="announcement-card"><img src="image/facebook.svg" alt="" width="36" height="36"><h3>Church updates,<br>all in one place.</h3><p>Visit St. John’s Facebook page for the latest posts and announcements from the church family.</p><a class="button gold" href="https://www.facebook.com/StJohnPrimitiveBaptistChurch" target="_blank" rel="noopener">See Facebook Updates</a></div>
+  <div class="announcement-feed">
+    <h3>St. John on Facebook</h3>
+    <a class="text-link" href="https://www.facebook.com/StJohnPrimitiveBaptistChurch" target="_blank" rel="noopener">Open the church’s Facebook page</a>
+    <div data-facebook-feed>
+      <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FStJohnPrimitiveBaptistChurch&amp;tabs=timeline&amp;width=360&amp;height=540&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false" title="Latest posts from St. John Primitive Baptist Church on Facebook" width="360" height="540" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+    <p class="feed-note">If the feed doesn’t load here, use the Facebook link above.</p>
+  </div>
 </div></section>
 <section class="page-visit-banner"><div class="container page-visit-inner reveal"><div><p class="eyebrow">WE’D LOVE TO MEET YOU</p><h2>Come be <em>our guest.</em></h2><p>1002 Palmetto Street · Clearwater, FL 33755</p></div><a class="button gold" href="/st-john-primitive-baptist/contact" data-scroll-target="visit">Find Us &amp; Get Directions</a></div></section>
 </main>
