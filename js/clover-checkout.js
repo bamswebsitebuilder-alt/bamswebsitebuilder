@@ -3,7 +3,9 @@ const form = document.getElementById('ck-clover-form');
 const status = document.getElementById('ck-clover-status');
 const open = document.getElementById('ck-clover-open');
 const submit = form.querySelector('button');
-const email = form.querySelector('input');
+const email = form.querySelector('.ck-clover-email');
+const business = document.getElementById('ck-clover-business');
+let businessOwner;
 let selection;
 let clover;
 let mounting;
@@ -54,6 +56,10 @@ try {
       const user = auth.currentUser;
       if (!user?.emailVerified) return;
       email.value = user.email || '';
+      if (businessOwner !== user.uid) {
+        business.value = '';
+        businessOwner = user.uid;
+      }
       open.disabled = true;
       try {
         await mount(config);
@@ -76,6 +82,7 @@ try {
       const order = selection;
       const user = auth.currentUser;
       if (!user?.emailVerified) return;
+      const businessName = businessOwner === user.uid ? business.value.trim() : '';
       paying = true;
       submit.disabled = true;
       status.textContent = 'Checking card details…';
@@ -92,7 +99,7 @@ try {
         const result = await fetch('/api/clover-checkout', {
           method: 'POST',
           headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + bearer},
-          body: JSON.stringify({...order, source: token.token, termsAccepted: true})
+          body: JSON.stringify({...order, source: token.token, termsAccepted: true, ...(businessName ? {businessName} : {})})
         });
         const data = await result.json();
         if (result.ok && data.id && data.amount === order.expectedAmount) {

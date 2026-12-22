@@ -100,11 +100,16 @@ export default async function handler(req, res) {
   if (typeof authorization !== 'string' || !/^Bearer [A-Za-z0-9._-]{100,8192}$/.test(authorization)) {
     return send(res, 401, {error: 'Sign in to your verified BAM account to pay your quote.'});
   }
-  const {quoteId, method, expectedAmount, source, termsAccepted} = req.body || {};
+  const {quoteId, method, expectedAmount, source, termsAccepted, businessName: submittedBusinessName} = req.body || {};
   if (!validQuoteId(quoteId) || !['full','deposit'].includes(method) || !Number.isSafeInteger(expectedAmount) || termsAccepted !== true ||
       typeof source !== 'string' || !/^clv_[A-Za-z0-9_-]{8,200}$/.test(source)) {
     return send(res, 400, {error: 'Review your approved quote and payment details.'});
   }
+  if (submittedBusinessName !== undefined &&
+      (typeof submittedBusinessName !== 'string' || submittedBusinessName.length > 120 || /[\p{Cc}\p{Bidi_Control}]/u.test(submittedBusinessName))) {
+    return send(res, 400, {error: 'Enter a valid business name or leave it blank.'});
+  }
+  const businessName = submittedBusinessName?.trim();
   const clientIp = req.headers['x-vercel-forwarded-for'];
   if (typeof clientIp !== 'string' || !isIP(clientIp)) {
     return send(res, 503, {error: 'Card checkout is unavailable. Try again from the BAM website.'});
@@ -150,7 +155,8 @@ export default async function handler(req, res) {
       }
       transaction.set(record, {
         clientUid:user.uid, quoteId, method, termsVersion:quote.termsVersion, mode,
-        amount:price.due, total:price.total, attempt, status:'processing', startedAt:new Date()
+        amount:price.due, total:price.total, attempt, status:'processing', startedAt:new Date(),
+        ...(businessName ? {businessName} : {})
       });
       return null;
     });
