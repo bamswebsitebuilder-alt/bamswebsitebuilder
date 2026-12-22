@@ -162,10 +162,12 @@ window.addEventListener("storage", (event) => {
   updateStars();
 });
 updateStars();
-const cancelSpeech = () => window.speechSynthesis?.cancel();
+const hear = window.taleTallyHear;
+const stopAudio = () => hear?.stop();
+const cueKey = cue => grade + "-" + cardIndex + "-" + cue;
 
 function closeGame(focus = true) {
-  cancelSpeech(); view.hidden = true; main.hidden = false; footer.hidden = false;
+  stopAudio(); view.hidden = true; main.hidden = false; footer.hidden = false;
   if (focus) { const card = cards.children[cardIndex]; card?.focus({preventScroll:true}); id("games").scrollIntoView({behavior:"instant"}); }
 }
 function renderCards() {
@@ -213,7 +215,6 @@ levelButtons.forEach(button => button.addEventListener("click", () => {
   renderCards(); updatePractice(); id("levelNote").textContent = gradeNames[grade] + " games";
 }));
 
-const speechAvailable = () => Boolean(window.speechSynthesis && typeof SpeechSynthesisUtterance === "function");
 function start() {
   view.hidden = false; main.hidden = true; footer.hidden = true; finished = false;
   id("gameLevel").textContent = gradeNames[grade];
@@ -224,11 +225,11 @@ function start() {
   id("readingText").replaceChildren(...(passage?.paragraphs || []).map((text) => {
     const p = document.createElement("p"); p.textContent = text; return p;
   }));
-  id("listenPassage").hidden = !speechAvailable();
+  id("listenPassage").hidden = !passage || !hear?.has(cueKey("passage"));
   showQuestion();
 }
 function showQuestion() {
-  cancelSpeech(); locked = false; next.hidden = true; continueTrail.hidden = true; next.className = "primary"; hint.disabled = false; feedback.textContent = ""; delete feedback.dataset.mood; answerArea.replaceChildren();
+  stopAudio(); locked = false; next.hidden = true; continueTrail.hidden = true; next.className = "primary"; hint.disabled = false; feedback.textContent = ""; delete feedback.dataset.mood; answerArea.replaceChildren();
   title.textContent = current.title;
   const item = current.questions[index];
   id("progress").value = index; id("roundLabel").textContent = "Question " + (index+1) + " of " + current.questions.length;
@@ -249,7 +250,7 @@ function showQuestion() {
     id("clue").setAttribute("role","img");
   } else { id("clue").removeAttribute("aria-label"); id("clue").removeAttribute("role"); }
   if (item.heard !== item.prompt) id("prompt").setAttribute("aria-label",item.heard); else id("prompt").removeAttribute("aria-label");
-  listen.hidden = !speechAvailable();
+  listen.hidden = !hear?.has(cueKey(index));
   item.options.forEach(option => {
     const b = document.createElement("button"); b.type = "button"; b.className = "answer"; b.textContent = option;
     if (isPictureMatch) { b.classList.add("match-choice"); b.setAttribute("aria-label", pictures[option]); }
@@ -268,7 +269,7 @@ function showQuestion() {
   window.scrollTo(0,0); title.focus({preventScroll:true});
 }
 function finishGame() {
-  cancelSpeech(); finished = true; title.textContent = "You did it!";
+  stopAudio(); finished = true; title.textContent = "You did it!";
   id("promptBlock").hidden = true; listen.hidden = true; answerArea.replaceChildren();
   id("roundLabel").textContent = "Game complete";
   completed[grade].add(cardIndex);
@@ -291,25 +292,20 @@ hint.addEventListener("click", () => {
   feedback.dataset.mood = "hint";
   feedback.textContent = "Hint: " + current.questions[index].hint;
 });
-function speak(text) {
-  if (!speechAvailable() || !text) return;
-  cancelSpeech();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.66;
-  u.pitch = 0.92;
-  u.volume = 0.72;
-  const available = window.speechSynthesis.getVoices();
-  const english = available.filter(v => v.localService && v.lang.toLowerCase().replace("_", "-") === "en-us");
-  const voice = english.find(v => /premium|enhanced|natural/i.test(v.name)) ||
-    english.find(v => v.default) || english[0];
-  if (voice) u.voice = voice;
-  u.onerror = event => { if (!["canceled","interrupted"].includes(event.error)) feedback.textContent = "Sound isn’t available on this device."; };
-  window.speechSynthesis.speak(u);
+function playCue(cue) {
+  if (feedback.dataset.mood === "audio") {
+    feedback.textContent = "";
+    delete feedback.dataset.mood;
+  }
+  hear?.play(cueKey(cue), () => {
+    if (feedback.textContent && feedback.dataset.mood !== "audio") return;
+    feedback.dataset.mood = "audio";
+    feedback.textContent = "Sound couldn’t play. Tap Hear to try again, or read the text.";
+  });
 }
-listen.addEventListener("click", () => speak(current.questions[index].heard));
+listen.addEventListener("click", () => playCue(index));
 id("listenPassage").addEventListener("click", () => {
-  if (current.passage) speak([current.passage.title, ...current.passage.paragraphs].join(". "));
+  if (current.passage) playCue("passage");
 });
 renderCards();
 }
