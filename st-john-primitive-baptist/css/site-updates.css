@@ -134,3 +134,12 @@
     margin-top:6px;
   }
 }
+
+/* Watch action replaces elapsed countdown digits without announcing a false live status. */
+.countdown-watch-link{display:inline-flex;align-items:center;gap:.45rem;padding:.2rem .65rem;border:1px solid #f7d67b;border-radius:4px;background:#fff;color:#651c32!important;font-weight:700;text-decoration:none!important;line-height:1.45;white-space:nowrap}
+.countdown-watch-link[hidden],.countdown-live-indicator[hidden]{display:none!important}
+.countdown-watch-link:hover,.countdown-watch-link:focus-visible{background:#f7e7b9;color:#651c32!important}
+.countdown-watch-link:focus-visible{outline:2px solid white;outline-offset:3px}
+.countdown-live-indicator{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#ca1c2c;animation:stjohn-live-pulse 1.6s ease-in-out infinite;flex:none}
+@keyframes stjohn-live-pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #ca1c2c55}50%{opacity:.65;box-shadow:0 0 0 4px #ca1c2c00}}
+@media(prefers-reduced-motion:reduce){.countdown-live-indicator{animation:none}}
