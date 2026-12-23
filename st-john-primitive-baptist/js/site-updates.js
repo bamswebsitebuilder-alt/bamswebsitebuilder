@@ -63,6 +63,51 @@
   setInterval(refreshUnattendedFeeds, 60000);
   const countdowns = [...document.querySelectorAll('[data-worship-countdown]')];
   const upcomingSections = [...document.querySelectorAll('#upcoming-livestreams')];
+  // The scheduled start provides a watch link, not proof of an active broadcast.
+  // Existing livestream checks publish a verified video URL after a stream begins.
+  const eventIds = {
+    '2026-12-27T14:30:00.000Z': '1739601267724121',
+    '2026-12-31T23:30:00.000Z': '1471474951828902',
+    '2027-01-03T14:30:00.000Z': '1749744793229435',
+    '2027-01-10T14:30:00.000Z': '1158183803481683'
+  };
+  const officialVideo = /^https:\/\/www\.facebook\.com\/StJohnPrimitiveBaptistChurch\/videos\/\d+\/$/;
+  const watchLinks = new Map(countdowns.map(container => {
+    const link = document.createElement('a');
+    link.className = 'countdown-watch-link';
+    link.href = '/st-john-primitive-baptist/sermons';
+    link.hidden = true;
+    const indicator = document.createElement('span');
+    indicator.className = 'countdown-live-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    indicator.hidden = true;
+    const title = document.createElement('span');
+    title.textContent = 'Watch Live';
+    link.append(indicator, title);
+    container.append(link);
+    return [container, {link, indicator}];
+  }));
+  let liveConfig = {};
+  let checkedAt = 0;
+  let checking = false;
+  function videoForService(start) {
+    const eventId = eventIds[new Date(start).toISOString()];
+    const weekly = liveConfig.weeklyService;
+    const url = (eventId && officialVideo.test(liveConfig[eventId] || '') && liveConfig[eventId]) ||
+      (Date.parse(weekly?.scheduledStart) === start && weekly?.videoUrl);
+    return typeof url === 'string' && officialVideo.test(url);
+  }
+  async function refreshLiveConfig(now) {
+    if (checking || document.hidden || location.protocol === 'file:' || now - checkedAt < 30000) return;
+    checkedAt = now;
+    checking = true;
+    try {
+      const response = await fetch('/st-john-primitive-baptist/livestreams.json?t=' + now, {cache:'no-store'});
+      if (response.ok) liveConfig = await response.json() || {};
+    } catch {
+      // Keep Watch Live available even when Facebook's video has not been confirmed.
+    } finally { checking = false; }
+  }
   function writeDigits(container, values) {
     for (const [key, value] of Object.entries(values)) {
       const digit = container.querySelector(`[data-countdown-${key}]`);
@@ -76,9 +121,14 @@
     if (!schedule) return;
     const {start, scheduledWindow, label:serviceLabel} = schedule.nextWorshipService(now);
     const values = schedule.countdownValues(start, now);
+    if (scheduledWindow && countdowns.length) refreshLiveConfig(now.getTime());
+    const videoAvailable = scheduledWindow && videoForService(start);
     countdowns.forEach(container => {
       const label = container.querySelector('[data-countdown-label]');
-      if (label) label.textContent = scheduledWindow ? serviceLabel + ' · scheduled now' : serviceLabel + ' in';
+      if (label) label.textContent = scheduledWindow ? serviceLabel + (videoAvailable ? ' · Stream available' : ' · Scheduled now') : serviceLabel + ' in';
+      const watch = watchLinks.get(container);
+      watch.link.hidden = !scheduledWindow;
+      watch.indicator.hidden = !videoAvailable;
       const digits = container.querySelector('[data-countdown-values]');
       if (digits) digits.hidden = scheduledWindow;
       writeDigits(container, values);
@@ -87,7 +137,7 @@
       const dateNode = container.querySelector('[data-countdown-date]');
       if (dateNode) dateNode.textContent = date;
       const status = container.querySelector('[data-countdown-status]');
-      const message = scheduledWindow ? serviceLabel + ' is scheduled now. Check livestream availability.' : 'Counting down to the next scheduled worship service.';
+      const message = scheduledWindow ? serviceLabel + (videoAvailable ? ' video available. Watch Live on the Sermons page.' : ' is scheduled now. Select Watch Live to check availability.') : 'Counting down to the next scheduled worship service.';
       if (status && status.textContent !== message) status.textContent = message;
     });
     // Render the event cards from the same clock sample and digit calculation as the banner.
