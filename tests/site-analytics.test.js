@@ -18,7 +18,7 @@ test('consented public events strip customer query strings and advertising featu
 });
 test('revoking consent stops later click measurement',()=>{
   const r=run(), count=r.window.dataLayer.length;r.window.BAMCookieConsent.analytics=false;r.listeners['bam:consent-changed']();
-  r.listeners.click({target:{closest:()=>({href:'tel:+17274178762',classList:{contains:()=>false}})}});
+  r.listeners.click({target:{closest:()=>({href:'tel:+17273716612',classList:{contains:()=>false}})}});
   assert.equal(r.window['ga-disable-G-TEST123'],true);assert.equal(r.window.dataLayer.length,count+1);
 });
 test('private portal and admin pages never load the analytics provider',()=>{
