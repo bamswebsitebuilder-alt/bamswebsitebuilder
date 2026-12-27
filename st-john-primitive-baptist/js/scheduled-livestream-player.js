@@ -11,6 +11,42 @@
   let playerNumber = 0;
   let refreshing = false;
   let timer;
+  let watchJumpPending = new URLSearchParams(location.search).get('watch') === 'live';
+  function currentWorshipCard(requireVideo = false) {
+    const now = Date.now();
+    const current = cards.filter(card => !card.hidden &&
+      now >= Date.parse(card.dataset.eventStart) && now < Date.parse(card.dataset.eventExpires))
+      .sort((a, b) => Date.parse(b.dataset.eventStart) - Date.parse(a.dataset.eventStart));
+    if (weekly && !weekly.hidden) current.push(weekly);
+    const withVideo = current.find(card => card.querySelector('[data-event-player]')?.dataset.video);
+    return withVideo || (!requireVideo ? current[0] : null);
+  }
+  function jumpToWorship() {
+    if (!watchJumpPending) return;
+    const card = currentWorshipCard();
+    const section = document.getElementById('upcoming-livestreams');
+    const video = card?.querySelector('[data-event-player]')?.dataset.video;
+    // The countdown sits just above the mobile play-with-sound button and video.
+    // It stays in the same place even as Facebook initializes its player.
+    const target = video ? (card.querySelector('[data-event-countdown]') || card.querySelector('h3') || card)
+      : card || (section && !section.hidden ? section : document.getElementById('facebook-streams'));
+    if (!target) return;
+    watchJumpPending = false;
+    const address = new URL(location.href);
+    if (address.searchParams.get('watch') === 'live') {
+      address.searchParams.delete('watch');
+      history.replaceState(history.state, '', address.pathname + address.search + address.hash);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      target.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }));
+  }
+  window.addEventListener('stjohn:watch-live', event => {
+    event.preventDefault();
+    watchJumpPending = true;
+    if (currentWorshipCard(true)) jumpToWorship();
+    else refresh();
+  });
   const scheduled = cards.map(card => ({ card, id: card.querySelector('[data-event-link]').href.match(/^https:\/\/www\.facebook\.com\/events\/(\d+)\/$/)?.[1] }));
   function applyVideos(config) {
     const now = Date.now();
@@ -190,6 +226,7 @@
       // The countdown and event link remain available if the player configuration cannot load.
     } finally {
       refreshing = false;
+      jumpToWorship();
       const pending = cards.filter(card => Date.now() < Date.parse(card.dataset.eventExpires) && !card.querySelector('[data-event-player]').dataset.video);
       if (document.hidden) return;
       const now = Date.now();

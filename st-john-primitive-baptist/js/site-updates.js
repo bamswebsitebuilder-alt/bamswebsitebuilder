@@ -72,10 +72,21 @@
     '2027-01-10T14:30:00.000Z': '1158183803481683'
   };
   const officialVideo = /^https:\/\/www\.facebook\.com\/StJohnPrimitiveBaptistChurch\/videos\/\d+\/$/;
+  const mobileWatch = matchMedia('(max-width: 767px), (pointer: coarse)');
+  const sermonsPath = '/st-john-primitive-baptist/sermons';
+  const watchDestination = () => sermonsPath + (mobileWatch.matches ? '?watch=live' : '');
   const watchLinks = new Map(countdowns.map(container => {
     const link = document.createElement('a');
     link.className = 'countdown-watch-link';
-    link.href = '/st-john-primitive-baptist/sermons';
+    link.href = watchDestination();
+    link.addEventListener('click', event => {
+      if (!mobileWatch.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // On Sermons, jump to the existing player without reloading the broadcast.
+      if (document.querySelector('[data-event-player]') &&
+          !window.dispatchEvent(new CustomEvent('stjohn:watch-live', {cancelable:true}))) {
+        event.preventDefault();
+      }
+    });
     link.hidden = true;
     const indicator = document.createElement('span');
     indicator.className = 'countdown-live-indicator';
@@ -127,6 +138,7 @@
       const label = container.querySelector('[data-countdown-label]');
       if (label) label.textContent = scheduledWindow ? serviceLabel + (videoAvailable ? ' · Stream available' : ' · Scheduled now') : serviceLabel + ' in';
       const watch = watchLinks.get(container);
+      watch.link.href = watchDestination();
       watch.link.hidden = !scheduledWindow;
       watch.indicator.hidden = !videoAvailable;
       const digits = container.querySelector('[data-countdown-values]');
