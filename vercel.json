@@ -3,6 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/bb-movers", "destination": "https://bb-movers-tampa.bam-website-4996.chatgpt.site", "statusCode": 307 },
+    { "source": "/bb-movers/:path*", "destination": "https://bb-movers-tampa.bam-website-4996.chatgpt.site/:path*", "statusCode": 307 },
     { "source": "/little-learners-club", "destination": "/taletally", "permanent": true },
     { "source": "/little-learners-club/index", "destination": "/taletally", "permanent": true },
     {
