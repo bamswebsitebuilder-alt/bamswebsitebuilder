@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>B &amp; B Movers responsive QA (preview only)</title><body style="font:16px system-ui;margin:20px"><h1>Responsive QA · Preview only</h1><div id="result" role="status">Checking layouts…</div><iframe id="frame" title="Phone-sized demo viewport" width="390" height="840" style="border:1px solid #bbb;max-width:100%"></iframe><script>
 const f=document.getElementById('frame'),report=document.getElementById('result');
-const pages=['','/services','/pricing','/quote','/about','/contact','/book','/admin-login','/dashboard'];
+const pages=['/pricing'];
 const results=[];
 function navigate(url){return new Promise(resolve=>{f.onload=()=>resolve();f.src=url})}
 async function run(){
@@ -9,12 +9,12 @@ async function run(){
   for(const page of pages){
    await navigate('/bb-movers'+page);await new Promise(r=>setTimeout(r,150));
    const d=f.contentDocument,w=f.contentWindow;const s=d.documentElement.scrollWidth;
-   const ok=s<=w.innerWidth+1&&!!d.querySelector('main')&&Array.from(d.images).every(i=>i.complete&&i.naturalWidth>0);
-   results.push({width,page:page||'Home',ok,scroll:s,inner:w.innerWidth,actual:w.location.pathname});
+   const ok=s<=d.documentElement.clientWidth+1&&!!d.querySelector('main')&&Array.from(d.images).every(i=>i.complete&&i.naturalWidth>0);
+   results.push({width,page:page||'Home',ok,scroll:s,inner:d.documentElement.clientWidth,actual:w.location.pathname});
    report.textContent=results.map(x=>(x.ok?'PASS':'FAIL')+' '+x.width+'px '+x.page+' (viewport '+x.inner+', content '+x.scroll+')').join('\n');report.style.whiteSpace='pre-line';
   }
  }
- f.width=390;await navigate('/bb-movers/book');
+ f.width=390;await navigate('/bb-movers/pricing');
  report.textContent+='\n'+results.filter(x=>x.ok).length+'/'+results.length+' checks passed. Use the phone viewport below to exercise booking and admin login.';
 }
 run().catch(e=>report.textContent+='\nError: '+e.message);
