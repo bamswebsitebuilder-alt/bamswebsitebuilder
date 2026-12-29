@@ -20,9 +20,28 @@
   <script src="js/script.js" defer></script>
 <link rel="icon" type="image/png" sizes="64x64" href="image/place-of-grace-icon.png">
 <link rel="stylesheet" href="css/church-content.css">
-<script src="js/worship-schedule.js" defer></script>
-<script src="js/site-updates.js" defer></script>
+<script src="js/worship-schedule.js?v=20261229-rollover" defer></script>
+<script src="js/site-updates.js?v=20261229-rollover" defer></script>
 <link rel="stylesheet" href="css/site-updates.css">
+  <style>
+    .upcoming-streams { background: var(--cream); border-bottom: 1px solid var(--border); }
+    .upcoming-streams[hidden], .upcoming-stream-card[hidden] { display: none !important; }
+    .upcoming-stream-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; gap: clamp(.75rem, 2vw, 1.125rem); margin-top: 1.125rem; }
+    .upcoming-stream-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: .8rem; background: white; border: 1px solid var(--border); border-top: 4px solid var(--gold); padding: clamp(1.25rem, 3vw, 2rem); }
+    .upcoming-stream-card h3 { font-family: var(--heading-font); font-weight: 500; color: var(--primary); font-size: clamp(1.55rem, 2.6vw, 2rem); margin: 0; }
+    .upcoming-stream-card time { display: block; color: var(--primary); font-weight: 600; }
+    .upcoming-stream-card p { margin: 0; }
+    .upcoming-stream-countdown { width: 100%; display: flex; flex-wrap: wrap; align-items: center; box-sizing: border-box; gap: 4px 9px; padding: .375rem .625rem; background: var(--primary-dark); color: var(--gold-light); font-size: .75rem; line-height: 1.5; }
+    .upcoming-stream-countdown .banner-countdown-values { flex-wrap: wrap; gap: 3px 7px; }
+    .upcoming-stream-countdown .banner-countdown-values > span { white-space: nowrap; }
+    .upcoming-stream-countdown .banner-countdown-values[hidden] { display: none; }
+    .upcoming-stream-card .button { margin-top: auto; }
+    .upcoming-stream-player { width: 100%; aspect-ratio: 16/9; background: var(--primary-dark); border: 1px solid var(--border); }
+    .upcoming-stream-player[hidden] { display: none !important; }
+    .upcoming-stream-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .upcoming-stream-note { font-size: .85rem; color: var(--muted); }
+    .upcoming-stream-card .text-link { margin-top: .2rem; }
+  </style>
 </head>
 
 <body>
@@ -38,11 +57,11 @@
         <span class="strip-word-chasers" style="display:inline">Wednesday Word Chasers <b>Noon &amp; 7 PM</b> (in person)</span></p>
       <a href="/st-john-primitive-baptist/sermons">Facebook Live</a>
 
-      <div class="banner-countdown" data-worship-countdown aria-label="Countdown to Sunday worship at 9:30 AM Eastern">
-        <span class="banner-countdown-label" data-countdown-label>Sunday worship in</span>
+      <div class="banner-countdown" data-worship-countdown aria-label="Countdown to New Year’s Eve worship at 6:30 PM Eastern">
+        <span class="banner-countdown-label" data-countdown-label>New Year’s Eve worship in</span>
         <span class="banner-countdown-values" data-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span>
         <span class="countdown-assistive" data-countdown-date></span>
-        <span class="countdown-assistive" data-countdown-status role="status">Sunday worship begins at 9:30 AM Eastern.</span>
+        <span class="countdown-assistive" data-countdown-status role="status">New Year’s Eve worship begins December 31 at 6:30 PM Eastern.</span>
       </div>
     </div>
   </div>
@@ -154,6 +173,37 @@
           class="video-toggle"
           aria-label="Pause background video"
         >Pause video</button>
+      </div>
+    </section>
+
+    <section id="upcoming-livestreams" class="section upcoming-streams" data-next-livestream aria-labelledby="upcoming-livestreams-title">
+      <div class="container">
+        <p class="eyebrow">WORSHIP ONLINE</p>
+        <h2 id="upcoming-livestreams-title">Next <em>livestream</em></h2>
+        <p>Visit the Sermons page to watch worship live or catch a replay.</p>
+        <div class="upcoming-stream-grid">
+          <article class="upcoming-stream-card" data-event-countdown-name="New Year’s Eve worship" data-event-start="2026-12-31T18:30:00-05:00" data-event-expires="2027-01-01T06:00:00-05:00">
+            <h3>New Year’s Eve Worship Service</h3>
+            <time datetime="2026-12-31T18:30:00-05:00">Thursday, December 31, 2026 · 6:30 PM EST</time>
+            <p>Close out the year with prayer, praise and worship.</p>
+            <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
+            <a class="text-link" href="/st-john-primitive-baptist/sermons?watch=live#upcoming-livestreams">Watch on the Sermons page</a>
+          </article>
+          <article class="upcoming-stream-card" data-event-countdown-name="Sunday worship" hidden data-event-start="2027-01-03T09:30:00-05:00" data-event-expires="2027-01-03T12:30:00-05:00">
+            <h3>First Sunday Worship of 2027</h3>
+            <time datetime="2027-01-03T09:30:00-05:00">Sunday, January 3, 2027 · 9:30 AM EST</time>
+            <p>Join us for our first Sunday worship service of 2027 as we begin the new year with prayer, praise, worship, and the Word. All are welcome!</p>
+            <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
+            <a class="text-link" href="/st-john-primitive-baptist/sermons?watch=live#upcoming-livestreams">Watch on the Sermons page</a>
+          </article>
+          <article class="upcoming-stream-card" data-event-countdown-name="Sunday worship" hidden data-event-start="2027-01-10T09:30:00-05:00" data-event-expires="2027-01-10T12:30:00-05:00">
+            <h3>Sunday Morning Worship</h3>
+            <time datetime="2027-01-10T09:30:00-05:00">Sunday, January 10, 2027 · 9:30 AM EST</time>
+            <p>Join us for Sunday Morning Worship as we gather in faith, prayer, praise, and fellowship at St. John – The Place of Grace. All are welcome!</p>
+            <div class="upcoming-stream-countdown" data-event-countdown><span class="banner-countdown-label" data-event-countdown-label>Scheduled livestream</span><span class="banner-countdown-values" data-event-countdown-values><span><b data-countdown-days>--</b> days</span><span><b data-countdown-hours>--</b> hrs</span><span><b data-countdown-minutes>--</b> min</span><span><b data-countdown-seconds>--</b> sec</span></span></div>
+            <a class="text-link" href="/st-john-primitive-baptist/sermons?watch=live#upcoming-livestreams">Watch on the Sermons page</a>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -26,15 +26,27 @@
     return {start, scheduledWindow};
   }
   // The next banner target is the earliest scheduled worship service, including special services.
-  // The three-hour scheduled window is for countdown display, not a claim that a stream is live.
+  // The scheduled window is a fallback, not a claim that a stream is live.
+  // New Year’s Eve may run late; keep the existing overnight cutoff unless a matching replay is verified.
+  const completed = new Set();
   const specialServices = [
-    {start: easternInstant(2026, 12, 31, 18, 30), label: 'New Year’s Eve worship'}
+    {start: easternInstant(2026, 12, 31, 18, 30), label: 'New Year’s Eve worship', end: easternInstant(2027, 1, 1, 6, 0)}
   ];
+  function serviceEnd(start) {
+    return specialServices.find(service => service.start === start)?.end ?? start + 3 * 3600000;
+  }
+  function isServiceComplete(start, now = Date.now()) {
+    return completed.has(start) || now >= serviceEnd(start);
+  }
+  function markCompleted(start) {
+    if (Number.isFinite(start)) completed.add(start);
+  }
   function nextWorshipService(now = new Date()) {
-    const sunday = nextSundayService(now);
+    let sunday = nextSundayService(now);
+    if (completed.has(sunday.start)) sunday = nextSundayService(new Date(serviceEnd(sunday.start)));
     const candidates = [{...sunday, label:'Sunday worship'}];
     for (const service of specialServices) {
-      if (now.getTime() >= service.start + 3 * 3600000) continue;
+      if (isServiceComplete(service.start, now.getTime())) continue;
       candidates.push({...service, scheduledWindow:now.getTime() >= service.start});
     }
     return candidates.sort((a, b) => a.start - b.start)[0];
@@ -43,5 +55,5 @@
     const total = Math.max(0, Math.floor((start - now.getTime()) / 1000));
     return {days:Math.floor(total / 86400), hours:Math.floor(total % 86400 / 3600), minutes:Math.floor(total % 3600 / 60), seconds:total % 60};
   }
-  window.StJohnWorshipSchedule = {nextSundayService, nextWorshipService, countdownValues};
+  window.StJohnWorshipSchedule = {nextSundayService, nextWorshipService, countdownValues, isServiceComplete, markCompleted};
 })();
