@@ -107,6 +107,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/bb-movers/dashboard", "destination": "/api/bb-movers-admin" },
+    { "source": "/bb-movers/admin/session", "destination": "/api/bb-movers-admin" },
     { "source": "/taletally/games", "destination": "/taletally" },
     { "source": "/admin", "destination": "/admin-dashboard" },
     { "source": "/admin/:panel(overview|crm|clients|projects|subscriptions|invoices|files|messages|notifications|hosting)", "destination": "/admin-dashboard" },
