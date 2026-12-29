@@ -10,8 +10,8 @@ async function run(){
    await navigate('/bb-movers'+page);await new Promise(r=>setTimeout(r,150));
    const d=f.contentDocument,w=f.contentWindow;const s=d.documentElement.scrollWidth;
    const ok=s<=d.documentElement.clientWidth+1&&!!d.querySelector('main')&&Array.from(d.images).every(i=>i.complete&&i.naturalWidth>0);
-   results.push({width,page:page||'Home',ok,scroll:s,inner:d.documentElement.clientWidth,actual:w.location.pathname});
-   report.textContent=results.map(x=>(x.ok?'PASS':'FAIL')+' '+x.width+'px '+x.page+' (viewport '+x.inner+', content '+x.scroll+')').join('\n');report.style.whiteSpace='pre-line';
+   const overflow=[...d.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>d.documentElement.clientWidth+1).slice(0,5).map(e=>e.tagName+'.'+e.className);results.push({width,page:page||'Home',ok,scroll:s,inner:d.documentElement.clientWidth,actual:w.location.pathname,overflow});
+   report.textContent=results.map(x=>(x.ok?'PASS':'FAIL')+' '+x.width+'px '+x.page+' (viewport '+x.inner+', content '+x.scroll+') '+(x.ok?'':x.overflow.join(', '))).join('\n');report.style.whiteSpace='pre-line';
   }
  }
  f.width=390;await navigate('/bb-movers/pricing');
