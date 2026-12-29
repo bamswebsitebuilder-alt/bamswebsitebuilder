@@ -66,7 +66,6 @@
   // The scheduled start provides a watch link, not proof of an active broadcast.
   // Existing livestream checks publish a verified video URL after a stream begins.
   const eventIds = {
-    '2026-12-27T14:30:00.000Z': '1739601267724121',
     '2026-12-31T23:30:00.000Z': '1471474951828902',
     '2027-01-03T14:30:00.000Z': '1749744793229435',
     '2027-01-10T14:30:00.000Z': '1158183803481683'
@@ -106,13 +105,27 @@
       (Date.parse(weekly?.scheduledStart) === start && weekly?.videoUrl);
     return typeof url === 'string' && officialVideo.test(url);
   }
-  async function refreshLiveConfig(now) {
+  async function refreshLiveConfig(now, start) {
     if (checking || document.hidden || location.protocol === 'file:' || now - checkedAt < 30000) return;
     checkedAt = now;
     checking = true;
     try {
       const response = await fetch('/st-john-primitive-baptist/livestreams.json?t=' + now, {cache:'no-store'});
       if (response.ok) liveConfig = await response.json() || {};
+      // A replay of the exact verified scheduled video confirms the service ended.
+      // Fail closed if the Page API is not connected or returns an unrelated video.
+      const eventId = eventIds[new Date(start).toISOString()];
+      const expected = eventId && liveConfig[eventId];
+      if (typeof expected === 'string' && officialVideo.test(expected)) {
+        const result = await fetch('/api/saint-john-live', {cache:'no-store'});
+        if (result.ok) {
+          const status = await result.json();
+          if (status.connected === true && status.state === 'replay' &&
+              status.video?.id === expected.match(/videos\/(\d+)\/$/)[1]) {
+            window.StJohnWorshipSchedule.markCompleted(start);
+          }
+        }
+      }
     } catch {
       // Keep Watch Live available even when Facebook's video has not been confirmed.
     } finally { checking = false; }
@@ -130,7 +143,7 @@
     if (!schedule) return;
     const {start, scheduledWindow, label:serviceLabel} = schedule.nextWorshipService(now);
     const values = schedule.countdownValues(start, now);
-    if (scheduledWindow && countdowns.length) refreshLiveConfig(now.getTime());
+    if (scheduledWindow && countdowns.length) refreshLiveConfig(now.getTime(), start);
     const videoAvailable = scheduledWindow && videoForService(start);
     countdowns.forEach(container => {
       const label = container.querySelector('[data-countdown-label]');
@@ -154,7 +167,11 @@
       let visible = 0;
       for (const card of section.querySelectorAll('[data-event-start]')) {
         const eventStart = Date.parse(card.dataset.eventStart);
-        card.hidden = now.getTime() >= Date.parse(card.dataset.eventExpires);
+        const ended = now.getTime() >= Date.parse(card.dataset.eventExpires) ||
+          schedule.isServiceComplete(eventStart, now.getTime());
+        const wasVisible = !card.hidden;
+        card.hidden = ended || (section.hasAttribute('data-next-livestream') && eventStart !== start);
+        if (ended && wasVisible) card.dispatchEvent(new Event('stjohn:service-ended'));
         if (card.hidden) continue;
         visible++;
         const label = card.querySelector('[data-event-countdown-label]');

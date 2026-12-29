@@ -47,12 +47,23 @@
     if (currentWorshipCard(true)) jumpToWorship();
     else refresh();
   });
+  function clearPlayer(card) {
+    const slot = card.querySelector('[data-event-player]');
+    if (!slot?.dataset.video) return;
+    playerCleanup.get(card)?.();
+    playerCleanup.delete(card);
+    card.classList.remove('has-live-player');
+    slot.replaceChildren();
+    slot.hidden = true;
+    delete slot.dataset.video;
+  }
+  cards.forEach(card => card.addEventListener('stjohn:service-ended', () => clearPlayer(card)));
   const scheduled = cards.map(card => ({ card, id: card.querySelector('[data-event-link]').href.match(/^https:\/\/www\.facebook\.com\/events\/(\d+)\/$/)?.[1] }));
   function applyVideos(config) {
     const now = Date.now();
     let scheduledPlaying = false;
     for (const {card, id} of scheduled) {
-      if (now >= Date.parse(card.dataset.eventExpires)) continue;
+      if (card.hidden || now >= Date.parse(card.dataset.eventExpires)) { clearPlayer(card); continue; }
       const eventLink = card.querySelector('[data-event-link]');
       if (now < Date.parse(card.dataset.eventStart)) continue;
       const url = id && config?.[id];
@@ -68,6 +79,7 @@
     const url = config?.weeklyService?.videoUrl;
     const active = !scheduledPlaying && Number.isFinite(start) &&
       now >= start && now < start + 3 * 3600000 &&
+      !window.StJohnWorshipSchedule?.isServiceComplete(start, now) &&
       typeof url === 'string' && officialVideo.test(url);
     weekly.hidden = !active;
     if (active) render(weekly, url);
