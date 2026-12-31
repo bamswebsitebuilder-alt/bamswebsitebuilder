@@ -4,8 +4,8 @@ import {adminClientPickerLabel} from './admin-file-clients.js?v=3';
 import {db} from './firebase-config.js';
 import {oneTimeSchedule} from './approved-quote-payment.js';
 import {collection,doc,getDocFromServer,onSnapshot,runTransaction,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js';
-import {TERMS_VERSION,validateQuote,downloadAgreement} from './agreement-model.js?v=1';
-import {renderAgreement} from './agreement-view.js?v=quote-pdf';
+import {TERMS_VERSION,validateQuote,downloadAgreement} from './agreement-model.js?v=20261230-branded-quotes';
+import {renderAgreement} from './agreement-view.js?v=20261230-branded-quotes';
 import {prepareAgreementDraft,quoteMatches} from './agreement-draft.js?v=1';
 import {createQuoteDraftStore} from './quote-draft-storage.mjs?v=1';
 
@@ -100,7 +100,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
     preview.hidden=true;
     status.textContent=t('Updating the draft preview…','Actualizando la vista previa…');
     previewTimer=setTimeout(async()=>{
-      try{const quote=await readQuote();if(version!==previewVersion)return;renderAgreement(preview,quote,null,{es,download:()=>downloadAgreement(quote,null)});preview.hidden=false;status.textContent=t('Draft ready for review. Approve and issue to make it available to this client.','Borrador listo. Revisa y aprueba para emitirlo al cliente.');}
+      try{const quote=await readQuote();if(version!==previewVersion)return;renderAgreement(preview,quote,null,{es,adminQuote:true,download:()=>downloadAgreement(quote,null)});preview.hidden=false;status.textContent=t('Draft ready for review. Approve and issue to make it available to this client.','Borrador listo. Revisa y aprueba para emitirlo al cliente.');}
       catch{if(version===previewVersion){preview.hidden=true;status.textContent=t('Complete the quote details to generate the preview automatically. Nothing has been issued.','Completa la cotización para generar la vista previa. No se ha emitido nada.');}}
     },300);
   }
@@ -187,7 +187,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
   }
   document.getElementById('agreement-preview-button').addEventListener('click',async()=>{
     const version=++previewVersion;clearTimeout(previewTimer);preview.hidden=true;
-    try{const quote=await readQuote();if(version!==previewVersion)return;renderAgreement(preview,quote,null,{es,download:()=>downloadAgreement(quote,null)});preview.hidden=false;status.textContent=t('Preview only. Approve and issue when all details are correct.','Solo vista previa. Aprueba y emite cuando los datos sean correctos.');}catch(error){if(version===previewVersion)status.textContent=error.message;}
+    try{const quote=await readQuote();if(version!==previewVersion)return;renderAgreement(preview,quote,null,{es,adminQuote:true,download:()=>downloadAgreement(quote,null)});preview.hidden=false;status.textContent=t('Preview only. Approve and issue when all details are correct.','Solo vista previa. Aprueba y emite cuando los datos sean correctos.');}catch(error){if(version===previewVersion)status.textContent=error.message;}
   });
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(issueButton.disabled||workingDraft)return;remember();previewVersion++;clearTimeout(previewTimer);
@@ -322,7 +322,7 @@ export function createAdminAgreements(getAdmin,getProject=()=>({})) {
           const printable=document.createElement('button');printable.type='button';printable.className='admin-small-button';
           printable.textContent=t('Download printable copy (HTML)','Descargar copia imprimible (HTML)');printable.hidden=true;
           printable.addEventListener('click',()=>downloadAgreement(quote,acceptance));
-          renderAgreement(card,quote,acceptance,{es,downloadLabel:t('Download quote and terms (PDF)','Descargar cotización y términos (PDF)'),
+          renderAgreement(card,quote,acceptance,{es,adminQuote:true,downloadLabel:t('Download quote and terms (PDF)','Descargar cotización y términos (PDF)'),
             download:event=>downloadIssuedPdf(event,quote,clientId,card,pdfStatus,printable)});
           card.append(pdfStatus,printable);
           if(!acceptance&&quote.state==='issued'){

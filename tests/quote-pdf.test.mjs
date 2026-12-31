@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createQuotePdfHandler} from '../lib/quote-pdf-handler.js';
 import {makeIssuedQuotePdf} from '../lib/issued-quote-pdf.js';
+import {makeQuoteAttachment} from '../lib/quote-attachment-pdf.js';
 import {TERMS_VERSION, ACCEPTANCE_STATEMENT} from '../js/agreement-model.js';
 
 const clientId='synthetic-client', quoteId='d'.repeat(64), token='T'.repeat(150);
@@ -89,5 +90,17 @@ test('renderer generates genuine English and Spanish PDFs, including past quotes
     assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
     assert.ok(pdf.length>2000);
     if(process.env.QUOTE_PDF_QA_DIR) await writeFile(process.env.QUOTE_PDF_QA_DIR+'/'+label+'.pdf',pdf);
+  }
+});
+
+test('email attachments use the branded PDF layout and preserve the exact quote',async()=>{
+  for(const quote of [facts,{...facts,language:'es',scope:'Detalles del alcance. '.repeat(400),paymentSchedule:'Calendario de pagos. '.repeat(100)}]){
+    const original=JSON.stringify(quote);
+    const attachment=await makeQuoteAttachment(quote,'https://www.bamswebsitebuilder.com/client-portal#billing');
+    assert.equal(attachment.filename,'BAM-Quote-90001.pdf');
+    assert.equal(attachment.data.subarray(0,5).toString(),'%PDF-');
+    assert.ok(attachment.data.includes(Buffer.from('/Subtype /Image')));
+    assert.ok(attachment.data.length<2000000);
+    assert.equal(JSON.stringify(quote),original);
   }
 });

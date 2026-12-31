@@ -21,7 +21,7 @@ document.querySelector(".admin-header")?.after(accessStatus);
 import { createAdminHosting } from "./hosting-admin.js?v=20261216-active-clients";
 import { auth, db, storage } from "./firebase-config.js";
 import { onboardingProject, projectAlerts, completeProjectTaskPatch } from "./project-workflow.js?v=2";
-import { createAdminAgreements } from "./agreements-admin.js?v=20261217-quote-pdf-gmail";
+import { createAdminAgreements } from "./agreements-admin.js?v=20261230-branded-quotes";
 import { createWorkflowEditor } from "./project-workflow-editor.js?v=3";
 
 import {

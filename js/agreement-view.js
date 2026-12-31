@@ -1,7 +1,16 @@
-import {quoteState} from './agreement-model.js?v=1';
+import {quoteState} from './agreement-model.js?v=20261230-branded-quotes';
 export function renderAgreement(host,quote,acceptance,actions={}) {
   const t=(en,es)=>actions.es?es:en;
   host.replaceChildren();
+  if(actions.adminQuote){
+    host.classList.add('bam-quote-document');
+    const masthead=document.createElement('div');masthead.className='bam-quote-masthead';
+    const brand=document.createElement('span');brand.className='bam-quote-wordmark';brand.setAttribute('role','img');brand.setAttribute('aria-label','BAM’s Website Builder™');
+    const identifier=document.createElement('div');identifier.className='bam-quote-identifier';
+    const label=document.createElement('strong');label.textContent=t('CLIENT QUOTE','COTIZACIÓN');
+    const number=document.createElement('span');number.textContent='#'+quote.quoteNumber;
+    identifier.append(label,number);masthead.append(brand,identifier);host.append(masthead);
+  }
   const heading=document.createElement('h3');heading.textContent=`${quote.quoteNumber} — ${quote.projectName}`;
   const state=quoteState(quote,acceptance);
   const status=document.createElement('p');status.className='agreement-status';status.setAttribute('role','status');
@@ -18,7 +27,12 @@ export function renderAgreement(host,quote,acceptance,actions={}) {
     [t('Issued / provider confirmed','Emitido / confirmado por proveedor'),quote.issuedAt?.toDate?.().toLocaleString()||t('Preview — not issued','Vista previa — no emitida')],
     [t('Expires','Vence'),quote.expiresAt?.toDate?.().toLocaleString()||'—']
   ];
-  values.forEach(([label,value])=>{const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=value;details.append(dt,dd);});host.append(details);
+  values.forEach(([label,value],index)=>{const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=value;if(actions.adminQuote){
+      const field=document.createElement('div');field.className='bam-quote-field';
+      field.dataset.kind=({0:'provider',1:'client',2:'total',3:'payment',4:'delivery',5:'revisions',6:'scope',7:'ongoing',8:'variations',9:'terms',10:'issued',11:'expires'})[index];
+      field.append(dt,dd);details.append(field);
+    }else details.append(dt,dd);
+  });host.append(details);
   const terms=document.createElement('details');const summary=document.createElement('summary');summary.textContent=t('Read the attached project terms','Leer los términos adjuntos');const text=document.createElement('div');text.className='agreement-terms';text.textContent=quote.termsText;terms.append(summary,text);host.append(terms);
   const download=document.createElement('button');download.type='button';download.className='portal-secondary-button admin-small-button';download.textContent=actions.downloadLabel??t('Download quote and terms','Descargar cotización y términos');download.addEventListener('click',actions.download);host.append(download);
   if(acceptance){const receipt=document.createElement('p');receipt.textContent=t('Accepted by ','Aceptado por ')+`${acceptance.name} (${acceptance.email}) · ${acceptance.acceptedAt?.toDate?.().toLocaleString()||t('Saving timestamp…','Guardando fecha…')}`;host.append(receipt);return;}
