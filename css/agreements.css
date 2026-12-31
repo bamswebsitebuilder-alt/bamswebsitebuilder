@@ -45,3 +45,30 @@
     margin-top: 22px;
   }
 }
+
+/* The admin document preview is paper-like in both site themes. */
+#project-agreements .bam-quote-document{background:#fff;color:#171717;border:1px solid #d5d5d5;padding:clamp(14px,3vw,28px);box-shadow:0 8px 28px #0000000d}
+#project-agreements .bam-quote-masthead{margin:calc(-1 * clamp(14px,3vw,28px)) calc(-1 * clamp(14px,3vw,28px)) 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#000;color:#fff;padding:16px clamp(14px,3vw,28px);border-radius:13px 13px 0 0;min-height:96px}
+#project-agreements .bam-quote-wordmark{flex:0 1 190px;min-width:0;height:64px;background:#000 url('/images/logo-dark.jpg') center/280px auto no-repeat}
+#project-agreements .bam-quote-identifier{text-align:right;display:grid;gap:5px;font-size:.78rem;letter-spacing:.04em}
+#project-agreements .bam-quote-identifier span{color:#d6d6d6;overflow-wrap:anywhere}
+#project-agreements .bam-quote-document h3{font-size:clamp(1.25rem,2.8vw,1.8rem);line-height:1.3;color:#171717}
+#project-agreements .bam-quote-document .agreement-status{color:#404040;font-size:.9rem}
+#project-agreements .bam-quote-document .agreement-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:20px 0}
+#project-agreements .bam-quote-field{min-width:0;border-top:1px solid #d9d9d9;padding-top:11px;grid-column:1/-1}
+#project-agreements .bam-quote-field dt{color:#515151;font-size:.75rem;letter-spacing:.055em;text-transform:uppercase;margin:0 0 8px}
+#project-agreements .bam-quote-field dd{color:#171717;line-height:1.5;margin:0;overflow-wrap:anywhere}
+#project-agreements .bam-quote-field:is([data-kind="provider"],[data-kind="client"],[data-kind="issued"],[data-kind="expires"],[data-kind="total"],[data-kind="payment"]){grid-column:auto}
+#project-agreements .bam-quote-field[data-kind="issued"]{grid-row:2}
+#project-agreements .bam-quote-field[data-kind="expires"]{grid-row:2}
+#project-agreements .bam-quote-field:is([data-kind="total"],[data-kind="payment"]){background:#f1f1f1;border:0;border-radius:10px;padding:16px;grid-row:3}
+#project-agreements .bam-quote-field[data-kind="total"] dd{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.15}
+#project-agreements .bam-quote-document details{border-color:#d9d9d9;color:#171717}
+#project-agreements .bam-quote-document :focus-visible{outline:3px solid #525252;outline-offset:3px}
+@media(max-width:640px){
+ #project-agreements .bam-quote-masthead{min-height:84px}
+ #project-agreements .bam-quote-wordmark{flex-basis:130px;height:52px;background-size:210px auto}
+ #project-agreements .bam-quote-document .agreement-details{grid-template-columns:minmax(0,1fr)}
+ #project-agreements .bam-quote-field[data-kind]{grid-column:1;grid-row:auto}
+ #project-agreements .bam-quote-field:is([data-kind="issued"],[data-kind="expires"]){grid-row:auto}
+}
