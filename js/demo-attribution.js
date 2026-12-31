@@ -69,7 +69,10 @@
     const brand = hasFooterCredit ? '' : `<a href="https://www.bamswebsitebuilder.com/">${spanish ? 'Sitio creado por' : 'Website created by'} Bam’s Website Builder™</a>`;
     // Kade Mercer is actual client work, not a fictional demo.
     const label = demoPath === '/kade-mercer' ? '' : `<span>${spanish ? 'Sitio de demostración' : 'Demo website'}</span>`;
-    credit.innerHTML = `${label}${brand}
+    // Footerless app-style demos already have this attribution bar; do not add a new footer.
+    const year = document.querySelector('footer, [role="contentinfo"], .site-footer, .footer')
+      ? '' : '<span>© <span data-copyright-year>' + new Date().getFullYear() + '</span> ·</span>';
+    credit.innerHTML = `${label}${year}${brand}
       <a href="${spanish ? '/es/templates' : '/templates'}">${spanish ? 'Volver a plantillas' : 'Back to templates'}</a>
       <a href="${contactUrl}">${spanish ? 'Elegir este diseño' : 'Choose this design'}</a>`;
     document.body.append(credit);
