@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
-for (const [path, locale, expectedCount] of [['templates.html','',35],['es/templates.html','/es',33]]) {
+for (const [path, locale, expectedCount] of [['templates.html','',36],['es/templates.html','/es',34]]) {
   test(path+' preserves the catalog and localized quote links', () => {
     const page=read(path);
     const cards=[...page.matchAll(/<article class="bg-card"[^>]+data-name="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
     assert.equal(cards.length,expectedCount);
-    assert.deepEqual(cards.slice(0,3).map(([,name])=>name),['Ember Sage','Blush Bloom','Gulf Coast Pro Wash']);
+    assert.deepEqual(cards.slice(0,3).map(([,name])=>name),['TaleTally','Ember Sage','Blush Bloom']);
     for(const [,name,card] of cards) {
       assert.equal([...card.matchAll(/class="bg-action"/g)].length,1,name);
       assert.ok(card.includes('class="bg-quote" href="'+locale+'/contact?template='),name);
