@@ -434,6 +434,8 @@
     syncMenuCurrentPage();
   }
   window.addEventListener('hashchange', syncMenuCurrentPage);
+  window.addEventListener('bam-sectionchange', syncMenuCurrentPage);
+  window.addEventListener('popstate', syncMenuCurrentPage);
 
   // Use the drawer's link groups and order for both versions of the shared header.
   ready(() => {

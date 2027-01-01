@@ -158,6 +158,8 @@ import { previewDestination, sourceWebsite } from './preview-navigation.js?v=202
       }
       const doc = new DOMParser().parseFromString(templates.get(page), 'text/html');
       if (current !== revision || !dialog.open) return;
+      let sections = {};
+      try { sections = JSON.parse(doc.querySelector('script[data-sections]')?.dataset.sections || '{}'); } catch {}
       doc.querySelectorAll('script, iframe, object, embed, base, meta[http-equiv], noscript').forEach(node => node.remove());
       doc.querySelectorAll('*').forEach(node => {
         [...node.attributes].forEach(attr => {
@@ -280,7 +282,7 @@ import { previewDestination, sourceWebsite } from './preview-navigation.js?v=202
       doc.querySelectorAll('a,button,input,select,textarea').forEach(node => node.removeAttribute('tabindex'));
       const details = { website: urlInput.value, email: emailInput.value.trim(), phone: phoneInput.value.trim() };
       doc.querySelectorAll('a[href]').forEach(link => {
-        const destination = previewDestination(link.getAttribute('href'), page, design.demo, details);
+        const destination = previewDestination(link.getAttribute('href'), page, design.demo, details, sections);
         link.setAttribute('data-preview-href', link.getAttribute('href'));
         link.setAttribute('href', destination.href || '#');
         if (destination.kind === 'section') link.setAttribute('href', destination.hash || '#');
@@ -310,7 +312,7 @@ import { previewDestination, sourceWebsite } from './preview-navigation.js?v=202
           const link = event.target.closest('a[href]');
           if (link) {
             event.preventDefault();
-            const destination = previewDestination(link.getAttribute('data-preview-href'), page, design.demo, details);
+            const destination = previewDestination(link.getAttribute('data-preview-href'), page, design.demo, details, sections);
             if (destination.kind === 'section') scrollTo(destination.hash);
             else if (destination.kind === 'page') renderPreview({page: destination.href, hash: new URL(destination.href).hash});
             else if (destination.kind === 'quote') window.open(quote.href, '_blank', 'noopener,noreferrer');

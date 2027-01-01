@@ -66,7 +66,7 @@
   if ([...industry.options].some((o) => o.value === initial)) industry.value = initial;
   const searchFromLink = params.get('q');
   if (searchFromLink) search.value = searchFromLink.slice(0, 160);
-  const bookmark = Array.from(grid.children).find((node) => node.id && '#' + node.id === location.hash);
+  const bookmark = Array.from(grid.children).find((node) => node.id && ('#' + node.id === location.hash || location.pathname.replace(/\/$/, '').endsWith('/templates/' + node.id)));
   if (bookmark) { industry.value = 'all'; search.value = ''; }
   search.addEventListener('input', render);
   for (const control of [industry, feature, tier, sort]) control.addEventListener('change', render);
