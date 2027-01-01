@@ -23,3 +23,9 @@ test('maps external demo destinations to the imported business website and rejec
   for (const href of ['javascript:alert(1)', 'data:text/html,hello', 'https://user:pass@business.com/']) assert.equal(previewDestination(href,home,home).kind, 'unavailable');
   assert.equal(sourceWebsite('javascript:alert(1)'), '');
 });
+
+test('clean section URLs in the source keep scrolling within the personalized demo', () => {
+ const map = {services:'/bams-original/services'};
+ assert.deepEqual(previewDestination('/bams-original/services',home,home,{},map),{kind:'section',hash:'#services'});
+ assert.equal(previewDestination('https://other.test/bams-original/services',home,home,{},map).kind,'unavailable');
+});
