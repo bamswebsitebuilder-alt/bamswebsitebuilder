@@ -6,6 +6,16 @@
   const configUrl = '/st-john-primitive-baptist/livestreams.json';
   const officialVideo = /^https:\/\/www\.facebook\.com\/StJohnPrimitiveBaptistChurch\/videos\/\d+\/$/;
   const mobilePlayer = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+  // Keep mobile playback inside the page where the Facebook player supports it.
+  // The iframe's cross-origin video element is owned by Facebook, not this site.
+  const inlinePermissions = "autoplay; encrypted-media; picture-in-picture; web-share; fullscreen 'none'";
+  function restrictMobileFullscreen(iframe) {
+    if (!mobilePlayer.matches) return;
+    iframe.removeAttribute('allowfullscreen');
+    iframe.setAttribute('allow', inlinePermissions);
+  }
+  // Apply the same mobile-only permission to the two recent Facebook replays.
+  document.querySelectorAll('.hero-facebook-player iframe').forEach(restrictMobileFullscreen);
   let refreshing = false;
   let timer;
   let watchJumpPending = new URLSearchParams(location.search).get('watch') === 'live';
@@ -99,16 +109,20 @@
     // Use the same public embedded player on desktop and mobile. The live video
     // does not depend on the Facebook SDK loading or reporting XFBML readiness.
     const iframe = document.createElement('iframe');
-    iframe.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&width=560';
+    const width = mobilePlayer.matches ? Math.max(220, Math.min(560, Math.round(slot.clientWidth || 320))) : 560;
+    const height = mobilePlayer.matches ? Math.round(width * 9 / 16) : 314;
     iframe.title = title;
-    iframe.width = '560';
-    iframe.height = '314';
+    iframe.width = String(width);
+    iframe.height = String(height);
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen';
     iframe.allowFullscreen = true;
+    restrictMobileFullscreen(iframe);
+    iframe.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&width=' + width +
+      (mobilePlayer.matches ? '&height=' + height : '');
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     slot.replaceChildren(iframe);
     note.textContent = mobilePlayer.matches
-      ? 'Tap play in the video to watch here. If it starts muted, tap the video to reveal the speaker control and turn up your phone’s media volume. Facebook may require sign-in.'
+      ? 'Tap play here and use the speaker control for sound. Facebook and your mobile browser control the actual inline video playback; if playback is unavailable, use the Facebook link below.'
       : 'Press play to watch here. Select the speaker icon to turn on sound. Facebook may require sign-in.';
   }
   let lastConfig = {};
